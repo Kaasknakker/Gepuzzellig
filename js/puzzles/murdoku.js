@@ -95,6 +95,44 @@ function murTplPick(N,tps,R){const ok=tps.filter(t=>t.length<=N&&t.length>=N-3);
    t.forEach(([nm,rs],k)=>{if(rs.some(q=>x>=q[0]&&x<q[2]&&y>=q[1]&&y<q[3]))reg[r*N+c]=k})}
   const sz=Array(t.length).fill(0);reg.forEach(g=>{if(g>=0)sz[g]++});if(reg.includes(-1)||Math.min(...sz)<3)continue;return{reg,names:t.map(x=>x[0])}}
  return null}
+/* Inrichting per kamer: elk voorwerp op een logische plek (bed met het hoofdeinde tegen de muur, bank met de rug tegen de muur en de tv ertegenover,
+   stoelen rond de tafel, planten en bomen in hoeken). Personen (occ) staan nooit op een voorwerp waar je niet op kunt zitten. */
+const MFUR={Woonkamer:[["bank","bank",1,1],["tv","facing",1,1],["tafel","tafel",0,1],["stoel","around",1,2],["plant","corner",1,1],["piano","wall",0,1]],
+ Slaapkamer:[["bed","bed",1,1],["kast","wall",1,1],["plant","corner",0,1]],
+ Logeerkamer:[["bed","bed",1,1],["kast","wall",0,1],["tv","wall",0,1]],
+ Keuken:[["tafel","tafel",1,1],["stoel","around",2,3],["kast","wall",1,2],["prullenbak","corner",0,1]],
+ Badkamer:[["kast","wall",1,1],["plant","corner",0,1]],
+ Werkkamer:[["tafel","tafel",1,1],["stoel","around",1,1],["kast","wall",1,2]],
+ Hal:[["kast","wall",1,1],["koffer","wall",0,1],["plant","corner",0,1]],
+ Serre:[["plant","corner",1,2],["tafel","tafel",1,1],["stoel","around",1,2]],
+ Tuin:[["boom","corner",1,2],["bank","bank",0,1],["tafel","near",0,1],["struik","wall",1,2]]};
+function murFurnish(N,reg,rooms,occ,lab,R){const obj=Array(N*N).fill(null),mo={},D=[[-1,0],[1,0],[0,-1],[0,1]],
+  at=(i,d)=>{const r=(i/N|0)+D[d][0],c=i%N+D[d][1];return r<0||c<0||r>=N||c>=N?-1:r*N+c},
+  wall=(i,d)=>{const j=at(i,d);return j<0||reg[j]!==reg[i]},wl=i=>[0,1,2,3].filter(d=>wall(i,d)).length,
+  ok=(i,T)=>i>=0&&!obj[i]&&!lab.has(i)&&(MOBJ[T].seat||!occ.has(i)),
+  crowd=i=>[0,1,2,3].some(d=>{const j=at(i,d);return j>=0&&obj[j]}),pick=a=>a.length?a[R()*a.length|0]:null;
+ for(let k=0;k<rooms.length;k++){const cells=[...Array(N*N).keys()].filter(i=>reg[i]===k),rc=MFUR[rooms[k][1]];if(!rc)return null;
+  let budget=Math.max(2,Math.round(cells.length*.4)),bk=null;
+  for(const[T,sl,mn,mx]of rc){const n=mn+(R()*(mx-mn+1)|0);
+   for(let a=0;a<n&&(a<mn||budget>0);a++){let done=false;
+    if(sl==="bank"||sl==="bed"){const opt=[];
+     for(const i of cells)for(let d=0;d<4;d++){if(!wall(i,d))continue;
+      if(sl==="bank"){const L=cells.length>=12&&R()<.5?3:2,dir=d<2?1:N,cs=[];for(let q=0;q<L;q++){const j=i+q*dir;if(q&&(d<2?(j%N!==i%N+q):false))break;if(j>=N*N||reg[j]!==k||!ok(j,T)||!wall(j,d))break;cs.push(j)}
+       if(cs.length===L)opt.push([i,d<2?"h":"v",L,d===1||d===2?1:0,cs,d])}
+      else{const od=d^1,j=at(i,od);if(j>=0&&reg[j]===k&&ok(i,T)&&ok(j,T)){const v=d<2,st=d===1||d===3?j:i;opt.push([st,v?"v":"h",2,d===1||d===3?1:0,[i,j],wl(i)+wl(j)>=3?1:0])}}}
+     const b0=opt.filter(o=>!o[4].some(crowd)),b1=sl==="bed"?b0.filter(o=>o[5]):b0,o=pick(b1.length?b1:b0.length?b0:opt);
+     if(o){if(sl==="bank")bk=[o[4],o[5]];o[4].forEach(j=>{obj[j]={t:T,m:1}});mo[o[0]]=o[3]?[o[1],o[2],1]:[o[1],o[2]];done=true;budget-=o[2]}}
+    else if(sl==="tafel"){const mid=cells.filter(i=>ok(i,T)&&wl(i)===0&&!crowd(i)),w1=cells.filter(i=>ok(i,T)&&wl(i)===1&&!crowd(i)),any=cells.filter(i=>ok(i,T)&&!crowd(i)),i=pick(mid.length?mid:w1.length?w1:any);
+     if(i!=null){const j=[3,1].map(d=>at(i,d)).find(j=>j>=0&&reg[j]===k&&ok(j,T)&&wl(j)===0&&!crowd(j));
+      if(j!=null&&cells.length>=12&&R()<.6){obj[i]={t:T,m:1};obj[j]={t:T,m:1};mo[i]=[j===i+1?"h":"v",2];budget-=2}else{obj[i]={t:T};budget--}done=true}}
+    else if(sl==="facing"){if(!bk)break;const cand=[];for(const b of bk[0]){let j=b,n2=0;while(!wall(j,bk[1]^1)){j=at(j,bk[1]^1);n2++}if(n2>=2&&ok(j,T))cand.push(j)}
+     const i=pick(cand);if(i!=null){obj[i]={t:T};budget--;done=true}}
+    else{const tg=sl==="around"?"tafel":sl==="facing"?"bank":sl==="near"?"bank":null,tc=tg?cells.filter(i=>obj[i]&&obj[i].t===tg):[];if(tg&&!tc.length)break;
+     const cand=cells.filter(i=>ok(i,T)&&(sl==="corner"?wl(i)>=2:sl==="wall"?wl(i)>=1&&!crowd(i):sl==="around"?tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i)):sl==="near"?tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i))&&!crowd(i)||tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i)):
+      tc.some(j=>((j/N|0)===(i/N|0)||j%N===i%N)&&Math.abs((j/N|0)-(i/N|0))+Math.abs(j%N-i%N)>=2)&&wl(i)>=1));
+     const pref=sl==="corner"?cand.filter(i=>!crowd(i)):cand,i=pick(pref.length?pref:cand);if(i!=null){obj[i]={t:T};budget--;done=true}}
+    if(!done&&a<mn)return null}}}
+ return{obj,mo}}
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=3&&Math.max(...sz)<=Math.ceil(N*N/K*1.5))return reg}
@@ -198,7 +236,8 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(!scn)sol.forEach(c=>{if(R()<.4)obj[c]={t:pk(seats)}});
   let nb=Math.round(N*N*.17),ns=Math.round(N*.7);
   const lab=new Set();reg.forEach((k,i)=>{if(![...lab].some(j=>reg[j]===k))lab.add(i)});
-  if(scn){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
+  const fur=tp?murFurnish(N,reg,rooms0,occ,lab,R):null;if(tp&&!fur)continue;if(fur)fur.obj.forEach((o,i)=>{obj[i]=o});
+  if(scn&&!fur){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
    const wl=i=>nb4(i,N).length<4?4-nb4(i,N).length+nb4(i,N).filter(y=>reg[y]!==reg[i]).length:nb4(i,N).filter(y=>reg[y]!==reg[i]).length,
     near=(i,t)=>[-1,0,1].some(dy=>[-1,0,1].some(dx=>{const r=(i/N|0)+dy,c=i%N+dx;if(r<0||c<0||r>=N||c>=N||!dy&&!dx)return false;const j=r*N+c;return reg[j]===reg[i]&&obj[j]&&obj[j].t===t})),
     at=(i,t,d,line)=>obj.some((o,j)=>o&&o.t===t&&reg[j]===reg[i]&&Math.max(Math.abs((i/N|0)-(j/N|0)),Math.abs(i%N-j%N))<=d&&(!line||(i/N|0)===(j/N|0)||i%N===j%N)),
@@ -209,10 +248,10 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
     free=shuf([...Array(N*N).keys()].filter(i=>!lab.has(i)),R);
    for(const i of free)if(nb>0&&!occ.has(i)&&put(i,false))nb--;
    for(const i of free)if(!obj[i]&&(occ.has(i)?R()<.4:ns>0)&&put(i,true)&&!occ.has(i))ns--}
-  else for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
+  else if(!fur)for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
    else{const b=okIn(i,false),a=okIn(i,true);if(nb>0&&b.length){obj[i]={t:pk(b)};nb--}else if(ns>0&&a.length){obj[i]={t:pk(a)};ns--}if(nb<=0&&ns<=0)break}}
-  const mo={};
-  if(scn){/* Lange voorwerpen: tafel, bank en bed beslaan 2 of 3 vakjes naast elkaar in dezelfde ruimte. */
+  const mo=fur?fur.mo:{};
+  if(scn&&!fur){/* Lange voorwerpen: tafel, bank en bed beslaan 2 of 3 vakjes naast elkaar in dezelfde ruimte. */
    const LN={tafel:[2,3],bank:[2,3],bed:[2,2]};
    for(const i of shuf([...Array(N*N).keys()].filter(i=>obj[i]&&LN[obj[i].t]),R)){const T=obj[i].t;if(obj[i].m)continue;const must=T!=="tafel";if(!must&&R()<.2)continue;const L=LN[T][R()<.5?0:1];let done=false;
     for(const[dy,dx]of shuf([[0,1],[1,0]],R)){const cs=[i];let ok=true;
