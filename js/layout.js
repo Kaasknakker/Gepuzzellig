@@ -13,7 +13,7 @@ function testAvailableRect(){
  return {left,right,top,bottom,width:Math.max(0,right-left),height:Math.max(0,bottom-top)};
 }
 function testFrame(){
- $('#playbox').style.setProperty('--phone-y','0px');
+ $('#playbox').style.setProperty('--phone-y','0px');$('#playbox').style.setProperty('--phone-s','1');
  const active=!PHONE&&!testOriginal&&!document.body.classList.contains('home')&&!document.body.classList.contains('newpick');
  document.body.classList.toggle('layout-wide',active);
  if(!active){document.body.classList.remove('layout-rail','layout-bottom');window.LAYOUT_BOTTOM=false;return}
@@ -202,9 +202,17 @@ function testGrowTray(b,c){
   const play=testRect($('#playbox')),area=testAvailableRect(),y0=parseFloat($('#playbox').style.getPropertyValue('--phone-y'))||0;
   max=Math.min(max,Math.round(innerHeight-(play.top-y0+play.height+8)));
  }
- if(c.height>=max)return c;
  const missing=copy.scrollHeight-copy.clientHeight;
  if(missing<=0)return c;
+ /* Past de tekst niet onder het bord (hoog bord, zoals een grote Hexcells), dan wordt het bord tijdelijk kleiner in plaats van dat de tekst wegvalt. */
+ if(S.type!=='mur'&&c.height+missing>max){
+  const pb=$('#playbox'),s0=parseFloat(pb.style.getPropertyValue('--phone-s'))||1,play=testRect(pb),y0=parseFloat(pb.style.getPropertyValue('--phone-y'))||0;
+  const want=Math.min(Math.round(innerHeight*.42),c.height+missing),top0=play.top-y0,full=play.height/s0;
+  const s=Math.max(.6,Math.min(1,(innerHeight-want-8-top0)/full)),height=Math.min(want,Math.round(innerHeight-(top0+full*s+8)));
+  pb.style.setProperty('--phone-s',s.toFixed(3));
+  return {...c,height:Math.max(c.height,height),top:innerHeight-Math.max(c.height,height)};
+ }
+ if(c.height>=max)return c;
  const height=Math.min(max,c.height+missing);
  return {...c,height,top:innerHeight-height};
 }

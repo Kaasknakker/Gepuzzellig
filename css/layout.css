@@ -7,7 +7,7 @@ body.layout-modern.phone #home .hwrap{padding:12px 10px 24px!important}
 body.layout-modern.phone #home .hsection{margin-top:12px}
 /* Ook de buitenrand van het bord blijft los van de bovenste knoppen. */
 body.layout-modern.phone:not(.home):not(.newpick) #stage{margin-top:12px}
-body.layout-modern.phone #playbox{transform:translateY(var(--phone-y,0px))!important}
+body.layout-modern.phone #playbox{transform:translateY(var(--phone-y,0px)) scale(var(--phone-s,1))!important;transform-origin:50% 0}
 body.layout-modern.phone .sper{flex-wrap:wrap;gap:3px}
 body.layout-modern.phone .sper button{min-height:40px;padding:6px 11px}
 body.layout-modern.phone .sco .stop{flex-wrap:wrap}
