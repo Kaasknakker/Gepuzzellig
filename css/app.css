@@ -177,8 +177,8 @@ svg .shake{animation:shake .35s}
 #mmain{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:100%}
 #mgrid{display:grid;border-radius:6px;box-shadow:0 8px 24px var(--sh);touch-action:none}
 .mc{position:relative;width:var(--ms);height:var(--ms);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mc.rug::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;background:hsl(345 55% 80% / .8);border:0 solid hsl(345 45% 42% / .75)}
-.mc.rug.ru-t::before{top:9%;border-top-width:2px}.mc.rug.ru-b::before{bottom:9%;border-bottom-width:2px}.mc.rug.ru-l::before{left:9%;border-left-width:2px}.mc.rug.ru-r::before{right:9%;border-right-width:2px}
+.mc.rug::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;background:repeating-linear-gradient(45deg,hsl(345 50% 78% / .9) 0 5px,hsl(345 50% 68% / .9) 5px 10px);border:0 solid hsl(345 50% 32% / .9)}
+.mc.rug.ru-t::before{top:9%;border-top-width:3px}.mc.rug.ru-b::before{bottom:9%;border-bottom-width:3px}.mc.rug.ru-l::before{left:9%;border-left-width:3px}.mc.rug.ru-r::before{right:9%;border-right-width:3px}
 .mc.rug.ru-t.ru-l::before{border-top-left-radius:7px}.mc.rug.ru-t.ru-r::before{border-top-right-radius:7px}.mc.rug.ru-b.ru-l::before{border-bottom-left-radius:7px}.mc.rug.ru-b.ru-r::before{border-bottom-right-radius:7px}
 .mc.tx-hout{background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--ms)*.25 - 1.5px),color-mix(in srgb,var(--fg) 24%,transparent) calc(var(--ms)*.25 - 1.5px),color-mix(in srgb,var(--fg) 24%,transparent) calc(var(--ms)*.25)),repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--ms)*.25),color-mix(in srgb,var(--fg) 7%,transparent) calc(var(--ms)*.25),color-mix(in srgb,var(--fg) 7%,transparent) calc(var(--ms)*.5))}
 .mc.tx-tegel{background-image:conic-gradient(color-mix(in srgb,var(--fg) 8%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--fg) 8%,transparent) 0 75%,transparent 0);background-size:calc(var(--ms)*.5) calc(var(--ms)*.5)}

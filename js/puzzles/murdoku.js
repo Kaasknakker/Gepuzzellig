@@ -204,7 +204,8 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
     at=(i,t,d,line)=>obj.some((o,j)=>o&&o.t===t&&reg[j]===reg[i]&&Math.max(Math.abs((i/N|0)-(j/N|0)),Math.abs(i%N-j%N))<=d&&(!line||(i/N|0)===(j/N|0)||i%N===j%N)),
     bonus=(t,i)=>t==="bed"?(at(i,"kast",1)?3:0):t==="bank"?(at(i,"tv",3,1)?4:at(i,"piano",2)?1:0):0,
     sc=(t,i)=>{const w=wl(i);return bonus(t,i)+((t==="plant"||t==="boom"||t==="struik")?(w>=2?3:w?1:0):t==="tafel"?(w?1:3):t==="stoel"||t==="cadeau"?(near(i,"tafel")?3:t==="stoel"&&w?1:0):(w?3:0))},
-    put=(i,seat)=>{const a=okIn(i,seat).map(t=>[t,sc(t,i)]).filter(x=>x[1]>0);if(!a.length)return false;let x=R()*a.reduce((m,y)=>m+y[1],0);for(const[t,v]of a){x-=v;if(x<0){obj[i]={t};return true}}obj[i]={t:a[0][0]};return true},
+    cnt=(i,t)=>obj.filter((o,j)=>o&&o.t===t&&reg[j]===reg[i]).length,CAP={bed:1,tv:1,piano:1,kast:2,bank:1,boom:3,lantaarn:2},
+    put=(i,seat)=>{const a=okIn(i,seat).filter(t=>cnt(i,t)<(CAP[t]||9)).map(t=>[t,sc(t,i)]).filter(x=>x[1]>0);if(!a.length)return false;let x=R()*a.reduce((m,y)=>m+y[1],0);for(const[t,v]of a){x-=v;if(x<0){obj[i]={t};return true}}obj[i]={t:a[0][0]};return true},
     free=shuf([...Array(N*N).keys()].filter(i=>!lab.has(i)),R);
    for(const i of free)if(nb>0&&!occ.has(i)&&put(i,false))nb--;
    for(const i of free)if(!obj[i]&&(occ.has(i)?R()<.4:ns>0)&&put(i,true)&&!occ.has(i))ns--}
@@ -213,10 +214,11 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   const mo={};
   if(scn){/* Lange voorwerpen: tafel, bank en bed beslaan 2 of 3 vakjes naast elkaar in dezelfde ruimte. */
    const LN={tafel:[2,3],bank:[2,3],bed:[2,2]};
-   for(const i of shuf([...Array(N*N).keys()].filter(i=>obj[i]&&LN[obj[i].t]),R)){const T=obj[i].t;if(obj[i].m||R()<.2)continue;const L=LN[T][R()<.5?0:1];
+   for(const i of shuf([...Array(N*N).keys()].filter(i=>obj[i]&&LN[obj[i].t]),R)){const T=obj[i].t;if(obj[i].m)continue;const must=T!=="tafel";if(!must&&R()<.2)continue;const L=LN[T][R()<.5?0:1];let done=false;
     for(const[dy,dx]of shuf([[0,1],[1,0]],R)){const cs=[i];let ok=true;
      for(let a=1;a<L&&ok;a++){const r=(i/N|0)+dy*a,c=i%N+dx*a;if(r>=N||c>=N){ok=false;break}const j=r*N+c;if(reg[j]!==reg[i]||obj[j]||lab.has(j)||!MOBJ[T].seat&&occ.has(j))ok=false;else cs.push(j)}
-     if(ok&&cs.length===L){cs.slice(1).forEach(j=>{obj[j]={t:T,m:1}});obj[i].m=1;mo[i]=[dy?"v":"h",L];break}}}}
+     if(ok&&cs.length===L){cs.slice(1).forEach(j=>{obj[j]={t:T,m:1}});obj[i].m=1;mo[i]=[dy?"v":"h",L];done=true;break}}
+    if(must&&!done)obj[i]=undefined}}
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
   const fl=Array(N*N).fill(0);
   if(scn){/* Vloerkleden: in kamers met een houten vloer, over meerdere vakjes, nooit onder een voorwerp. */
