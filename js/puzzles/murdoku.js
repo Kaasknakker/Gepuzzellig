@@ -46,9 +46,11 @@ const MOBJ={
 };
 
 /* Lang voorwerp over len vakjes (tafel, bank, bed), getekend in een brede viewBox. */
-function murLongIcon(T,len,out){const W=24*len,R=(c,x,y,w,h,r)=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';let b;
+function murLongIcon(T,len,out,vt){if(vt&&T==="tafel"){const H=24*len,R=(c,x,y,w,h,r)=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';
+  return '<svg class="mobjicon" viewBox="0 0 24 '+H+'" preserveAspectRatio="none" aria-hidden="true">'+R("tb",4,H-8,3,6.5,.6)+R("tb",17,H-8,3,6.5,.6)+R("tb o",2.5,3,19,H-7,2.5)+R("ta",4.5,5,15,H-13,1.5)+'</svg>'}
+ const W=24*len,R=(c,x,y,w,h,r)=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';let b;
  if(T==="tafel")b=R("tb",4,17,3,4.5,.6)+R("tb",W-7,17,3,4.5,.6)+R("tb o",2,4,W-4,15,3)+R("ta",4,6,W-8,9,2);
- else if(T==="bank"&&out){b=R("td",5,15,2.6,7.5,.6)+R("td",W-7.6,15,2.6,7.5,.6)+R("td",8,10,1.8,4,.4)+R("td",W-9.8,10,1.8,4,.4)+R("tq o",3.5,2.5,W-7,3.6,1)+R("tq o",3.5,7,W-7,3.6,1)+R("tq o",2,12,W-4,4.6,1.2)+R("td o",1,9.5,3.2,2.4,1)+R("td o",W-4.2,9.5,3.2,2.4,1)}
+ else if(T==="bank"&&out){b=R("td",6,16.5,1.6,6,.4)+R("td",W-7.6,16.5,1.6,6,.4)+R("td",8.5,10.5,1.2,4,.3)+R("td",W-9.7,10.5,1.2,4,.3)+R("tq o2",5,6.5,W-10,2.4,.8)+R("tq o2",5,10,W-10,2.4,.8)+R("tq o2",4,14,W-8,3,.9)+R("td",3.6,12.3,3,1.6,.6)+R("td",W-6.6,12.3,3,1.6,.6)}
  else if(T==="bank"){b=R("ta o",2,3.5,W-4,6.5,3)+R("tc o",4.5,8.5,W-9,10,3)+R("tb o",1.5,7,4,13,2)+R("tb o",W-5.5,7,4,13,2);for(let k=1;k<len;k++)b+='<path class="ln" d="M'+24*k+' 9.5v8"/>'}
  else if(T==="auto")b='<path class="ta o" d="M3 18v-6l6-1.5 6-6h'+(W-26)+'l6 6 4 1.5v6z"/><path class="tk" d="M16 6.5h'+((W-30)/2)+'v4.5H11.5zM'+(18+(W-30)/2)+' 6.5h'+((W-30)/2-2)+'l4.5 4.5H'+(18+(W-30)/2)+'z"/>'+R("tb",W/2-2,12.5,4,1.4,.6)+'<circle class="td o" cx="11" cy="18.5" r="3.6"/><circle class="td o" cx="'+(W-11)+'" cy="18.5" r="3.6"/><circle class="tc" cx="11" cy="18.5" r="1.4"/><circle class="tc" cx="'+(W-11)+'" cy="18.5" r="1.4"/>';
  else b=R("tc o",2,3,W-4,18,3)+R("tw o",4,5.5,9,13,3.5)+R("ta o",15,3,W-17,18,2.5);
