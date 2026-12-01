@@ -214,14 +214,14 @@ const GV="g17";
 /* Kleurnonogram: gemengde kleuren voor nieuwe vrije puzzels (seed "q…") en voor dagpuzzels vanaf 24 oktober 2026. Oudere puzzels blijven precies hetzelfde. */
 const nonoMixOn=seed=>{seed=String(seed);if(seed[0]==="q")return true;const m=seed.match(/^nono(\d{4}-\d{2}-\d{2})/);return!!m&&m[1]>="2026-10-24"};
 /* Oude dagpuzzels en lopende vrije Murdoku's behouden hun generator en bord. */
-function murVersion(seed,saved){if(saved&&saved.seed===seed&&["m4",MGV].includes(saved.mv))return saved.mv;const day=String(seed).match(/^mur(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"m4":MGV):MGV}
+function murVersion(seed,saved){if(saved&&saved.seed===seed&&["m4","m5",MGV].includes(saved.mv))return saved.mv;const day=String(seed).match(/^mur(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"m4":day[1]<MUR6FROM?"m5":MGV):MGV}
 /* Nieuwe Moeilijk-Binair vanaf 24 oktober; eerdere borden en vrije voortgang blijven gelijk. */
 function binVersion(seed,saved){if(saved&&saved.seed===seed)return saved.bv||"b1";const day=String(seed).match(/^bin(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"b1":BGV):BGV}
 /* Pittige Hexcells: nieuwe selectie vanaf 24 oktober, oudere borden behouden. */
 function hexVersion(seed,saved){if(saved&&saved.seed===seed)return saved.hv||"h1";const day=String(seed).match(/^hex(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"h1":HGV):HGV}
 function genCached(type,seed,lv,hard,nv,mv,bv,hv){const cmix=type==="nono"&&nv==="color"&&nonoMixOn(seed),vk=(type==="nono"&&nv==="color"?"|color"+(cmix?"|m2":""):"")+(type==="mur"?"|cast"+hash(murCastSig()).toString(36):"");const k=GV+(type==="mur"?(mv||MGV):type==="bin"?(bv==="b1"?"":BGV):type==="hex"?(hv==="h1"?"":HGV):type==="plus"?PGV:"")+"|"+type+"|"+seed+"|"+lv+(hard?"|w":"")+vk;let all={};try{all=JSON.parse(lsGet("pdgen")||"{}")}catch(e){all={}}
  if(all[k])try{return JSON.parse(all[k])}catch(e){}
- const p=type==="nono"&&nv==="color"?genColorNono(rng(hash(seed+"|color")),lv,!!hard,cmix):type==="mur"?genMur(rng(hash(seed)),lv,!!hard,mv!=="m4"):type==="bin"?genBin(rng(hash(seed)),lv,!!hard,bv!=="b1"):type==="hex"?genHex(rng(hash(seed)),lv,!!hard,hv!=="h1"):GEN[type](rng(hash(seed)),lv,!!hard);try{all[k]=JSON.stringify(p);const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all))}catch(e){}
+ const p=type==="nono"&&nv==="color"?genColorNono(rng(hash(seed+"|color")),lv,!!hard,cmix):type==="mur"?genMur(rng(hash(seed)),lv,!!hard,mv!=="m4",mv==="m6"):type==="bin"?genBin(rng(hash(seed)),lv,!!hard,bv!=="b1"):type==="hex"?genHex(rng(hash(seed)),lv,!!hard,hv!=="h1"):GEN[type](rng(hash(seed)),lv,!!hard);try{all[k]=JSON.stringify(p);const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all))}catch(e){}
  return p}
 /* Weekend (zaterdag en zondag): de dagpuzzel is wat pittiger. Het archief: dagpuzzels van de afgelopen week alsnog doen. */
 const isWk=ds=>{const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6};
@@ -1180,7 +1180,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
   p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.75+10)/ms),run=runOf(i),sc=Math.min(run,need);if(best[k]===undefined||sc>best[k]){best[k]=sc;first[k]=i}})}
  const thick="2.5px solid var(--fg)",thin="1px solid color-mix(in srgb,var(--fg) 16%,transparent)",edge=(i,j)=>p.reg[j]!==p.reg[i]?thick:thin;
  for(let i=0;i<N*N;i++){const k=p.reg[i],r=i/N|0,c=i%N,d=document.createElement("div");d.className="mc";d.dataset.i=i;
-  d.style.background=`hsl(${HUES[k]},${dark?"30%,30%":"50%,87%"})`;
+  d.style.background=`hsl(${p.hues?p.hues[k]:HUES[k]},${dark?"30%,30%":"50%,87%"})`;
   d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
   if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px";l.style.overflow="hidden";d.append(l)}
   const t=p.obj[i];if(t){const e=document.createElement("span");e.className="ob"+(MOBJ[t].seat?" seat":" blk");e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e);if(!MOBJ[t].seat)d.classList.add("blk")}
@@ -1194,7 +1194,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const lg=document.createElement("div");lg.id="mleg";lg.style.maxWidth=Math.max(ms*N,300)+"px";
  lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon" title="${MOBJ[t].n}">${MOBJ[t].e}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon" title="${MOBJ[t].n}">${MOBJ[t].e}</span>`).join(" ")} kan niemand staan. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur).");
  main.append(lg);m.append(main);
- const cl=document.createElement("div");cl.id="mclues";cl.innerHTML="<h2>Wie was waar?</h2>";const ol=document.createElement("ul");
+ const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
  p.ppl.forEach((nm,s)=>{const li=document.createElement("li");li.dataset.c=s;li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",S.str.has(s)?"true":"false");const txt=s===p.V?"<b>Het slachtoffer.</b> Was alleen met de moordenaar.":p.cardTxt[s];
   li.innerHTML=`${murTok(p,s,dark)}<span><b>${nm}:</b> ${txt}</span>`;ol.append(li)});cl.append(ol);
  const acc=document.createElement("div");acc.id="macc";cl.append(acc);m.append(cl);
@@ -1277,7 +1277,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   return{kind:"set",cells:[at],set:hit,cards,proof:{W:r.W,fix},intro:`${nm(hit)} kan nog maar op één plek staan. Zo kom je daarop:`,steps:steps.slice(0,7),outro:`Dus ${nm(hit)} ${hit===V?"lag":"stond"} op ${cell(at)}.`,text:`${nm(hit)} staat op ${cell(at)}.`,btn:`Zet ${nm(hit)} hier voor me`}}
  const s=fix.findIndex(x=>x<0);return{kind:"set",cells:[p.sol[s]],cards:[s],set:s,text:`Dit is een lastige stap. ${nm(s)} staat op ${cell(p.sol[s])}.`,btn:`Zet ${nm(s)} hier voor me`}}
 /* ---- Foutloos en zonder hint; elkaars voortgang ---- */
-const MGV="m5",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
+const MGV="m6",MUR6FROM="2026-12-15",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
 let XS={};try{XS=JSON.parse(lsGet("pdx")||"{}")}catch(e){XS={}}
 const xsSave=()=>lsSet("pdx",JSON.stringify(XS));
 let OLDRULES=false;
