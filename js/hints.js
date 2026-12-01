@@ -69,9 +69,9 @@ function murGuidance(move){
  const types=[...new Set(primary.map(c=>c.t))],focus=[];
  if(types.some(t=>t==="room"||t==="notroom"||t==="rooms"))focus.push("de genoemde ruimte");
  if(types.some(t=>t==="rug"||t==="norug"))focus.push("de vloerkleden");
- if(types.some(t=>["sit","nobj","lobj"].includes(t)))focus.push("de voorwerpen");
- if(types.some(t=>["corner","tb","lr","row","col"].includes(t)))focus.push("de genoemde rijen, kolommen of hoeken");
- if(types.some(t=>["np","same","nsame","hi","lo","le","ri","dc","dr","alone","nalone"].includes(t)))focus.push("de relatie met andere personen");
+ if(types.some(t=>["sit","nobj","lobj","robj","nrobj","empty"].includes(t)))focus.push("de voorwerpen");
+ if(types.some(t=>["corner","tb","lr","row","col","cw","ce","cn","cs","rcorner","rmid"].includes(t)))focus.push("de genoemde rijen, kolommen of hoeken");
+ if(types.some(t=>["np","same","nsame","hi","lo","le","ri","dc","dr","alone","nalone","diag","osame"].includes(t)))focus.push("de relatie met andere personen");
  const name=nm(person)||nm((move.cards||[])[0])||"deze persoon";
  const owners=[...new Set(primary.map(c=>nm(c.p)))];
  const direction="Bekijk "+(primary.length>1?"de aanwijzingen":"het kaartje")+" van "+(owners.length?join(owners):name)+". "+(focus.length?"Let op "+join(focus)+" en welke plekken daarbij passen.":"Welke mogelijkheden kun je met dit kaartje uitsluiten?");
@@ -80,6 +80,11 @@ function murGuidance(move){
  if(types.includes("nobj")||types.includes("np"))parts.push("‘Naast’ is recht ernaast, in dezelfde ruimte; schuin of door een muur telt niet.");
  if(types.includes("lobj"))parts.push("Het voorwerp moet in dezelfde genoemde rij of kolom én in dezelfde ruimte staan; de persoon staat niet op dat voorwerp.");
  if(types.some(t=>t==="dc"||t==="dr"))parts.push("‘Precies één kolom of rij’ betekent: de kolom of rij direct naast die van de ander. Kijk dus naar de buurkolommen of buurrijen van de mogelijke plekken van beide personen.");
+ if(types.some(t=>["cw","ce","cn","cs"].includes(t)))parts.push("In elke rij en elke kolom staat precies één persoon. ‘Precies twee personen ten westen’ betekent dus: in de derde kolom van links. Zo werkt het ook voor oost, noord en zuid.");
+ if(types.includes("rcorner"))parts.push("Een hoek van de ruimte is een vakje met een muur aan twee zijden die op elkaar aansluiten, bijvoorbeeld boven en links. Muren van het bord tellen ook.");
+ if(types.includes("rmid"))parts.push("‘Niet tegen een muur’ betekent dat er aan alle vier de kanten een vakje van dezelfde ruimte ligt.");
+ if(types.includes("diag"))parts.push("‘Schuin naast’ is één rij én één kolom verschoven, in dezelfde ruimte.");
+ if(types.some(t=>t==="robj"||t==="nrobj"))parts.push("Kijk welke ruimtes dat voorwerp wel of niet hebben; alleen die ruimtes blijven over.");
  if(types.some(t=>["hi","lo","le","ri"].includes(t)))parts.push("Vergelijk de mogelijke rijen of kolommen van beide personen en schrap combinaties die de genoemde volgorde omkeren.");
  const occupied=[...new Set(direct.filter(e=>e.kind==="occupied").map(e=>e.person))];
  const placed=occupied.filter(s=>proof.fix[s]>=0),derived=occupied.filter(s=>proof.fix[s]<0);
@@ -118,7 +123,10 @@ function prepareHint(move){
  const brief=compactGuidance(move,guide),thought=thoughtGuidance(move,guide);
  if(t!=="mur"){direction=brief.shortDirection;reason=brief.reasonSteps.join(" ")}
 
- return {move,key,level:1,scope,direction,reason,...brief,...thought,explanationSteps:brief.reasonSteps,cards,unit,lookCards,reasonCards,reasonScope:reasonScope||scope,lookHexLines,reasonHexLines,cells:[],why:scope};
+ const out={move,key,level:1,scope,direction,reason,...brief,...thought,explanationSteps:brief.reasonSteps,cards,unit,lookCards,reasonCards,reasonScope:reasonScope||scope,lookHexLines,reasonHexLines,cells:[],why:scope};
+ /* Murdoku: laat de echte redenering zien, stap voor stap, met per stap de bijbehorende vakjes op het bord (zoals in het boek). */
+ if(t==="mur"&&move.kind==="set"&&move.steps&&move.steps.length){out.thinkSteps=null;out.reasonSteps=move.steps.slice(0,3);out.reasonScopes=(move.stepCells||[]).slice(0,3);out.explanationSteps=[...move.steps,move.outro]}
+ return out;
 }
 function hintStepScope(h,index){
  if(h.reasonScopes?.[index])return {cells:h.reasonScopes[index]};
