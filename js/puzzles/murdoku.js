@@ -411,8 +411,8 @@ function murClauseTxt(c,M,ppl,rooms,u){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=
   case"hi":return`Stond in een hogere rij dan ${X}.`;case"lo":return`Stond in een lagere rij dan ${X}.`;case"le":return`Stond meer naar links dan ${X}.`;case"ri":return`Stond meer naar rechts dan ${X}.`;
   case"alone":return"Was alleen.";case"nalone":return"Was niet alleen.";
   case"rcorner":return`Stond in een hoek van ${zh||"de"} ruimte.`;case"rmid":return"Stond niet tegen een muur.";case"empty":return"Stond op een leeg vakje, zonder meubel.";
-  case"robj":return`Er stond ${murA(c.T,u)} ${o} in ${zh?zh+" ruimte":"de ruimte van "+ppl[c.p][0]}.`;case"nrobj":return`Er stond geen ${o} in ${zh?zh+" ruimte":"de ruimte van "+ppl[c.p][0]}.`;
-  case"cw":case"ce":case"cn":case"cs":{const hm=g==="v"?"haar":"hem",n=["nul","één","twee","drie","vier","vijf","zes","zeven"][c.k];return`Er ${c.k===1?"was":"waren"} precies ${n} ${c.k===1?"persoon":"personen"} ten ${{cw:"westen",ce:"oosten",cn:"noorden",cs:"zuiden"}[c.t]} van ${hm}.`}
+  case"robj":return zh?`Er stond ${murA(c.T,u)} ${o} in ${zh} ruimte.`:`In dezelfde ruimte stond ${murA(c.T,u)} ${o}.`;case"nrobj":return zh?`Er stond geen ${o} in ${zh} ruimte.`:`In dezelfde ruimte stond geen ${o}.`;
+  case"cw":case"ce":case"cn":case"cs":{const hm=g==="v"?"haar":g==="m"?"hem":ppl[c.p][0],n=["nul","één","twee","drie","vier","vijf","zes","zeven"][c.k];return`Er ${c.k===1?"was":"waren"} precies ${n} ${c.k===1?"persoon":"personen"} ten ${{cw:"westen",ce:"oosten",cn:"noorden",cs:"zuiden"}[c.t]} van ${hm}.`}
   case"diag":return`Stond schuin naast ${X}, in dezelfde ruimte.`;case"osame":return`Zat op hetzelfde soort meubel als ${X}.`}return""}
 /* Kaartje: zinnen samenvoegen zoals in het boek ("Bevond zich in de keuken, naast een tafel."). */
 function murCardTxt(cs,p){const rm=cs.find(c=>c.t==="room");if(rm){const art=p.arts[rm.k],o=cs.find(c=>c!==rm&&(c.t==="nobj"||c.t==="sit"||c.t==="same"));
