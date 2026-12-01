@@ -1175,9 +1175,11 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const pbh=$("#pbot")?$("#pbot").offsetHeight:0,availH=innerHeight-(m.getBoundingClientRect().top)-pbh-HINTPAD;
  const ms=MURMS|| (PHONE?Math.max(HINTPAD?20:30,Math.min(Math.floor((sw-8)/N),Math.floor(HINTPAD?(availH-14)/N:availH*.55/N))):Math.max(40,Math.min(100,wide?Math.min(Math.floor((availBot()+14-top-(NIEUW?165:150))/N)-MURFIX,Math.floor((sw-330)/N)):Math.floor((sw-8)/N))));MURMS=ms;
  const main=document.createElement("div");main.id="mmain";const g=document.createElement("div");g.id="mgrid";g.style.gridTemplateColumns=`repeat(${N},${ms}px)`;g.style.setProperty("--ms",ms+"px");g.style.setProperty("--th",p.th!=null?p.th:215);
- const first=[];{/* Naam van de ruimte op een plek waar hij past: het eerste vakje met genoeg ruimte naar rechts (anders het breedste stuk). */
+ const first=[],vert=[];{/* Naam van de ruimte op een plek waar hij past: het eerste vakje met genoeg ruimte naar rechts (anders het breedste stuk). */
   const fs=Math.max(10,ms*.16),runOf=i=>{let n=1;while(i%N+n<N&&p.reg[i+n]===p.reg[i])n++;return n},best=[];
-  p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.75+10)/ms),run=runOf(i),sc=Math.min(run,need);if(best[k]===undefined||sc>best[k]){best[k]=sc;first[k]=i}})}
+  p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.75+10)/ms),run=runOf(i),sc=Math.min(run,need);if(best[k]===undefined||sc>best[k]){best[k]=sc;first[k]=i}});
+  /* Past de naam nergens naast elkaar (smalle strook), zet hem dan rechtop langs de strook. */
+  const dn=i=>{let n=1;while(i+n*N<N*N&&p.reg[i+n*N]===p.reg[i])n++;return n};p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.75+10)/ms);if(best[k]<need&&dn(i)>Math.max(best[k],vert[k]||0)){vert[k]=dn(i);first[k]=i}})}
  const thick=(p.scene?"4px":"2.5px")+" solid var(--fg)",thin="1px solid color-mix(in srgb,var(--fg) "+(p.scene?26:16)+"%,transparent)",edge=(i,j)=>p.reg[j]!==p.reg[i]?thick:thin;
  const murCont=new Set();if(p.mo)for(const s in p.mo){const[dr,ln]=p.mo[s];for(let a=1;a<ln;a++)murCont.add(+s+a*(dr==="v"?N:1))}
  for(let i=0;i<N*N;i++){const k=p.reg[i],r=i/N|0,c=i%N,d=document.createElement("div");d.className="mc";d.dataset.i=i;
@@ -1186,7 +1188,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
   if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");/* Eén kleed over alle vakjes, getekend vanuit het vakje linksboven. */
    if(!(r>0&&p.fl[i-N]===id)&&!(c>0&&p.fl[i-1]===id)){let w=1,h=1;while(c+w<N&&p.fl[i+w]===id)w++;while(r+h<N&&p.fl[i+h*N]===id)h++;const g=document.createElement("span");g.className="rugo"+(h>w?" vr":"");g.style.setProperty("--rw",w);g.style.setProperty("--rh",h);d.append(g)}}
   d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
-  if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px";l.style.overflow="hidden";d.append(l)}
+  if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];if(vert[k]){l.classList.add("vv");l.style.maxHeight=(vert[k]*ms-8)+"px"}else{let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px"}l.style.overflow="hidden";d.append(l)}
   const t=p.obj[i];if(t&&MOBJ[t].ground){d.classList.add("blk")}else if(t){if(p.scene)d.classList.add("oc");if(!MOBJ[t].seat)d.classList.add("blk");if(!murCont.has(i)){const e=document.createElement("span"),lo=p.mo&&p.mo[i];const vt=lo&&lo[0]==="v"&&t==="tafel";e.className="ob ot-"+t+(MOBJ[t].seat?" seat":" blk")+(lo?" long"+(vt?" vt":lo[0]==="v"?" v":"")+(lo[2]?" f":""):"");if(lo){e.style.setProperty("--ln",lo[1]);e.innerHTML=murLongIcon(t,lo[1],["gras","zand","steen"].includes(murTex(p.rooms[k])),vt)}else e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e)}}
   const x=document.createElement("span");x.className="mx";x.textContent="×";d.append(x);
   const sl=document.createElement("span");sl.className="slot";d.append(sl);S.mcells[i]=d;g.append(d)}
