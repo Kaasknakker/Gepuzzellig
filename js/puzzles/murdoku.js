@@ -61,6 +61,7 @@ function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,
   case"corner":return(ra===0||ra===N-1)&&(ca===0||ca===N-1);case"tb":return ra===0||ra===N-1;case"lr":return ca===0||ca===N-1;
   case"row":return ra===c.k;case"col":return ca===c.k;
   case"np":return Math.abs(ra-rb)+Math.abs(ca-cb)===1&&rg[a]===rg[b];case"same":return rg[a]===rg[b];case"nsame":return rg[a]!==rg[b];
+  case"rooms":return c.ks.includes(rg[a]);case"dc":return ca-cb===c.d;case"dr":return ra-rb===c.d;
   case"hi":return ra<rb;case"lo":return ra>rb;case"le":return ca<cb;case"ri":return ca>cb;
   case"alone":return pos.every((q,o)=>o===c.p||q==null||rg[q]!==rg[a]);case"nalone":return pos.some((q,o)=>o!==c.p&&q!=null&&rg[q]===rg[a])}
  return true}
@@ -138,11 +139,13 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   const pool=[],add=(c,w)=>{if(murE(c,sol,M))pool.push({c,w})};
   for(let p=0;p<V;p++){
    for(let k=0;k<K;k++){add({p,t:"room",k},3);add({p,t:"notroom",k},.4)}
-   for(const T of new Set([...seats,...blocks])){if(MOBJ[T].seat)add({p,t:"sit",T},3);add({p,t:"nobj",T},2.5);add({p,t:"lobj",T,d:0},1);add({p,t:"lobj",T,d:1},1)}
+   for(const T of new Set([...seats,...blocks])){if(MOBJ[T].seat)add({p,t:"sit",T},3);add({p,t:"nobj",T},2.5);if(!scn||!easy){add({p,t:"lobj",T,d:0},scn?.5:1);add({p,t:"lobj",T,d:1},scn?.5:1)}}
    add({p,t:"corner"},1);add({p,t:"tb"},.8);add({p,t:"lr"},.8);add({p,t:"row",k:0},.5);add({p,t:"row",k:N-1},.5);add({p,t:"col",k:0},.5);add({p,t:"col",k:N-1},.5);
    add({p,t:"alone"},1.5);add({p,t:"nalone"},.6);
    for(let x=0;x<N;x++){if(x===p)continue;add({p,t:"np",x},2.5);if(x!==V){add({p,t:"same",x},1.2);add({p,t:"nsame",x},.5)}
-    for(const t of["hi","lo","le","ri"])add({p,t,x},.5)}}
+    if(!scn)for(const t of["hi","lo","le","ri"])add({p,t,x},.5);
+    else for(const d of tough?[-2,-1,1,2]:easy?[]:[-1,1]){add({p,t:"dc",x,d},tough?1:.7);add({p,t:"dr",x,d},tough?1:.7)}}
+   if(scn)for(let k=0;k<K;k++)for(let k2=k+1;k2<K;k2++)add({p,t:"rooms",ks:[k,k2]},easy?1.4:1)}
   const wpick=a=>{let s=a.reduce((x,y)=>x+y.w,0)*R();for(const e of a){s-=e.w;if(s<=0)return e}return a[a.length-1]};
   const cards=Array.from({length:V},()=>[]),all=()=>cards.flat();const solveAll=()=>{const r=murSolve(M,all(),{st:4});return SM>4&&!murDone(r)&&r?murSolve(M,all(),{st:5}):r};/* Eerst aanvullen tot stap 1-4 genoeg is, daarna bij Moeilijk weghalen zolang "stel dat" het nog oplost. */
   for(let p=0;p<V;p++){const e=wpick(pool.filter(e=>e.c.p===p));cards[p].push(e.c)}
@@ -166,7 +169,9 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
  return best}
 function murClauseTxt(c,M,ppl,rooms,u){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=c.T?MOBJ[c.T].n:"",g=ppl[c.p][1],zh=g==="v"?"haar":g==="m"?"zijn":"";
- switch(c.t){case"room":return`Bevond zich ${rooms[c.k][0]}.`;case"notroom":return`Was niet ${rooms[c.k][0]}.`;
+ switch(c.t){case"room":return`Bevond zich ${rooms[c.k][0]}.`;case"rooms":return`Bevond zich ${rooms[c.ks[0]][0]} of ${rooms[c.ks[1]][0]}.`;
+  case"dc":{const n=Math.abs(c.d)===1?"één kolom":"twee kolommen";return`Stond precies ${n} ten ${c.d>0?"oosten":"westen"} van ${X}.`}
+  case"dr":{const n=Math.abs(c.d)===1?"één rij":"twee rijen";return`Stond precies ${n} ten ${c.d>0?"zuiden":"noorden"} van ${X}.`}case"notroom":return`Was niet ${rooms[c.k][0]}.`;
   case"sit":return`Zat op ${murA(c.T,u)} ${o}.`;case"nobj":return`Bevond zich naast ${murA(c.T,u)} ${o}.`;case"lobj":return zh?`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in ${zh} ${c.d?"kolom":"rij"}, in dezelfde ruimte.`:`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in dezelfde ${c.d?"kolom":"rij"} als ${ppl[c.p][0]}, in dezelfde ruimte.`;
   case"corner":return"Bevond zich in een hoek.";case"tb":return"Bevond zich in de bovenste of de onderste rij.";case"lr":return"Bevond zich in de eerste of de laatste kolom.";
   case"row":return`Bevond zich in de ${c.k?"onderste":"bovenste"} rij.`;case"col":return`Bevond zich in de ${c.k?"laatste":"eerste"} kolom.`;
