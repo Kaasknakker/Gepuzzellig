@@ -50,7 +50,7 @@ function countSolutions(p){const M=murM(p),pos=Array(p.N).fill(null),unary=p.cd.
  visit();return count}
 let trials=0,generated=0,maxMs=0;
 for(const sc of [false,true])for(const lv of [1,2,3,4,5,6])for(let n=0;n<2;n++){
- const begin=Date.now(),seed='nieuwe-murdoku-'+(sc?'scene-':'')+lv+'-'+n,p=sc?genMur(rng(hash(seed)),lv,false,true,true):genMur(rng(hash(seed)),lv,false);maxMs=Math.max(maxMs,Date.now()-begin);assert.ok(p);
+ const begin=Date.now(),seed='nieuwe-murdoku-'+(sc?'scene-':'')+lv+'-'+n,p=sc?genMur(rng(hash(seed)),lv,false,true,true):genMur(rng(hash(seed)),lv,false);maxMs=Math.max(maxMs,Date.now()-begin);assert.ok(p);if(sc)assert.equal(new Set(p.ppl.map(n=>n[0].toLocaleUpperCase('nl'))).size,p.ppl.length,'unieke beginletters '+seed);
  assert.equal(countSolutions(p),1,'één oplossing '+seed);
  assert.ok(murDone(murSolve(murM(p),p.cd,{st:5})),seed);
  const solved=murSolve(murM(p),p.cd,{st:5});assert.equal(JSON.stringify(solved.D.map(d=>d[0])),JSON.stringify(p.sol));

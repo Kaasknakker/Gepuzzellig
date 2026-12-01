@@ -14,6 +14,13 @@ function murNamePool(){
  for(const n0 of src){const n=murCleanName(n0),k=n.toLocaleLowerCase("nl");if(!n||seen.has(k))continue;seen.add(k);out.push([n,"x"]);if(out.length===18)break}
  return out.length>=8?out:MNEUTRAL_NAMES.map(x=>x.slice())
 }
+/* Algemene namen (m6) met geslacht, zodat elke puzzel namen met verschillende beginletters kan krijgen. */
+const MGENNAMES=[["Anouk","v"],["Arjan","m"],["Bram","m"],["Britt","v"],["Carla","v"],["Cor","m"],["Daan","m"],["Demi","v"],["Emma","v"],["Erik","m"],["Fleur","v"],["Floris","m"],["Gwen","v"],["Guus","m"],["Hanna","v"],["Hugo","m"],["Iris","v"],["Ivo","m"],["Josine","v"],["Jens","m"],["Kim","v"],["Kees","m"],["Lotte","v"],["Lars","m"],["Mila","v"],["Max","m"],["Noor","v"],["Niels","m"],["Olivia","v"],["Olaf","m"],["Puck","v"],["Pim","m"],["Roos","v"],["Ruben","m"],["Saar","v"],["Sam","m"],["Tess","v"],["Timo","m"],["Ula","v"],["Umar","m"],["Vera","v"],["Victor","m"],["Wendy","v"],["Wout","m"],["Yara","v"],["Yusuf","m"],["Zoë","v"],["Zeger","m"]];
+/* Cast voor m6: nooit twee namen met dezelfde beginletter (ook niet met het slachtoffer); ruim de helft eigen namen, de rest algemeen. */
+function murCast(V,R){const vi=MVICT[Math.floor(R()*MVICT.length)],ini=n=>String(n[0]).toLocaleUpperCase("nl"),used=new Set([ini(vi[0])]),out=[],cap=Math.ceil(V*.6),take=x=>{const k=ini(x[0]);if(out.length<V&&!used.has(k)){used.add(k);out.push(x)}};
+ const pers=shuf(murNamePool().slice(),R),gen=shuf(MGENNAMES.slice(),R);
+ for(const x of pers){if(out.length>=cap)break;take(x)}for(const x of gen)take(x);for(const x of pers)take(x);
+ return out.sort((a,b)=>a[0]<b[0]?-1:1).concat([vi])}
 const murCastSig=()=>murNamePool().map(x=>x[0]).join("|");
 function murTag(p,s){const nm=String(p.ppl[s]||"?");for(let n=1;n<=Math.min(3,nm.length);n++){const q=nm.slice(0,n).toLocaleLowerCase("nl");if(p.ppl.filter(x=>String(x).slice(0,n).toLocaleLowerCase("nl")===q).length===1)return nm.slice(0,n)}return nm.slice(0,1)+(s+1)}
 const MROOM=[["in de keuken","Keuken"],["in de eetkamer","Eetkamer"],["in de woonkamer","Woonkamer"],["in de badkamer","Badkamer"],["in de logeerkamer","Logeerkamer"],["in de slaapkamer","Slaapkamer"],["in de hal","Hal"],["op de zolder","Zolder"],["in de werkkamer","Werkkamer"],["in de bibliotheek","Bibliotheek"],["in de serre","Serre"],["in de garage","Garage"]];
@@ -149,12 +156,12 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   else for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
    else{const b=okIn(i,false),a=okIn(i,true);if(nb>0&&b.length){obj[i]={t:pk(b)};nb--}else if(ns>0&&a.length){obj[i]={t:pk(a)};ns--}if(nb<=0&&ns<=0)break}}
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
-  const M={N,V,reg,obj},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
+  const M={N,V,reg,obj},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=scn?murCast(V,nameR):(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
   const rooms=scn?rooms0:shuf([...Array(MROOM.length).keys()],R).slice(0,K).map(k=>MROOM[k]);
   M.sx=ppl.map(x=>x[1]);
   if(scn&&!easy){const kinds=[],bs=[];for(const T of new Set([...seats,...blocks]))if(sol.filter(i=>murBeside(i,T,M)).length===1)bs.push({t:"b",T});if(bs.length)kinds.push(bs);
    const e0=Math.max(...reg)+1-new Set(sol.map(i=>reg[i])).size;if(e0===1)kinds.push([{t:"e"}]);
-   const ms=[];for(let k=0;k<K;k++){const w=sol.map((i,q)=>reg[i]===k?M.sx[q]:null).filter(Boolean);if(w.length===2&&w.includes("m")&&w.includes("v"))ms.push({t:"m",k})}if(ms.length)kinds.push(ms);
+   const ms=[];for(let k=0;k<K;k++){const w=sol.map((i,q)=>reg[i]===k?M.sx[q]:null).filter(Boolean);if(M.sx.every(s=>s==="m"||s==="v")&&w.length===2&&w.includes("m")&&w.includes("v"))ms.push({t:"m",k})}if(ms.length)kinds.push(ms);
    if(!kinds.length)continue;M.gc=[pk(pk(kinds))]}
   const pool=[],add=(c,w)=>{if(murE(c,sol,M))pool.push({c,w})};
   for(let p=0;p<V;p++){
