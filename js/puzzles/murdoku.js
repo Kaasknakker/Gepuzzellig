@@ -30,10 +30,24 @@ const MOBJ={
  piano:{e:murObjIcon('<path class="fill navy" d="M3 3.5h18v14H3z"/><path class="fill cream" d="M5 9h14v6H5z"/><path class="line thin" d="M8 9v4m3-4v4m3-4v4m3-4v4"/><path class="line" d="M6 17.5v4m12-4v4"/>'),n:"piano"}
 };
 const MLV={1:6,2:7,3:8,4:5,5:6,6:7};
+/* Scènes (m6): elke puzzel speelt in één plek met kamers die erbij horen en voorwerpen die in die kamers passen.
+   Kamer = [lidwoord+naam, naam, tint, toegestane voorwerpen]. */
+const MSCENE=[
+ {n:"Het woonhuis",r:[["in de keuken","Keuken",32,["tafel","stoel","kast"]],["in de woonkamer","Woonkamer",260,["bank","tv","stoel","piano","plant","tafel"]],["in de slaapkamer","Slaapkamer",215,["bed","kast"]],["in de badkamer","Badkamer",190,["plant","kast"]],["in de werkkamer","Werkkamer",95,["tafel","stoel","kast"]],["in de hal","Hal",54,["kast","plant"]],["in de serre","Serre",140,["plant","stoel","tafel"]],["in de logeerkamer","Logeerkamer",320,["bed","kast","tv"]]]},
+ {n:"Het station",r:[["op het perron","Perron",205,["bank","plant"]],["in de wachtkamer","Wachtkamer",150,["stoel","bank","tv"]],["in de stationshal","Stationshal",45,["bank","piano","plant"]],["in de kiosk","Kiosk",350,["kast","tafel"]],["op het kantoor","Kantoor",260,["tafel","stoel","kast"]],["in de kantine","Kantine",28,["tafel","stoel","tv"]],["in de fietsenstalling","Fietsenstalling",180,[]],["in de personeelsruimte","Personeel",300,["bank","kast","tv"]]]},
+ {n:"Het hotel",r:[["in de lobby","Lobby",40,["bank","plant","tafel","piano"]],["in de bar","Bar",350,["stoel","tafel","tv"]],["in het restaurant","Restaurant",25,["tafel","stoel","plant"]],["in kamer 1","Kamer 1",215,["bed","tv","kast","stoel"]],["in kamer 2","Kamer 2",160,["bed","tv","kast","stoel"]],["in de suite","Suite",280,["bed","bank","tv","kast","plant"]],["in de keuken","Keuken",60,["tafel","kast"]],["in de tuin","Tuin",120,["plant","bank","tafel"]]]},
+ {n:"Het kantoor",r:[["in de receptie","Receptie",40,["tafel","plant","stoel"]],["in de vergaderruimte","Vergaderruimte",215,["tafel","stoel","tv"]],["in het kantoortuin","Kantoortuin",150,["tafel","stoel","kast","plant"]],["in de pauzeruimte","Pauzeruimte",30,["bank","tv","tafel","plant"]],["in het archief","Archief",95,["kast"]],["in de directiekamer","Directiekamer",280,["tafel","stoel","kast","bank"]],["in de keuken","Keuken",60,["tafel","stoel","kast"]],["in de serverruimte","Serverruimte",190,["kast","tv"]]]},
+ {n:"De verjaardag",r:[["in de woonkamer","Woonkamer",260,["bank","tv","stoel","cadeau","plant","tafel"]],["in de keuken","Keuken",32,["tafel","stoel","kast"]],["in de eetkamer","Eetkamer",45,["tafel","stoel","cadeau"]],["in de tuin","Tuin",120,["tafel","stoel","plant"]],["in de hal","Hal",54,["kast","cadeau","plant"]],["op de zolder","Zolder",300,["kast","bed","cadeau"]],["in de serre","Serre",150,["plant","stoel","tafel"]],["in de bibliotheek","Bibliotheek",20,["kast","stoel","tafel"]]]}
+];
+
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=3&&Math.max(...sz)<=Math.ceil(N*N/K*1.5))return reg}
  return null}
+/* Aangrenzende kamers moeten duidelijk verschillende kleuren hebben: schuif een tint op als hij te dicht bij een buur zit. */
+function murSpread(reg,h0,N){const h=h0.slice(),dist=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)},nbr=h.map(()=>new Set());
+ reg.forEach((k,i)=>{if(i%N<N-1&&reg[i+1]!==k){nbr[k].add(reg[i+1]);nbr[reg[i+1]].add(k)}if(i+N<reg.length&&reg[i+N]!==k){nbr[k].add(reg[i+N]);nbr[reg[i+N]].add(k)}});
+ for(let k=0;k<h.length;k++)for(let t=0;t<6&&[...nbr[k]].some(j=>j<k&&dist(h[j],h[k])<50);t++)h[k]=(h[k]+70)%360;return h}
 const murN=(a,M)=>nb4(a,M.N).filter(j=>M.reg[j]===M.reg[a]);
 const murFree=(i,M)=>!M.obj[i]||!!MOBJ[M.obj[i].t].seat;
 /* Is aanwijzing c waar, met pos[persoon]=vakje? */
@@ -90,21 +104,25 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
 const murDone=r=>!!r&&r.D.every(d=>d.length===1);
 /* Lukt het (zelden, vooral op Moeilijk) niet om een goede puzzel te vinden, probeer dan nog een ronde, en anders een niveau lager.
    Zo blijft de app nooit hangen op "Puzzel maken...". Puzzels die het eerste keer al lukte, blijven precies hetzelfde. */
-function genMur(R,lv,hard,enhanced=true){lv=lv||2;for(let t=0;t<2;t++){const p=genMur0(R,lv,hard,enhanced);if(p)return p}return(lv===3||lv===6)?genMur0(R,lv-1,hard,enhanced):genMur0(R,2,false,enhanced)}
-function genMur0(R,lv,hard,enhanced){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
+function genMur(R,lv,hard,enhanced=true,scenes=false){lv=lv||2;for(let t=0;t<2;t++){const p=genMur0(R,lv,hard,enhanced,scenes);if(p)return p}return(lv===3||lv===6)?genMur0(R,lv-1,hard,enhanced,scenes):genMur0(R,2,false,enhanced,scenes)}
+function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
  let best=null,bs=-1;
  for(let att=0;att<400&&!(best&&att>=(tough&&(!enhanced||best.need<5)?16:6));att++){
-  const K=Math.max(4,N-1-(R()<.5?1:0)),reg=murRooms(N,K,R);if(!reg)continue;
+  const scn=scenes?MSCENE[R()*MSCENE.length|0]:null,K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0)),reg=murRooms(N,K,R);if(!reg)continue;
+  const rooms0=scn?shuf([...Array(scn.r.length).keys()],R).slice(0,K).map(k=>scn.r[k]):null;
   const rows=shuf([...Array(N).keys()],R),cols=shuf([...Array(N).keys()],R),sol=rows.map((r,p)=>r*N+cols[p]);
   const vk=reg[sol[V]],inV=[];for(let p=0;p<V;p++)if(reg[sol[p]]===vk)inV.push(p);if(inV.length!==1)continue;
-  const obj=Array(N*N).fill(null),occ=new Set(sol),kinds=shuf(Object.keys(MOBJ),R);
-  const seats=kinds.filter(k=>MOBJ[k].seat).slice(0,2+(R()<.5?1:0)),blocks=kinds.filter(k=>!MOBJ[k].seat).slice(0,3+(R()<.5?1:0)),pk=a=>a[R()*a.length|0];
-  sol.forEach(c=>{if(R()<.4)obj[c]={t:pk(seats)}});
+  const obj=Array(N*N).fill(null),occ=new Set(sol),kinds=scn?[]:shuf(Object.keys(MOBJ),R);
+  let seats=scn?[]:kinds.filter(k=>MOBJ[k].seat).slice(0,2+(R()<.5?1:0)),blocks=scn?[]:kinds.filter(k=>!MOBJ[k].seat).slice(0,3+(R()<.5?1:0));const pk=a=>a[R()*a.length|0],
+   okIn=(i,seat)=>rooms0[reg[i]][3].filter(t=>!!MOBJ[t].seat===seat);
+  sol.forEach(c=>{if(R()<.4){if(!scn)obj[c]={t:pk(seats)};else{const a=okIn(c,true);if(a.length)obj[c]={t:pk(a)}}}});
   let nb=Math.round(N*N*.17),ns=Math.round(N*.7);
   const lab=new Set();reg.forEach((k,i)=>{if(![...lab].some(j=>reg[j]===k))lab.add(i)});
-  for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
+  for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
+   else{const b=okIn(i,false),a=okIn(i,true);if(nb>0&&b.length){obj[i]={t:pk(b)};nb--}else if(ns>0&&a.length){obj[i]={t:pk(a)};ns--}if(nb<=0&&ns<=0)break}}
+  if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
   const M={N,V,reg,obj},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
-  const rooms=shuf([...Array(MROOM.length).keys()],R).slice(0,K).map(k=>MROOM[k]);
+  const rooms=scn?rooms0:shuf([...Array(MROOM.length).keys()],R).slice(0,K).map(k=>MROOM[k]);
   const pool=[],add=(c,w)=>{if(murE(c,sol,M))pool.push({c,w})};
   for(let p=0;p<V;p++){
    for(let k=0;k<K;k++){add({p,t:"room",k},3);add({p,t:"notroom",k},.4)}
@@ -126,9 +144,11 @@ function genMur0(R,lv,hard,enhanced){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv=
   if(cards.some(c=>c.length>3))continue;
   const need=easy?(murDone(murSolve(M,all(),{st:3}))?3:9):[2,3,4,5].find(s=>s<=SM&&murDone(murSolve(M,all(),{st:s})))||9;
   if(easy&&need>3)continue;if(enhanced&&tough&&need<4)continue;
+  if(scn&&!tough){/* Zoals in het boek: makkelijk begint met iemand die je direct kunt plaatsen, gemiddeld met een stap waarbij je twee kaartjes combineert. Moeilijk heeft geen beginhulp. */
+   const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
    const flat=all(),txt=c=>murClauseTxt(c,M,ppl,rooms);
-   best={N,V,reg,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
+   best={N,V,reg,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
     cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
