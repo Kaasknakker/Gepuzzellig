@@ -27,9 +27,9 @@ const MROOM=[["in de keuken","Keuken"],["in de eetkamer","Eetkamer"],["in de woo
 const murObjIcon=(body,cls="")=>'<svg class="mobjicon '+cls+'" viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>';
 const MOBJ={
  stoel:{e:murObjIcon('<rect class="tc o" x="5.5" y="8" width="13" height="12" rx="3"/><rect class="ta o" x="4.5" y="3.5" width="15" height="5" rx="2.2"/>'),n:"stoel",seat:1},
- bed:{e:murObjIcon('<rect class="tc o" x="4" y="2.5" width="16" height="19" rx="2.5"/><rect class="ta o" x="6" y="4.5" width="12" height="5" rx="2"/><rect class="ta o" x="4" y="11.5" width="16" height="10" rx="2"/>'),n:"bed",seat:1},
+ bed:{e:murObjIcon('<rect class="tc o" x="4" y="2.5" width="16" height="19" rx="2.5"/><rect class="tw o" x="6" y="4.5" width="12" height="5" rx="2"/><rect class="ta o" x="4" y="11.5" width="16" height="10" rx="2"/>'),n:"bed",seat:1},
  bank:{e:murObjIcon('<rect class="ta o" x="2.5" y="4" width="19" height="6" rx="2.5"/><rect class="tc o" x="4.5" y="9" width="15" height="9.5" rx="2.5"/><rect class="tb o" x="2" y="8" width="4" height="12" rx="2"/><rect class="tb o" x="18" y="8" width="4" height="12" rx="2"/>'),n:"bank",seat:1},
- tafel:{e:murObjIcon('<rect class="tb o" x="3" y="5" width="18" height="14" rx="2.5"/><rect class="ta" x="5" y="7" width="14" height="10" rx="1.5"/>'),n:"tafel"},
+ tafel:{e:murObjIcon('<rect class="tb" x="4" y="17" width="3" height="4.5" rx=".6"/><rect class="tb" x="17" y="17" width="3" height="4.5" rx=".6"/><rect class="tb o" x="2.5" y="4" width="19" height="15" rx="2.5"/><rect class="ta" x="4.5" y="6" width="15" height="9" rx="1.5"/>'),n:"tafel"},
  plant:{e:murObjIcon('<g class="tg o"><ellipse cx="12" cy="6.5" rx="2.7" ry="4.6"/><ellipse cx="12" cy="6.5" rx="2.7" ry="4.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="2.7" ry="4.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="2.7" ry="4.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="2.7" ry="4.6" transform="rotate(288 12 12)"/></g><circle class="tp" cx="12" cy="12" r="2.8"/>'),n:"plant"},
  tv:{e:murObjIcon('<rect class="td o" x="2" y="4.5" width="20" height="13" rx="2"/><rect class="tk" x="3.8" y="6.2" width="16.4" height="9.6" rx="1"/><path class="tw" d="M5 15l4-8h3l-4 8z"/><rect class="td" x="8" y="18" width="8" height="2.2" rx="1"/>'),n:"tv"},
  kast:{e:murObjIcon('<rect class="tb o" x="3.5" y="2" width="17" height="20" rx="1.5"/><path class="ln" d="M12 2.5v19"/><rect class="tc" x="5" y="4" width="6" height="16" rx=".8"/><rect class="tc" x="13" y="4" width="6" height="16" rx=".8"/><circle class="td" cx="10" cy="12" r="1"/><circle class="td" cx="14" cy="12" r="1"/>'),n:"kast"},
@@ -44,9 +44,9 @@ const MOBJ={
 
 /* Lang voorwerp over len vakjes (tafel, bank, bed), getekend in een brede viewBox. */
 function murLongIcon(T,len){const W=24*len,R=(c,x,y,w,h,r)=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';let b;
- if(T==="tafel")b=R("tb o",2,5,W-4,14,3)+R("ta",4,7,W-8,10,2);
+ if(T==="tafel")b=R("tb",4,17,3,4.5,.6)+R("tb",W-7,17,3,4.5,.6)+R("tb o",2,4,W-4,15,3)+R("ta",4,6,W-8,9,2);
  else if(T==="bank"){b=R("ta o",2,3.5,W-4,6.5,3)+R("tc o",4.5,8.5,W-9,10,3)+R("tb o",1.5,7,4,13,2)+R("tb o",W-5.5,7,4,13,2);for(let k=1;k<len;k++)b+='<path class="ln" d="M'+24*k+' 9.5v8"/>'}
- else b=R("tc o",2,3,W-4,18,3)+R("ta o",4,5.5,9,13,3.5)+R("ta o",15,3,W-17,18,2.5);
+ else b=R("tc o",2,3,W-4,18,3)+R("tw o",4,5.5,9,13,3.5)+R("ta o",15,3,W-17,18,2.5);
  return '<svg class="mobjicon" viewBox="0 0 '+W+' 24" preserveAspectRatio="none" aria-hidden="true">'+b+'</svg>'}
 /* Lidwoord: "de/het" als er precies één van is op het bord (scène-modus), anders "een". */
 const murA=(T,u)=>u&&u.includes(T)?(T==="bed"||T==="cadeau"?"het":"de"):"een";
