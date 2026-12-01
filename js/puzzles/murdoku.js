@@ -58,9 +58,11 @@ function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=3&&Math.max(...sz)<=Math.ceil(N*N/K*1.5))return reg}
  return null}
 /* Aangrenzende kamers moeten duidelijk verschillende kleuren hebben: schuif een tint op als hij te dicht bij een buur zit. */
-function murSpread(reg,h0,N){const h=h0.slice(),dist=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)},nbr=h.map(()=>new Set());
+/* Natuurlijke kleuren: buiten en groen blijven kloppen met de ondergrond (tint, verzadiging). */
+const MNAT={Tuin:[108,45],Serre:[140,38],Perron:[215,9],Fietsenstalling:[35,10]};
+function murSpread(reg,h0,N,fx){fx=fx||[];const h=h0.slice(),dist=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)},nbr=h.map(()=>new Set());
  reg.forEach((k,i)=>{if(i%N<N-1&&reg[i+1]!==k){nbr[k].add(reg[i+1]);nbr[reg[i+1]].add(k)}if(i+N<reg.length&&reg[i+N]!==k){nbr[k].add(reg[i+N]);nbr[reg[i+N]].add(k)}});
- for(let k=0;k<h.length;k++)for(let t=0;t<6&&[...nbr[k]].some(j=>j<k&&dist(h[j],h[k])<50);t++)h[k]=(h[k]+70)%360;return h}
+ for(let k=0;k<h.length;k++)for(let t=0;t<6;t++){const j=[...nbr[k]].find(j=>j<k&&dist(h[j],h[k])<50&&!(fx[j]&&fx[k]));if(j==null)break;const s=fx[k]?j:k;h[s]=(h[s]+70)%360}return h}
 const murN=(a,M)=>nb4(a,M.N).filter(j=>M.reg[j]===M.reg[a]);
 /* Algemene aanwijzingen (m6): b = "precies één persoon naast een X", e = "precies één lege ruimte", m = "precies een man en een vrouw in kamer k". */
 const murBeside=(i,T,M)=>murN(i,M).some(y=>M.obj[y]&&M.obj[y].t===T);
@@ -205,7 +207,7 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
    const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
    const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter(o=>o&&o.t===t).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
-   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
+   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>MNAT[r[1]]?MNAT[r[1]][0]:r[2]>=75&&r[2]<=165?(r[2]+100)%360:r[2]),N,rooms.map(r=>!!MNAT[r[1]])):undefined,sats:scn?rooms.map(r=>MNAT[r[1]]?MNAT[r[1]][1]:null):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
     uniq:uq||undefined,cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
