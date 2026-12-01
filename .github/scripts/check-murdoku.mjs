@@ -41,6 +41,7 @@ function countSolutions(p){const M=murM(p),pos=Array(p.N).fill(null),unary=p.cd.
   for(const cl of p.cd){if(pos[cl.p]==null)continue;if(cl.x!=null){if(pos[cl.x]!=null&&!murE(cl,pos,M))return false}else if(cl.t==='alone'){if(!murE(cl,pos,M))return false}else if(cl.t==='nalone'){if(chosen.length===p.N&&!murE(cl,pos,M))return false}else if(!murE(cl,pos,M))return false}
   if(chosen.length===p.N&&p.gc)for(const g of p.gc){/* Onafhankelijke telling van de algemene aanwijzing. */
    if(g.t==='b'){let n=0;for(const i of pos){const r=i/p.N|0,c=i%p.N;if([[r-1,c],[r+1,c],[r,c-1],[r,c+1]].some(([y,x])=>y>=0&&x>=0&&y<p.N&&x<p.N&&p.reg[y*p.N+x]===p.reg[i]&&p.obj[y*p.N+x]===g.T))n++}if(n!==1)return false}
+   else if(g.t==='m'){const w=pos.map((i,q)=>p.reg[i]===g.k?p.gen[q]:null).filter(Boolean);if(w.length!==2||!w.includes('m')||!w.includes('v'))return false}
    else{const rooms=new Set(p.reg);let e=0;for(const k of rooms)if(!pos.some(i=>p.reg[i]===k))e++;if(e!==1)return false}}
   if(pos[p.V]!=null){const neighbors=pos.filter((i,q)=>q!==p.V&&i!=null&&p.reg[i]===p.reg[pos[p.V]]).length;if(neighbors>1||chosen.length===p.N&&neighbors!==1)return false}return true};
  function visit(){if(count>=2)return;let who=-1,options=null;

@@ -51,11 +51,9 @@ function murSpread(reg,h0,N){const h=h0.slice(),dist=(a,b)=>{const d=Math.abs(a-
  reg.forEach((k,i)=>{if(i%N<N-1&&reg[i+1]!==k){nbr[k].add(reg[i+1]);nbr[reg[i+1]].add(k)}if(i+N<reg.length&&reg[i+N]!==k){nbr[k].add(reg[i+N]);nbr[reg[i+N]].add(k)}});
  for(let k=0;k<h.length;k++)for(let t=0;t<6&&[...nbr[k]].some(j=>j<k&&dist(h[j],h[k])<50);t++)h[k]=(h[k]+70)%360;return h}
 const murN=(a,M)=>nb4(a,M.N).filter(j=>M.reg[j]===M.reg[a]);
-/* Algemene aanwijzingen (m6): b = "precies één persoon naast een X", e = "precies één lege ruimte". */
+/* Algemene aanwijzingen (m6): b = "precies één persoon naast een X", e = "precies één lege ruimte", m = "precies een man en een vrouw in kamer k". */
 const murBeside=(i,T,M)=>murN(i,M).some(y=>M.obj[y]&&M.obj[y].t===T);
-function murGenOK(g,pos,M){if(g.t==="b")return pos.filter(i=>i!=null&&murBeside(i,g.T,M)).length===1;
- const K=Math.max(...M.reg)+1;let e=0;for(let k=0;k<K;k++)if(!pos.some(i=>i!=null&&M.reg[i]===k))e++;return e===1}
-function murGenTxt(g,u){return g.t==="b"?`Er was precies één persoon naast ${murA(g.T,u)} ${MOBJ[g.T].n}.`:"Er was precies één lege ruimte."}
+function murGenTxt(g,u,rooms){if(g.t==="m")return`Er waren precies een man en een vrouw ${rooms[g.k][0]}.`;return g.t==="b"?`Er was precies één persoon naast ${murA(g.T,u)} ${MOBJ[g.T].n}.`:"Er was precies één lege ruimte."}
 const murFree=(i,M)=>!M.obj[i]||!!MOBJ[M.obj[i].t].seat;
 /* Is aanwijzing c waar, met pos[persoon]=vakje? */
 function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,b=c.x!=null?pos[c.x]:-1,rb=b/N|0,cb=b%N;
@@ -93,6 +91,10 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
     if(g.t==="b"){const bs=i=>murBeside(i,g.T,M),sr=[],ps=[];for(let q=0;q<N;q++){if(D[q].every(bs))sr.push(q);if(D[q].some(bs))ps.push(q)}
      if(sr.length===1)for(let q=0;q<N;q++)if(q!==sr[0])ch=cut(q,i=>!bs(i),"G|"+j+"|a|"+sr[0])||ch;
      if(ps.length===1)ch=cut(ps[0],bs,"G|"+j+"|b")||ch}
+    else if(g.t==="m"){for(const s of["m","v"]){const of=[];for(let q=0;q<N;q++)if(M.sx[q]===s)of.push(q);
+      const sr=of.filter(q=>D[q].every(y=>rg[y]===g.k)),ps=of.filter(q=>D[q].some(y=>rg[y]===g.k));
+      if(sr.length===1)for(const q of of)if(q!==sr[0])ch=cut(q,i=>rg[i]!==g.k,"G|"+j+"|ma|"+sr[0]+"|"+s)||ch;
+      if(ps.length===1)ch=cut(ps[0],i=>rg[i]===g.k,"G|"+j+"|mb|"+s)||ch}}
     else{const K=Math.max(...rg)+1,can=[];for(let k=0;k<K;k++){let any=false,sure=false;for(let q=0;q<N;q++){if(D[q].some(y=>rg[y]===k))any=true;if(D[q].every(y=>rg[y]===k))sure=true}if(!sure)can.push({k,any})}
      const none=can.filter(x=>!x.any);
      if(can.length===1)for(let q=0;q<N;q++)ch=cut(q,i=>rg[i]!==can[0].k,"G|"+j+"|a|"+can[0].k)||ch;
@@ -149,8 +151,11 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
   const M={N,V,reg,obj},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
   const rooms=scn?rooms0:shuf([...Array(MROOM.length).keys()],R).slice(0,K).map(k=>MROOM[k]);
-  if(scn&&!easy){const opts=[];for(const T of new Set([...seats,...blocks]))if(sol.filter(i=>murBeside(i,T,M)).length===1)opts.push({t:"b",T});
-   const e0=Math.max(...reg)+1-new Set(sol.map(i=>reg[i])).size;if(e0===1)opts.push({t:"e"});if(!opts.length)continue;M.gc=[pk(opts)]}
+  M.sx=ppl.map(x=>x[1]);
+  if(scn&&!easy){const kinds=[],bs=[];for(const T of new Set([...seats,...blocks]))if(sol.filter(i=>murBeside(i,T,M)).length===1)bs.push({t:"b",T});if(bs.length)kinds.push(bs);
+   const e0=Math.max(...reg)+1-new Set(sol.map(i=>reg[i])).size;if(e0===1)kinds.push([{t:"e"}]);
+   const ms=[];for(let k=0;k<K;k++){const w=sol.map((i,q)=>reg[i]===k?M.sx[q]:null).filter(Boolean);if(w.length===2&&w.includes("m")&&w.includes("v"))ms.push({t:"m",k})}if(ms.length)kinds.push(ms);
+   if(!kinds.length)continue;M.gc=[pk(pk(kinds))]}
   const pool=[],add=(c,w)=>{if(murE(c,sol,M))pool.push({c,w})};
   for(let p=0;p<V;p++){
    for(let k=0;k<K;k++){add({p,t:"room",k},3);add({p,t:"notroom",k},.4)}
@@ -179,7 +184,7 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
    const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
    const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter(o=>o&&o.t===t).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
-   best={N,V,reg,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
+   best={N,V,reg,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
     uniq:uq||undefined,cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
