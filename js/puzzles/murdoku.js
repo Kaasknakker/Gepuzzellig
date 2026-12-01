@@ -29,6 +29,8 @@ const MOBJ={
  cadeau:{e:murObjIcon('<path class="fill purple" d="M3.5 8h17v13h-17z"/><path class="fill pink" d="M10.5 8h3v13h-3zM2.5 7h19v4h-19z"/><path class="fill pink" d="M12 7Q7 7 7 4.5 7 2.5 9 2.5q2.5 0 3 4.5zm0 0q5 0 5-2.5 0-2-2-2-2.5 0-3 4.5z"/>'),n:"cadeau"},
  piano:{e:murObjIcon('<path class="fill navy" d="M3 3.5h18v14H3z"/><path class="fill cream" d="M5 9h14v6H5z"/><path class="line thin" d="M8 9v4m3-4v4m3-4v4m3-4v4"/><path class="line" d="M6 17.5v4m12-4v4"/>'),n:"piano"}
 };
+/* Lidwoord: "de/het" als er precies één van is op het bord (scène-modus), anders "een". */
+const murA=(T,u)=>u&&u.includes(T)?(T==="bed"||T==="cadeau"?"het":"de"):"een";
 const MLV={1:6,2:7,3:8,4:5,5:6,6:7};
 /* Scènes (m6): elke puzzel speelt in één plek met kamers die erbij horen en voorwerpen die in die kamers passen.
    Kamer = [lidwoord+naam, naam, tint, toegestane voorwerpen]. */
@@ -157,15 +159,15 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(scn&&!tough){/* Zoals in het boek: makkelijk begint met iemand die je direct kunt plaatsen, gemiddeld met een stap waarbij je twee kaartjes combineert. Moeilijk heeft geen beginhulp. */
    const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
-   const flat=all(),txt=c=>murClauseTxt(c,M,ppl,rooms);
+   const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter(o=>o&&o.t===t).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
    best={N,V,reg,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
-    cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
+    uniq:uq||undefined,cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
  return best}
-function murClauseTxt(c,M,ppl,rooms){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=c.T?MOBJ[c.T].n:"",g=ppl[c.p][1],zh=g==="v"?"haar":g==="m"?"zijn":"";
+function murClauseTxt(c,M,ppl,rooms,u){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=c.T?MOBJ[c.T].n:"",g=ppl[c.p][1],zh=g==="v"?"haar":g==="m"?"zijn":"";
  switch(c.t){case"room":return`Bevond zich ${rooms[c.k][0]}.`;case"notroom":return`Was niet ${rooms[c.k][0]}.`;
-  case"sit":return`Zat op een ${o}.`;case"nobj":return`Bevond zich naast een ${o}.`;case"lobj":return zh?`Er stond een ${o} in ${zh} ${c.d?"kolom":"rij"}, in dezelfde ruimte.`:`Er stond een ${o} in dezelfde ${c.d?"kolom":"rij"} als ${ppl[c.p][0]}, in dezelfde ruimte.`;
+  case"sit":return`Zat op ${murA(c.T,u)} ${o}.`;case"nobj":return`Bevond zich naast ${murA(c.T,u)} ${o}.`;case"lobj":return zh?`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in ${zh} ${c.d?"kolom":"rij"}, in dezelfde ruimte.`:`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in dezelfde ${c.d?"kolom":"rij"} als ${ppl[c.p][0]}, in dezelfde ruimte.`;
   case"corner":return"Bevond zich in een hoek.";case"tb":return"Bevond zich in de bovenste of de onderste rij.";case"lr":return"Bevond zich in de eerste of de laatste kolom.";
   case"row":return`Bevond zich in de ${c.k?"onderste":"bovenste"} rij.`;case"col":return`Bevond zich in de ${c.k?"laatste":"eerste"} kolom.`;
   case"np":return`Stond naast ${X}.`;case"same":return`Was in dezelfde ruimte als ${X}.`;case"nsame":return`Was niet in dezelfde ruimte als ${X}.`;
@@ -174,7 +176,7 @@ function murClauseTxt(c,M,ppl,rooms){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=c.
 /* Kaartje: zinnen samenvoegen zoals in het boek ("Bevond zich in de keuken, naast een tafel."). */
 function murCardTxt(cs,p){const rm=cs.find(c=>c.t==="room");if(rm){const art=p.arts[rm.k],o=cs.find(c=>c!==rm&&(c.t==="nobj"||c.t==="sit"||c.t==="same"));
   if(o){const rest=cs.filter(c=>c!==rm&&c!==o).map(c=>c.text);const X=o.x!=null?p.ppl[o.x]:"",n=o.T?MOBJ[o.T].n:"";
-   const m=o.t==="nobj"?`Bevond zich ${art}, naast een ${n}.`:o.t==="sit"?`Zat ${art} op een ${n}.`:`Was ${art} met ${X}.`;return[m,...rest].join(" ")}}
+   const m=o.t==="nobj"?`Bevond zich ${art}, naast ${murA(o.T,p.uniq)} ${n}.`:o.t==="sit"?`Zat ${art} op ${murA(o.T,p.uniq)} ${n}.`:`Was ${art} met ${X}.`;return[m,...rest].join(" ")}}
  return cs.map(c=>c.text).join(" ")}
 
 //==UI==
