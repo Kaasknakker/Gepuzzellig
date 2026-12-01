@@ -36,6 +36,12 @@ const MOBJ={
  cadeau:{e:murObjIcon('<path class="fill purple" d="M3.5 8h17v13h-17z"/><path class="fill pink" d="M10.5 8h3v13h-3zM2.5 7h19v4h-19z"/><path class="fill pink" d="M12 7Q7 7 7 4.5 7 2.5 9 2.5q2.5 0 3 4.5zm0 0q5 0 5-2.5 0-2-2-2-2.5 0-3 4.5z"/>'),n:"cadeau"},
  piano:{e:murObjIcon('<path class="fill navy" d="M3 3.5h18v14H3z"/><path class="fill cream" d="M5 9h14v6H5z"/><path class="line thin" d="M8 9v4m3-4v4m3-4v4m3-4v4"/><path class="line" d="M6 17.5v4m12-4v4"/>'),n:"piano"}
 };
+/* Lang voorwerp over len vakjes (tafel, bank, bed), getekend in een brede viewBox. */
+function murLongIcon(T,len){const W=24*len,P=(c,d)=>'<path class="fill '+c+'" d="'+d+'"/>',R=(c,x,y,w,h,r)=>'<rect class="fill '+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';
+ const b=T==="tafel"?R("gold",2,5,W-4,9,2)+P("brown","M5 14h3l-.8 7H5.8z")+P("brown","M"+(W-8)+" 14h3l-1 7h-1.4z"):
+  T==="bank"?R("orange",2,6,W-4,8,2.5)+R("orange2",2,12,W-4,6,2)+R("orange2",1,9,4,10,2)+R("orange2",W-5,9,4,10,2)+'<path class="line" d="M5 19v2m'+(W-10)+' 0v-2"/>':
+  R("blue",2,6,W-4,13,2)+R("blue2",15,6,W-17,13,2)+R("cream",4,8,9,7,2)+'<path class="line" d="M4 19v2m'+(W-8)+' 0v-2"/>';
+ return '<svg class="mobjicon" viewBox="0 0 '+W+' 24" preserveAspectRatio="none" aria-hidden="true">'+b+'</svg>'}
 /* Lidwoord: "de/het" als er precies één van is op het bord (scène-modus), anders "een". */
 const murA=(T,u)=>u&&u.includes(T)?(T==="bed"||T==="cadeau"?"het":"de"):"een";
 const MLV={1:6,2:7,3:8,4:5,5:6,6:7};
@@ -76,6 +82,7 @@ function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(
  return null}
 /* Aangrenzende kamers moeten duidelijk verschillende kleuren hebben: schuif een tint op als hij te dicht bij een buur zit. */
 /* Natuurlijke kleuren: buiten en groen blijven kloppen met de ondergrond (tint, verzadiging). */
+const MTHEME=[350,215,270,28,175,325];
 const MNAT={Tuin:[108,45],Serre:[140,38],Perron:[215,9],Fietsenstalling:[35,10]};
 function murSpread(reg,h0,N,fx){fx=fx||[];const h=h0.slice(),dist=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)},nbr=h.map(()=>new Set());
  reg.forEach((k,i)=>{if(i%N<N-1&&reg[i+1]!==k){nbr[k].add(reg[i+1]);nbr[reg[i+1]].add(k)}if(i+N<reg.length&&reg[i+N]!==k){nbr[k].add(reg[i+N]);nbr[reg[i+N]].add(k)}});
@@ -182,6 +189,13 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
    for(const i of free)if(!obj[i]&&(occ.has(i)?R()<.4:ns>0)&&put(i,true)&&!occ.has(i))ns--}
   else for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
    else{const b=okIn(i,false),a=okIn(i,true);if(nb>0&&b.length){obj[i]={t:pk(b)};nb--}else if(ns>0&&a.length){obj[i]={t:pk(a)};ns--}if(nb<=0&&ns<=0)break}}
+  const mo={};
+  if(scn){/* Lange voorwerpen: tafel, bank en bed beslaan 2 of 3 vakjes naast elkaar in dezelfde ruimte. */
+   const LN={tafel:[2,3],bank:[2,3],bed:[2,2]};
+   for(const i of shuf([...Array(N*N).keys()].filter(i=>obj[i]&&LN[obj[i].t]),R)){const T=obj[i].t;if(obj[i].m||R()<.2)continue;const L=LN[T][R()<.5?0:1];
+    for(const[dy,dx]of shuf([[0,1],[1,0]],R)){const cs=[i];let ok=true;
+     for(let a=1;a<L&&ok;a++){const r=(i/N|0)+dy*a,c=i%N+dx*a;if(r>=N||c>=N){ok=false;break}const j=r*N+c;if(reg[j]!==reg[i]||obj[j]||lab.has(j)||!MOBJ[T].seat&&occ.has(j))ok=false;else cs.push(j)}
+     if(ok&&cs.length===L){cs.slice(1).forEach(j=>{obj[j]={t:T,m:1}});obj[i].m=1;mo[i]=[dy?"v":"h",L];break}}}}
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
   const fl=Array(N*N).fill(0);
   if(scn){/* Vloerkleden: in kamers met een houten vloer, over meerdere vakjes, nooit onder een voorwerp. */
@@ -227,8 +241,8 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(scn&&!tough){/* Zoals in het boek: makkelijk begint met iemand die je direct kunt plaatsen, gemiddeld met een stap waarbij je twee kaartjes combineert. Moeilijk heeft geen beginhulp. */
    const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
-   const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter(o=>o&&o.t===t).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
-   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>MNAT[r[1]]?MNAT[r[1]][0]:r[2]>=75&&r[2]<=165?(r[2]+100)%360:r[2]),N,rooms.map(r=>!!MNAT[r[1]])):undefined,sats:scn?rooms.map(r=>MNAT[r[1]]?MNAT[r[1]][1]:null):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
+   const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter((o,j)=>o&&o.t===t&&!(o.m&&!mo[j])).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
+   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?rooms.map((r,k)=>MNAT[r[1]]?MNAT[r[1]][0]:(MTHEME[Math.abs(hash(sol.join(",")+"|th"))%MTHEME.length]+[0,18,-18,30,-30,9,-9][k%7]+360)%360):undefined,sats:scn?rooms.map((r,k)=>MNAT[r[1]]?MNAT[r[1]][1]:[34,46,38,50,32,44,40][k%7]):undefined,obj:obj.map(o=>o?o.t:""),mo:Object.keys(mo).length?mo:undefined,rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
     uniq:uq||undefined,cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
