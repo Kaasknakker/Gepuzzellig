@@ -1165,7 +1165,7 @@ function lpNote(i){const t=S.type;
 function setPotlood(on){potlood=!!on;setTimeout(()=>{try{syncA11y()}catch(e){}},0);const b=$("#potb");if(b)b.classList.toggle("on",potlood);document.body.classList.toggle("potlood",potlood)}
 /* ---- Murdoku ---- */const MHUE=[350,28,140,205,265,48,175];
 const solCur=p=>{const c=Array(p.N*p.N).fill(-1);p.sol.forEach((cell,s)=>{c[cell]=s});return c};
-const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null)});
+const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc});
 const murTok=(p,s,dark)=>s===p.V?`<span class="tok vt">${murTag(p,s)}</span>`:`<span class="tok" style="background:hsl(${MHUE[s]},62%,${dark?"50%":"45%"})">${murTag(p,s)}</span>`;
 const murBlocked=(p,i)=>!!p.obj[i]&&!MOBJ[p.obj[i]].seat;
 let MURFIX=0,MURMS=0,murLastTap=null;
@@ -1194,7 +1194,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const lg=document.createElement("div");lg.id="mleg";lg.style.maxWidth=Math.max(ms*N,300)+"px";
  lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon" title="${MOBJ[t].n}">${MOBJ[t].e}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon" title="${MOBJ[t].n}">${MOBJ[t].e}</span>`).join(" ")} kan niemand staan. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur).");
  main.append(lg);m.append(main);
- const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
+ const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=(p.gc&&p.gc.length?`<h2>Algemene aanwijzing</h2><div class="mgen">${p.gc.map(g=>g.text).join(" ")}</div>`:"")+`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
  p.ppl.forEach((nm,s)=>{const li=document.createElement("li");li.dataset.c=s;li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",S.str.has(s)?"true":"false");const txt=s===p.V?"<b>Het slachtoffer.</b> Was alleen met de moordenaar.":p.cardTxt[s];
   li.innerHTML=`${murTok(p,s,dark)}<span><b>${nm}:</b> ${txt}</span>`;ol.append(li)});cl.append(ol);
  const acc=document.createElement("div");acc.id="macc";cl.append(acc);m.append(cl);
@@ -1264,6 +1264,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   for(const w of r.W[hit]){const f=w.split("|");const c=f[0];
    if(c[0]==="@")occ.push(+c.slice(1));
    else if(c[0]==="#"){const cd=p.cd[+c.slice(1)];let t=`${nm(cd.p)}: "${cd.text}"`;if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number);t+=` (${nm(v)} kan alleen nog op ${cs.map(cell).join(" of ")} staan)`}steps.push(t)}
+   else if(c==="G"){const g=p.gc[+f[1]];steps.push(f[2]==="a"?(g.t==="b"?`Algemene aanwijzing: "${g.text}" Dat is al ${nm(+f[3])}. Dus naast ${murA(g.T,[])} ${MOBJ[g.T].n} kan ${nm(hit)} niet staan.`:`Algemene aanwijzing: "${g.text}" Alleen ${room(+f[3])} kan nog leeg zijn. Dus daar staat niemand, ook ${nm(hit)} niet.`):(g.t==="b"?`Algemene aanwijzing: "${g.text}" Alleen ${nm(hit)} kan daar nog staan. Dus ${nm(hit)} staat naast ${murA(g.T,[])} ${MOBJ[g.T].n}.`:`Algemene aanwijzing: "${g.text}" ${room(+f[3])[0].toUpperCase()+room(+f[3]).slice(1)} kan niet leeg zijn, en alleen ${nm(hit)} kan er nog staan. Dus ${nm(hit)} staat daar.`))}
    else if(c==="V2")steps.push(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar al twee anderen moeten staan.`);
    else if(c==="V0")steps.push(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar niemand anders kan staan.`);
    else if(c==="V1")steps.push(`Het slachtoffer lag ${room(+f[1])}, en ${nm(hit)} is de enige die daar nog kan staan. Iemand moet daar met het slachtoffer zijn geweest.`);
