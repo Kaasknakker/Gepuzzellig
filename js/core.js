@@ -1165,7 +1165,7 @@ function lpNote(i){const t=S.type;
 function setPotlood(on){potlood=!!on;setTimeout(()=>{try{syncA11y()}catch(e){}},0);const b=$("#potb");if(b)b.classList.toggle("on",potlood);document.body.classList.toggle("potlood",potlood)}
 /* ---- Murdoku ---- */const MHUE=[350,28,140,205,265,48,175];
 const solCur=p=>{const c=Array(p.N*p.N).fill(-1);p.sol.forEach((cell,s)=>{c[cell]=s});return c};
-const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen,fl:p.fl});
+const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen,fl:p.fl,gr:p.gr});
 const murTok=(p,s,dark)=>s===p.V?`<span class="tok vt">${murTag(p,s)}</span>`:`<span class="tok" style="background:hsl(${MHUE[s]},62%,${dark?"50%":"45%"})">${murTag(p,s)}</span>`;
 const murBlocked=(p,i)=>!!p.obj[i]&&!MOBJ[p.obj[i]].seat;
 let MURFIX=0,MURMS=0,murLastTap=null;
@@ -1182,10 +1182,11 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const murCont=new Set();if(p.mo)for(const s in p.mo){const[dr,ln]=p.mo[s];for(let a=1;a<ln;a++)murCont.add(+s+a*(dr==="v"?N:1))}
  for(let i=0;i<N*N;i++){const k=p.reg[i],r=i/N|0,c=i%N,d=document.createElement("div");d.className="mc";d.dataset.i=i;
   d.style.backgroundColor=`hsl(${p.hues?p.hues[k]:HUES[k]},${dark?Math.min(30,p.sats&&p.sats[k]!=null?p.sats[k]:30)+"%,30%":(p.sats&&p.sats[k]!=null?p.sats[k]:50)+"%,87%"})`;if(p.scene)d.classList.add("tx-"+murTex(p.rooms[k]));
+  {const gt=p.obj[i]==="water"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=["","hsl(32,30%,","hsl(45,60%,","hsl(200,55%,"][gt]+(dark?"30%)":["","76%)","80%)","70%)"][gt])}}
   if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");if(!(r>0&&p.fl[i-N]===id))d.classList.add("ru-t");if(!(r<N-1&&p.fl[i+N]===id))d.classList.add("ru-b");if(!(c>0&&p.fl[i-1]===id))d.classList.add("ru-l");if(!(c<N-1&&p.fl[i+1]===id))d.classList.add("ru-r")}
   d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
   if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px";l.style.overflow="hidden";d.append(l)}
-  const t=p.obj[i];if(t){if(p.scene)d.classList.add("oc");if(!MOBJ[t].seat)d.classList.add("blk");if(!murCont.has(i)){const e=document.createElement("span"),lo=p.mo&&p.mo[i];e.className="ob ot-"+t+(MOBJ[t].seat?" seat":" blk")+(lo?" long"+(lo[0]==="v"?" v":"")+(lo[2]?" f":""):"");if(lo){e.style.setProperty("--ln",lo[1]);e.innerHTML=murLongIcon(t,lo[1])}else e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e)}}
+  const t=p.obj[i];if(t&&MOBJ[t].ground){d.classList.add("blk")}else if(t){if(p.scene)d.classList.add("oc");if(!MOBJ[t].seat)d.classList.add("blk");if(!murCont.has(i)){const e=document.createElement("span"),lo=p.mo&&p.mo[i];e.className="ob ot-"+t+(MOBJ[t].seat?" seat":" blk")+(lo?" long"+(lo[0]==="v"?" v":"")+(lo[2]?" f":""):"");if(lo){e.style.setProperty("--ln",lo[1]);e.innerHTML=murLongIcon(t,lo[1],["gras","zand","steen"].includes(murTex(p.rooms[k])))}else e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e)}}
   const x=document.createElement("span");x.className="mx";x.textContent="×";d.append(x);
   const sl=document.createElement("span");sl.className="slot";d.append(sl);S.mcells[i]=d;g.append(d)}
  main.append(g);const pal=document.createElement("div");pal.id="mpal";
@@ -1194,7 +1195,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  pal.style.maxWidth=Math.max(ms*N,300)+"px";main.append(pal);
  const used=[...new Set(p.obj.filter(Boolean))],st=used.filter(t=>MOBJ[t].seat),bl=used.filter(t=>!MOBJ[t].seat);
  const lg=document.createElement("div");lg.id="mleg";lg.style.maxWidth=Math.max(ms*N,300)+"px";
- lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"?murLongIcon(t,2):MOBJ[t].e}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"?murLongIcon(t,2):MOBJ[t].e}</span>`).join(" ")} kan niemand staan. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur).");
+ lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):MOBJ[t].e}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):MOBJ[t].e}</span>`).join(" ")} kan niemand staan. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur).");
  main.append(lg);m.append(main);
  const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=(p.gc&&p.gc.length?`<h2>Algemene aanwijzing</h2><div class="mgen">${p.gc.map(g=>g.text).join(" ")}</div>`:"")+`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
  p.ppl.forEach((nm,s)=>{const li=document.createElement("li");li.dataset.c=s;li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",S.str.has(s)?"true":"false");const txt=s===p.V?"<b>Het slachtoffer.</b> Was alleen met de moordenaar.":p.cardTxt[s];
