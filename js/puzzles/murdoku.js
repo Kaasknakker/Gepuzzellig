@@ -48,7 +48,7 @@ const MOBJ={
 /* Lang voorwerp over len vakjes (tafel, bank, bed), getekend in een brede viewBox. */
 function murLongIcon(T,len,out){const W=24*len,R=(c,x,y,w,h,r)=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';let b;
  if(T==="tafel")b=R("tb",4,17,3,4.5,.6)+R("tb",W-7,17,3,4.5,.6)+R("tb o",2,4,W-4,15,3)+R("ta",4,6,W-8,9,2);
- else if(T==="bank"&&out){b=R("td",4,15,2.6,7,.6)+R("td",W-6.6,15,2.6,7,.6);for(const y of[3.5,8,12.5])b+=R("tp o",2,y,W-4,3.6,1);b+=R("td o",1.5,3,3,13,1)+R("td o",W-4.5,3,3,13,1)}
+ else if(T==="bank"&&out){b=R("td",5,15,2.6,7.5,.6)+R("td",W-7.6,15,2.6,7.5,.6)+R("td",8,10,1.8,4,.4)+R("td",W-9.8,10,1.8,4,.4)+R("tq o",3.5,2.5,W-7,3.6,1)+R("tq o",3.5,7,W-7,3.6,1)+R("tq o",2,12,W-4,4.6,1.2)+R("td o",1,9.5,3.2,2.4,1)+R("td o",W-4.2,9.5,3.2,2.4,1)}
  else if(T==="bank"){b=R("ta o",2,3.5,W-4,6.5,3)+R("tc o",4.5,8.5,W-9,10,3)+R("tb o",1.5,7,4,13,2)+R("tb o",W-5.5,7,4,13,2);for(let k=1;k<len;k++)b+='<path class="ln" d="M'+24*k+' 9.5v8"/>'}
  else if(T==="auto")b='<path class="ta o" d="M3 18v-6l6-1.5 6-6h'+(W-26)+'l6 6 4 1.5v6z"/><path class="tk" d="M16 6.5h'+((W-30)/2)+'v4.5H11.5zM'+(18+(W-30)/2)+' 6.5h'+((W-30)/2-2)+'l4.5 4.5H'+(18+(W-30)/2)+'z"/>'+R("tb",W/2-2,12.5,4,1.4,.6)+'<circle class="td o" cx="11" cy="18.5" r="3.6"/><circle class="td o" cx="'+(W-11)+'" cy="18.5" r="3.6"/><circle class="tc" cx="11" cy="18.5" r="1.4"/><circle class="tc" cx="'+(W-11)+'" cy="18.5" r="1.4"/>';
  else b=R("tc o",2,3,W-4,18,3)+R("tw o",4,5.5,9,13,3.5)+R("ta o",15,3,W-17,18,2.5);
@@ -178,8 +178,8 @@ function murFurnish(N,reg,rooms,occ,lab,R,sn,pre,skip){const obj=pre?pre.slice()
    seatT=!!MOBJ[T].seat;for(let a=0;a<n&&(a<mn||budget>0);a++){let done=false;
     if(sl==="bank"||sl==="bed"){const opt=[];
      for(const i of cells)for(let d=0;d<4;d++){if(!wall(i,d))continue;
-      if(sl==="bank"){if(T==="auto"&&d>1)continue;const L=T==="auto"?2:cells.length>=12&&R()<.5?3:2,dir=d<2?1:N,cs=[];for(let q=0;q<L;q++){const j=i+q*dir;if(q&&(d<2?(j%N!==i%N+q):false))break;if(j>=N*N||reg[j]!==k||!ok(j,T)||!wall(j,d))break;cs.push(j)}
-       if(cs.length===L)opt.push([i,d<2?"h":"v",L,T!=="auto"&&(d===1||d===2)?1:0,cs,d])}
+      if(sl==="bank"){const outd=T==="auto"||["gras","zand","steen"].includes(murTex(rooms[k][1]));if(outd&&d>1)continue;const L=T==="auto"?2:cells.length>=12&&R()<.5?3:2,dir=d<2?1:N,cs=[];for(let q=0;q<L;q++){const j=i+q*dir;if(q&&(d<2?(j%N!==i%N+q):false))break;if(j>=N*N||reg[j]!==k||!ok(j,T)||!wall(j,d))break;cs.push(j)}
+       if(cs.length===L)opt.push([i,d<2?"h":"v",L,!outd&&(d===1||d===2)?1:0,cs,d])}
       else{const od=d^1,j=at(i,od);if(j>=0&&reg[j]===k&&ok(i,T)&&ok(j,T)){const v=d<2,st=d===1||d===3?j:i;opt.push([st,v?"v":"h",2,d===1||d===3?1:0,[i,j],wl(i)+wl(j)>=3?1:0])}}}
      const b0=opt.filter(o=>!o[4].some(crowd)),b1=sl==="bed"?b0.filter(o=>o[5]):b0,o=pick(b1.length?b1:b0.length?b0:opt);
      if(o){if(sl==="bank")bk=[o[4],o[5]];o[4].forEach(j=>{obj[j]={t:T,m:1}});mo[o[0]]=o[3]?[o[1],o[2],1]:[o[1],o[2]];done=true;budget-=o[2]}}
