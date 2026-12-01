@@ -196,6 +196,8 @@ const murN=(a,M)=>nb4(a,M.N).filter(j=>M.reg[j]===M.reg[a]);
 /* Algemene aanwijzingen (m6): b = "precies één persoon naast een X", e = "precies één lege ruimte", m = "precies een man en een vrouw in kamer k". */
 const murBeside=(i,T,M)=>murN(i,M).some(y=>M.obj[y]&&M.obj[y].t===T);
 function murGenTxt(g,u,rooms){if(g.t==="m")return`Er waren precies een man en een vrouw ${rooms[g.k][0]}.`;return g.t==="b"?`Er was precies één persoon naast ${murA(g.T,u)} ${MOBJ[g.T].n}.`:"Er was precies één lege ruimte."}
+/* Muur aan zijde d (0 noord, 1 zuid, 2 west, 3 oost): rand van het bord of een andere ruimte. */
+const murWall=(a,d,M)=>{const N=M.N,r=(a/N|0)+[-1,1,0,0][d],c=a%N+[0,0,-1,1][d];return r<0||c<0||r>=N||c>=N||M.reg[r*N+c]!==M.reg[a]};
 const murFree=(i,M)=>!M.obj[i]||!!MOBJ[M.obj[i].t].seat;
 /* Is aanwijzing c waar, met pos[persoon]=vakje? */
 function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,b=c.x!=null?pos[c.x]:-1,rb=b/N|0,cb=b%N;
@@ -208,6 +210,10 @@ function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,
   case"np":return Math.abs(ra-rb)+Math.abs(ca-cb)===1&&rg[a]===rg[b];case"same":return rg[a]===rg[b];case"nsame":return rg[a]!==rg[b];
   case"rooms":return c.ks.includes(rg[a]);case"rug":return!!(M.fl&&M.fl[a]);case"norug":return!(M.fl&&M.fl[a]);case"dc":return ca-cb===c.d;case"dr":return ra-rb===c.d;
   case"hi":return ra<rb;case"lo":return ra>rb;case"le":return ca<cb;case"ri":return ca>cb;
+  case"rcorner":return(murWall(a,0,M)||murWall(a,1,M))&&(murWall(a,2,M)||murWall(a,3,M));case"rmid":return![0,1,2,3].some(d=>murWall(a,d,M));
+  case"empty":return!ob[a];case"robj":return ob.some((o,j)=>o&&o.t===c.T&&rg[j]===rg[a]);case"nrobj":return!ob.some((o,j)=>o&&o.t===c.T&&rg[j]===rg[a]);
+  case"cw":return ca===c.k;case"ce":return N-1-ca===c.k;case"cn":return ra===c.k;case"cs":return N-1-ra===c.k;
+  case"diag":return Math.abs(ra-rb)===1&&Math.abs(ca-cb)===1&&rg[a]===rg[b];case"osame":return!!ob[a]&&!!ob[b]&&ob[a].t===ob[b].t&&!!MOBJ[ob[a].t].seat;
   case"alone":return pos.every((q,o)=>o===c.p||q==null||rg[q]!==rg[a]);case"nalone":return pos.some((q,o)=>o!==c.p&&q!=null&&rg[q]===rg[a])}
  return true}
 /* Menselijke oplosser. Geeft per persoon de nog mogelijke vakjes, en (met o.why) per persoon de redenen waarom vakjes afvielen.
@@ -335,7 +341,12 @@ function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=
    for(let x=0;x<N;x++){if(x===p)continue;add({p,t:"np",x},2.5);if(x!==V){add({p,t:"same",x},1.2);add({p,t:"nsame",x},.5)}
     if(!scn)for(const t of["hi","lo","le","ri"])add({p,t,x},.5);
     else for(const d of tough?[-2,-1,1,2]:easy?[]:[-1,1]){add({p,t:"dc",x,d},tough?1:.7);add({p,t:"dr",x,d},tough?1:.7)}}
-   if(scn)for(let k=0;k<K;k++)for(let k2=k+1;k2<K;k2++)add({p,t:"rooms",ks:[k,k2]},easy?1.4:1)}
+   if(scn)for(let k=0;k<K;k++)for(let k2=k+1;k2<K;k2++)add({p,t:"rooms",ks:[k,k2]},easy?1.4:1);
+   if(scn){/* Extra soorten aanwijzingen, zoals in het boek. */
+    add({p,t:"rcorner"},1.4);add({p,t:"rmid"},1);add({p,t:"empty"},.8);
+    for(const T of new Set([...seats,...blocks])){add({p,t:"robj",T},1);add({p,t:"nrobj",T},.5)}
+    if(!easy){for(let k=1;k<N-1;k++)for(const t of["cw","ce","cn","cs"])add({p,t,k},.35);
+     for(let x=0;x<N;x++)if(x!==p){add({p,t:"diag",x},1.2);if(x!==V)add({p,t:"osame",x},.8)}}}}
   const wpick=a=>{let s=a.reduce((x,y)=>x+y.w,0)*R();for(const e of a){s-=e.w;if(s<=0)return e}return a[a.length-1]};
   const cards=Array.from({length:V},()=>[]),all=()=>cards.flat();const solveAll=()=>{const r=murSolve(M,all(),{st:4});return SM>4&&!murDone(r)&&r?murSolve(M,all(),{st:5}):r};/* Eerst aanvullen tot stap 1-4 genoeg is, daarna bij Moeilijk weghalen zolang "stel dat" het nog oplost. */
   for(let p=0;p<V;p++){const e=wpick(pool.filter(e=>e.c.p===p));cards[p].push(e.c)}
@@ -368,7 +379,11 @@ function murClauseTxt(c,M,ppl,rooms,u){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=
   case"row":return`Bevond zich in de ${c.k?"onderste":"bovenste"} rij.`;case"col":return`Bevond zich in de ${c.k?"laatste":"eerste"} kolom.`;
   case"np":return`Stond naast ${X}.`;case"same":return`Was in dezelfde ruimte als ${X}.`;case"nsame":return`Was niet in dezelfde ruimte als ${X}.`;
   case"hi":return`Stond in een hogere rij dan ${X}.`;case"lo":return`Stond in een lagere rij dan ${X}.`;case"le":return`Stond meer naar links dan ${X}.`;case"ri":return`Stond meer naar rechts dan ${X}.`;
-  case"alone":return"Was alleen.";case"nalone":return"Was niet alleen."}return""}
+  case"alone":return"Was alleen.";case"nalone":return"Was niet alleen.";
+  case"rcorner":return`Stond in een hoek van ${zh||"de"} ruimte.`;case"rmid":return"Stond niet tegen een muur.";case"empty":return"Stond op een leeg vakje, zonder meubel.";
+  case"robj":return`Er stond ${murA(c.T,u)} ${o} in ${zh?zh+" ruimte":"de ruimte van "+ppl[c.p][0]}.`;case"nrobj":return`Er stond geen ${o} in ${zh?zh+" ruimte":"de ruimte van "+ppl[c.p][0]}.`;
+  case"cw":case"ce":case"cn":case"cs":{const hm=g==="v"?"haar":"hem",n=["nul","één","twee","drie","vier","vijf","zes","zeven"][c.k];return`Er ${c.k===1?"was":"waren"} precies ${n} ${c.k===1?"persoon":"personen"} ten ${{cw:"westen",ce:"oosten",cn:"noorden",cs:"zuiden"}[c.t]} van ${hm}.`}
+  case"diag":return`Stond schuin naast ${X}, in dezelfde ruimte.`;case"osame":return`Zat op hetzelfde soort meubel als ${X}.`}return""}
 /* Kaartje: zinnen samenvoegen zoals in het boek ("Bevond zich in de keuken, naast een tafel."). */
 function murCardTxt(cs,p){const rm=cs.find(c=>c.t==="room");if(rm){const art=p.arts[rm.k],o=cs.find(c=>c!==rm&&(c.t==="nobj"||c.t==="sit"||c.t==="same"));
   if(o){const rest=cs.filter(c=>c!==rm&&c!==o).map(c=>c.text);const X=o.x!=null?p.ppl[o.x]:"",n=o.T?MOBJ[o.T].n:"";
