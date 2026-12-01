@@ -67,10 +67,10 @@ function murGuidance(move){
  const direct=events.filter(e=>e.subject===person);
  const own=used.filter(c=>c.p===person),primary=own.length?own:used;
  const types=[...new Set(primary.map(c=>c.t))],focus=[];
- if(types.some(t=>t==="room"||t==="notroom"))focus.push("de genoemde ruimte");
+ if(types.some(t=>t==="room"||t==="notroom"||t==="rooms"))focus.push("de genoemde ruimte");
  if(types.some(t=>["sit","nobj","lobj"].includes(t)))focus.push("de voorwerpen");
  if(types.some(t=>["corner","tb","lr","row","col"].includes(t)))focus.push("de genoemde rijen, kolommen of hoeken");
- if(types.some(t=>["np","same","nsame","hi","lo","le","ri","alone","nalone"].includes(t)))focus.push("de relatie met andere personen");
+ if(types.some(t=>["np","same","nsame","hi","lo","le","ri","dc","dr","alone","nalone"].includes(t)))focus.push("de relatie met andere personen");
  const name=nm(person)||nm((move.cards||[])[0])||"deze persoon";
  const owners=[...new Set(primary.map(c=>nm(c.p)))];
  const direction="Bekijk "+(primary.length>1?"de aanwijzingen":"het kaartje")+" van "+(owners.length?join(owners):name)+". "+(focus.length?"Let op "+join(focus)+" en welke plekken daarbij passen.":"Welke mogelijkheden kun je met dit kaartje uitsluiten?");
@@ -78,6 +78,7 @@ function murGuidance(move){
  if(types.includes("sit"))parts.push("‘Zat op’ betekent dat de persoon op het vakje met dat zitmeubel staat.");
  if(types.includes("nobj")||types.includes("np"))parts.push("‘Naast’ is recht ernaast, in dezelfde ruimte; schuin of door een muur telt niet.");
  if(types.includes("lobj"))parts.push("Het voorwerp moet in dezelfde genoemde rij of kolom én in dezelfde ruimte staan; de persoon staat niet op dat voorwerp.");
+ if(types.some(t=>t==="dc"||t==="dr"))parts.push("‘Precies één kolom of rij’ betekent: de kolom of rij direct naast die van de ander. Kijk dus naar de buurkolommen of buurrijen van de mogelijke plekken van beide personen.");
  if(types.some(t=>["hi","lo","le","ri"].includes(t)))parts.push("Vergelijk de mogelijke rijen of kolommen van beide personen en schrap combinaties die de genoemde volgorde omkeren.");
  const occupied=[...new Set(direct.filter(e=>e.kind==="occupied").map(e=>e.person))];
  const placed=occupied.filter(s=>proof.fix[s]>=0),derived=occupied.filter(s=>proof.fix[s]<0);

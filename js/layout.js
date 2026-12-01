@@ -112,12 +112,13 @@ function testContextCells(h,all=false){
   let clues=(p.cd||[]).filter((c,j)=>cards.has(c.p)&&(!used.size||used.has(j)));
   if(!clues.length)clues=(p.cd||[]).filter(c=>cards.has(c.p));
   for(const c of clues){
-   if(c.t==='room'||c.t==='notroom')addRoom(c.k);
+   if(c.t==='room'||c.t==='notroom')addRoom(c.k);if(c.t==='rooms')c.ks.forEach(addRoom);
    if(c.t==='row')row(c.k);if(c.t==='col')col(c.k);
    if(c.t==='tb'){row(0);row(N-1)}if(c.t==='lr'){col(0);col(N-1)}
    if(c.t==='corner')for(const i of [0,N-1,(N-1)*N,N*N-1])ids.add(i);
    if(['sit','nobj','lobj'].includes(c.t))p.obj.forEach((v,i)=>{if(v===c.T){ids.add(i);if(c.t!=='sit')addRoom(p.reg[i])}});
    if(['same','nsame','np','alone','nalone'].includes(c.t))for(const person of [c.p,c.x]){if(person==null)continue;const i=placed(person);if(i>=0)addRoom(p.reg[i])}
+   if((c.t==='dc'||c.t==='dr')&&c.x!=null){const i=placed(c.x);if(i>=0){const r=i/N|0,k=i%N;if(c.t==='dr'){row(r);if(r-c.d>=0&&r-c.d<N)row(r-c.d)}else{col(k);if(k-c.d>=0&&k-c.d<N)col(k-c.d)}}}
    if(['hi','lo','le','ri'].includes(c.t)&&c.x!=null){const i=placed(c.x);if(i>=0){if(c.t==='hi'||c.t==='lo')row(i/N|0);else col(i%N)}}
   }
   if(m.kind==='kill'){const i=placed(p.V);if(i>=0)addRoom(p.reg[i])}
