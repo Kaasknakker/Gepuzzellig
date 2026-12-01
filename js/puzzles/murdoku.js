@@ -144,8 +144,8 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(cards.some(c=>c.length>3))continue;
   const need=easy?(murDone(murSolve(M,all(),{st:3}))?3:9):[2,3,4,5].find(s=>s<=SM&&murDone(murSolve(M,all(),{st:s})))||9;
   if(easy&&need>3)continue;if(enhanced&&tough&&need<4)continue;
-  if(scn&&!tough){/* Net als in het boek: een makkelijke of gemiddelde puzzel begint met iemand die je meteen kunt plaatsen (een "ankerpunt"), anders weet je niet waar je moet beginnen. */
-   const r1=murSolve(M,all(),{st:1}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<(easy?2:1))continue}
+  if(scn&&!tough){/* Zoals in het boek: makkelijk begint met iemand die je direct kunt plaatsen, gemiddeld met een stap waarbij je twee kaartjes combineert. Moeilijk heeft geen beginhulp. */
+   const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
    const flat=all(),txt=c=>murClauseTxt(c,M,ppl,rooms);
    best={N,V,reg,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
