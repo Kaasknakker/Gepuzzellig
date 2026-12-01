@@ -1165,7 +1165,7 @@ function lpNote(i){const t=S.type;
 function setPotlood(on){potlood=!!on;setTimeout(()=>{try{syncA11y()}catch(e){}},0);const b=$("#potb");if(b)b.classList.toggle("on",potlood);document.body.classList.toggle("potlood",potlood)}
 /* ---- Murdoku ---- */const MHUE=[350,28,140,205,265,48,175];
 const solCur=p=>{const c=Array(p.N*p.N).fill(-1);p.sol.forEach((cell,s)=>{c[cell]=s});return c};
-const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen});
+const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen,fl:p.fl});
 const murTok=(p,s,dark)=>s===p.V?`<span class="tok vt">${murTag(p,s)}</span>`:`<span class="tok" style="background:hsl(${MHUE[s]},62%,${dark?"50%":"45%"})">${murTag(p,s)}</span>`;
 const murBlocked=(p,i)=>!!p.obj[i]&&!MOBJ[p.obj[i]].seat;
 let MURFIX=0,MURMS=0,murLastTap=null;
@@ -1181,6 +1181,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const thick="2.5px solid var(--fg)",thin="1px solid color-mix(in srgb,var(--fg) 16%,transparent)",edge=(i,j)=>p.reg[j]!==p.reg[i]?thick:thin;
  for(let i=0;i<N*N;i++){const k=p.reg[i],r=i/N|0,c=i%N,d=document.createElement("div");d.className="mc";d.dataset.i=i;
   d.style.backgroundColor=`hsl(${p.hues?p.hues[k]:HUES[k]},${dark?"30%,30%":"50%,87%"})`;if(p.scene)d.classList.add("tx-"+murTex(p.rooms[k]));
+  if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");if(!(r>0&&p.fl[i-N]===id))d.classList.add("ru-t");if(!(r<N-1&&p.fl[i+N]===id))d.classList.add("ru-b");if(!(c>0&&p.fl[i-1]===id))d.classList.add("ru-l");if(!(c<N-1&&p.fl[i+1]===id))d.classList.add("ru-r")}
   d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
   if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px";l.style.overflow="hidden";d.append(l)}
   const t=p.obj[i];if(t){const e=document.createElement("span");e.className="ob"+(MOBJ[t].seat?" seat":" blk");e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e);if(!MOBJ[t].seat)d.classList.add("blk")}

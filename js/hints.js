@@ -68,6 +68,7 @@ function murGuidance(move){
  const own=used.filter(c=>c.p===person),primary=own.length?own:used;
  const types=[...new Set(primary.map(c=>c.t))],focus=[];
  if(types.some(t=>t==="room"||t==="notroom"||t==="rooms"))focus.push("de genoemde ruimte");
+ if(types.some(t=>t==="rug"||t==="norug"))focus.push("de vloerkleden");
  if(types.some(t=>["sit","nobj","lobj"].includes(t)))focus.push("de voorwerpen");
  if(types.some(t=>["corner","tb","lr","row","col"].includes(t)))focus.push("de genoemde rijen, kolommen of hoeken");
  if(types.some(t=>["np","same","nsame","hi","lo","le","ri","dc","dr","alone","nalone"].includes(t)))focus.push("de relatie met andere personen");
