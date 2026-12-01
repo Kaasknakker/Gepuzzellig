@@ -177,15 +177,15 @@ svg .shake{animation:shake .35s}
 #mmain{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:100%}
 #mgrid{display:grid;border-radius:6px;box-shadow:0 8px 24px var(--sh);touch-action:none}
 .mc{position:relative;width:var(--ms);height:var(--ms);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mc.rug::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;background:hsl(345 55% 80% / .8);border:0 solid hsl(345 45% 42% / .75)}
-.mc.rug.ru-t::before{top:9%;border-top-width:2px}.mc.rug.ru-b::before{bottom:9%;border-bottom-width:2px}.mc.rug.ru-l::before{left:9%;border-left-width:2px}.mc.rug.ru-r::before{right:9%;border-right-width:2px}
+.mc.rug::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;background:repeating-linear-gradient(45deg,hsl(345 50% 78% / .9) 0 5px,hsl(345 50% 68% / .9) 5px 10px);border:0 solid hsl(345 50% 32% / .9)}
+.mc.rug.ru-t::before{top:9%;border-top-width:3px}.mc.rug.ru-b::before{bottom:9%;border-bottom-width:3px}.mc.rug.ru-l::before{left:9%;border-left-width:3px}.mc.rug.ru-r::before{right:9%;border-right-width:3px}
 .mc.rug.ru-t.ru-l::before{border-top-left-radius:7px}.mc.rug.ru-t.ru-r::before{border-top-right-radius:7px}.mc.rug.ru-b.ru-l::before{border-bottom-left-radius:7px}.mc.rug.ru-b.ru-r::before{border-bottom-right-radius:7px}
 .mc.tx-hout{background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--ms)*.25 - 1.5px),color-mix(in srgb,var(--fg) 24%,transparent) calc(var(--ms)*.25 - 1.5px),color-mix(in srgb,var(--fg) 24%,transparent) calc(var(--ms)*.25)),repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--ms)*.25),color-mix(in srgb,var(--fg) 7%,transparent) calc(var(--ms)*.25),color-mix(in srgb,var(--fg) 7%,transparent) calc(var(--ms)*.5))}
 .mc.tx-tegel{background-image:conic-gradient(color-mix(in srgb,var(--fg) 8%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--fg) 8%,transparent) 0 75%,transparent 0);background-size:calc(var(--ms)*.5) calc(var(--ms)*.5)}
 .mc.tx-gras{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 12l.8-5 1.2 5M4 12l2-4M8.5 6.5l.8-4.5 1.2 4.5M10.5 6.5l1.8-3.5' fill='none' stroke='black' stroke-opacity='.32' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:calc(var(--ms)*.3) calc(var(--ms)*.3)}
 .mc.tx-steen{background-image:linear-gradient(color-mix(in srgb,var(--fg) 20%,transparent) 1.5px,transparent 1.5px),linear-gradient(90deg,color-mix(in srgb,var(--fg) 20%,transparent) 1.5px,transparent 1px);background-size:calc(var(--ms)*.5) calc(var(--ms)*.33)}
 .mc .rl{position:absolute;top:2px;left:3px;z-index:3;white-space:nowrap;padding:0 3px;border-radius:4px;background:color-mix(in srgb,var(--card) 70%,transparent);font-size:max(8px,calc(var(--ms)*.14));font-weight:800;text-transform:uppercase;letter-spacing:.03em;opacity:.55;pointer-events:none}
-.mc .ob{position:absolute;inset:7%;z-index:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--ms)*.46);pointer-events:none;transition:all .15s}.mc.blk{cursor:not-allowed}.mc .ob.long,.mc.on .ob.long{inset:auto;left:0;top:0;width:calc(var(--ms)*var(--ln));height:var(--ms);z-index:1;opacity:1}.mc .ob.long.v,.mc.on .ob.long.v{transform-origin:0 0;transform:translate(var(--ms),0) rotate(90deg)}.mc.on .ob.long{opacity:.85}.mc.on .ob{inset:auto 3px 2px auto;z-index:2;font-size:calc(var(--ms)*.24)}
+.mc .ob{position:absolute;inset:7%;z-index:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--ms)*.46);pointer-events:none;transition:all .15s}.mc.blk{cursor:not-allowed}.mc .ob.long,.mc.on .ob.long{inset:auto;left:0;top:0;width:calc(var(--ms)*var(--ln));height:var(--ms);z-index:1;opacity:1}.mc .ob.long.v,.mc.on .ob.long.v{transform-origin:0 0;transform:translate(var(--ms),0) rotate(90deg)}.mc .ob.long.f,.mc.on .ob.long.f{transform-origin:0 0;transform:translate(calc(var(--ms)*var(--ln)),var(--ms)) rotate(180deg)}.mc .ob.long.v.f,.mc.on .ob.long.v.f{transform:translate(0,calc(var(--ms)*var(--ln))) rotate(-90deg)}.mc.on .ob.long{opacity:.85}.mc.on .ob{inset:auto 3px 2px auto;z-index:2;font-size:calc(var(--ms)*.24)}
 .mc .mx{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:calc(var(--ms)*.42);color:color-mix(in srgb,var(--fg) 38%,transparent);pointer-events:none;font-weight:300}.mc.xx .mx{display:flex}.mc.xm .mx{color:var(--fg);font-weight:700;font-size:calc(var(--ms)*.5)}.tok.xt{background:#6b6f78;font-size:15px}
 #mgrid{outline:3px solid transparent;outline-offset:3px;transition:outline-color .12s}#mgrid.pmode{outline-color:color-mix(in srgb,var(--pc) 55%,transparent)}#mgrid.mxmode{outline-color:#6b6f78}.mc.xx .ob.seat{opacity:.55}
 .tok.vt{background:#4a4a52;outline:2px dashed #c33;outline-offset:1px}
@@ -1141,7 +1141,7 @@ html.tap body.hintside #stage{touch-action:pan-x pan-y}
 #murdokunames[readonly]{pointer-events:none;resize:none}
 #murdokuedit{margin-bottom:10px}
 .authcard{touch-action:pan-y;overscroll-behavior:none}
-.mc .rl{font-size:max(10px,calc(var(--ms)*.16));font-weight:700;opacity:.9;background:color-mix(in srgb,var(--card) 92%,transparent);text-transform:none;letter-spacing:0;line-height:1.2}
+.mc .rl{font-size:max(10px,calc(var(--ms)*.16));font-weight:800;opacity:1;background:none;color:white;-webkit-text-stroke:3.5px hsl(0 0% 6%);paint-order:stroke fill;text-transform:none;letter-spacing:0;line-height:1.2}
 
 /* Meer lucht in de Home-kop, zonder de puzzellijsten uit te rekken. */
 body.home #home .hwrap:not(.sco) .hbrand{margin-bottom:4px}
@@ -1698,7 +1698,7 @@ body.nieuw:not(.home)::before{opacity:.58}
 .hpuzzlesview .hfree{margin-top:24px}.hpuzzlesview .freegrid{margin-top:10px}
 
 /* Murdoku-objecten: vaste Gepuzzellig-lijniconen i.p.v. platformemoji. */
-.mobjicon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.24em;color:currentColor}.ob .mobjicon{width:100%;height:100%;vertical-align:0}.mlegicon{display:inline-flex;width:1.45em;height:1.45em;align-items:center;justify-content:center;vertical-align:-.3em}.mlegicon .mobjicon{width:100%;height:100%}
+.mobjicon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.24em;color:currentColor}.ob .mobjicon{width:100%;height:100%;vertical-align:0;filter:drop-shadow(0 2px 1.5px hsl(0 0% 0%/.38))}.mlegicon{display:inline-flex;width:1.45em;height:1.45em;align-items:center;justify-content:center;vertical-align:-.3em}.mlegicon .mobjicon{width:100%;height:100%}
 
 /* Home houdt de persoonlijke selectie compact; de volledige catalogus staat onder Puzzelen. */
 .hhomefree .hsecthead{align-items:end}.hmorepuzzles{border:0;background:transparent;color:var(--home-accent,var(--pc));font:inherit;font-weight:700;padding:8px 2px;cursor:pointer}.hmorepuzzles span{font-size:1.15em}.homefreegrid{margin-top:10px}
@@ -1706,7 +1706,7 @@ body.nieuw:not(.home)::before{opacity:.58}
 .mobjicon .mi-main{fill:color-mix(in srgb,var(--tc,#5f7fa8) 72%,#fff);stroke:none}.mobjicon .mi-dark{fill:color-mix(in srgb,var(--tc,#5f7fa8) 78%,#263342);stroke:none}.mobjicon .mi-light{fill:color-mix(in srgb,var(--tc,#5f7fa8) 22%,#fff);stroke:none}.mobjicon .mi-line{fill:none;stroke:color-mix(in srgb,var(--fg) 72%,transparent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Murdoku v3: bordspelachtige objectillustraties met stevige contour en vaste kleuren. */
-.mobjicon{overflow:visible}.mobjicon .fill{stroke:#111820;stroke-width:1.35;stroke-linejoin:round}.mobjicon .line{fill:none;stroke:#111820;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.mobjicon .line.thin{stroke-width:.85}.mobjicon .dot{fill:#111820}.mobjicon .red{fill:#ee4058}.mobjicon .gray{fill:#7d8794}.mobjicon .blue{fill:#6f9fe8}.mobjicon .blue2{fill:#9fc0f2}.mobjicon .cream{fill:#f7f0dc}.mobjicon .orange{fill:#f29a45}.mobjicon .orange2{fill:#df7d2e}.mobjicon .gold{fill:#e8b94e}.mobjicon .brown{fill:#9b6a43}.mobjicon .green{fill:#63ad68}.mobjicon .terracotta{fill:#c96e50}.mobjicon .charcoal{fill:#3f4855}.mobjicon .cyan{fill:#78c7d6}.mobjicon .teal{fill:#5ba8a0}.mobjicon .purple{fill:#8d6bc4}.mobjicon .pink{fill:#e780ad}.mobjicon .navy{fill:#50668e}
+.mobjicon{overflow:visible}.mobjicon .ta{fill:var(--ca,hsl(var(--th,215) 34% 58%))}.mobjicon .tb{fill:var(--cb,hsl(var(--th,215) 30% 38%))}.mobjicon .tc{fill:var(--cc,hsl(var(--th,215) 40% 90%))}.mobjicon .td{fill:hsl(220 16% 24%)}.mobjicon .tk{fill:hsl(200 35% 52%)}.mobjicon .tw{fill:hsl(0 0% 97%)}.mobjicon .tkb{fill:hsl(220 16% 20%)}.mobjicon .tr{fill:hsl(28 42% 34%)}.mobjicon .ty{fill:hsl(48 92% 70%)}.mobjicon .tg{fill:hsl(125 34% 48%)}.mobjicon .tgd{fill:hsl(125 34% 36%)}.mobjicon .tp{fill:hsl(18 48% 52%)}.mobjicon .tl{fill:hsl(48 90% 70%/.45)}.mobjicon .o{stroke:hsl(25 25% 12%);stroke-width:1.5;stroke-linejoin:round}.mobjicon .ln{fill:none;stroke:hsl(var(--th,215) 30% 30%);stroke-width:.7}.mobjicon .fill{stroke:#111820;stroke-width:1.35;stroke-linejoin:round}.mobjicon .line{fill:none;stroke:#111820;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.mobjicon .line.thin{stroke-width:.85}.mobjicon .dot{fill:#111820}.mobjicon .red{fill:#ee4058}.mobjicon .gray{fill:#7d8794}.mobjicon .blue{fill:#6f9fe8}.mobjicon .blue2{fill:#9fc0f2}.mobjicon .cream{fill:#f7f0dc}.mobjicon .orange{fill:#f29a45}.mobjicon .orange2{fill:#df7d2e}.mobjicon .gold{fill:#e8b94e}.mobjicon .brown{fill:#9b6a43}.mobjicon .green{fill:#63ad68}.mobjicon .terracotta{fill:#c96e50}.mobjicon .charcoal{fill:#3f4855}.mobjicon .cyan{fill:#78c7d6}.mobjicon .teal{fill:#5ba8a0}.mobjicon .purple{fill:#8d6bc4}.mobjicon .pink{fill:#e780ad}.mobjicon .navy{fill:#50668e}
 
 
 /* Fase 9: generieke, rustige stap-voor-stap tutorial. */
@@ -2088,3 +2088,12 @@ body.tablet.home .hhomehero{padding:12px 14px 14px}
 @keyframes boardCheckGoodM{0%,60%{box-shadow:0 0 0 10px color-mix(in srgb,var(--ok) 92%,transparent),0 0 16px 6px color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}}
 @keyframes boardCheckBadM{0%,70%{box-shadow:0 0 0 10px color-mix(in srgb,#d84b4b 92%,transparent),0 0 16px 6px color-mix(in srgb,#d84b4b 55%,transparent)}100%{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){#mgrid.checkgood,#grid.checkgood{outline:3px solid var(--ok)}#mgrid.checkbad,#grid.checkbad{outline:3px solid #d84b4b}}
+
+.mc.oc::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:hsl(0 0% 0%/.11)}
+.ot-stoel{--ca:hsl(0 0% 96%);--cb:hsl(0 0% 74%);--cc:hsl(0 0% 88%)}
+.ot-bank{--ca:hsl(8 42% 56%);--cb:hsl(8 38% 38%);--cc:hsl(8 42% 68%)}
+.ot-tafel{--ca:hsl(34 46% 62%);--cb:hsl(28 42% 36%)}
+.ot-kast{--cb:hsl(28 42% 36%);--cc:hsl(34 46% 64%)}
+.ot-cadeau{--ca:hsl(350 58% 56%);--cc:hsl(46 92% 64%)}
+.ot-prullenbak{--cb:hsl(210 10% 52%);--cc:hsl(210 10% 80%)}
+.ot-bed{--cb:hsl(28 42% 36%)}

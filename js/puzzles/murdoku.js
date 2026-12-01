@@ -26,26 +26,27 @@ function murTag(p,s){const nm=String(p.ppl[s]||"?");for(let n=1;n<=Math.min(3,nm
 const MROOM=[["in de keuken","Keuken"],["in de eetkamer","Eetkamer"],["in de woonkamer","Woonkamer"],["in de badkamer","Badkamer"],["in de logeerkamer","Logeerkamer"],["in de slaapkamer","Slaapkamer"],["in de hal","Hal"],["op de zolder","Zolder"],["in de werkkamer","Werkkamer"],["in de bibliotheek","Bibliotheek"],["in de serre","Serre"],["in de garage","Garage"]];
 const murObjIcon=(body,cls="")=>'<svg class="mobjicon '+cls+'" viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>';
 const MOBJ={
- stoel:{e:murObjIcon('<path class="fill red" d="M6.5 3.5Q12 2.5 17.5 3.5l-.4 9H6.9z"/><path class="fill red" d="M4 10.5h3v6H5.5Q4 16 4 14.5zm13 0h3v4q0 1.5-1.5 2H17z"/><path class="fill red" d="M6 14h12v3H6z"/><path class="fill gray" d="M7 17v5h2v-5m6 0v5h2v-5"/>'),n:"stoel",seat:1},
- bed:{e:murObjIcon('<path class="fill blue" d="M3.5 10h17v8h-17z"/><path class="fill cream" d="M5 7h6v5H5z"/><path class="fill blue2" d="M11 8h7q2 0 2.5 2v5h-9.5z"/><path class="line" d="M4 18v3m16-3v3"/>'),n:"bed",seat:1},
- bank:{e:murObjIcon('<path class="fill orange" d="M6 6h12q1.5 0 1.5 1.5V14h-15V7.5Q4.5 6 6 6z"/><path class="fill orange2" d="M3 11h4v5h10v-5h4v6q0 1-1 1H4q-1 0-1-1z"/><path class="line" d="M7 18v2.5m10-2.5v2.5M12 7v7"/>'),n:"bank",seat:1},
- tafel:{e:murObjIcon('<path class="fill gold" d="M3 7q0-2 2-2h14q2 0 2 2v3H3z"/><path class="fill brown" d="M6 10h3l-1 11H5zm9 0h3l1 11h-3z"/>'),n:"tafel"},
- plant:{e:murObjIcon('<path class="fill green" d="M12 14Q5 12 5 6q5 0 7 5Q13 5 19 4q0 7-7 10z"/><path class="line" d="M12 8v7"/><path class="fill terracotta" d="M7 14h10l-1.5 7h-7z"/>'),n:"plant"},
- tv:{e:murObjIcon('<rect class="fill charcoal" x="2.5" y="4.5" width="19" height="13" rx="2.5"/><rect class="fill cyan" x="5" y="7" width="14" height="8" rx="1"/><path class="line" d="m9 21 3-3.5 3 3.5"/>'),n:"tv"},
- kast:{e:murObjIcon('<rect class="fill teal" x="5" y="2.5" width="14" height="19" rx="2"/><path class="line" d="M12 3v18"/><circle class="dot" cx="9.5" cy="12" r="1"/><circle class="dot" cx="14.5" cy="12" r="1"/>'),n:"kast"},
- cadeau:{e:murObjIcon('<path class="fill purple" d="M3.5 8h17v13h-17z"/><path class="fill pink" d="M10.5 8h3v13h-3zM2.5 7h19v4h-19z"/><path class="fill pink" d="M12 7Q7 7 7 4.5 7 2.5 9 2.5q2.5 0 3 4.5zm0 0q5 0 5-2.5 0-2-2-2-2.5 0-3 4.5z"/>'),n:"cadeau"},
- piano:{e:murObjIcon('<path class="fill navy" d="M3 3.5h18v14H3z"/><path class="fill cream" d="M5 9h14v6H5z"/><path class="line thin" d="M8 9v4m3-4v4m3-4v4m3-4v4"/><path class="line" d="M6 17.5v4m12-4v4"/>'),n:"piano"},
- boom:{e:murObjIcon('<path class="fill brown" d="M10.5 15h3v6h-3z"/><path class="fill green" d="M12 2.5Q6 5 6.5 10.5 4 12 5 15.5h14q1-3.5-1.5-5Q18 5 12 2.5z"/>'),n:"boom"},
- struik:{e:murObjIcon('<path class="fill green" d="M3.5 19q-1-7 4-8.5 1-4 5-3.5 4-1 5.5 4 3.5 1 3 8z"/><path class="line thin" d="M9 17q1-3 3-3m3 3q0-2-1.5-3"/>'),n:"struik"},
- prullenbak:{e:murObjIcon('<path class="fill gray" d="M6 8h12l-1.2 12H7.2z"/><path class="fill charcoal" d="M5 5.5h14V8H5z"/><path class="line thin" d="M9.5 11v6m5-6v6"/>'),n:"prullenbak"},
- lantaarn:{e:murObjIcon('<path class="fill charcoal" d="M11 9h2v11h-2z"/><path class="fill gold" d="M8 3h8l1 6H7z"/><path class="fill charcoal" d="M7 20h10v1.5H7z"/>'),n:"lantaarnpaal"},
- koffer:{e:murObjIcon('<rect class="fill terracotta" x="3" y="8" width="18" height="12" rx="2"/><path class="line" d="M9 8V5.5h6V8"/><path class="line thin" d="M3 13h18"/>'),n:"koffer"}
+ stoel:{e:murObjIcon('<rect class="td" x="5.5" y="18" width="2.2" height="4" rx=".6"/><rect class="td" x="16.3" y="18" width="2.2" height="4" rx=".6"/><rect class="ta o" x="5" y="1" width="14" height="13" rx="4.5"/><rect class="tc o" x="6.5" y="12.5" width="11" height="6.5" rx="2"/><rect class="tc o" x="2.5" y="9" width="4.5" height="10.5" rx="2.2"/><rect class="tc o" x="17" y="9" width="4.5" height="10.5" rx="2.2"/>'),n:"stoel",seat:1},
+ bed:{e:murObjIcon('<rect class="tc o" x="4" y="2.5" width="16" height="19" rx="2.5"/><rect class="tw o" x="6" y="4.5" width="12" height="5" rx="2"/><rect class="ta o" x="4" y="11.5" width="16" height="10" rx="2"/>'),n:"bed",seat:1},
+ bank:{e:murObjIcon('<rect class="ta o" x="2.5" y="4" width="19" height="6" rx="2.5"/><rect class="tc o" x="4.5" y="9" width="15" height="9.5" rx="2.5"/><rect class="tb o" x="2" y="8" width="4" height="12" rx="2"/><rect class="tb o" x="18" y="8" width="4" height="12" rx="2"/>'),n:"bank",seat:1},
+ tafel:{e:murObjIcon('<rect class="tb" x="4" y="17" width="3" height="4.5" rx=".6"/><rect class="tb" x="17" y="17" width="3" height="4.5" rx=".6"/><rect class="tb o" x="2.5" y="4" width="19" height="15" rx="2.5"/><rect class="ta" x="4.5" y="6" width="15" height="9" rx="1.5"/>'),n:"tafel"},
+ plant:{e:murObjIcon('<g class="tg o"><ellipse cx="12" cy="5" rx="2.4" ry="7"/><ellipse cx="12" cy="5" rx="2.2" ry="6.4" transform="rotate(-38 12 12)"/><ellipse cx="12" cy="5" rx="2.2" ry="6.4" transform="rotate(38 12 12)"/><ellipse cx="12" cy="6" rx="2" ry="5.4" transform="rotate(-70 12 13)"/><ellipse cx="12" cy="6" rx="2" ry="5.4" transform="rotate(70 12 13)"/></g><path class="tp o" d="M6 13.5h12l-1.8 8.5H7.8z"/><rect class="tp o" x="5" y="12.5" width="14" height="3" rx="1"/>'),n:"plant"},
+ tv:{e:murObjIcon('<rect class="td o" x="7" y="19.6" width="10" height="2.4" rx="1"/><rect class="td" x="10.5" y="16.5" width="3" height="3.5"/><rect class="td o" x="1" y="2.5" width="22" height="15" rx="1.8"/><rect class="tk" x="2.8" y="4.3" width="18.4" height="11.4" rx=".8"/><path class="tw" d="M4.5 14l4.6-8.6h2.6L7.1 14z"/>'),n:"tv"},
+ kast:{e:murObjIcon('<rect class="tb o" x="3.5" y="-2" width="17" height="24" rx="1.2"/><rect class="tc" x="5.2" y="0" width="13.6" height="5.6"/><rect class="tc" x="5.2" y="7.4" width="13.6" height="5.6"/><rect class="tc" x="5.2" y="14.8" width="13.6" height="5.6"/><path class="tk" d="M6 1.2h1.8v4.4H6zM10.6 7.4h1.8v5.6h-1.8zM14.4 14.8h1.8v5.6h-1.8z"/><path class="tp" d="M8 .6h1.6v5H8zM12.4 8.6h1.6v4.4h-1.6zM6.4 16h1.6v4.4H6.4z"/><path class="ta" d="M9.8 1.4h1.6v4.2H9.8zM6.2 8h1.8v5H6.2zM8.4 15.4h1.6v5H8.4zM16.4 16l1.4-.4 1 4.4-1.4.4z"/>'),n:"kast"},
+ cadeau:{e:murObjIcon('<ellipse class="tc o" cx="9" cy="4.2" rx="3.4" ry="2.2" transform="rotate(-20 9 4.2)"/><ellipse class="tc o" cx="15" cy="4.2" rx="3.4" ry="2.2" transform="rotate(20 15 4.2)"/><rect class="ta o" x="4" y="10" width="16" height="12" rx="1"/><rect class="ta o" x="2.8" y="6.2" width="18.4" height="4.6" rx="1"/><rect class="tc" x="10.5" y="6.7" width="3" height="14.8"/>'),n:"cadeau"},
+ piano:{e:murObjIcon('<rect class="td" x="3" y="18" width="2.4" height="4"/><rect class="td" x="18.6" y="18" width="2.4" height="4"/><rect class="td o" x="2" y="-1" width="20" height="13.5" rx="1.5"/><rect class="tc" x="8" y="1.5" width="8" height="5" rx=".6"/><rect class="tw o" x="1.5" y="12" width="21" height="6.5" rx=".8"/><path class="ln" d="M5.7 12.3v6M9.9 12.3v6M14.1 12.3v6M18.3 12.3v6"/><path class="tkb" d="M4.8 12h1.8v3.8H4.8zM9 12h1.8v3.8H9zM13.2 12h1.8v3.8h-1.8zM17.4 12h1.8v3.8h-1.8z"/>'),n:"piano"},
+ boom:{e:murObjIcon('<rect class="tr o" x="10.3" y="16" width="3.4" height="6" rx=".8"/><path class="tg o" d="M12 7l8 10.5H4z"/><path class="tg o" d="M12 1l6.8 9.5H5.2z"/><path class="tg o" d="M12-5l5.4 8.5H6.6z"/><path class="tgd" d="M12 8.5l5.6 7.6h-3.2zM12 2.5l4.6 6.6h-2.6z"/>'),n:"boom"},
+ struik:{e:murObjIcon('<circle class="tg o" cx="7" cy="15" r="5.2"/><circle class="tg o" cx="17" cy="15" r="5.2"/><circle class="tg o" cx="12" cy="10" r="6"/><rect class="tg" x="7" y="14" width="10" height="6"/><path class="o" fill="none" d="M2.3 17.5q.6 3 4.7 3h10q4.1 0 4.7-3"/><circle class="tgd" cx="10" cy="9" r="1.4"/><circle class="tgd" cx="15" cy="12" r="1.2"/><circle class="tgd" cx="7" cy="15.5" r="1.2"/>'),n:"struik"},
+ prullenbak:{e:murObjIcon('<path class="tb o" d="M5.5 7.5h13l-1.4 13.5h-10.2z"/><ellipse class="tb o" cx="12" cy="6.5" rx="7.5" ry="2.8"/><ellipse class="td" cx="12" cy="6.5" rx="5.6" ry="1.8"/><path class="tw" d="M8.5 6l2-1 1.2 1.3-2 .7zM12.8 6.3l2.2-.8.8 1.3-2.2.6z"/><path class="ln" d="M9 10v8m3-8v8m3-8v8"/>'),n:"prullenbak"},
+ lantaarn:{e:murObjIcon('<rect class="td o" x="8" y="19" width="8" height="3" rx="1"/><rect class="td" x="10.8" y="4" width="2.4" height="16"/><path class="td o" d="M7.5-1.5h9L15 -4.5H9z"/><rect class="ty o" x="8.3" y="-1.5" width="7.4" height="6.5" rx=".6"/><path class="ln" d="M12-1.5v6.5"/><rect class="td o" x="7.5" y="4.5" width="9" height="1.8" rx=".6"/>'),n:"lantaarnpaal"},
+ koffer:{e:murObjIcon('<path class="o" fill="none" d="M9 7V3.8h6V7"/><rect class="tp o" x="3" y="6.5" width="18" height="13.5" rx="2.2"/><path class="ln" d="M8 6.5v13.5m8-13.5v13.5"/><circle class="td" cx="6.5" cy="21.2" r="1.4"/><circle class="td" cx="17.5" cy="21.2" r="1.4"/>'),n:"koffer"}
 };
+
 /* Lang voorwerp over len vakjes (tafel, bank, bed), getekend in een brede viewBox. */
-function murLongIcon(T,len){const W=24*len,P=(c,d)=>'<path class="fill '+c+'" d="'+d+'"/>',R=(c,x,y,w,h,r)=>'<rect class="fill '+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';
- const b=T==="tafel"?R("gold",2,5,W-4,9,2)+P("brown","M5 14h3l-.8 7H5.8z")+P("brown","M"+(W-8)+" 14h3l-1 7h-1.4z"):
-  T==="bank"?R("orange",2,6,W-4,8,2.5)+R("orange2",2,12,W-4,6,2)+R("orange2",1,9,4,10,2)+R("orange2",W-5,9,4,10,2)+'<path class="line" d="M5 19v2m'+(W-10)+' 0v-2"/>':
-  R("blue",2,6,W-4,13,2)+R("blue2",15,6,W-17,13,2)+R("cream",4,8,9,7,2)+'<path class="line" d="M4 19v2m'+(W-8)+' 0v-2"/>';
+function murLongIcon(T,len){const W=24*len,R=(c,x,y,w,h,r)=>'<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';let b;
+ if(T==="tafel")b=R("tb",4,17,3,4.5,.6)+R("tb",W-7,17,3,4.5,.6)+R("tb o",2,4,W-4,15,3)+R("ta",4,6,W-8,9,2);
+ else if(T==="bank"){b=R("ta o",2,3.5,W-4,6.5,3)+R("tc o",4.5,8.5,W-9,10,3)+R("tb o",1.5,7,4,13,2)+R("tb o",W-5.5,7,4,13,2);for(let k=1;k<len;k++)b+='<path class="ln" d="M'+24*k+' 9.5v8"/>'}
+ else b=R("tc o",2,3,W-4,18,3)+R("tw o",4,5.5,9,13,3.5)+R("ta o",15,3,W-17,18,2.5);
  return '<svg class="mobjicon" viewBox="0 0 '+W+' 24" preserveAspectRatio="none" aria-hidden="true">'+b+'</svg>'}
 /* Lidwoord: "de/het" als er precies één van is op het bord (scène-modus), anders "een". */
 const murA=(T,u)=>u&&u.includes(T)?(T==="bed"||T==="cadeau"?"het":"de"):"een";
@@ -53,11 +54,11 @@ const MLV={1:6,2:7,3:8,4:5,5:6,6:7};
 /* Scènes (m6): elke puzzel speelt in één plek met kamers die erbij horen en voorwerpen die in die kamers passen.
    Kamer = [lidwoord+naam, naam, tint, toegestane voorwerpen]. */
 const MSCENE=[
- {n:"Het woonhuis",r:[["in de keuken","Keuken",32,["tafel","stoel","kast","prullenbak"]],["in de woonkamer","Woonkamer",260,["bank","tv","stoel","piano","plant","tafel"]],["in de slaapkamer","Slaapkamer",215,["bed","kast"]],["in de badkamer","Badkamer",190,["plant","kast"]],["in de werkkamer","Werkkamer",95,["tafel","stoel","kast"]],["in de hal","Hal",54,["kast","plant","koffer"]],["in de serre","Serre",140,["plant","stoel","tafel"]],["in de logeerkamer","Logeerkamer",320,["bed","kast","tv"]]]},
+ {n:"Het woonhuis",r:[["in de keuken","Keuken",32,["tafel","stoel","kast","prullenbak"]],["in de woonkamer","Woonkamer",260,["bank","tv","stoel","piano","plant","tafel"]],["in de slaapkamer","Slaapkamer",215,["bed","kast"]],["in de badkamer","Badkamer",190,["plant","kast"]],["in de werkkamer","Werkkamer",95,["tafel","stoel","kast"]],["in de hal","Hal",54,["kast","plant","koffer"]],["in de serre","Serre",140,["plant","stoel","tafel"]],["in de logeerkamer","Logeerkamer",320,["bed","kast","tv"]],["in de tuin","Tuin",120,["bank","tafel","boom","struik"]]]},
  {n:"Het station",r:[["op het perron","Perron",205,["bank","plant","prullenbak","lantaarn","koffer"]],["in de wachtkamer","Wachtkamer",150,["stoel","bank","tv"]],["in de stationshal","Stationshal",45,["bank","piano","plant","prullenbak","koffer"]],["in de kiosk","Kiosk",350,["kast","tafel"]],["op het kantoor","Kantoor",260,["tafel","stoel","kast"]],["in de kantine","Kantine",28,["tafel","stoel","tv","prullenbak"]],["in de fietsenstalling","Fietsenstalling",180,["lantaarn","prullenbak"]],["in de personeelsruimte","Personeel",300,["bank","kast","tv"]]]},
- {n:"Het hotel",r:[["in de lobby","Lobby",40,["bank","plant","tafel","piano","koffer","prullenbak"]],["in de bar","Bar",350,["stoel","tafel","tv"]],["in het restaurant","Restaurant",25,["tafel","stoel","plant"]],["in kamer 1","Kamer 1",215,["bed","tv","kast","stoel","koffer"]],["in kamer 2","Kamer 2",160,["bed","tv","kast","stoel","koffer"]],["in de suite","Suite",280,["bed","bank","tv","kast","plant","koffer"]],["in de keuken","Keuken",60,["tafel","kast","prullenbak"]],["in de tuin","Tuin",120,["plant","bank","tafel","boom","struik"]]]},
+ {n:"Het hotel",r:[["in de lobby","Lobby",40,["bank","plant","tafel","piano","koffer","prullenbak"]],["in de bar","Bar",350,["stoel","tafel","tv"]],["in het restaurant","Restaurant",25,["tafel","stoel","plant"]],["in kamer 1","Kamer 1",215,["bed","tv","kast","stoel","koffer"]],["in kamer 2","Kamer 2",160,["bed","tv","kast","stoel","koffer"]],["in de suite","Suite",280,["bed","bank","tv","kast","plant","koffer"]],["in de keuken","Keuken",60,["tafel","kast","prullenbak"]],["in de tuin","Tuin",120,["bank","tafel","boom","struik"]]]},
  {n:"Het kantoor",r:[["in de receptie","Receptie",40,["tafel","plant","stoel","prullenbak"]],["in de vergaderruimte","Vergaderruimte",215,["tafel","stoel","tv"]],["in het kantoortuin","Kantoortuin",150,["tafel","stoel","kast","plant","prullenbak"]],["in de pauzeruimte","Pauzeruimte",30,["bank","tv","tafel","plant"]],["in het archief","Archief",95,["kast"]],["in de directiekamer","Directiekamer",280,["tafel","stoel","kast","bank"]],["in de keuken","Keuken",60,["tafel","stoel","kast","prullenbak"]],["in de serverruimte","Serverruimte",190,["kast","tv"]]]},
- {n:"De verjaardag",r:[["in de woonkamer","Woonkamer",260,["bank","tv","stoel","cadeau","plant","tafel"]],["in de keuken","Keuken",32,["tafel","stoel","kast","prullenbak"]],["in de eetkamer","Eetkamer",45,["tafel","stoel","cadeau"]],["in de tuin","Tuin",120,["tafel","stoel","plant","boom","struik"]],["in de hal","Hal",54,["kast","cadeau","plant","koffer"]],["op de zolder","Zolder",300,["kast","bed","cadeau"]],["in de serre","Serre",150,["plant","stoel","tafel"]],["in de bibliotheek","Bibliotheek",20,["kast","stoel","tafel"]]]}
+ {n:"De verjaardag",r:[["in de woonkamer","Woonkamer",260,["bank","tv","stoel","cadeau","plant","tafel"]],["in de keuken","Keuken",32,["tafel","stoel","kast","prullenbak"]],["in de eetkamer","Eetkamer",45,["tafel","stoel","cadeau"]],["in de tuin","Tuin",120,["bank","tafel","boom","struik"]],["in de hal","Hal",54,["kast","cadeau","plant","koffer"]],["op de zolder","Zolder",300,["kast","bed","cadeau"]],["in de serre","Serre",150,["plant","stoel","tafel"]],["in de bibliotheek","Bibliotheek",20,["kast","stoel","tafel"]]]}
 ];
 
 /* Vloertextuur per kamer (m6): tegels in natte ruimtes en hallen, gras in de tuin, steen buiten, anders planken. */
@@ -81,6 +82,105 @@ function murPlan(N,K,wrap,R){for(let att=0;att<200;att++){const reg=Array(N*N).f
   for(let t=0;t<3;t++){const i=R()*N*N|0,A=reg[i];if(A<base)continue;const bs=[...new Set(nb4(i,N).map(y=>reg[y]).filter(g=>g!==A&&g>=base))];if(!bs.length)continue;
    const sz=reg.filter(g=>g===A).length;if(sz<5||nb4(i,N).filter(y=>reg[y]===A).length>2||!murConn(reg,N,A,i))continue;reg[i]=bs[R()*bs.length|0]}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=4&&Math.max(...sz)<=N*N*.4&&sz.every((_,k)=>murConn(reg,N,k,-1)))return reg}}
+/* Logische plattegrond, elke keer anders: een eventuele buitenstrook (tuin, perron, stalling) langs een rand, een eventuele hal als gang
+   dwars door het huis, en de overige kamers als rechthoeken waarvan de grootte past bij de functie. Kamers die bij elkaar horen
+   (keuken en eetkamer, badkamer en slaapkamer) liggen zoveel mogelijk naast elkaar. */
+const MADJ=[["Keuken","Woonkamer"],["Keuken","Eetkamer"],["Eetkamer","Woonkamer"],["Badkamer","Slaapkamer"],["Slaapkamer","Logeerkamer"],["Serre","Woonkamer"],["Werkkamer","Woonkamer"],
+ ["Kiosk","Stationshal"],["Wachtkamer","Stationshal"],["Kantine","Personeel"],["Kantoor","Personeel"],["Lobby","Bar"],["Bar","Restaurant"],["Restaurant","Keuken"],["Kamer 1","Kamer 2"],["Kamer 2","Suite"],
+ ["Receptie","Kantoortuin"],["Vergaderruimte","Directiekamer"],["Pauzeruimte","Keuken"],["Archief","Serverruimte"],["Bibliotheek","Woonkamer"],["Zolder","Slaapkamer"]];
+function murLogPlan(N,K,scn,R){
+ for(let att=0;att<40;att++){
+  const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k][1]),reg=Array(N*N).fill(-1),names=[],
+   put=(nm,x0,y0,x1,y1)=>{const k=names.length;names.push(nm);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)reg[y*N+x]=k};
+  let x0=0,y0=0,x1=N,y1=N;const rest=[];
+  for(const nm of pick){if(MWRAP.includes(nm)&&!names.length){const t=N>=7&&R()<.4?2:1,sd=R()*4|0;
+    if(sd===0){put(nm,0,0,N,t);y0=t}else if(sd===1){put(nm,0,N-t,N,N);y1=N-t}else if(sd===2){put(nm,0,0,t,N);x0=t}else{put(nm,N-t,0,N,N);x1=N-t}}else rest.push(nm)}
+  /* Rangschik de kamers zo dat buren in de lijst naast elkaar komen; opeenvolgende kamers belanden zo in hetzelfde deel van het huis. */
+  const adj=(a,b)=>MADJ.some(p=>p[0]===a&&p[1]===b||p[0]===b&&p[1]===a),hal=rest.indexOf("Hal")>=0&&R()<.85?"Hal":null,todo=shuf(rest.filter(n=>n!==hal),R),seq=[todo.shift()];
+  while(todo.length){const k=todo.findIndex(n=>adj(seq[seq.length-1],n)),nx=k>=0?todo.splice(k,1)[0]:todo.shift();seq.push(nx)}
+  const W=n=>(MSZ[n]||50)*(0.8+R()*.4);let ok=true;
+  const split=(it,a,b,c,d)=>{if(!ok)return;if(it.length===1){if((c-a)*(d-b)<3){ok=false;return}put(it[0],a,b,c,d);return}
+   const tot=it.reduce((m,n)=>m+W(n),0),ws=it.map(W);let best=1,bd=9;
+   for(let k=1;k<it.length;k++){const f=ws.slice(0,k).reduce((m,v)=>m+v,0)/ws.reduce((m,v)=>m+v,0),dd=Math.abs(f-.5)+R()*.15;if(dd<bd){bd=dd;best=k}}
+   const L=it.slice(0,best),Rr=it.slice(best),f=L.reduce((m,n)=>m+W(n),0)/(L.reduce((m,n)=>m+W(n),0)+Rr.reduce((m,n)=>m+W(n),0)),wd=c-a,ht=d-b;
+   const vert=wd>ht||wd===ht&&R()<.5,len=vert?wd:ht,need=g=>g.length>1?3:2;
+   let cut=Math.round(len*f);cut=Math.max(need(L),Math.min(len-need(Rr),cut));if(cut<need(L)||len-cut<need(Rr)){ok=false;return}
+   if(vert){split(L,a,b,a+cut,d);split(Rr,a+cut,b,c,d)}else{split(L,a,b,c,b+cut);split(Rr,a,b+cut,c,d)}};
+  if(hal){const w=x1-x0,h=y1-y0,vert=w>h||w===h&&R()<.5,len=vert?w:h;if(len<5)continue;const p=2+(R()*(len-4)|0);
+   const f=p/(len-1),n1=Math.max(1,Math.min(seq.length-1,Math.round(seq.length*f)));
+   if(vert){put(hal,x0+p,y0,x0+p+1,y1);split(seq.slice(0,n1),x0,y0,x0+p,y1);split(seq.slice(n1),x0+p+1,y0,x1,y1)}
+   else{put(hal,x0,y0+p,x1,y0+p+1);split(seq.slice(0,n1),x0,y0,x1,y0+p);split(seq.slice(n1),x0,y0+p+1,x1,y1)}}
+  else split(seq,x0,y0,x1,y1);
+  if(!ok||reg.includes(-1))continue;
+  const sz=names.map((_,k)=>reg.filter(g=>g===k).length);if(Math.min(...sz)<3||Math.max(...sz)>N*N*.42)continue;
+  return{reg,names}}
+ return null}
+/* Inrichting per kamer: elk voorwerp op een logische plek (bed met het hoofdeinde tegen de muur, bank met de rug tegen de muur en de tv ertegenover,
+   stoelen rond de tafel, planten en bomen in hoeken). Personen (occ) staan nooit op een voorwerp waar je niet op kunt zitten. */
+const MFUR={Woonkamer:[["bank","bank",1,1],["tv","facing",1,1],["tafel","tafel",0,1],["stoel","around",1,2],["plant","corner",1,1],["piano","wall",0,1]],
+ Slaapkamer:[["bed","bed",1,1],["kast","wall",1,1],["plant","corner",0,1]],
+ Logeerkamer:[["bed","bed",1,1],["kast","wall",0,1],["tv","wall",0,1]],
+ Keuken:[["tafel","tafel",1,1],["stoel","around",2,3],["kast","wall",1,2],["prullenbak","corner",0,1]],
+ Badkamer:[["kast","wall",1,1],["plant","corner",0,1]],
+ Werkkamer:[["tafel","tafel",1,1],["stoel","around",1,1],["kast","wall",1,2]],
+ Hal:[["kast","wall",1,1],["koffer","wall",0,1],["plant","corner",0,1]],
+ Serre:[["plant","corner",1,2],["tafel","tafel",1,1],["stoel","around",1,2]],
+ Perron:[["lantaarn","wall",1,2],["bank","bank",0,1],["prullenbak","corner",0,1],["koffer","wall",0,1]],
+ Wachtkamer:[["bank","bank",1,1],["tv","facing",0,1],["stoel","wall",1,2],["plant","corner",0,1]],
+ Stationshal:[["bank","bank",0,1],["plant","corner",1,1],["piano","wall",0,1],["prullenbak","wall",0,1],["koffer","wall",0,1]],
+ Kiosk:[["tafel","tafel",1,1],["kast","wall",1,2]],
+ Kantoor:[["tafel","tafel",1,1],["stoel","around",1,2],["kast","wall",1,1]],
+ Kantine:[["tafel","tafel",1,1],["stoel","around",2,3],["tv","wall",0,1],["prullenbak","corner",0,1]],
+ Fietsenstalling:[["lantaarn","corner",1,1],["prullenbak","wall",0,1]],
+ Personeel:[["bank","bank",1,1],["tv","facing",0,1],["kast","wall",0,1]],
+ Lobby:[["bank","bank",1,1],["tafel","near",0,1],["plant","corner",1,2],["piano","wall",0,1],["koffer","wall",0,1]],
+ Bar:[["tafel","tafel",1,1],["stoel","around",2,3],["tv","wall",0,1]],
+ Restaurant:[["tafel","tafel",1,2],["stoel","around",2,4],["plant","corner",0,1]],
+ "Kamer 1":[["bed","bed",1,1],["kast","wall",0,1],["tv","wall",0,1],["koffer","wall",0,1]],
+ "Kamer 2":[["bed","bed",1,1],["kast","wall",0,1],["tv","wall",0,1],["koffer","wall",0,1]],
+ Suite:[["bed","bed",1,1],["bank","bank",0,1],["tv","facing",0,1],["plant","corner",0,1],["koffer","wall",0,1]],
+ Receptie:[["tafel","tafel",1,1],["stoel","around",1,1],["plant","corner",1,1],["prullenbak","corner",0,1]],
+ Vergaderruimte:[["tafel","tafel",1,1],["stoel","around",2,4],["tv","wall",0,1]],
+ Kantoortuin:[["tafel","tafel",1,2],["stoel","around",2,3],["kast","wall",0,1],["plant","corner",1,1],["prullenbak","corner",0,1]],
+ Pauzeruimte:[["bank","bank",1,1],["tv","facing",0,1],["tafel","tafel",0,1],["plant","corner",0,1]],
+ Archief:[["kast","wall",2,3]],
+ Directiekamer:[["tafel","tafel",1,1],["stoel","around",1,2],["kast","wall",1,1],["bank","bank",0,1]],
+ Serverruimte:[["kast","wall",2,3],["tv","wall",0,1]],
+ Eetkamer:[["tafel","tafel",1,1],["stoel","around",2,4],["cadeau","wall",0,1]],
+ Zolder:[["kast","wall",1,1],["bed","bed",0,1],["cadeau","corner",1,2]],
+ Bibliotheek:[["kast","wall",2,3],["stoel","wall",1,1],["tafel","tafel",0,1]],
+ "De verjaardag|Woonkamer":[["bank","bank",1,1],["tv","facing",0,1],["tafel","tafel",0,1],["stoel","around",1,2],["cadeau","wall",1,2],["plant","corner",0,1]],
+ "De verjaardag|Hal":[["kast","wall",1,1],["cadeau","wall",1,1],["plant","corner",0,1]],
+ Tuin:[["boom","corner",1,2],["bank","bank",0,1],["tafel","near",0,1],["struik","wall",1,2]]};
+function murFurnish(N,reg,rooms,occ,lab,R,sn){const obj=Array(N*N).fill(null),mo={},D=[[-1,0],[1,0],[0,-1],[0,1]],
+  at=(i,d)=>{const r=(i/N|0)+D[d][0],c=i%N+D[d][1];return r<0||c<0||r>=N||c>=N?-1:r*N+c},
+  wall=(i,d)=>{const j=at(i,d);return j<0||reg[j]!==reg[i]},wl=i=>[0,1,2,3].filter(d=>wall(i,d)).length,
+  ok=(i,T)=>i>=0&&!obj[i]&&!lab.has(i)&&(MOBJ[T].seat||!occ.has(i)),
+  crowd=i=>[0,1,2,3].some(d=>{const j=at(i,d);return j>=0&&obj[j]}),pick0=a=>a.length?a[R()*a.length|0]:null;
+ /* Zitmeubels komen vaak onder een persoon, zodat "zat op een ..." iets zegt. */
+ let seatT=false;const pick=a=>{const h=seatT&&R()<.65?a.filter(x=>Array.isArray(x)?x[4].some(j=>occ.has(j)):occ.has(x)):[];return pick0(h.length?h:a)};
+ for(let k=0;k<rooms.length;k++){const cells=[...Array(N*N).keys()].filter(i=>reg[i]===k),rc=MFUR[sn+"|"+rooms[k][1]]||MFUR[rooms[k][1]];if(!rc)return null;
+  let budget=Math.max(2,Math.round(cells.length*.4)),bk=null;
+  for(const[T,sl,mn,mx]of rc){const n=mn+(R()*(mx-mn+1)|0);
+   seatT=!!MOBJ[T].seat;for(let a=0;a<n&&(a<mn||budget>0);a++){let done=false;
+    if(sl==="bank"||sl==="bed"){const opt=[];
+     for(const i of cells)for(let d=0;d<4;d++){if(!wall(i,d))continue;
+      if(sl==="bank"){const L=cells.length>=12&&R()<.5?3:2,dir=d<2?1:N,cs=[];for(let q=0;q<L;q++){const j=i+q*dir;if(q&&(d<2?(j%N!==i%N+q):false))break;if(j>=N*N||reg[j]!==k||!ok(j,T)||!wall(j,d))break;cs.push(j)}
+       if(cs.length===L)opt.push([i,d<2?"h":"v",L,d===1||d===2?1:0,cs,d])}
+      else{const od=d^1,j=at(i,od);if(j>=0&&reg[j]===k&&ok(i,T)&&ok(j,T)){const v=d<2,st=d===1||d===3?j:i;opt.push([st,v?"v":"h",2,d===1||d===3?1:0,[i,j],wl(i)+wl(j)>=3?1:0])}}}
+     const b0=opt.filter(o=>!o[4].some(crowd)),b1=sl==="bed"?b0.filter(o=>o[5]):b0,o=pick(b1.length?b1:b0.length?b0:opt);
+     if(o){if(sl==="bank")bk=[o[4],o[5]];o[4].forEach(j=>{obj[j]={t:T,m:1}});mo[o[0]]=o[3]?[o[1],o[2],1]:[o[1],o[2]];done=true;budget-=o[2]}}
+    else if(sl==="tafel"){const mid=cells.filter(i=>ok(i,T)&&wl(i)===0&&!crowd(i)),w1=cells.filter(i=>ok(i,T)&&wl(i)===1&&!crowd(i)),any=cells.filter(i=>ok(i,T)&&!crowd(i)),i=pick(mid.length?mid:w1.length?w1:any);
+     if(i!=null){const j=[3,1].map(d=>at(i,d)).find(j=>j>=0&&reg[j]===k&&ok(j,T)&&wl(j)===0&&!crowd(j));
+      if(j!=null&&cells.length>=12&&R()<.6){obj[i]={t:T,m:1};obj[j]={t:T,m:1};mo[i]=[j===i+1?"h":"v",2];budget-=2}else{obj[i]={t:T};budget--}done=true}}
+    else if(sl==="facing"){if(!bk)break;const cand=[];for(const b of bk[0]){let j=b,n2=0;while(!wall(j,bk[1]^1)){j=at(j,bk[1]^1);n2++}if(n2>=2&&ok(j,T))cand.push(j)}
+     const i=pick(cand);if(i!=null){obj[i]={t:T};budget--;done=true}}
+    else{const tg=sl==="around"?"tafel":sl==="facing"?"bank":sl==="near"?"bank":null,tc=tg?cells.filter(i=>obj[i]&&obj[i].t===tg):[];if(tg&&!tc.length)break;
+     const cand=cells.filter(i=>ok(i,T)&&(sl==="corner"?wl(i)>=2:sl==="wall"?wl(i)>=1&&!crowd(i):sl==="around"?tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i)):sl==="near"?tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i))&&!crowd(i)||tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i)):
+      tc.some(j=>((j/N|0)===(i/N|0)||j%N===i%N)&&Math.abs((j/N|0)-(i/N|0))+Math.abs(j%N-i%N)>=2)&&wl(i)>=1));
+     const pref=sl==="corner"?cand.filter(i=>!crowd(i)):cand,i=pick(pref.length?pref:cand);if(i!=null){obj[i]={t:T};budget--;done=true}}
+    if(!done)break}}}
+ return{obj,mo}}
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=3&&Math.max(...sz)<=Math.ceil(N*N/K*1.5))return reg}
@@ -164,12 +264,16 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
 const murDone=r=>!!r&&r.D.every(d=>d.length===1);
 /* Lukt het (zelden, vooral op Moeilijk) niet om een goede puzzel te vinden, probeer dan nog een ronde, en anders een niveau lager.
    Zo blijft de app nooit hangen op "Puzzel maken...". Puzzels die het eerste keer al lukte, blijven precies hetzelfde. */
-function genMur(R,lv,hard,enhanced=true,scenes=false){lv=lv||2;for(let t=0;t<2;t++){const p=genMur0(R,lv,hard,enhanced,scenes);if(p)return p}return(lv===3||lv===6)?genMur0(R,lv-1,hard,enhanced,scenes):genMur0(R,2,false,enhanced,scenes)}
-function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
+function genMur(R,lv,hard,enhanced=true,scenes=false){lv=lv||2;for(let t=0;t<2;t++){const p=genMur0(R,lv,hard,enhanced,scenes);if(p)return p}const q=(lv===3||lv===6)?genMur0(R,lv-1,hard,enhanced,scenes):genMur0(R,2,false,enhanced,scenes);
+ /* Lukt het met de vaste plattegronden niet, dan nog één ronde met vrij ingedeelde kamers. */
+ return q||(scenes?genMur0(R,lv,hard,enhanced,scenes,true):q)}
+function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
  let best=null,bs=-1;
  for(let att=0;att<400&&!(best&&att>=(tough&&(!enhanced||best.need<5)?16:6));att++){
-  const scn=scenes?MSCENE[R()*MSCENE.length|0]:null,K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0));let reg,rooms0=null;
-  if(scn){const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k]),wi=pick.findIndex(r=>MWRAP.includes(r[1])),reg1=murPlan(N,K,wi>=0,R);if(!reg1)continue;reg=reg1;
+  const scn=scenes?MSCENE[R()*MSCENE.length|0]:null;let K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0));let reg,rooms0=null;
+  const tp=!notpl&&scn?murLogPlan(N,K,scn,R):null;
+  if(tp){K=tp.names.length;reg=tp.reg;rooms0=tp.names.map(n=>scn.r.find(r=>r[1]===n))}
+  else if(scn){const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k]),wi=pick.findIndex(r=>MWRAP.includes(r[1])),reg1=murPlan(N,K,wi>=0,R);if(!reg1)continue;reg=reg1;
    const ar=Array(K).fill(0);reg.forEach(g=>ar[g]++);
    const rs=pick.map((r,i)=>[(MSZ[r[1]]||50)+(R()-.5)*30,i]).filter(x=>x[1]!==wi).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),rg=[...Array(K).keys()].filter(g=>!(wi>=0&&g===0)).sort((a,b)=>ar[b]-ar[a]);
    rooms0=Array(K);if(wi>=0)rooms0[0]=pick[wi];rg.forEach((g,n)=>{rooms0[g]=pick[rs[n]]})}
@@ -182,25 +286,28 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(!scn)sol.forEach(c=>{if(R()<.4)obj[c]={t:pk(seats)}});
   let nb=Math.round(N*N*.17),ns=Math.round(N*.7);
   const lab=new Set();reg.forEach((k,i)=>{if(![...lab].some(j=>reg[j]===k))lab.add(i)});
-  if(scn){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
+  const fur=tp?murFurnish(N,reg,rooms0,occ,lab,R,scn.n):null;if(tp&&!fur)continue;if(fur)fur.obj.forEach((o,i)=>{obj[i]=o});
+  if(scn&&!fur){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
    const wl=i=>nb4(i,N).length<4?4-nb4(i,N).length+nb4(i,N).filter(y=>reg[y]!==reg[i]).length:nb4(i,N).filter(y=>reg[y]!==reg[i]).length,
     near=(i,t)=>[-1,0,1].some(dy=>[-1,0,1].some(dx=>{const r=(i/N|0)+dy,c=i%N+dx;if(r<0||c<0||r>=N||c>=N||!dy&&!dx)return false;const j=r*N+c;return reg[j]===reg[i]&&obj[j]&&obj[j].t===t})),
     at=(i,t,d,line)=>obj.some((o,j)=>o&&o.t===t&&reg[j]===reg[i]&&Math.max(Math.abs((i/N|0)-(j/N|0)),Math.abs(i%N-j%N))<=d&&(!line||(i/N|0)===(j/N|0)||i%N===j%N)),
     bonus=(t,i)=>t==="bed"?(at(i,"kast",1)?3:0):t==="bank"?(at(i,"tv",3,1)?4:at(i,"piano",2)?1:0):0,
     sc=(t,i)=>{const w=wl(i);return bonus(t,i)+((t==="plant"||t==="boom"||t==="struik")?(w>=2?3:w?1:0):t==="tafel"?(w?1:3):t==="stoel"||t==="cadeau"?(near(i,"tafel")?3:t==="stoel"&&w?1:0):(w?3:0))},
-    put=(i,seat)=>{const a=okIn(i,seat).map(t=>[t,sc(t,i)]).filter(x=>x[1]>0);if(!a.length)return false;let x=R()*a.reduce((m,y)=>m+y[1],0);for(const[t,v]of a){x-=v;if(x<0){obj[i]={t};return true}}obj[i]={t:a[0][0]};return true},
+    cnt=(i,t)=>obj.filter((o,j)=>o&&o.t===t&&reg[j]===reg[i]).length,CAP={bed:1,tv:1,piano:1,kast:2,bank:1,boom:3,lantaarn:2},
+    put=(i,seat)=>{const a=okIn(i,seat).filter(t=>cnt(i,t)<(CAP[t]||9)).map(t=>[t,sc(t,i)]).filter(x=>x[1]>0);if(!a.length)return false;let x=R()*a.reduce((m,y)=>m+y[1],0);for(const[t,v]of a){x-=v;if(x<0){obj[i]={t};return true}}obj[i]={t:a[0][0]};return true},
     free=shuf([...Array(N*N).keys()].filter(i=>!lab.has(i)),R);
    for(const i of free)if(nb>0&&!occ.has(i)&&put(i,false))nb--;
    for(const i of free)if(!obj[i]&&(occ.has(i)?R()<.4:ns>0)&&put(i,true)&&!occ.has(i))ns--}
-  else for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
+  else if(!fur)for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
    else{const b=okIn(i,false),a=okIn(i,true);if(nb>0&&b.length){obj[i]={t:pk(b)};nb--}else if(ns>0&&a.length){obj[i]={t:pk(a)};ns--}if(nb<=0&&ns<=0)break}}
-  const mo={};
-  if(scn){/* Lange voorwerpen: tafel, bank en bed beslaan 2 of 3 vakjes naast elkaar in dezelfde ruimte. */
+  const mo=fur?fur.mo:{};
+  if(scn&&!fur){/* Lange voorwerpen: tafel, bank en bed beslaan 2 of 3 vakjes naast elkaar in dezelfde ruimte. */
    const LN={tafel:[2,3],bank:[2,3],bed:[2,2]};
-   for(const i of shuf([...Array(N*N).keys()].filter(i=>obj[i]&&LN[obj[i].t]),R)){const T=obj[i].t;if(obj[i].m||R()<.2)continue;const L=LN[T][R()<.5?0:1];
+   for(const i of shuf([...Array(N*N).keys()].filter(i=>obj[i]&&LN[obj[i].t]),R)){const T=obj[i].t;if(obj[i].m)continue;const must=T!=="tafel";if(!must&&R()<.2)continue;const L=LN[T][R()<.5?0:1];let done=false;
     for(const[dy,dx]of shuf([[0,1],[1,0]],R)){const cs=[i];let ok=true;
      for(let a=1;a<L&&ok;a++){const r=(i/N|0)+dy*a,c=i%N+dx*a;if(r>=N||c>=N){ok=false;break}const j=r*N+c;if(reg[j]!==reg[i]||obj[j]||lab.has(j)||!MOBJ[T].seat&&occ.has(j))ok=false;else cs.push(j)}
-     if(ok&&cs.length===L){cs.slice(1).forEach(j=>{obj[j]={t:T,m:1}});obj[i].m=1;mo[i]=[dy?"v":"h",L];break}}}}
+     if(ok&&cs.length===L){cs.slice(1).forEach(j=>{obj[j]={t:T,m:1}});obj[i].m=1;mo[i]=[dy?"v":"h",L];done=true;break}}
+    if(must&&!done)obj[i]=undefined}}
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
   const fl=Array(N*N).fill(0);
   if(scn){/* Vloerkleden: in kamers met een houten vloer, over meerdere vakjes, nooit onder een voorwerp. */
@@ -247,7 +354,7 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
    const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
    const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter((o,j)=>o&&o.t===t&&!(o.m&&!mo[j])).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
-   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?rooms.map((r,k)=>MNAT[r[1]]?MNAT[r[1]][0]:(MTHEME[Math.abs(hash(sol.join(",")+"|th"))%MTHEME.length]+[0,18,-18,30,-30,9,-9][k%7]+360)%360):undefined,sats:scn?rooms.map((r,k)=>MNAT[r[1]]?MNAT[r[1]][1]:[34,46,38,50,32,44,40][k%7]):undefined,obj:obj.map(o=>o?o.t:""),mo:Object.keys(mo).length?mo:undefined,rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
+   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,th:scn?MTHEME[Math.abs(hash(sol.join(",")+"|th"))%MTHEME.length]:undefined,hues:scn?rooms.map((r,k)=>MNAT[r[1]]?MNAT[r[1]][0]:(MTHEME[Math.abs(hash(sol.join(",")+"|th"))%MTHEME.length]+[0,18,-18,30,-30,9,-9][k%7]+360)%360):undefined,sats:scn?rooms.map((r,k)=>MNAT[r[1]]?MNAT[r[1]][1]:[34,46,38,50,32,44,40][k%7]):undefined,obj:obj.map(o=>o?o.t:""),mo:Object.keys(mo).length?mo:undefined,rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
     uniq:uq||undefined,cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
