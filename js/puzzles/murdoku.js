@@ -261,8 +261,9 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
   if(st>=2){
    cl.forEach((c,j)=>{if(c.x==null)return;for(const[u,v]of[[c.p,c.x],[c.x,c.p]]){const dv=D[v].length<=3?"|"+v+"|"+D[v].join(","):"";
      ch=cut(u,i=>D[v].some(y=>{if(R(y)===R(i)||C(y)===C(i))return false;pos[u]=i;pos[v]=y;return murE(c,pos,M)}),"#"+j+dv,j)||ch}});
-   cl.forEach((c,j)=>{if(c.t==="alone"){ch=cut(c.p,i=>!D.some((d,q)=>q!==c.p&&d.every(y=>rg[y]===rg[i])),"#"+j,j)||ch;
-      const rs=roomsOf(c.p);if(rs.size===1){const k=[...rs][0];for(let q=0;q<N;q++)if(q!==c.p)ch=cut(q,i=>rg[i]!==k,"#"+j,j)||ch}}
+   cl.forEach((c,j)=>{if(c.t==="alone"){/* Leg vast wie de ruimte al bezet: "Gwen kan alleen nog in de kantoortuin staan, dus Finn niet." */
+      for(let q=0;q<N;q++){if(q===c.p)continue;const rq=roomsOf(q);if(rq.size===1){const k=[...rq][0];ch=cut(c.p,i=>rg[i]!==k,"#"+j+"|"+q+"|R"+k,j)||ch}}
+      const rs=roomsOf(c.p);if(rs.size===1){const k=[...rs][0];for(let q=0;q<N;q++)if(q!==c.p)ch=cut(q,i=>rg[i]!==k,"#"+j+"|"+c.p+"|S"+k,j)||ch}}
     else if(c.t==="nalone")ch=cut(c.p,i=>D.some((d,q)=>q!==c.p&&d.some(y=>rg[y]===rg[i]&&R(y)!==R(i)&&C(y)!==C(i))),"#"+j,j)||ch});
    (M.gc||[]).forEach((g,j)=>{
     if(g.t==="b"){const bs=i=>murBeside(i,g.T,M),sr=[],ps=[];for(let q=0;q<N;q++){if(D[q].every(bs))sr.push(q);if(D[q].some(bs))ps.push(q)}
