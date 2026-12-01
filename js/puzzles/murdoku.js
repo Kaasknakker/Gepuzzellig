@@ -88,7 +88,23 @@ const MTPL={"Het woonhuis":[
  [["Slaapkamer",[[0,0,6,5]]],["Keuken",[[6,0,12,5]]],["Hal",[[0,5,12,7]]],["Woonkamer",[[0,7,8,12]]],["Serre",[[8,7,12,12]]]],
  [["Slaapkamer",[[0,0,5,5]]],["Badkamer",[[5,0,8,5]]],["Keuken",[[8,0,12,5]]],["Hal",[[0,5,12,7]]],["Woonkamer",[[0,7,8,12]]],["Serre",[[8,7,12,12]]]],
  [["Tuin",[[9,0,12,12]]],["Slaapkamer",[[0,0,5,5]]],["Badkamer",[[5,0,9,5]]],["Hal",[[0,5,9,7]]],["Woonkamer",[[0,7,5,12]]],["Keuken",[[5,7,9,12]]]]
-]};
+],
+ "Het station":[
+ [["Perron",[[0,0,12,3]]],["Wachtkamer",[[0,3,5,8]]],["Stationshal",[[5,3,12,8]]],["Kiosk",[[0,8,4,12]]],["Kantine",[[4,8,8,12]]],["Fietsenstalling",[[8,8,12,12]]]],
+ [["Perron",[[0,0,12,3]]],["Stationshal",[[0,3,12,6]]],["Wachtkamer",[[0,6,6,12]]],["Kantoor",[[6,6,9,12]]],["Personeel",[[9,6,12,12]]]],
+ [["Fietsenstalling",[[0,0,3,12]]],["Perron",[[9,0,12,12]]],["Stationshal",[[3,0,9,6]]],["Kiosk",[[3,6,6,12]]],["Wachtkamer",[[6,6,9,12]]]]],
+ "Het hotel":[
+ [["Lobby",[[0,0,7,5]]],["Bar",[[7,0,12,5]]],["Restaurant",[[0,5,6,12]]],["Kamer 1",[[6,5,9,12]]],["Kamer 2",[[9,5,12,12]]]],
+ [["Tuin",[[0,0,12,3]]],["Lobby",[[0,3,6,8]]],["Restaurant",[[6,3,12,8]]],["Suite",[[0,8,7,12]]],["Keuken",[[7,8,12,12]]]],
+ [["Kamer 1",[[0,0,4,5]]],["Kamer 2",[[4,0,8,5]]],["Suite",[[8,0,12,5]]],["Lobby",[[0,5,12,8]]],["Bar",[[0,8,5,12]]],["Restaurant",[[5,8,12,12]]]]],
+ "Het kantoor":[
+ [["Receptie",[[0,0,5,4]]],["Vergaderruimte",[[5,0,12,4]]],["Kantoortuin",[[0,4,8,12]]],["Directiekamer",[[8,4,12,8]]],["Archief",[[8,8,12,12]]]],
+ [["Kantoortuin",[[0,0,12,5]]],["Receptie",[[0,5,4,12]]],["Pauzeruimte",[[4,5,8,9]]],["Keuken",[[4,9,8,12]]],["Vergaderruimte",[[8,5,12,12]]]],
+ [["Directiekamer",[[0,0,5,6]]],["Archief",[[0,6,5,12]]],["Kantoortuin",[[5,0,12,7]]],["Vergaderruimte",[[5,7,9,12]]],["Pauzeruimte",[[9,7,12,12]]]]],
+ "De verjaardag":[
+ [["Tuin",[[0,0,12,3]]],["Woonkamer",[[0,3,7,8]]],["Eetkamer",[[7,3,12,8]]],["Keuken",[[0,8,6,12]]],["Serre",[[6,8,12,12]]]],
+ [["Woonkamer",[[0,0,7,6]]],["Keuken",[[7,0,12,6]]],["Hal",[[0,6,12,8]]],["Eetkamer",[[0,8,6,12]]],["Bibliotheek",[[6,8,12,12]]]],
+ [["Zolder",[[0,0,12,4]]],["Woonkamer",[[0,4,8,9]]],["Keuken",[[8,4,12,9]]],["Tuin",[[0,9,12,12]]]]]};
 function murTplPick(N,tps,R){const ok=tps.filter(t=>t.length<=N&&t.length>=N-3);if(!ok.length)return null;
  for(let att=0;att<20;att++){const t=ok[R()*ok.length|0],tr=R()<.5,fx=R()<.5,fy=R()<.5,reg=Array(N*N).fill(-1);
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let rr=fy?N-1-r:r,cc=fx?N-1-c:c;if(tr)[rr,cc]=[cc,rr];const x=(cc+.5)/N*12,y=(rr+.5)/N*12;
@@ -105,16 +121,44 @@ const MFUR={Woonkamer:[["bank","bank",1,1],["tv","facing",1,1],["tafel","tafel",
  Werkkamer:[["tafel","tafel",1,1],["stoel","around",1,1],["kast","wall",1,2]],
  Hal:[["kast","wall",1,1],["koffer","wall",0,1],["plant","corner",0,1]],
  Serre:[["plant","corner",1,2],["tafel","tafel",1,1],["stoel","around",1,2]],
+ Perron:[["lantaarn","wall",1,2],["bank","bank",0,1],["prullenbak","corner",0,1],["koffer","wall",0,1]],
+ Wachtkamer:[["bank","bank",1,1],["tv","facing",0,1],["stoel","wall",1,2],["plant","corner",0,1]],
+ Stationshal:[["bank","bank",0,1],["plant","corner",1,1],["piano","wall",0,1],["prullenbak","wall",0,1],["koffer","wall",0,1]],
+ Kiosk:[["tafel","tafel",1,1],["kast","wall",1,2]],
+ Kantoor:[["tafel","tafel",1,1],["stoel","around",1,2],["kast","wall",1,1]],
+ Kantine:[["tafel","tafel",1,1],["stoel","around",2,3],["tv","wall",0,1],["prullenbak","corner",0,1]],
+ Fietsenstalling:[["lantaarn","corner",1,1],["prullenbak","wall",0,1]],
+ Personeel:[["bank","bank",1,1],["tv","facing",0,1],["kast","wall",0,1]],
+ Lobby:[["bank","bank",1,1],["tafel","near",0,1],["plant","corner",1,2],["piano","wall",0,1],["koffer","wall",0,1]],
+ Bar:[["tafel","tafel",1,1],["stoel","around",2,3],["tv","wall",0,1]],
+ Restaurant:[["tafel","tafel",1,2],["stoel","around",2,4],["plant","corner",0,1]],
+ "Kamer 1":[["bed","bed",1,1],["kast","wall",0,1],["tv","wall",0,1],["koffer","wall",0,1]],
+ "Kamer 2":[["bed","bed",1,1],["kast","wall",0,1],["tv","wall",0,1],["koffer","wall",0,1]],
+ Suite:[["bed","bed",1,1],["bank","bank",0,1],["tv","facing",0,1],["plant","corner",0,1],["koffer","wall",0,1]],
+ Receptie:[["tafel","tafel",1,1],["stoel","around",1,1],["plant","corner",1,1],["prullenbak","corner",0,1]],
+ Vergaderruimte:[["tafel","tafel",1,1],["stoel","around",2,4],["tv","wall",0,1]],
+ Kantoortuin:[["tafel","tafel",1,2],["stoel","around",2,3],["kast","wall",0,1],["plant","corner",1,1],["prullenbak","corner",0,1]],
+ Pauzeruimte:[["bank","bank",1,1],["tv","facing",0,1],["tafel","tafel",0,1],["plant","corner",0,1]],
+ Archief:[["kast","wall",2,3]],
+ Directiekamer:[["tafel","tafel",1,1],["stoel","around",1,2],["kast","wall",1,1],["bank","bank",0,1]],
+ Serverruimte:[["kast","wall",2,3],["tv","wall",0,1]],
+ Eetkamer:[["tafel","tafel",1,1],["stoel","around",2,4],["cadeau","wall",0,1]],
+ Zolder:[["kast","wall",1,1],["bed","bed",0,1],["cadeau","corner",1,2]],
+ Bibliotheek:[["kast","wall",2,3],["stoel","wall",1,1],["tafel","tafel",0,1]],
+ "De verjaardag|Woonkamer":[["bank","bank",1,1],["tv","facing",0,1],["tafel","tafel",0,1],["stoel","around",1,2],["cadeau","wall",1,2],["plant","corner",0,1]],
+ "De verjaardag|Hal":[["kast","wall",1,1],["cadeau","wall",1,1],["plant","corner",0,1]],
  Tuin:[["boom","corner",1,2],["bank","bank",0,1],["tafel","near",0,1],["struik","wall",1,2]]};
-function murFurnish(N,reg,rooms,occ,lab,R){const obj=Array(N*N).fill(null),mo={},D=[[-1,0],[1,0],[0,-1],[0,1]],
+function murFurnish(N,reg,rooms,occ,lab,R,sn){const obj=Array(N*N).fill(null),mo={},D=[[-1,0],[1,0],[0,-1],[0,1]],
   at=(i,d)=>{const r=(i/N|0)+D[d][0],c=i%N+D[d][1];return r<0||c<0||r>=N||c>=N?-1:r*N+c},
   wall=(i,d)=>{const j=at(i,d);return j<0||reg[j]!==reg[i]},wl=i=>[0,1,2,3].filter(d=>wall(i,d)).length,
   ok=(i,T)=>i>=0&&!obj[i]&&!lab.has(i)&&(MOBJ[T].seat||!occ.has(i)),
-  crowd=i=>[0,1,2,3].some(d=>{const j=at(i,d);return j>=0&&obj[j]}),pick=a=>a.length?a[R()*a.length|0]:null;
- for(let k=0;k<rooms.length;k++){const cells=[...Array(N*N).keys()].filter(i=>reg[i]===k),rc=MFUR[rooms[k][1]];if(!rc)return null;
+  crowd=i=>[0,1,2,3].some(d=>{const j=at(i,d);return j>=0&&obj[j]}),pick0=a=>a.length?a[R()*a.length|0]:null;
+ /* Zitmeubels komen vaak onder een persoon, zodat "zat op een ..." iets zegt. */
+ let seatT=false;const pick=a=>{const h=seatT&&R()<.65?a.filter(x=>Array.isArray(x)?x[4].some(j=>occ.has(j)):occ.has(x)):[];return pick0(h.length?h:a)};
+ for(let k=0;k<rooms.length;k++){const cells=[...Array(N*N).keys()].filter(i=>reg[i]===k),rc=MFUR[sn+"|"+rooms[k][1]]||MFUR[rooms[k][1]];if(!rc)return null;
   let budget=Math.max(2,Math.round(cells.length*.4)),bk=null;
   for(const[T,sl,mn,mx]of rc){const n=mn+(R()*(mx-mn+1)|0);
-   for(let a=0;a<n&&(a<mn||budget>0);a++){let done=false;
+   seatT=!!MOBJ[T].seat;for(let a=0;a<n&&(a<mn||budget>0);a++){let done=false;
     if(sl==="bank"||sl==="bed"){const opt=[];
      for(const i of cells)for(let d=0;d<4;d++){if(!wall(i,d))continue;
       if(sl==="bank"){const L=cells.length>=12&&R()<.5?3:2,dir=d<2?1:N,cs=[];for(let q=0;q<L;q++){const j=i+q*dir;if(q&&(d<2?(j%N!==i%N+q):false))break;if(j>=N*N||reg[j]!==k||!ok(j,T)||!wall(j,d))break;cs.push(j)}
@@ -131,7 +175,7 @@ function murFurnish(N,reg,rooms,occ,lab,R){const obj=Array(N*N).fill(null),mo={}
      const cand=cells.filter(i=>ok(i,T)&&(sl==="corner"?wl(i)>=2:sl==="wall"?wl(i)>=1&&!crowd(i):sl==="around"?tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i)):sl==="near"?tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i))&&!crowd(i)||tc.some(j=>[0,1,2,3].some(d=>at(j,d)===i)):
       tc.some(j=>((j/N|0)===(i/N|0)||j%N===i%N)&&Math.abs((j/N|0)-(i/N|0))+Math.abs(j%N-i%N)>=2)&&wl(i)>=1));
      const pref=sl==="corner"?cand.filter(i=>!crowd(i)):cand,i=pick(pref.length?pref:cand);if(i!=null){obj[i]={t:T};budget--;done=true}}
-    if(!done&&a<mn)return null}}}
+    if(!done)break}}}
  return{obj,mo}}
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
@@ -216,12 +260,14 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
 const murDone=r=>!!r&&r.D.every(d=>d.length===1);
 /* Lukt het (zelden, vooral op Moeilijk) niet om een goede puzzel te vinden, probeer dan nog een ronde, en anders een niveau lager.
    Zo blijft de app nooit hangen op "Puzzel maken...". Puzzels die het eerste keer al lukte, blijven precies hetzelfde. */
-function genMur(R,lv,hard,enhanced=true,scenes=false){lv=lv||2;for(let t=0;t<2;t++){const p=genMur0(R,lv,hard,enhanced,scenes);if(p)return p}return(lv===3||lv===6)?genMur0(R,lv-1,hard,enhanced,scenes):genMur0(R,2,false,enhanced,scenes)}
-function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
+function genMur(R,lv,hard,enhanced=true,scenes=false){lv=lv||2;for(let t=0;t<2;t++){const p=genMur0(R,lv,hard,enhanced,scenes);if(p)return p}const q=(lv===3||lv===6)?genMur0(R,lv-1,hard,enhanced,scenes):genMur0(R,2,false,enhanced,scenes);
+ /* Lukt het met de vaste plattegronden niet, dan nog één ronde met vrij ingedeelde kamers. */
+ return q||(scenes?genMur0(R,lv,hard,enhanced,scenes,true):q)}
+function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
  let best=null,bs=-1;
  for(let att=0;att<400&&!(best&&att>=(tough&&(!enhanced||best.need<5)?16:6));att++){
   const scn=scenes?MSCENE[R()*MSCENE.length|0]:null;let K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0));let reg,rooms0=null;
-  const tp=scn&&MTPL[scn.n]?murTplPick(N,MTPL[scn.n],R):null;
+  const tp=!notpl&&scn&&MTPL[scn.n]?murTplPick(N,MTPL[scn.n],R):null;
   if(tp){K=tp.names.length;reg=tp.reg;rooms0=tp.names.map(n=>scn.r.find(r=>r[1]===n))}
   else if(scn){const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k]),wi=pick.findIndex(r=>MWRAP.includes(r[1])),reg1=murPlan(N,K,wi>=0,R);if(!reg1)continue;reg=reg1;
    const ar=Array(K).fill(0);reg.forEach(g=>ar[g]++);
@@ -236,7 +282,7 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(!scn)sol.forEach(c=>{if(R()<.4)obj[c]={t:pk(seats)}});
   let nb=Math.round(N*N*.17),ns=Math.round(N*.7);
   const lab=new Set();reg.forEach((k,i)=>{if(![...lab].some(j=>reg[j]===k))lab.add(i)});
-  const fur=tp?murFurnish(N,reg,rooms0,occ,lab,R):null;if(tp&&!fur)continue;if(fur)fur.obj.forEach((o,i)=>{obj[i]=o});
+  const fur=tp?murFurnish(N,reg,rooms0,occ,lab,R,scn.n):null;if(tp&&!fur)continue;if(fur)fur.obj.forEach((o,i)=>{obj[i]=o});
   if(scn&&!fur){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
    const wl=i=>nb4(i,N).length<4?4-nb4(i,N).length+nb4(i,N).filter(y=>reg[y]!==reg[i]).length:nb4(i,N).filter(y=>reg[y]!==reg[i]).length,
     near=(i,t)=>[-1,0,1].some(dy=>[-1,0,1].some(dx=>{const r=(i/N|0)+dy,c=i%N+dx;if(r<0||c<0||r>=N||c>=N||!dy&&!dx)return false;const j=r*N+c;return reg[j]===reg[i]&&obj[j]&&obj[j].t===t})),
