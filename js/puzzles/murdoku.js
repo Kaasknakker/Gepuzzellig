@@ -121,7 +121,9 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   if(scn){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
    const wl=i=>nb4(i,N).length<4?4-nb4(i,N).length+nb4(i,N).filter(y=>reg[y]!==reg[i]).length:nb4(i,N).filter(y=>reg[y]!==reg[i]).length,
     near=(i,t)=>[-1,0,1].some(dy=>[-1,0,1].some(dx=>{const r=(i/N|0)+dy,c=i%N+dx;if(r<0||c<0||r>=N||c>=N||!dy&&!dx)return false;const j=r*N+c;return reg[j]===reg[i]&&obj[j]&&obj[j].t===t})),
-    sc=(t,i)=>{const w=wl(i);return t==="plant"?(w>=2?3:w?1:0):t==="tafel"?(w?1:3):t==="stoel"||t==="cadeau"?(near(i,"tafel")?3:t==="stoel"&&w?1:0):(w?3:0)},
+    at=(i,t,d,line)=>obj.some((o,j)=>o&&o.t===t&&reg[j]===reg[i]&&Math.max(Math.abs((i/N|0)-(j/N|0)),Math.abs(i%N-j%N))<=d&&(!line||(i/N|0)===(j/N|0)||i%N===j%N)),
+    bonus=(t,i)=>t==="bed"?(at(i,"kast",1)?3:0):t==="bank"?(at(i,"tv",3,1)?4:at(i,"piano",2)?1:0):0,
+    sc=(t,i)=>{const w=wl(i);return bonus(t,i)+(t==="plant"?(w>=2?3:w?1:0):t==="tafel"?(w?1:3):t==="stoel"||t==="cadeau"?(near(i,"tafel")?3:t==="stoel"&&w?1:0):(w?3:0))},
     put=(i,seat)=>{const a=okIn(i,seat).map(t=>[t,sc(t,i)]).filter(x=>x[1]>0);if(!a.length)return false;let x=R()*a.reduce((m,y)=>m+y[1],0);for(const[t,v]of a){x-=v;if(x<0){obj[i]={t};return true}}obj[i]={t:a[0][0]};return true},
     free=shuf([...Array(N*N).keys()].filter(i=>!lab.has(i)),R);
    for(const i of free)if(nb>0&&!occ.has(i)&&put(i,false))nb--;
