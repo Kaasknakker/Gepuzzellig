@@ -1165,7 +1165,7 @@ function lpNote(i){const t=S.type;
 function setPotlood(on){potlood=!!on;setTimeout(()=>{try{syncA11y()}catch(e){}},0);const b=$("#potb");if(b)b.classList.toggle("on",potlood);document.body.classList.toggle("potlood",potlood)}
 /* ---- Murdoku ---- */const MHUE=[350,28,140,205,265,48,175];
 const solCur=p=>{const c=Array(p.N*p.N).fill(-1);p.sol.forEach((cell,s)=>{c[cell]=s});return c};
-const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc});
+const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen});
 const murTok=(p,s,dark)=>s===p.V?`<span class="tok vt">${murTag(p,s)}</span>`:`<span class="tok" style="background:hsl(${MHUE[s]},62%,${dark?"50%":"45%"})">${murTag(p,s)}</span>`;
 const murBlocked=(p,i)=>!!p.obj[i]&&!MOBJ[p.obj[i]].seat;
 let MURFIX=0,MURMS=0,murLastTap=null;
@@ -1264,6 +1264,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   for(const w of r.W[hit]){const f=w.split("|");const c=f[0];
    if(c[0]==="@")occ.push(+c.slice(1));
    else if(c[0]==="#"){const cd=p.cd[+c.slice(1)];let t=`${nm(cd.p)}: "${cd.text}"`;if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number);t+=` (${nm(v)} kan alleen nog op ${cs.map(cell).join(" of ")} staan)`}steps.push(t)}
+   else if(c==="G"&&(f[2]==="ma"||f[2]==="mb")){const g=p.gc[+f[1]],sx=f[2]==="ma"?f[4]:f[3],w=sx==="v"?"vrouw":"man";steps.push(f[2]==="ma"?`Algemene aanwijzing: "${g.text}" ${nm(+f[3])} is die ${w} al. Dus ${nm(hit)} kan daar niet ook nog staan.`:`Algemene aanwijzing: "${g.text}" Alleen ${nm(hit)} kan daar nog als ${w} staan. Dus ${nm(hit)} staat daar.`)}
    else if(c==="G"){const g=p.gc[+f[1]];steps.push(f[2]==="a"?(g.t==="b"?`Algemene aanwijzing: "${g.text}" Dat is al ${nm(+f[3])}. Dus naast ${murA(g.T,[])} ${MOBJ[g.T].n} kan ${nm(hit)} niet staan.`:`Algemene aanwijzing: "${g.text}" Alleen ${room(+f[3])} kan nog leeg zijn. Dus daar staat niemand, ook ${nm(hit)} niet.`):(g.t==="b"?`Algemene aanwijzing: "${g.text}" Alleen ${nm(hit)} kan daar nog staan. Dus ${nm(hit)} staat naast ${murA(g.T,[])} ${MOBJ[g.T].n}.`:`Algemene aanwijzing: "${g.text}" ${room(+f[3])[0].toUpperCase()+room(+f[3]).slice(1)} kan niet leeg zijn, en alleen ${nm(hit)} kan er nog staan. Dus ${nm(hit)} staat daar.`))}
    else if(c==="V2")steps.push(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar al twee anderen moeten staan.`);
    else if(c==="V0")steps.push(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar niemand anders kan staan.`);
