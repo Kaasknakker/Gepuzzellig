@@ -112,7 +112,7 @@ function testContextCells(h,all=false){
   let clues=(p.cd||[]).filter((c,j)=>cards.has(c.p)&&(!used.size||used.has(j)));
   if(!clues.length)clues=(p.cd||[]).filter(c=>cards.has(c.p));
   for(const c of clues){
-   if(c.t==='room'||c.t==='notroom')addRoom(c.k);if(c.t==='rooms')c.ks.forEach(addRoom);
+   if(c.t==='room'||c.t==='notroom')addRoom(c.k);if(c.t==='rooms')c.ks.forEach(addRoom);if((c.t==='rug'||c.t==='norug')&&p.fl)p.fl.forEach((v,i)=>{if(v)ids.add(i)});
    if(c.t==='row')row(c.k);if(c.t==='col')col(c.k);
    if(c.t==='tb'){row(0);row(N-1)}if(c.t==='lr'){col(0);col(N-1)}
    if(c.t==='corner')for(const i of [0,N-1,(N-1)*N,N*N-1])ids.add(i);

@@ -51,6 +51,7 @@ const MSCENE=[
 
 /* Vloertextuur per kamer (m6): tegels in natte ruimtes en hallen, gras in de tuin, steen buiten, anders planken. */
 const MTEX={tegel:["Keuken","Badkamer","Hal","Kiosk","Stationshal","Lobby","Receptie","Kantine","Serverruimte","Pauzeruimte"],gras:["Tuin"],steen:["Perron","Fietsenstalling","Serre"]};
+const MNORUG=["Archief","Kantoortuin","Personeel","Kantoor","Wachtkamer"];
 const murTex=n=>Object.keys(MTEX).find(t=>MTEX[t].includes(n))||"hout";
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
@@ -74,7 +75,7 @@ function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,
   case"corner":return(ra===0||ra===N-1)&&(ca===0||ca===N-1);case"tb":return ra===0||ra===N-1;case"lr":return ca===0||ca===N-1;
   case"row":return ra===c.k;case"col":return ca===c.k;
   case"np":return Math.abs(ra-rb)+Math.abs(ca-cb)===1&&rg[a]===rg[b];case"same":return rg[a]===rg[b];case"nsame":return rg[a]!==rg[b];
-  case"rooms":return c.ks.includes(rg[a]);case"dc":return ca-cb===c.d;case"dr":return ra-rb===c.d;
+  case"rooms":return c.ks.includes(rg[a]);case"rug":return!!(M.fl&&M.fl[a]);case"norug":return!(M.fl&&M.fl[a]);case"dc":return ca-cb===c.d;case"dr":return ra-rb===c.d;
   case"hi":return ra<rb;case"lo":return ra>rb;case"le":return ca<cb;case"ri":return ca>cb;
   case"alone":return pos.every((q,o)=>o===c.p||q==null||rg[q]!==rg[a]);case"nalone":return pos.some((q,o)=>o!==c.p&&q!=null&&rg[q]===rg[a])}
  return true}
@@ -159,7 +160,17 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
   else for(const i of shuf([...Array(N*N).keys()].filter(i=>!occ.has(i)&&!lab.has(i)),R)){if(!scn){if(nb>0){obj[i]={t:pk(blocks)};nb--}else if(ns>0){obj[i]={t:pk(seats)};ns--}else break}
    else{const b=okIn(i,false),a=okIn(i,true);if(nb>0&&b.length){obj[i]={t:pk(b)};nb--}else if(ns>0&&a.length){obj[i]={t:pk(a)};ns--}if(nb<=0&&ns<=0)break}}
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
-  const M={N,V,reg,obj},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=scn?murCast(V,nameR):(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
+  const fl=Array(N*N).fill(0);
+  if(scn){/* Vloerkleden: in kamers met een houten vloer, over meerdere vakjes, nooit onder een voorwerp. */
+   let id=0,cells=0;const lim=Math.round(N*N*.18);
+   for(let k=0;k<K;k++){if(murTex(rooms0[k][1])!=="hout"||MNORUG.includes(rooms0[k][1])||R()<.3||cells>=lim)continue;
+    const inRoom=[...Array(N*N).keys()].filter(i=>reg[i]===k);
+    for(const[h,w]of shuf([[2,2],[1,3],[3,1],[1,2],[2,1]],R)){let done=false;
+     for(const s of shuf(inRoom.slice(),R)){const r0=s/N|0,c0=s%N,cs=[];let ok=true;
+      for(let a=0;a<h&&ok;a++)for(let b=0;b<w&&ok;b++){const r=r0+a,c=c0+b;if(r>=N||c>=N){ok=false;break}const j=r*N+c;if(reg[j]!==k||obj[j]||lab.has(j)||fl[j])ok=false;else cs.push(j)}
+      if(ok){id++;cs.forEach(j=>{fl[j]=id});cells+=cs.length;done=true;break}}
+     if(done)break}}}
+  const M={N,V,reg,obj,fl},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=scn?murCast(V,nameR):(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
   const rooms=scn?rooms0:shuf([...Array(MROOM.length).keys()],R).slice(0,K).map(k=>MROOM[k]);
   M.sx=ppl.map(x=>x[1]);
   if(scn&&!easy){const kinds=[],bs=[];for(const T of new Set([...seats,...blocks]))if(sol.filter(i=>murBeside(i,T,M)).length===1)bs.push({t:"b",T});if(bs.length)kinds.push(bs);
@@ -171,7 +182,7 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
    for(let k=0;k<K;k++){add({p,t:"room",k},3);add({p,t:"notroom",k},.4)}
    for(const T of new Set([...seats,...blocks])){if(MOBJ[T].seat)add({p,t:"sit",T},3);add({p,t:"nobj",T},2.5);if(!scn||!easy){add({p,t:"lobj",T,d:0},scn?.5:1);add({p,t:"lobj",T,d:1},scn?.5:1)}}
    add({p,t:"corner"},1);add({p,t:"tb"},.8);add({p,t:"lr"},.8);add({p,t:"row",k:0},.5);add({p,t:"row",k:N-1},.5);add({p,t:"col",k:0},.5);add({p,t:"col",k:N-1},.5);
-   add({p,t:"alone"},1.5);add({p,t:"nalone"},.6);
+   add({p,t:"alone"},1.5);add({p,t:"nalone"},.6);if(scn&&fl.some(Boolean)){add({p,t:"rug"},4);add({p,t:"norug"},.6)}
    for(let x=0;x<N;x++){if(x===p)continue;add({p,t:"np",x},2.5);if(x!==V){add({p,t:"same",x},1.2);add({p,t:"nsame",x},.5)}
     if(!scn)for(const t of["hi","lo","le","ri"])add({p,t,x},.5);
     else for(const d of tough?[-2,-1,1,2]:easy?[]:[-1,1]){add({p,t:"dc",x,d},tough?1:.7);add({p,t:"dr",x,d},tough?1:.7)}}
@@ -194,13 +205,13 @@ function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,ea
    const r1=murSolve(M,all(),{st:easy?1:2}),anchors=r1?r1.D.filter(d=>d.length===1).length:0;if(anchors<1)continue}
   const sc=(easy?10-all().length:need*10+all().length)+R();if(sc>bs){bs=sc;
    const flat=all(),uq=scn?[...new Set(obj.filter(Boolean).map(o=>o.t))].filter(t=>obj.filter(o=>o&&o.t===t).length===1):null,txt=c=>murClauseTxt(c,M,ppl,rooms,uq);
-   best={N,V,reg,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
+   best={N,V,reg,fl:scn&&fl.some(Boolean)?fl:undefined,gc:M.gc?M.gc.map(g=>Object.assign({},g,{text:murGenTxt(g,uq,rooms)})):undefined,scene:scn?scn.n:undefined,hues:scn?murSpread(reg,rooms.map(r=>r[2]),N):undefined,obj:obj.map(o=>o?o.t:""),rooms:rooms.map(r=>r[1]),arts:rooms.map(r=>r[0]),ppl:ppl.map(x=>x[0]),gen:ppl.map(x=>x[1]),sol,killer:inV[0],
     uniq:uq||undefined,cd:flat.map(c=>Object.assign({},c,{text:txt(c)})),cards:cards.map(cs=>cs.map(c=>flat.indexOf(c))),need}}
  }
  if(best)best.cardTxt=best.cards.map(ix=>murCardTxt(ix.map(j=>best.cd[j]),best));
  return best}
 function murClauseTxt(c,M,ppl,rooms,u){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=c.T?MOBJ[c.T].n:"",g=ppl[c.p][1],zh=g==="v"?"haar":g==="m"?"zijn":"";
- switch(c.t){case"room":return`Bevond zich ${rooms[c.k][0]}.`;case"rooms":return`Bevond zich ${rooms[c.ks[0]][0]} of ${rooms[c.ks[1]][0]}.`;
+ switch(c.t){case"room":return`Bevond zich ${rooms[c.k][0]}.`;case"rug":return"Stond op een kleed.";case"norug":return"Stond niet op een kleed.";case"rooms":return`Bevond zich ${rooms[c.ks[0]][0]} of ${rooms[c.ks[1]][0]}.`;
   case"dc":{const n=Math.abs(c.d)===1?"één kolom":"twee kolommen";return`Stond precies ${n} ten ${c.d>0?"oosten":"westen"} van ${X}.`}
   case"dr":{const n=Math.abs(c.d)===1?"één rij":"twee rijen";return`Stond precies ${n} ten ${c.d>0?"zuiden":"noorden"} van ${X}.`}case"notroom":return`Was niet ${rooms[c.k][0]}.`;
   case"sit":return`Zat op ${murA(c.T,u)} ${o}.`;case"nobj":return`Bevond zich naast ${murA(c.T,u)} ${o}.`;case"lobj":return zh?`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in ${zh} ${c.d?"kolom":"rij"}, in dezelfde ruimte.`:`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in dezelfde ${c.d?"kolom":"rij"} als ${ppl[c.p][0]}, in dezelfde ruimte.`;
