@@ -7,14 +7,17 @@ const c=vm.createContext({assert,console});
 vm.runInContext('let S={};const GROUP_INFO={},window={PD_SETUP:{group:"test"}};const $=()=>({value:"test"});',c);
 for(const file of ['puzzles/shared','puzzles/murdoku','hint-guidance','hints'])vm.runInContext(fs.readFileSync('js/'+file+'.js','utf8'),c);
 const core=fs.readFileSync('js/core.js','utf8');
-vm.runInContext('const MGV="m5";'+core.slice(core.indexOf('function murVersion('),core.indexOf('function genCached(')),c);
+vm.runInContext('const MGV="m6",MUR6FROM="2026-12-15";'+core.slice(core.indexOf('function murVersion('),core.indexOf('function genCached(')),c);
 for(const [a,b]of [['const murM=','\n'],['function murHint(){','/* ---- Foutloos']]){const i=core.indexOf(a);vm.runInContext(core.slice(i,core.indexOf(b,i)),c)}
 vm.runInContext(`
 assert.equal(murVersion('mur2026-10-23.3'),'m4');
 assert.equal(murVersion('mur2026-10-24.3'),'m5');
 assert.equal(murVersion('qold',{seed:'qold',mv:'m4'}),'m4');
-assert.equal(murVersion('qnew',{seed:'qold',mv:'m4'}),'m5');
+assert.equal(murVersion('qnew',{seed:'qold',mv:'m4'}),'m6');
+assert.equal(murVersion('mur2026-12-14.3'),'m5');
+assert.equal(murVersion('mur2026-12-15.3'),'m6');
 assert.equal(murVersion('qnew',{seed:'qnew',mv:'m5'}),'m5');
+assert.equal(murVersion('qnew',{seed:'qnew',mv:'m6'}),'m6');
 `,c);
 // Deze hashes zijn vastgelegd met de ongewijzigde generator van commit 4cfc7f8.
 const legacy=[
