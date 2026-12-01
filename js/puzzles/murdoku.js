@@ -26,7 +26,7 @@ function murTag(p,s){const nm=String(p.ppl[s]||"?");for(let n=1;n<=Math.min(3,nm
 const MROOM=[["in de keuken","Keuken"],["in de eetkamer","Eetkamer"],["in de woonkamer","Woonkamer"],["in de badkamer","Badkamer"],["in de logeerkamer","Logeerkamer"],["in de slaapkamer","Slaapkamer"],["in de hal","Hal"],["op de zolder","Zolder"],["in de werkkamer","Werkkamer"],["in de bibliotheek","Bibliotheek"],["in de serre","Serre"],["in de garage","Garage"]];
 const murObjIcon=(body,cls="")=>'<svg class="mobjicon '+cls+'" viewBox="0 0 24 24" aria-hidden="true">'+body+'</svg>';
 const MOBJ={
- stoel:{e:murObjIcon('<rect class="tc o" x="5.5" y="8" width="13" height="12" rx="3"/><rect class="ta o" x="4.5" y="3.5" width="15" height="5" rx="2.2"/>'),n:"stoel",seat:1},
+ stoel:{e:murObjIcon('<rect class="tb o" x="3" y="9" width="4.5" height="11" rx="2"/><rect class="tb o" x="16.5" y="9" width="4.5" height="11" rx="2"/><rect class="tc o" x="6" y="10" width="12" height="10" rx="2.5"/><rect class="ta o" x="4.5" y="3" width="15" height="7" rx="3"/>'),n:"stoel",seat:1},
  bed:{e:murObjIcon('<rect class="tc o" x="4" y="2.5" width="16" height="19" rx="2.5"/><rect class="tw o" x="6" y="4.5" width="12" height="5" rx="2"/><rect class="ta o" x="4" y="11.5" width="16" height="10" rx="2"/>'),n:"bed",seat:1},
  bank:{e:murObjIcon('<rect class="ta o" x="2.5" y="4" width="19" height="6" rx="2.5"/><rect class="tc o" x="4.5" y="9" width="15" height="9.5" rx="2.5"/><rect class="tb o" x="2" y="8" width="4" height="12" rx="2"/><rect class="tb o" x="18" y="8" width="4" height="12" rx="2"/>'),n:"bank",seat:1},
  tafel:{e:murObjIcon('<rect class="tb" x="4" y="17" width="3" height="4.5" rx=".6"/><rect class="tb" x="17" y="17" width="3" height="4.5" rx=".6"/><rect class="tb o" x="2.5" y="4" width="19" height="15" rx="2.5"/><rect class="ta" x="4.5" y="6" width="15" height="9" rx="1.5"/>'),n:"tafel"},
@@ -37,7 +37,7 @@ const MOBJ={
  piano:{e:murObjIcon('<rect class="td o" x="2" y="3.5" width="20" height="15" rx="2"/><rect class="tw" x="3.5" y="10" width="17" height="7" rx=".8"/><path class="ln" d="M6.4 10v7M9.2 10v7M12 10v7M14.8 10v7M17.6 10v7"/><path class="tkb" d="M5.4 10h2v4h-2zM8.2 10h2v4h-2zM13.8 10h2v4h-2zM16.6 10h2v4h-2z"/>'),n:"piano"},
  boom:{e:murObjIcon('<circle class="tgd o" cx="12" cy="12" r="9"/><circle class="tg" cx="10" cy="10.5" r="5.5"/><circle class="tg" cx="15" cy="14.5" r="3.5"/>'),n:"boom"},
  struik:{e:murObjIcon('<circle class="tg o" cx="8.5" cy="14" r="5.5"/><circle class="tg o" cx="15" cy="13" r="6"/><circle class="tgd" cx="12" cy="9" r="4.5"/>'),n:"struik"},
- prullenbak:{e:murObjIcon('<circle class="tb o" cx="12" cy="12" r="8.5"/><circle class="td" cx="12" cy="12" r="6"/><circle class="tc" cx="12" cy="12" r="5"/><path class="ln" d="M12 7.5l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.7-2.9 1.7.7-3.2-2.4-2.2 3.2-.4z"/>'),n:"prullenbak"},
+ prullenbak:{e:murObjIcon('<path class="tb o" d="M5.5 7.5h13l-1.4 13.5h-10.2z"/><ellipse class="tb o" cx="12" cy="6.5" rx="7.5" ry="2.8"/><ellipse class="td" cx="12" cy="6.5" rx="5.6" ry="1.8"/><path class="tw" d="M8.5 6l2-1 1.2 1.3-2 .7zM12.8 6.3l2.2-.8.8 1.3-2.2.6z"/><path class="ln" d="M9 10v8m3-8v8m3-8v8"/>'),n:"prullenbak"},
  lantaarn:{e:murObjIcon('<circle class="tl" cx="12" cy="12" r="10"/><circle class="tb o" cx="12" cy="12" r="3.2"/><circle class="tc" cx="12" cy="12" r="1.4"/>'),n:"lantaarnpaal"},
  koffer:{e:murObjIcon('<rect class="tp o" x="4" y="6" width="16" height="13" rx="2.2"/><rect class="tb" x="9" y="3.5" width="6" height="3" rx="1"/><path class="ln" d="M8 6v13m8-13v13"/>'),n:"koffer"}
 };
