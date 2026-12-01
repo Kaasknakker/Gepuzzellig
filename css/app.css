@@ -183,6 +183,7 @@ svg .shake{animation:shake .35s}
 #mgrid{outline:3px solid transparent;outline-offset:3px;transition:outline-color .12s}#mgrid.pmode{outline-color:color-mix(in srgb,var(--pc) 55%,transparent)}#mgrid.mxmode{outline-color:#6b6f78}.mc.xx .ob.seat{opacity:.55}
 .tok.vt{background:#4a4a52;outline:2px dashed #c33;outline-offset:1px}
 #mleg{font-size:13px;opacity:.8;text-align:center;line-height:1.4}
+#mclues .mgen{padding:8px 10px;margin-bottom:8px;border-radius:12px;border-left:4px solid var(--accent,currentColor);background:color-mix(in srgb,var(--fg) 5%,transparent)}
 #mclues ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 #mclues li{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:12px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
 #mclues li .tok{width:28px;height:28px;min-width:28px;min-height:28px;font-size:14px;flex:none}#mclues li span{padding-top:3px}
