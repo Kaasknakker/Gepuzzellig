@@ -82,34 +82,38 @@ function murPlan(N,K,wrap,R){for(let att=0;att<200;att++){const reg=Array(N*N).f
   for(let t=0;t<3;t++){const i=R()*N*N|0,A=reg[i];if(A<base)continue;const bs=[...new Set(nb4(i,N).map(y=>reg[y]).filter(g=>g!==A&&g>=base))];if(!bs.length)continue;
    const sz=reg.filter(g=>g===A).length;if(sz<5||nb4(i,N).filter(y=>reg[y]===A).length>2||!murConn(reg,N,A,i))continue;reg[i]=bs[R()*bs.length|0]}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=4&&Math.max(...sz)<=N*N*.4&&sz.every((_,k)=>murConn(reg,N,k,-1)))return reg}}
-/* Plattegronden per scène: kamers als rechthoeken op een raster van 12x12, geschaald naar het bord en willekeurig gespiegeld of gedraaid. */
-const MTPL={"Het woonhuis":[
- [["Slaapkamer",[[0,0,7,5]]],["Badkamer",[[7,0,12,5]]],["Woonkamer",[[0,5,7,9]]],["Keuken",[[7,5,12,9]]],["Tuin",[[0,9,12,12]]]],
- [["Slaapkamer",[[0,0,6,5]]],["Keuken",[[6,0,12,5]]],["Hal",[[0,5,12,7]]],["Woonkamer",[[0,7,8,12]]],["Serre",[[8,7,12,12]]]],
- [["Slaapkamer",[[0,0,5,5]]],["Badkamer",[[5,0,8,5]]],["Keuken",[[8,0,12,5]]],["Hal",[[0,5,12,7]]],["Woonkamer",[[0,7,8,12]]],["Serre",[[8,7,12,12]]]],
- [["Tuin",[[9,0,12,12]]],["Slaapkamer",[[0,0,5,5]]],["Badkamer",[[5,0,9,5]]],["Hal",[[0,5,9,7]]],["Woonkamer",[[0,7,5,12]]],["Keuken",[[5,7,9,12]]]]
-],
- "Het station":[
- [["Perron",[[0,0,12,3]]],["Wachtkamer",[[0,3,5,8]]],["Stationshal",[[5,3,12,8]]],["Kiosk",[[0,8,4,12]]],["Kantine",[[4,8,8,12]]],["Fietsenstalling",[[8,8,12,12]]]],
- [["Perron",[[0,0,12,3]]],["Stationshal",[[0,3,12,6]]],["Wachtkamer",[[0,6,6,12]]],["Kantoor",[[6,6,9,12]]],["Personeel",[[9,6,12,12]]]],
- [["Fietsenstalling",[[0,0,3,12]]],["Perron",[[9,0,12,12]]],["Stationshal",[[3,0,9,6]]],["Kiosk",[[3,6,6,12]]],["Wachtkamer",[[6,6,9,12]]]]],
- "Het hotel":[
- [["Lobby",[[0,0,7,5]]],["Bar",[[7,0,12,5]]],["Restaurant",[[0,5,6,12]]],["Kamer 1",[[6,5,9,12]]],["Kamer 2",[[9,5,12,12]]]],
- [["Tuin",[[0,0,12,3]]],["Lobby",[[0,3,6,8]]],["Restaurant",[[6,3,12,8]]],["Suite",[[0,8,7,12]]],["Keuken",[[7,8,12,12]]]],
- [["Kamer 1",[[0,0,4,5]]],["Kamer 2",[[4,0,8,5]]],["Suite",[[8,0,12,5]]],["Lobby",[[0,5,12,8]]],["Bar",[[0,8,5,12]]],["Restaurant",[[5,8,12,12]]]]],
- "Het kantoor":[
- [["Receptie",[[0,0,5,4]]],["Vergaderruimte",[[5,0,12,4]]],["Kantoortuin",[[0,4,8,12]]],["Directiekamer",[[8,4,12,8]]],["Archief",[[8,8,12,12]]]],
- [["Kantoortuin",[[0,0,12,5]]],["Receptie",[[0,5,4,12]]],["Pauzeruimte",[[4,5,8,9]]],["Keuken",[[4,9,8,12]]],["Vergaderruimte",[[8,5,12,12]]]],
- [["Directiekamer",[[0,0,5,6]]],["Archief",[[0,6,5,12]]],["Kantoortuin",[[5,0,12,7]]],["Vergaderruimte",[[5,7,9,12]]],["Pauzeruimte",[[9,7,12,12]]]]],
- "De verjaardag":[
- [["Tuin",[[0,0,12,3]]],["Woonkamer",[[0,3,7,8]]],["Eetkamer",[[7,3,12,8]]],["Keuken",[[0,8,6,12]]],["Serre",[[6,8,12,12]]]],
- [["Woonkamer",[[0,0,7,6]]],["Keuken",[[7,0,12,6]]],["Hal",[[0,6,12,8]]],["Eetkamer",[[0,8,6,12]]],["Bibliotheek",[[6,8,12,12]]]],
- [["Zolder",[[0,0,12,4]]],["Woonkamer",[[0,4,8,9]]],["Keuken",[[8,4,12,9]]],["Tuin",[[0,9,12,12]]]]]};
-function murTplPick(N,tps,R){const ok=tps.filter(t=>t.length<=N&&t.length>=N-3);if(!ok.length)return null;
- for(let att=0;att<20;att++){const t=ok[R()*ok.length|0],tr=R()<.5,fx=R()<.5,fy=R()<.5,reg=Array(N*N).fill(-1);
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){let rr=fy?N-1-r:r,cc=fx?N-1-c:c;if(tr)[rr,cc]=[cc,rr];const x=(cc+.5)/N*12,y=(rr+.5)/N*12;
-   t.forEach(([nm,rs],k)=>{if(rs.some(q=>x>=q[0]&&x<q[2]&&y>=q[1]&&y<q[3]))reg[r*N+c]=k})}
-  const sz=Array(t.length).fill(0);reg.forEach(g=>{if(g>=0)sz[g]++});if(reg.includes(-1)||Math.min(...sz)<3)continue;return{reg,names:t.map(x=>x[0])}}
+/* Logische plattegrond, elke keer anders: een eventuele buitenstrook (tuin, perron, stalling) langs een rand, een eventuele hal als gang
+   dwars door het huis, en de overige kamers als rechthoeken waarvan de grootte past bij de functie. Kamers die bij elkaar horen
+   (keuken en eetkamer, badkamer en slaapkamer) liggen zoveel mogelijk naast elkaar. */
+const MADJ=[["Keuken","Woonkamer"],["Keuken","Eetkamer"],["Eetkamer","Woonkamer"],["Badkamer","Slaapkamer"],["Slaapkamer","Logeerkamer"],["Serre","Woonkamer"],["Werkkamer","Woonkamer"],
+ ["Kiosk","Stationshal"],["Wachtkamer","Stationshal"],["Kantine","Personeel"],["Kantoor","Personeel"],["Lobby","Bar"],["Bar","Restaurant"],["Restaurant","Keuken"],["Kamer 1","Kamer 2"],["Kamer 2","Suite"],
+ ["Receptie","Kantoortuin"],["Vergaderruimte","Directiekamer"],["Pauzeruimte","Keuken"],["Archief","Serverruimte"],["Bibliotheek","Woonkamer"],["Zolder","Slaapkamer"]];
+function murLogPlan(N,K,scn,R){
+ for(let att=0;att<40;att++){
+  const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k][1]),reg=Array(N*N).fill(-1),names=[],
+   put=(nm,x0,y0,x1,y1)=>{const k=names.length;names.push(nm);for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)reg[y*N+x]=k};
+  let x0=0,y0=0,x1=N,y1=N;const rest=[];
+  for(const nm of pick){if(MWRAP.includes(nm)&&!names.length){const t=N>=7&&R()<.4?2:1,sd=R()*4|0;
+    if(sd===0){put(nm,0,0,N,t);y0=t}else if(sd===1){put(nm,0,N-t,N,N);y1=N-t}else if(sd===2){put(nm,0,0,t,N);x0=t}else{put(nm,N-t,0,N,N);x1=N-t}}else rest.push(nm)}
+  /* Rangschik de kamers zo dat buren in de lijst naast elkaar komen; opeenvolgende kamers belanden zo in hetzelfde deel van het huis. */
+  const adj=(a,b)=>MADJ.some(p=>p[0]===a&&p[1]===b||p[0]===b&&p[1]===a),hal=rest.indexOf("Hal")>=0&&R()<.85?"Hal":null,todo=shuf(rest.filter(n=>n!==hal),R),seq=[todo.shift()];
+  while(todo.length){const k=todo.findIndex(n=>adj(seq[seq.length-1],n)),nx=k>=0?todo.splice(k,1)[0]:todo.shift();seq.push(nx)}
+  const W=n=>(MSZ[n]||50)*(0.8+R()*.4);let ok=true;
+  const split=(it,a,b,c,d)=>{if(!ok)return;if(it.length===1){if((c-a)*(d-b)<3){ok=false;return}put(it[0],a,b,c,d);return}
+   const tot=it.reduce((m,n)=>m+W(n),0),ws=it.map(W);let best=1,bd=9;
+   for(let k=1;k<it.length;k++){const f=ws.slice(0,k).reduce((m,v)=>m+v,0)/ws.reduce((m,v)=>m+v,0),dd=Math.abs(f-.5)+R()*.15;if(dd<bd){bd=dd;best=k}}
+   const L=it.slice(0,best),Rr=it.slice(best),f=L.reduce((m,n)=>m+W(n),0)/(L.reduce((m,n)=>m+W(n),0)+Rr.reduce((m,n)=>m+W(n),0)),wd=c-a,ht=d-b;
+   const vert=wd>ht||wd===ht&&R()<.5,len=vert?wd:ht,need=g=>g.length>1?3:2;
+   let cut=Math.round(len*f);cut=Math.max(need(L),Math.min(len-need(Rr),cut));if(cut<need(L)||len-cut<need(Rr)){ok=false;return}
+   if(vert){split(L,a,b,a+cut,d);split(Rr,a+cut,b,c,d)}else{split(L,a,b,c,b+cut);split(Rr,a,b+cut,c,d)}};
+  if(hal){const w=x1-x0,h=y1-y0,vert=w>h||w===h&&R()<.5,len=vert?w:h;if(len<5)continue;const p=2+(R()*(len-4)|0);
+   const f=p/(len-1),n1=Math.max(1,Math.min(seq.length-1,Math.round(seq.length*f)));
+   if(vert){put(hal,x0+p,y0,x0+p+1,y1);split(seq.slice(0,n1),x0,y0,x0+p,y1);split(seq.slice(n1),x0+p+1,y0,x1,y1)}
+   else{put(hal,x0,y0+p,x1,y0+p+1);split(seq.slice(0,n1),x0,y0,x1,y0+p);split(seq.slice(n1),x0,y0+p+1,x1,y1)}}
+  else split(seq,x0,y0,x1,y1);
+  if(!ok||reg.includes(-1))continue;
+  const sz=names.map((_,k)=>reg.filter(g=>g===k).length);if(Math.min(...sz)<3||Math.max(...sz)>N*N*.42)continue;
+  return{reg,names}}
  return null}
 /* Inrichting per kamer: elk voorwerp op een logische plek (bed met het hoofdeinde tegen de muur, bank met de rug tegen de muur en de tv ertegenover,
    stoelen rond de tafel, planten en bomen in hoeken). Personen (occ) staan nooit op een voorwerp waar je niet op kunt zitten. */
@@ -267,7 +271,7 @@ function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=
  let best=null,bs=-1;
  for(let att=0;att<400&&!(best&&att>=(tough&&(!enhanced||best.need<5)?16:6));att++){
   const scn=scenes?MSCENE[R()*MSCENE.length|0]:null;let K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0));let reg,rooms0=null;
-  const tp=!notpl&&scn&&MTPL[scn.n]?murTplPick(N,MTPL[scn.n],R):null;
+  const tp=!notpl&&scn?murLogPlan(N,K,scn,R):null;
   if(tp){K=tp.names.length;reg=tp.reg;rooms0=tp.names.map(n=>scn.r.find(r=>r[1]===n))}
   else if(scn){const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k]),wi=pick.findIndex(r=>MWRAP.includes(r[1])),reg1=murPlan(N,K,wi>=0,R);if(!reg1)continue;reg=reg1;
    const ar=Array(K).fill(0);reg.forEach(g=>ar[g]++);
