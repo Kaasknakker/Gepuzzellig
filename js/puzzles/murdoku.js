@@ -49,6 +49,9 @@ const MSCENE=[
  {n:"De verjaardag",r:[["in de woonkamer","Woonkamer",260,["bank","tv","stoel","cadeau","plant","tafel"]],["in de keuken","Keuken",32,["tafel","stoel","kast"]],["in de eetkamer","Eetkamer",45,["tafel","stoel","cadeau"]],["in de tuin","Tuin",120,["tafel","stoel","plant"]],["in de hal","Hal",54,["kast","cadeau","plant"]],["op de zolder","Zolder",300,["kast","bed","cadeau"]],["in de serre","Serre",150,["plant","stoel","tafel"]],["in de bibliotheek","Bibliotheek",20,["kast","stoel","tafel"]]]}
 ];
 
+/* Vloertextuur per kamer (m6): tegels in natte ruimtes en hallen, gras in de tuin, steen buiten, anders planken. */
+const MTEX={tegel:["Keuken","Badkamer","Hal","Kiosk","Stationshal","Lobby","Receptie","Kantine","Serverruimte","Pauzeruimte"],gras:["Tuin"],steen:["Perron","Fietsenstalling","Serre"]};
+const murTex=n=>Object.keys(MTEX).find(t=>MTEX[t].includes(n))||"hout";
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=3&&Math.max(...sz)<=Math.ceil(N*N/K*1.5))return reg}
