@@ -53,6 +53,23 @@ const MSCENE=[
 const MTEX={tegel:["Keuken","Badkamer","Hal","Kiosk","Stationshal","Lobby","Receptie","Kantine","Serverruimte","Pauzeruimte"],gras:["Tuin"],steen:["Perron","Fietsenstalling","Serre"]};
 const MNORUG=["Archief","Kantoortuin","Personeel","Kantoor","Wachtkamer"];
 const murTex=n=>Object.keys(MTEX).find(t=>MTEX[t].includes(n))||"hout";
+/* Plattegrond (m6): rechthoekige ruimtes in een snijpatroon, een buitenruimte als strook langs de rand, kleine hoekverschuivingen voor L-vormen. */
+const MWRAP=["Tuin","Perron","Fietsenstalling"],MSZ={Woonkamer:90,Kantoortuin:95,Restaurant:85,Wachtkamer:80,Vergaderruimte:75,Lobby:75,Stationshal:80,Suite:70,Eetkamer:60,Zolder:60,Kantoor:60,Directiekamer:55,Keuken:50,Slaapkamer:55,"Kamer 1":50,"Kamer 2":50,Bar:55,Personeel:50,Pauzeruimte:40,Kantine:50,Receptie:45,Werkkamer:45,Logeerkamer:40,Hal:35,Serre:40,Bibliotheek:30,Archief:25,Serverruimte:25,Badkamer:20,Kiosk:20};
+function murConn(reg,N,k,skip){const cs=[];reg.forEach((g,i)=>{if(g===k&&i!==skip)cs.push(i)});if(!cs.length)return false;const seen=new Set([cs[0]]),st=[cs[0]];while(st.length){const a=st.pop();for(const y of nb4(a,N))if(y!==skip&&reg[y]===k&&!seen.has(y)){seen.add(y);st.push(y)}}return seen.size===cs.length}
+function murPlan(N,K,wrap,R){for(let att=0;att<200;att++){const reg=Array(N*N).fill(-1);let r0=0,r1=N,c0=0,c1=N;
+  if(wrap){const w=N>=8&&R()<.4?2:1,sd=R()*4|0,sd2=R()<.45?(R()<.5?(sd+1)%4:(sd+3)%4):-1;
+   for(const sdx of sd2<0?[sd]:[sd,sd2]){for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++)if(sdx===0&&r<r0+w||sdx===2&&r>=r1-w||sdx===3&&c<c0+w||sdx===1&&c>=c1-w)reg[r*N+c]=0;
+    if(sdx===0)r0+=w;else if(sdx===2)r1-=w;else if(sdx===3)c0+=w;else c1-=w}}
+  const base=wrap?1:0,rects=[[r0,r1,c0,c1]],target=K-base;
+  while(rects.length<target){const cand=rects.filter(q=>q[1]-q[0]>=4||q[3]-q[2]>=4);if(!cand.length)break;
+   const ar=q=>(q[1]-q[0])*(q[3]-q[2]);let x=R()*cand.reduce((t,q)=>t+ar(q),0),q=cand[0];for(const c of cand){x-=ar(c);if(x<0){q=c;break}}
+   const h=q[1]-q[0],w=q[3]-q[2],rows=h>=4&&(w<4||h>w||h===w&&R()<.5),d=rows?h:w,a=Math.min(d-2,Math.max(2,Math.round(d*(.35+.3*R()))));
+   rects.splice(rects.indexOf(q),1,rows?[q[0],q[0]+a,q[2],q[3]]:[q[0],q[1],q[2],q[2]+a],rows?[q[0]+a,q[1],q[2],q[3]]:[q[0],q[1],q[2]+a,q[3]])}
+  if(rects.length!==target)continue;
+  shuf(rects,R).forEach((q,k)=>{for(let r=q[0];r<q[1];r++)for(let c=q[2];c<q[3];c++)reg[r*N+c]=base+k});
+  for(let t=0;t<3;t++){const i=R()*N*N|0,A=reg[i];if(A<base)continue;const bs=[...new Set(nb4(i,N).map(y=>reg[y]).filter(g=>g!==A&&g>=base))];if(!bs.length)continue;
+   const sz=reg.filter(g=>g===A).length;if(sz<5||nb4(i,N).filter(y=>reg[y]===A).length>2||!murConn(reg,N,A,i))continue;reg[i]=bs[R()*bs.length|0]}
+  const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=4&&Math.max(...sz)<=N*N*.4&&sz.every((_,k)=>murConn(reg,N,k,-1)))return reg}}
 function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(-1);shuf([...Array(N*N).keys()],R).slice(0,K).forEach((c,k)=>{reg[c]=k});
   let free=N*N-K;while(free>0){const fr=[];for(let i=0;i<N*N;i++)if(reg[i]<0)for(const y of nb4(i,N))if(reg[y]>=0)fr.push([i,reg[y]]);const[i,g]=fr[R()*fr.length|0];reg[i]=g;free--}
   const sz=Array(K).fill(0);reg.forEach(g=>sz[g]++);if(Math.min(...sz)>=3&&Math.max(...sz)<=Math.ceil(N*N/K*1.5))return reg}
@@ -139,8 +156,12 @@ function genMur(R,lv,hard,enhanced=true,scenes=false){lv=lv||2;for(let t=0;t<2;t
 function genMur0(R,lv,hard,enhanced,scenes){lv=lv||2;const N=MLV[lv]||6,V=N-1,easy=(lv===1||lv===4)&&!hard,tough=(lv===3||lv===6)||hard;const SM=enhanced&&tough?5:4;
  let best=null,bs=-1;
  for(let att=0;att<400&&!(best&&att>=(tough&&(!enhanced||best.need<5)?16:6));att++){
-  const scn=scenes?MSCENE[R()*MSCENE.length|0]:null,K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0)),reg=murRooms(N,K,R);if(!reg)continue;
-  const rooms0=scn?shuf([...Array(scn.r.length).keys()],R).slice(0,K).map(k=>scn.r[k]):null;
+  const scn=scenes?MSCENE[R()*MSCENE.length|0]:null,K=scn?Math.min(scn.r.length,Math.max(4,N-1-(R()<.5?1:0))):Math.max(4,N-1-(R()<.5?1:0));let reg,rooms0=null;
+  if(scn){const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k]),wi=pick.findIndex(r=>MWRAP.includes(r[1])),reg1=murPlan(N,K,wi>=0,R);if(!reg1)continue;reg=reg1;
+   const ar=Array(K).fill(0);reg.forEach(g=>ar[g]++);
+   const rs=pick.map((r,i)=>[(MSZ[r[1]]||50)+(R()-.5)*30,i]).filter(x=>x[1]!==wi).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),rg=[...Array(K).keys()].filter(g=>!(wi>=0&&g===0)).sort((a,b)=>ar[b]-ar[a]);
+   rooms0=Array(K);if(wi>=0)rooms0[0]=pick[wi];rg.forEach((g,n)=>{rooms0[g]=pick[rs[n]]})}
+  else{reg=murRooms(N,K,R);if(!reg)continue}
   const rows=shuf([...Array(N).keys()],R),cols=shuf([...Array(N).keys()],R),sol=rows.map((r,p)=>r*N+cols[p]);
   const vk=reg[sol[V]],inV=[];for(let p=0;p<V;p++)if(reg[sol[p]]===vk)inV.push(p);if(inV.length!==1)continue;
   const obj=Array(N*N).fill(null),occ=new Set(sol),kinds=scn?[]:shuf(Object.keys(MOBJ),R);
