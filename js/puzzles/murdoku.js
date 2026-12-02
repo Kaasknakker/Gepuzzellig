@@ -290,7 +290,7 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
      for(let q=0;q<N;q++)if(q!==a&&q!==b)ch=cut(q,x=>!ls.has(key(x)),"P|"+dim+"|"+L.join("|")+"|"+a+"|"+b)||ch}
     for(let l1=0;l1<N;l1++)for(let l2=l1+1;l2<N;l2++){const who=[];for(let q=0;q<N;q++)if(D[q].some(x=>key(x)===l1||key(x)===l2))who.push(q);
      if(who.length===2)for(const q of who)ch=cut(q,x=>key(x)===l1||key(x)===l2,"L|"+dim+"|"+l1+"|"+l2+"|"+who[0]+"|"+who[1])||ch}}}
-  if(D.some(d=>!d.length)){if(o.out)o.out.empty=D.findIndex(d=>!d.length);return null}
+  if(D.some(d=>!d.length)){if(o.out){o.out.empty=D.findIndex(d=>!d.length);o.out.W=W;o.out.X=X}return null}
   /* Stap 5 alleen als de makkelijkere stappen niets meer opleveren: per persoon met 2-3 plekken één plek uitproberen. */
   if(!ch&&st>=5)for(let q=0;q<N&&!ch;q++){if(D[q].length<2||D[q].length>3)continue;
    for(const i of D[q]){const D0=D.map(d=>d.slice()),out={};D0[q]=[i];

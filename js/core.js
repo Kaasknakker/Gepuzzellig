@@ -1276,6 +1276,15 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   const at=p.sol[hit],used=[...r.U[hit]],cards=[...new Set([hit,...used.map(j=>p.cd[j].p)])],WH=prune(hit),X=r.X?r.X[hit]:{};
   const byCl=(...q)=>{const j=new Set();q.forEach(o=>r.U[o].forEach(x=>j.add(x)));if(j.size&&j.size<=2)return ` (${[...j].map(x=>`${nm(p.cd[x].p)}: “${p.cd[x].text.replace(/\.$/,"")}”`).join("; ")})`;const a=[...new Set([...j].map(x=>nm(p.cd[x].p)))];return a.length?` (zie ${a.length>1?"de kaartjes van ":"het kaartje van "}${list(a)})`:""};
   const all=[...Array(N*N).keys()],lineC=(d,l)=>all.filter(i=>(d?i%N:i/N|0)===l),roomC=k=>all.filter(i=>p.reg[i]===k);
+ /* "Stel dat": laat zien waar de ander nog kon staan en waarom elk van die plekken dan afvalt. */
+  let stelCells=[];const stelDat=(ct,w)=>{const f2=fix.slice();f2[hit]=ct;let out=null;
+   for(const s2 of[1,2,3,4]){const o={};if(!murSolve(M,p.cd,{st:s2,fix:f2,why:true,out:o})&&o.empty===w&&o.X){out=o;break}}if(!out)return null;
+   const xw=out.X[w],ws=out.W[w];const parts=[];stelCells=[];
+   for(const r2 of ws){const cs=xw[r2]||[];if(!cs.length)continue;stelCells.push(...cs);const n=cs.length,vk=n===1?cell(cs[0]):n+" vakjes",f=r2.split("|");
+    if(f[0][0]==="@"){const q=+f[0].slice(1);parts.push(`${vk} ${n===1?"ligt":"liggen"} in de rij of kolom van ${nm(q)}`)}
+    else if(f[0][0]==="#"){const cd=p.cd[+f[0].slice(1)];parts.push(`${vk} ${n===1?"past":"passen"} niet bij ${nm(cd.p)}: “${cd.text.replace(/\.$/,"")}”`)}
+    else return null}
+   if(!parts.length)return null;return`Dan blijft er voor ${nm(w)} geen plek over: ${list(parts)}.`};
   const say=w=>{const steps=[],sc=[],add=(s,c)=>{steps.push(s);sc.push(c||[])};const f=w.split("|");const c=f[0];
    if(c[0]==="#"){const cd=p.cd[+c.slice(1)];let t=`${nm(cd.p)}: “${cd.text}”`,cc;if(f[1]!=null&&/^[RS]/.test(f[2])){const v=+f[1],k=+f[2].slice(1);
      t+=f[2][0]==="R"?` ${nm(v)} kan alleen nog ${room(k)} staan${byCl(v)}. Dus daar kan ${nm(hit)} niet ${hit===V?"liggen":"staan"}.`:` ${nm(v)} moet ${room(k)} staan, en was daar alleen. Dus daar kan ${nm(hit)} niet staan.`;cc=roomC(k)}
@@ -1292,8 +1301,9 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
    else if(c==="H")add(`In ${LN[+f[1]]} ${+f[2]+1} moet iemand staan, en alleen ${nm(hit)} kan daar nog.`,lineC(+f[1],+f[2]));
    else if(c==="P"){const a=+f[4],b=+f[5],dm=+f[1],ky=i=>dm?i%N:i/N|0,one=x=>fix[x]>=0?fix[x]:-1,fa=one(a),fb=one(b),solo=fa>=0&&fb<0?b:fb>=0&&fa<0?a:-1;
     if(solo>=0){const other=solo===a?fa:fb,ls=[+f[2],+f[3]].filter(l=>l!==ky(other));add(`${nm(solo)} kan alleen nog in ${LN[dm]} ${ls[0]+1} staan${byCl(solo)}. Daar kan verder niemand meer staan.`,lineC(dm,ls[0]))}
-    else add(`${nm(a)} en ${nm(b)} kunnen samen alleen in ${LN[dm]} ${+f[2]+1} en ${+f[3]+1} staan${byCl(a,b)}. Daar is dus geen plek meer voor anderen.`,[...lineC(+f[1],+f[2]),...lineC(+f[1],+f[3])])}
-   else if(c==="T"){const w=+f[2];add(`Stel dat ${nm(hit)} op ${cell(+f[1])} ${hit===V?"lag":"stond"}. Dan ${w>=0&&w!==hit?"blijft er voor "+nm(w)+" geen plek meer over":"loopt het vast"}. Dus daar ${hit===V?"lag":"stond"} ${nm(hit)} niet.`,[+f[1]])}
+    else add(`${nm(a)} kan alleen in ${LN[dm]} ${+f[2]+1} of ${+f[3]+1} staan${byCl(a)}, en ${nm(b)} ook${byCl(b)}. Samen vullen ze die twee ${dm?"kolommen":"rijen"}, dus daar kan verder niemand staan.`,[...lineC(+f[1],+f[2]),...lineC(+f[1],+f[3])])}
+   else if(c==="T"){const w=+f[2],ct=+f[1],lg=hit===V?"lag":"stond",ex=w>=0&&w!==hit?stelDat(ct,w):null;
+    add(ex?`Stel dat ${nm(hit)} op ${cell(ct)} ${lg}. ${ex} Dan heeft ${nm(w)} geen plek meer, dus daar ${lg} ${nm(hit)} niet.`:`Stel dat ${nm(hit)} op ${cell(ct)} ${lg}. ${w>=0&&w!==hit?"Zet "+nm(hit)+" daar in gedachten neer en kijk waar "+nm(w)+" dan nog kan staan: nergens meer":"Dan loopt het vast"}. Dus daar ${lg} ${nm(hit)} niet.`,ex?[ct,...stelCells]:[ct])}
    else if(c==="L"){add(`In ${LN[+f[1]]} ${+f[2]+1} en ${+f[3]+1} moeten twee mensen staan, en alleen ${nm(+f[4])} en ${nm(+f[5])} kunnen daar nog komen.`,[...lineC(+f[1],+f[2]),...lineC(+f[1],+f[3])])};return[steps[0]||"",sc[0]||[]]};
   /* De uitleg zoals een mens redeneert: begin bij de sterkste aanwijzing, tel welke vakjes overblijven en streep die één voor één weg. */
   const lie=hit===V?"lag":"stond",kale=k=>room(k).replace(/^\S+\s/,""),
@@ -1308,12 +1318,14 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
    if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number);return cs.some(j=>{if(j===i||(j/N|0)===(i/N|0)||j%N===i%N)return false;const ps=Array(N).fill(null);ps[hit]=i;ps[v]=j;return murE(cd,ps,M)})}
    if(cd.p!==hit||cd.x!=null||cd.t==="alone"||cd.t==="nalone")return null;const ps=Array(N).fill(null);ps[hit]=i;return murE(cd,ps,M)};
   const own=w=>{const f=w.split("|");return f[0][0]==="#"&&f[1]==null&&p.cd[+f[0].slice(1)].p===hit};
-  let anchor=null,cs=c0;for(const w of WH){if(w[0]==="@"||ownOk(w,at)!==true)continue;const a=c0.filter(i=>ownOk(w,i));if(a.length<cs.length){cs=a;anchor=w}}
+  let anchor=null,cs=c0,anchor2=null;for(const w of WH){if(w[0]==="@"||ownOk(w,at)!==true)continue;const a=c0.filter(i=>ownOk(w,i));if(a.length<cs.length){cs=a;anchor=w}}
+  /* Blijven er nog veel vakjes over, neem dan een tweede aanwijzing mee in het begin. */
+  if(anchor&&cs.length>6)for(const w of WH){if(w===anchor||w[0]==="@"||ownOk(w,at)!==true)continue;const a=cs.filter(i=>ownOk(w,i));if(a.length<=cs.length/2&&(!anchor2||a.length<cs.length)){cs=a;anchor2=w}}
   const steps=[],sc=[],occT=occP.length?`De ${occP.length>1?"rijen en kolommen":"rij en kolom"} van ${list(occP.map(nm))} ${occP.length>1?"zijn":"is"} al bezet. `:"";
-  const head=anchor?(own(anchor)?`Begin bij ${nm(hit)}: “${p.cd[+anchor.slice(1)].text}” `:"Begin hier: "+kort(say(anchor)[0])+" "):`Kijk waar ${nm(hit)} nog kan ${hit===V?"liggen":"staan"}. `;
+  const one=w=>own(w)?`“${p.cd[+w.slice(1)].text}”`:kort(say(w)[0]),head=anchor?(own(anchor)?`Begin bij ${nm(hit)}: ${one(anchor)}${anchor2?" En: "+one(anchor2):""} `:"Begin hier: "+one(anchor)+(anchor2?" En: "+one(anchor2):"")+" "):`Kijk waar ${nm(hit)} nog kan ${hit===V?"liggen":"staan"}. `;
   steps.push(head+occT+(cs.length===1?`Dan blijft er maar één vakje over, ${room(p.reg[at])}.`:new Set(cs.map(i=>p.reg[i])).size===1?`Dan blijven er nog ${cs.length} vakjes over, ${cs.length===2?"allebei":"alle "+cs.length} ${room(p.reg[at])}.`:`Dan blijven er nog ${cs.length} vakjes over: ${desc(cs)}.`));sc.push(cs);
   /* Welke reden streept welk overgebleven vakje weg? */
-  const grp=new Map(),rest=cs.filter(i=>i!==at),why=i=>{const w1=WH.filter(w=>w!==anchor&&w[0]!=="@").sort((a,b)=>pri(hit,a)-pri(hit,b));
+  const grp=new Map(),rest=cs.filter(i=>i!==at),why=i=>{const w1=WH.filter(w=>w!==anchor&&w!==anchor2&&w[0]!=="@").sort((a,b)=>pri(hit,a)-pri(hit,b));
    return w1.find(w=>ownOk(w,i)===false)||w1.find(w=>(X[w]||[]).includes(i))||null};
   for(const i of rest){const w=why(i)||"?";if(!grp.has(w))grp.set(w,[]);grp.get(w).push(i)}
   for(const [w,g] of [...grp].sort((a,b)=>a[0]==="?"?1:b[0]==="?"?-1:pri(hit,a[0])-pri(hit,b[0]))){
