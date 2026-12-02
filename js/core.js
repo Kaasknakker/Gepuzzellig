@@ -1267,11 +1267,19 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
  for(const st of[1,2,3,4,5]){const r=murSolve(M,p.cd,{st,fix,why:true});if(!r)break;
   const hit=r.ord.find(s=>fix[s]<0&&r.D[s].length===1&&r.D[s][0]===p.sol[s]);if(hit==null)continue;
   const at=p.sol[hit],used=[...r.U[hit]],cards=[...new Set([hit,...used.map(j=>p.cd[j].p)])];
-  const byCl=(...q)=>{const j=new Set();q.forEach(o=>r.U[o].forEach(x=>j.add(x)));const a=[...new Set([...j].map(x=>nm(p.cd[x].p)))];return a.length?` (zie ${a.length>1?"de kaartjes van ":"het kaartje van "}${list(a)})`:""};
+  /* Alleen de redenen die echt nodig zijn: eerst de eenvoudigste (bezette rijen, eigen kaartje), daarna pas paren of "stel dat". */
+  const pri=w=>w[0]==="@"?0:w[0]==="#"?(r.U&&p.cd[+w.slice(1).split("|")[0]].p===hit?1:2):w[0]==="G"?3:w[0]==="V"?3:w[0]==="H"?4:w[0]==="T"?6:5,
+   need=new Set(r.W[hit].flatMap(w=>(r.X&&r.X[hit][w])||[])),pick=[];
+  for(const w of r.W[hit].slice().sort((a,b)=>pri(a)-pri(b))){const cs=(r.X&&r.X[hit][w])||[];if(!r.X||cs.some(i=>need.has(i))){pick.push(w);cs.forEach(i=>need.delete(i))}}
+  for(const w of pick.slice().reverse()){const rest=pick.filter(x=>x!==w),cov=new Set(rest.flatMap(x=>(r.X&&r.X[hit][x])||[]));if(r.X&&r.X[hit][w].every(i=>cov.has(i)))pick.splice(pick.indexOf(w),1)}
+  const WH=r.W[hit].filter(w=>pick.includes(w));
+  const byCl=(...q)=>{const j=new Set();q.forEach(o=>r.U[o].forEach(x=>j.add(x)));if(j.size&&j.size<=2)return ` (${[...j].map(x=>`${nm(p.cd[x].p)}: “${p.cd[x].text.replace(/\.$/,"")}”`).join("; ")})`;const a=[...new Set([...j].map(x=>nm(p.cd[x].p)))];return a.length?` (zie ${a.length>1?"de kaartjes van ":"het kaartje van "}${list(a)})`:""};
   const occ=[],steps=[],sc=[],all=[...Array(N*N).keys()],lineC=(d,l)=>all.filter(i=>(d?i%N:i/N|0)===l),roomC=k=>all.filter(i=>p.reg[i]===k),add=(s,c)=>{steps.push(s);sc.push(c||[])};
-  for(const w of r.W[hit]){const f=w.split("|");const c=f[0];
+  for(const w of WH){const f=w.split("|");const c=f[0];
    if(c[0]==="@")occ.push(+c.slice(1));
-   else if(c[0]==="#"){const cd=p.cd[+c.slice(1)];let t=`${nm(cd.p)}: “${cd.text}”`,cc;if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number);t+=` (${nm(v)} kan alleen nog op ${cs.map(cell).join(" of ")} staan)`;cc=cs}
+   else if(c[0]==="#"){const cd=p.cd[+c.slice(1)];let t=`${nm(cd.p)}: “${cd.text}”`,cc;if(f[1]!=null&&/^[RS]/.test(f[2])){const v=+f[1],k=+f[2].slice(1);
+     t+=f[2][0]==="R"?` ${nm(v)} kan alleen nog ${room(k)} staan${byCl(v)}. Dus daar kan ${nm(hit)} niet ${hit===V?"liggen":"staan"}.`:` ${nm(v)} moet ${room(k)} staan, en was daar alleen. Dus daar kan ${nm(hit)} niet staan.`;cc=roomC(k)}
+    else if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number);t+=` (${nm(v)} kan alleen nog op ${cs.map(cell).join(" of ")} staan)`;cc=cs}
     else if(cd.x==null&&cd.t!=="alone"&&cd.t!=="nalone")cc=all.filter(i=>{const ps=Array(N).fill(null);ps[cd.p]=i;return murFree(i,M)&&murE(cd,ps,M)});add(t,cc)}
    else if(c==="G"&&(f[2]==="ma"||f[2]==="mb")){const g=p.gc[+f[1]],sx=f[2]==="ma"?f[4]:f[3],w=sx==="v"?"vrouw":"man";add(f[2]==="ma"?`Algemene aanwijzing: “${g.text}” ${nm(+f[3])} is die ${w} al. Dus ${nm(hit)} kan daar niet ook nog staan.`:`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog als ${w} staan. Dus ${nm(hit)} staat daar.`,roomC(g.k))}
    else if(c==="G"){const g=p.gc[+f[1]],cc=g.t==="b"?all.filter(i=>murBeside(i,g.T,M)):f[3]!=null?roomC(+f[3]):[];add(f[2]==="a"?(g.t==="b"?`Algemene aanwijzing: “${g.text}” Dat is al ${nm(+f[3])}. Dus naast ${murA(g.T,[])} ${MOBJ[g.T].n} kan ${nm(hit)} niet staan.`:`Algemene aanwijzing: “${g.text}” Alleen ${room(+f[3])} kan nog leeg zijn. Dus daar staat niemand, ook ${nm(hit)} niet.`):(g.t==="b"?`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog staan. Dus ${nm(hit)} staat naast ${murA(g.T,[])} ${MOBJ[g.T].n}.`:`Algemene aanwijzing: “${g.text}” ${room(+f[3])[0].toUpperCase()+room(+f[3]).slice(1)} kan niet leeg zijn, en alleen ${nm(hit)} kan er nog staan. Dus ${nm(hit)} staat daar.`),cc)}
@@ -1280,11 +1288,13 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
    else if(c==="V1")add(`Het slachtoffer lag ${room(+f[1])}, en ${nm(hit)} is de enige die daar nog kan staan. Iemand moet daar met het slachtoffer zijn geweest.`,roomC(+f[1]));
    else if(c==="V3")add(`Het slachtoffer lag ${room(+f[1])}, samen met ${nm(+f[2])}. De moordenaar was daar alleen met het slachtoffer, dus verder stond daar niemand.`,roomC(+f[1]));
    else if(c==="H")add(`In ${LN[+f[1]]} ${+f[2]+1} moet iemand staan, en alleen ${nm(hit)} kan daar nog.`,lineC(+f[1],+f[2]));
-   else if(c==="P"){const a=+f[4],b=+f[5];add(`${nm(a)} en ${nm(b)} kunnen samen alleen in ${LN[+f[1]]} ${+f[2]+1} en ${+f[3]+1} staan${byCl(a,b)}. Daar is dus geen plek meer voor anderen.`,[...lineC(+f[1],+f[2]),...lineC(+f[1],+f[3])])}
+   else if(c==="P"){const a=+f[4],b=+f[5],dm=+f[1],ky=i=>dm?i%N:i/N|0,one=x=>fix[x]>=0?fix[x]:-1,fa=one(a),fb=one(b),solo=fa>=0&&fb<0?b:fb>=0&&fa<0?a:-1;
+    if(solo>=0){const other=solo===a?fa:fb,ls=[+f[2],+f[3]].filter(l=>l!==ky(other));add(`${nm(solo)} kan alleen nog in ${LN[dm]} ${ls[0]+1} staan${byCl(solo)}. Daar kan verder niemand meer staan.`,lineC(dm,ls[0]))}
+    else add(`${nm(a)} en ${nm(b)} kunnen samen alleen in ${LN[dm]} ${+f[2]+1} en ${+f[3]+1} staan${byCl(a,b)}. Daar is dus geen plek meer voor anderen.`,[...lineC(+f[1],+f[2]),...lineC(+f[1],+f[3])])}
    else if(c==="T"){const w=+f[2];add(`Stel dat ${nm(hit)} op ${cell(+f[1])} ${hit===V?"lag":"stond"}. Dan ${w>=0&&w!==hit?"blijft er voor "+nm(w)+" geen plek meer over":"loopt het vast"}. Dus daar ${hit===V?"lag":"stond"} ${nm(hit)} niet.`,[+f[1]])}
    else if(c==="L"){add(`In ${LN[+f[1]]} ${+f[2]+1} en ${+f[3]+1} moeten twee mensen staan, en alleen ${nm(+f[4])} en ${nm(+f[5])} kunnen daar nog komen.`,[...lineC(+f[1],+f[2]),...lineC(+f[1],+f[3])])}}
   if(occ.length){const xs=occ.map(o=>fix[o]>=0?fix[o]:r.D[o][0]),t=occ.map((o,k)=>`${nm(o)} (rij ${(xs[k]/N|0)+1}, kolom ${xs[k]%N+1}${fix[o]>=0?"":", dat volgt uit de aanwijzingen"})`);steps.unshift(`Deze rijen en kolommen zijn al bezet: ${list(t)}. Daar kan ${nm(hit)} niet meer staan.`);sc.unshift(all.filter(i=>xs.some(x=>(i/N|0)===(x/N|0)||i%N===x%N)))}
-  const bk=all.filter(i=>!murFree(i,M)&&((i/N|0)===(at/N|0)||i%N===at%N||p.reg[i]===p.reg[at]));if(bk.length&&steps.length<7){const ns=[...new Set(bk.map(i=>MOBJ[p.obj[i]].n))];add(`Op ${ns.length>1?"een "+ns.slice(0,-1).join(", een ")+" of een "+ns[ns.length-1]:"een "+ns[0]} kan niemand staan.`,bk)}
+  const bk=all.filter(i=>!murFree(i,M)&&((i/N|0)===(at/N|0)||i%N===at%N||p.reg[i]===p.reg[at]));if(bk.length&&steps.length<7){const ns=[...new Set(bk.map(i=>MOBJ[p.obj[i]].n))];const ar=n=>n==="water"?"water":"een "+n;add(`Op ${ns.length>1?ns.slice(0,-1).map(ar).join(", ")+" of "+ar(ns[ns.length-1]):ar(ns[0])} kan niemand staan.`,bk)}
   return{kind:"set",cells:[at],set:hit,cards,proof:{W:r.W,fix},intro:`${nm(hit)} kan nog maar op één plek staan. Zo kom je daarop:`,steps:steps.slice(0,7),stepCells:sc.slice(0,7),outro:`Dus ${nm(hit)} ${hit===V?"lag":"stond"} op ${cell(at)}.`,text:`${nm(hit)} staat op ${cell(at)}.`,btn:`Zet ${nm(hit)} hier voor me`}}
  const s=fix.findIndex(x=>x<0);return{kind:"set",cells:[p.sol[s]],cards:[s],set:s,text:`Dit is een lastige stap. ${nm(s)} staat op ${cell(p.sol[s])}.`,btn:`Zet ${nm(s)} hier voor me`}}
 /* ---- Foutloos en zonder hint; elkaars voortgang ---- */

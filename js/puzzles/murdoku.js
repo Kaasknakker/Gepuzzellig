@@ -251,9 +251,9 @@ function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,
    5 + "stel dat": heeft iemand nog 2 of 3 plekken, probeer er één en kijk of het dan met stap 1-4 vastloopt. */
 function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N|0,C=i=>i%N;
  const D=[];for(let p=0;p<N;p++)D.push(o.D0?o.D0[p].slice():o.fix&&o.fix[p]>=0?[o.fix[p]]:[...Array(N*N).keys()].filter(i=>murFree(i,M)));
- const W=o.why?D.map(()=>[]):null,U=o.why?D.map(()=>new Set()):null,pos=[];
+ const W=o.why?D.map(()=>[]):null,U=o.why?D.map(()=>new Set()):null,X=o.why?D.map(()=>({})):null,pos=[];
  const ord=[];D.forEach((d,p)=>{if(d.length===1)ord.push(p)});
- const cut=(p,keep,r,cj)=>{const a=D[p].filter(keep);if(a.length===D[p].length)return false;D[p]=a;if(a.length===1&&!ord.includes(p))ord.push(p);if(W){if(!W[p].includes(r))W[p].push(r);if(cj!=null)U[p].add(cj)}return true};
+ const cut=(p,keep,r,cj)=>{const a=D[p].filter(keep);if(a.length===D[p].length)return false;if(X)(X[p][r]=X[p][r]||[]).push(...D[p].filter(i=>!a.includes(i)));D[p]=a;if(a.length===1&&!ord.includes(p))ord.push(p);if(W){if(!W[p].includes(r))W[p].push(r);if(cj!=null)U[p].add(cj)}return true};
  const roomsOf=p=>new Set(D[p].map(i=>rg[i]));
  for(let it=0;it<300;it++){let ch=false;
   for(let p=0;p<N;p++)if(D[p].length===1){const x=D[p][0];for(let q=0;q<N;q++)if(q!==p)ch=cut(q,i=>R(i)!==R(x)&&C(i)!==C(x),"@"+p)||ch}
@@ -261,8 +261,9 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
   if(st>=2){
    cl.forEach((c,j)=>{if(c.x==null)return;for(const[u,v]of[[c.p,c.x],[c.x,c.p]]){const dv=D[v].length<=3?"|"+v+"|"+D[v].join(","):"";
      ch=cut(u,i=>D[v].some(y=>{if(R(y)===R(i)||C(y)===C(i))return false;pos[u]=i;pos[v]=y;return murE(c,pos,M)}),"#"+j+dv,j)||ch}});
-   cl.forEach((c,j)=>{if(c.t==="alone"){ch=cut(c.p,i=>!D.some((d,q)=>q!==c.p&&d.every(y=>rg[y]===rg[i])),"#"+j,j)||ch;
-      const rs=roomsOf(c.p);if(rs.size===1){const k=[...rs][0];for(let q=0;q<N;q++)if(q!==c.p)ch=cut(q,i=>rg[i]!==k,"#"+j,j)||ch}}
+   cl.forEach((c,j)=>{if(c.t==="alone"){/* Leg vast wie de ruimte al bezet: "Gwen kan alleen nog in de kantoortuin staan, dus Finn niet." */
+      for(let q=0;q<N;q++){if(q===c.p)continue;const rq=roomsOf(q);if(rq.size===1){const k=[...rq][0];ch=cut(c.p,i=>rg[i]!==k,"#"+j+"|"+q+"|R"+k,j)||ch}}
+      const rs=roomsOf(c.p);if(rs.size===1){const k=[...rs][0];for(let q=0;q<N;q++)if(q!==c.p)ch=cut(q,i=>rg[i]!==k,"#"+j+"|"+c.p+"|S"+k,j)||ch}}
     else if(c.t==="nalone")ch=cut(c.p,i=>D.some((d,q)=>q!==c.p&&d.some(y=>rg[y]===rg[i]&&R(y)!==R(i)&&C(y)!==C(i))),"#"+j,j)||ch});
    (M.gc||[]).forEach((g,j)=>{
     if(g.t==="b"){const bs=i=>murBeside(i,g.T,M),sr=[],ps=[];for(let q=0;q<N;q++){if(D[q].every(bs))sr.push(q);if(D[q].some(bs))ps.push(q)}
@@ -295,7 +296,7 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
    for(const i of D[q]){const D0=D.map(d=>d.slice()),out={};D0[q]=[i];
     if(!murSolve(M,cl,{st:4,D0,out})){ch=cut(q,x=>x!==i,"T|"+i+"|"+(out.empty>=0?out.empty:-1))||ch;break}}}
   if(!ch)break}
- return{D,W,U,ord}}
+ return{D,W,U,ord,X}}
 const murDone=r=>!!r&&r.D.every(d=>d.length===1);
 /* Lukt het (zelden, vooral op Moeilijk) niet om een goede puzzel te vinden, probeer dan nog een ronde, en anders een niveau lager.
    Zo blijft de app nooit hangen op "Puzzel maken...". Puzzels die het eerste keer al lukte, blijven precies hetzelfde. */
