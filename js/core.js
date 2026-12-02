@@ -840,7 +840,7 @@ function hexHint(){const P=S.p,rev=S.hx.rev,n=P.n,cons=[];
  /* De teller "nog te vinden" is ook een aanwijzing: hoeveel blauwe vakjes er in totaal nog zijn. Altijd als laatste proberen. */
  const GC={pos:P.sol.map((_,i)=>i),cyc:false,cnt:P.sol.reduce((x,y)=>x+y,0),type:0};cons.push({c:GC,kind:"rest",id:-1});
  /* Uitleg in stappen, met per stap de vakjes (en lijn) die op het bord oplichten. */
- const cc=o=>!o||o.kind==="rest"?[]:[...o.c.pos.filter(p=>p>=0),...(o.kind==="line"?[]:[o.id])],ln=o=>o&&o.kind==="line"?[o.id]:[],ST=(t,o,cells)=>({t,c:cells||cc(o),l:ln(o)}),
+ const cc=o=>!o||o.kind==="rest"?[]:[...o.c.pos.filter(p=>p>=0),...(o.kind==="line"?[]:[o.id])],ln=o=>o&&o.kind==="line"?[o.id]:[],ST=(t,o,cells)=>{const os=Array.isArray(o)?o:[o];return{t,c:cells||os.flatMap(cc),l:os.flatMap(ln)}},
   pack=(base,steps,outro)=>Object.assign(base,{steps:steps.map(s=>s.t),stepCells:steps.map(s=>({cells:s.c,lines:s.l})),outro,text:[...steps.map(s=>s.t),outro].join(" ")}),
   vk=(n,w="")=>n===1?"1 "+(w?w+" ":"")+"vakje":n+" "+(w?w+"e ":"")+"vakjes",isAre=n=>n===1?"is":"zijn";
  for(const o of cons){const c=o.c,hid=[];let k=0;for(const p of c.pos){if(p<0)continue;if(rev.has(p)){if(P.sol[p])k++}else hid.push(p)}
@@ -889,10 +889,10 @@ function hexHint(){const P=S.p,rev=S.hx.rev,n=P.n,cons=[];
     const minS=Math.max(0,nA-oA.length),maxS=Math.min(Sh.length,nA);
     const bv=n=>n+" "+pl(n,"blauw vakje","blauwe vakjes"),uv=n=>n?`maar ${n} onbekende ${pl(n,"vakje","vakjes")}`:"geen onbekende vakjes meer";
     const kA=clueTxt(A.c),kB=clueTxt(B.c),sA=kA!==kB?"de "+kA:nA_,sB=kA!==kB?"de "+kB:nB_;
-    if(!f&&minS===nB&&minS>0)return res(oB,[ST(`Kijk naar ${nA_} en ${nB_}. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")}.`,null,Sh),
+    if(!f&&minS===nB&&minS>0)return res(oB,[ST(`Kijk naar ${nA_} en ${nB_}. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")}.`,[A,B],[...new Set([...cc(A).filter(p=>rev.has(p)&&!A.c.pos.includes(p)),...cc(B).filter(p=>rev.has(p)&&!B.c.pos.includes(p)),...Sh])]),
       ST(`${cap(sA)} heeft nog ${bv(nA)} nodig en heeft buiten die gedeelde vakjes ${uv(oA.length)}. In de gedeelde vakjes ${minS===1?"zit":"zitten"} dus minstens ${bv(minS)}.`,A,UA),
       ST(`${cap(sB)} heeft er nog maar ${nB} nodig. Die zitten dus allemaal in de gedeelde vakjes.`,B,UB)],null,`Dus ${oB.length===1?"het andere vakje":"de andere "+oB.length+" vakjes"} van ${sB} ${oB.length===1?"is":"zijn"} zwart.`);
-    if(f&&maxS===nA&&nB-maxS===oB.length&&oB.length>0)return res(oB,[ST(`Kijk naar ${nA_} en ${nB_}. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")}.`,null,Sh),
+    if(f&&maxS===nA&&nB-maxS===oB.length&&oB.length>0)return res(oB,[ST(`Kijk naar ${nA_} en ${nB_}. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")}.`,[A,B],[...new Set([...cc(A).filter(p=>rev.has(p)&&!A.c.pos.includes(p)),...cc(B).filter(p=>rev.has(p)&&!B.c.pos.includes(p)),...Sh])]),
       ST(`${cap(sA)} heeft nog maar ${bv(nA)} nodig. In de gedeelde vakjes ${nA===1?"zit":"zitten"} er dus hooguit ${nA}.`,A,UA),
       ST(`${cap(sB)} heeft er nog ${nB} nodig. Buiten de gedeelde vakjes ${oB.length===1?"heeft die nog maar 1 vakje, en dat is dus nodig":"heeft die nog maar "+oB.length+" vakjes, en die zijn allemaal nodig"}.`,B,UB)],null,`Dus ${oB.length===1?"het andere vakje van "+sB+" is":"de andere "+oB.length+" vakjes van "+sB+" zijn"} blauw.`)}}
   /* Twee aanwijzingen samen: leg het uit met "stel dat". Neem de ene aanwijzing (X), bekijk alle manieren waarop die nog kan kloppen

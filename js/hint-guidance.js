@@ -110,7 +110,8 @@ function hexGuidance(move){
  const label=o=>o.kind==="rest"?'de teller “nog te vinden”':o.kind==="line"?"de lijn met "+clueTxt(o.c):"het "+(o.kind==="zone"?"blauwe":"zwarte")+" vakje met "+clueTxt(o.c);
  const stats=o=>{const cells=o.c.pos.filter(i=>i>=0),unknown=cells.filter(i=>!rev.has(i)),found=cells.filter(i=>rev.has(i)&&p.sol[i]).length;return {unknown,found,need:o.c.cnt-found}};
  const first=clues.find(o=>o.kind!=="rest")||clues[0],part=stats(first);
- const guide={scope:first.kind==="line"||first.kind==="rest"?[]:[first.id],reasonScope:anchors,lookHexLines:first.kind==="line"?[first.id]:[],reasonHexLines:lines,direction:"Bekijk "+label(first)+".",reason:""};
+ /* Stap 1 markeert alle aanwijzingen die het duwtje noemt, niet alleen de eerste. */
+ const guide={scope:anchors,reasonScope:anchors,lookHexLines:lines,reasonHexLines:lines,direction:"Bekijk "+label(first)+".",reason:""};
  if(q.rule==="global"){
   guide.scope=anchors;guide.lookHexLines=lines;
   guide.direction="Vergelijk de zichtbare aanwijzingen met de teller “nog te vinden”.";
