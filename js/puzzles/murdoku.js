@@ -347,13 +347,14 @@ function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=
   if(scn){const used=new Set(obj.filter(Boolean).map(o=>o.t));seats=[...used].filter(t=>MOBJ[t].seat);blocks=[...used].filter(t=>!MOBJ[t].seat);if(seats.length<1||blocks.length<1)continue}
   const fl=Array(N*N).fill(0);
   if(scn){/* Vloerkleden: in kamers met een houten vloer, over meerdere vakjes, nooit onder een voorwerp. */
-   let id=0,cells=0;const lim=Math.round(N*N*.18);
-   for(let k=0;k<K;k++){if(murTex(rooms0[k][1])!=="hout"||MNORUG.includes(rooms0[k][1])||R()<.3||cells>=lim)continue;
+   let id=0,cells=0;const lim=Math.round(N*N*.12);
+   for(let k=0;k<K;k++){if(murTex(rooms0[k][1])!=="hout"||MNORUG.includes(rooms0[k][1])||R()<.45||cells>=lim)continue;
     const inRoom=[...Array(N*N).keys()].filter(i=>reg[i]===k);
     for(const[h,w]of shuf([[2,2],[1,3],[3,1],[1,2],[2,1]],R)){let done=false;
-     for(const s of shuf(inRoom.slice(),R)){const r0=s/N|0,c0=s%N,cs=[];let ok=true;
+     /* Liefst een kleed waar iemand op staat, zodat "stond op een kleed" ook echt voorkomt. */
+     const wantOcc=R()<.7;for(const pass of wantOcc?[1,0]:[0])for(const s of shuf(inRoom.slice(),R)){if(done)break;const r0=s/N|0,c0=s%N,cs=[];let ok=true;
       for(let a=0;a<h&&ok;a++)for(let b=0;b<w&&ok;b++){const r=r0+a,c=c0+b;if(r>=N||c>=N){ok=false;break}const j=r*N+c;if(reg[j]!==k||obj[j]||lab.has(j)||fl[j])ok=false;else cs.push(j)}
-      if(ok){id++;cs.forEach(j=>{fl[j]=id});cells+=cs.length;done=true;break}}
+      if(ok&&pass&&!cs.some(j=>occ.has(j)))ok=false;if(ok){id++;cs.forEach(j=>{fl[j]=id});cells+=cs.length;done=true;break}}
      if(done)break}}}
   const M={N,V,reg,obj,fl,gr:grd?grd.gr:null},nameR=rng(hash(sol.join(",")+"|mur-names")),ppl=scn?murCast(V,nameR):(()=>{const seen=new Set(),o=[];for(const x of shuf(murNamePool().slice(),nameR)){const k=x[0].toLocaleLowerCase("nl");if(seen.has(k))continue;seen.add(k);o.push(x);if(o.length===V)break}return o})().sort((a,b)=>a[0]<b[0]?-1:1).concat([MVICT[Math.floor(nameR()*MVICT.length)]]);
   const rooms=scn?rooms0:shuf([...Array(MROOM.length).keys()],R).slice(0,K).map(k=>MROOM[k]);
@@ -365,9 +366,9 @@ function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=
   const pool=[],add=(c,w)=>{if(murE(c,sol,M))pool.push({c,w})};
   for(let p=0;p<V;p++){
    for(let k=0;k<K;k++){add({p,t:"room",k},3);add({p,t:"notroom",k},.4)}
-   for(const T of new Set([...seats,...blocks])){if(MOBJ[T].seat)add({p,t:"sit",T},3);add({p,t:"nobj",T},2.5);if((!scn||!easy)&&T!=="water"){add({p,t:"lobj",T,d:0},scn?.5:1);add({p,t:"lobj",T,d:1},scn?.5:1)}}
+   for(const T of new Set([...seats,...blocks])){if(MOBJ[T].seat)add({p,t:"sit",T},scn?5:3);add({p,t:"nobj",T},2.5);if((!scn||!easy)&&T!=="water"){add({p,t:"lobj",T,d:0},scn?.5:1);add({p,t:"lobj",T,d:1},scn?.5:1)}}
    add({p,t:"corner"},1);add({p,t:"tb"},.8);add({p,t:"lr"},.8);add({p,t:"row",k:0},.5);add({p,t:"row",k:N-1},.5);add({p,t:"col",k:0},.5);add({p,t:"col",k:N-1},.5);
-   add({p,t:"alone"},1.5);add({p,t:"nalone"},.6);if(scn&&fl.some(Boolean)){add({p,t:"rug"},4);add({p,t:"norug"},.6)}
+   add({p,t:"alone"},1.5);add({p,t:"nalone"},.6);if(scn&&fl.some(Boolean)){add({p,t:"rug"},9);add({p,t:"norug"},.6)}
    for(let x=0;x<N;x++){if(x===p)continue;add({p,t:"np",x},2.5);if(x!==V){add({p,t:"same",x},1.2);add({p,t:"nsame",x},.5)}
     if(!scn)for(const t of["hi","lo","le","ri"])add({p,t,x},.5);
     else for(const d of tough?[-2,-1,1,2]:easy?[]:[-1,1]){add({p,t:"dc",x,d},tough?1:.7);add({p,t:"dr",x,d},tough?1:.7)}}
