@@ -56,7 +56,7 @@ body[data-t=star] .c .nt.ns::before{content:"☆";font-size:calc(var(--cs)*.36);
 body[data-t=star] .c.sv{color:#c97a00!important}
 .c .nt.dot{transform:none}.c .nt.dot::before{content:"";width:calc(var(--cs)*.2);height:calc(var(--cs)*.2);border-radius:50%;background:var(--mut);opacity:.75}
 .mc .mnt{position:absolute;left:3px;right:3px;bottom:2px;z-index:7;display:flex;flex-wrap:wrap;gap:0 3px;justify-content:center;padding:1px 3px;border-radius:5px;background:color-mix(in srgb,var(--card) 86%,transparent);font-size:calc(var(--ms)*.2);line-height:1.05;pointer-events:none;font-weight:700;opacity:.88}
-.mc .mnt.nxo{top:0;bottom:0;align-items:center;font-size:calc(var(--ms)*.5);font-weight:800;background:none;opacity:1}.mc .mnt.nxo .mnx{color:var(--fg);opacity:1;text-shadow:0 0 3px var(--card),0 0 1px var(--card)}.mc .mnt .mnx{color:var(--mut);font-style:normal;opacity:.5}
+.mc .mnt.nxo{top:0;bottom:0;align-items:center;font-size:calc(var(--ms)*.5);font-weight:800;background:none;opacity:1}.mc .mnt.nxo .mnx{color:color-mix(in srgb,var(--fg) 45%,transparent);opacity:1;font-weight:500;text-shadow:0 0 3px var(--card),0 0 1px var(--card)}.mc .mnt .mnx{color:var(--mut);font-style:normal;opacity:.5}
 body.potlood #grid,body.potlood #mgrid{outline:2px dashed #6b6f78;outline-offset:6px}
 body.phone #pbot #potb,body.phone #pbot #notewipe{flex:0 0 46px;font-size:18px;padding:11px 0}
 .c.sbad{color:#e5484d!important;box-shadow:inset 0 0 0 3px rgba(229,72,77,.75)}
