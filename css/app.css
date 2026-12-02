@@ -1216,7 +1216,7 @@ body[data-input-mode] #grid{background:var(--card);box-shadow:0 0 0 5px color-mi
 body[data-t=bin] #grid,body[data-t=star] #grid{box-shadow:0 0 0 5px color-mix(in srgb,var(--mode-tint) 82%,var(--line)),0 8px 24px var(--sh)}
 #grid .cnt span.full{color:color-mix(in srgb,var(--fg) 32%,var(--bg));font-weight:500}
 #grid .cnt span:not(.full):not(.over){font-weight:850}
-.mc.xx .mx{display:flex;color:color-mix(in srgb,var(--fg) 62%,transparent);font-weight:600;font-size:calc(var(--ms)*.45)}.mc.xx.xm .mx,.mc.xm .mx{color:var(--fg);font-weight:800;font-size:calc(var(--ms)*.5)}
+.mc.xx .mx{display:flex;color:var(--fg);font-weight:800;font-size:calc(var(--ms)*.5)}
 #grid>.nsize{font-size:clamp(14px,calc(var(--cs)*.32),21px);font-weight:800;color:var(--fg);opacity:.85;padding:0 8px 7px 0}
 body.phone #grid>.nsize{font-size:13px;padding:0 4px 5px 0}
 /* S19: de melding staat in de kop tussen de knoppen (positie door doCheck), nooit over het bord. */
