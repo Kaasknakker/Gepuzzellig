@@ -839,15 +839,22 @@ function hexHint(){const P=S.p,rev=S.hx.rev,n=P.n,cons=[];
  rev.forEach(i=>{if(!P.sol[i]&&!hexQ(P,i))cons.push({c:P.ring[i],kind:"ring",id:i})});(P.zs||[]).concat((P.zh||[]).filter(i=>rev.has(i))).forEach(i=>cons.push({c:P.zone[i],kind:"zone",id:i}));const whyOf=o=>o.kind==="rest"?[]:o.kind==="line"?P.lines[o.id].idx:[o.id];P.lineShow.forEach(j=>cons.push({c:P.lines[j].clue,kind:"line",id:j}));
  /* De teller "nog te vinden" is ook een aanwijzing: hoeveel blauwe vakjes er in totaal nog zijn. Altijd als laatste proberen. */
  const GC={pos:P.sol.map((_,i)=>i),cyc:false,cnt:P.sol.reduce((x,y)=>x+y,0),type:0};cons.push({c:GC,kind:"rest",id:-1});
+ /* Uitleg in stappen, met per stap de vakjes (en lijn) die op het bord oplichten. */
+ const cc=o=>!o||o.kind==="rest"?[]:[...o.c.pos.filter(p=>p>=0),...(o.kind==="line"?[]:[o.id])],ln=o=>o&&o.kind==="line"?[o.id]:[],ST=(t,o,cells)=>({t,c:cells||cc(o),l:ln(o)}),
+  pack=(base,steps,outro)=>Object.assign(base,{steps:steps.map(s=>s.t),stepCells:steps.map(s=>({cells:s.c,lines:s.l})),outro,text:[...steps.map(s=>s.t),outro].join(" ")}),
+  vk=(n,w="")=>n===1?"1 "+(w?w+" ":"")+"vakje":n+" "+(w?w+"e ":"")+"vakjes",isAre=n=>n===1?"is":"zijn";
  for(const o of cons){const c=o.c,hid=[];let k=0;for(const p of c.pos){if(p<0)continue;if(rev.has(p)){if(P.sol[p])k++}else hid.push(p)}
   if(!hid.length||(k!==c.cnt&&k+hid.length!==c.cnt))continue;
-  if(o.kind==="rest"){const r=c.cnt-k;return{cells:hid,why:[],rest:true,proof:{rule:"count",clues:[o]},kind:"tech",btn:"Doe de stap voor me",text:`Kijk naar de teller "nog te vinden": er ${r===1?"moet nog 1 blauw vakje":"moeten nog "+r+" blauwe vakjes"} gevonden worden, en er ${hid.length===1?"is":"zijn"} nog precies ${hid.length} onbekend${hid.length===1?" vakje":"e vakjes"} over. ${hid.length===1?"Dat vakje is dus blauw.":"Ze zijn dus allemaal blauw."}`}}
-  const black=k===c.cnt,t=clueTxt(c),ring=o.kind==="ring",many=hid.length>1,
-   why=o.kind==="line"?P.lines[o.id].idx.filter(p=>rev.has(p)):[o.id],zn=o.kind==="zone",
-   intro=zn?`Het getal ${t} bij dit blauwe vakje zegt hoeveel vakjes in het gebied eromheen (tot twee vakjes ver, het vakje zelf telt niet mee) blauw zijn.`:`Het getal ${t} bij ${ring?"dit zwarte vakje":"deze lijn"} zegt hoeveel ${ring?"van de buren":"vakjes in de lijn"} blauw zijn.`,
-   body=black?` Daarvan ${k===1?"is er":"zijn er"} al ${k} gevonden, dus ${many?"de overige "+hid.length+" vakjes zijn":"het laatste onbekende vakje is"} zwart.`
-    :` Er ${k===1?"is":"zijn"} al ${k} gevonden, er ${hid.length===1?"is":"zijn"} nog ${hid.length} onbekend${hid.length===1?" vakje":"e vakjes"} over en er moeten er nog ${hid.length} blauw zijn. ${many?"Ze zijn dus allemaal blauw.":"Dat vakje is dus blauw."}`;
-  return{cells:hid,why,proof:{rule:"count",clues:[o]},kind:"tech",btn:"Doe de stap voor me",text:intro+body}}
+  if(o.kind==="rest"){const rr=c.cnt-k;return pack({cells:hid,why:[],rest:true,proof:{rule:"count",clues:[o]},kind:"tech",btn:"Doe de stap voor me"},
+    [ST(`Kijk naar de teller "nog te vinden": er ${rr===0?"hoeven geen blauwe vakjes meer gevonden te worden":rr===1?"moet nog 1 blauw vakje gevonden worden":"moeten nog "+rr+" blauwe vakjes gevonden worden"}.`,null,[]),
+     ST(`Er ${hid.length===1?"is":"zijn"} nog ${vk(hid.length,"onbekend")} over.`,null,hid)],`Dus ${hid.length===1?"dat vakje is":"die zijn allemaal"} ${rr?"blauw":"zwart"}.`)}
+  const black=k===c.cnt,t=clueTxt(c),ring=o.kind==="ring",many=hid.length>1,zn=o.kind==="zone",
+   why=o.kind==="line"?P.lines[o.id].idx.filter(p=>rev.has(p)):[o.id],
+   wat=c.cnt===0?"geen enkel vakje":"precies "+vk(c.cnt),
+   s1=zn?`Kijk naar het getal ${t} op dit blauwe vakje: in het gebied eromheen (tot twee vakjes ver) ${c.cnt===1?"is":c.cnt?"zijn":"is"} ${wat} blauw.`:ring?`Kijk naar het getal ${t} op dit zwarte vakje: van de buren ${c.cnt===1||!c.cnt?"is":"zijn"} ${wat} blauw.`:`Kijk naar de lijn met ${t}: in die lijn ${c.cnt===1||!c.cnt?"is":"zijn"} ${wat} blauw.`,
+   s2=black?(c.cnt?`${c.cnt===1?"Dat blauwe vakje is":"Die "+c.cnt+" blauwe vakjes zijn"} al gevonden.`:null):`${k?`Er ${isAre(k)} er al ${k} gevonden, dus er ${c.cnt-k===1?"moet":"moeten"} nog ${c.cnt-k} blauw bij. `:""}Er ${isAre(hid.length)} nog precies ${vk(hid.length,"onbekend")} over.`;
+  return pack({cells:hid,why,proof:{rule:"count",clues:[o]},kind:"tech",btn:"Doe de stap voor me"},[ST(s1,o),...(s2?[ST(s2,o,black?cc(o).filter(p=>rev.has(p)&&P.sol[p]&&o.c.pos.includes(p)):hid)]:[])],
+   black?`Dus ${many?"de overige "+hid.length+" vakjes zijn":"het laatste onbekende vakje is"} zwart.`:`Dus ${many?"ze zijn allemaal":"dat vakje is"} blauw.`)}
  /* Lokaal zoeken: eerst één aanwijzing, dan twee die vakjes delen, dan drie. Zo vinden we snel de kleinste uitleg. */
  const a=Array(n).fill(-1);rev.forEach(i=>{a[i]=P.sol[i]});
  const act=cons.filter(o=>o.c.pos.some(p=>p>=0&&a[p]<0)),cof=new Map();act.forEach(o=>o.c.pos.forEach(p=>{if(p>=0&&a[p]<0){if(!cof.has(p))cof.set(p,[]);if(!cof.get(p).includes(o))cof.get(p).push(o)}}));
@@ -863,23 +870,31 @@ function hexHint(){const P=S.p,rev=S.hx.rev,n=P.n,cons=[];
   const why=[...new Set((best.global?cons:keep).flatMap(whyOf))].filter(p=>p!==i),col=v=>v?"blauw":"zwart",Col=v=>v?"Blauw":"Zwart";
   const nmC=o=>{const t=clueTxt(o.c);if(o.kind==="rest")return'de teller "nog te vinden"';return o.kind==="line"?`de lijn met ${t}`:o.kind==="zone"?`het getal ${t} op het blauwe vakje`:`het getal ${t} op het zwarte vakje`};
   const unk=o=>o.c.pos.filter(p=>p>=0&&!rev.has(p)),need=o=>o.c.cnt-o.c.pos.filter(p=>p>=0&&rev.has(p)&&P.sol[p]).length;
-  const res=(cells,text,ex)=>({cells,f,proof:{rule:best.global?"global":"constraints",clues:best.global?cons:keep},nk:keep.length,rest:best.global||keep.some(o=>o.kind==="rest"),why:[...new Set([...why,...(ex||[])])].filter(p=>!cells.includes(p)),kind:"deduce",btn:"Doe de stap voor me",text:text+` Kies ${Col(f)} en tik erop.`});
+  const res=(cells,text,ex,outro)=>{const base={cells,f,proof:{rule:best.global?"global":"constraints",clues:best.global?cons:keep},nk:keep.length,rest:best.global||keep.some(o=>o.kind==="rest"),why:[...new Set([...why,...(ex||[])])].filter(p=>!cells.includes(p)),kind:"deduce",btn:"Doe de stap voor me"};
+   if(Array.isArray(text))return pack(base,text,outro||`Dus ${cells.length>1?"deze vakjes zijn":"dit vakje is"} ${col(f)}.`);base.text=text+` Kies ${Col(f)} en tik erop.`;return base};
   if(best.global)return res([i],`Deze stap volgt uit de combinatie van alle zichtbare aanwijzingen en de teller "nog te vinden". Er is geen korte lokale afleiding beschikbaar. De oplosser stelt vast dat dit vakje ${col(f)} is.`);
   if(keep.length===1){const o=keep[0],t=clueTxt(o.c),nm=nmC(o),where=o.kind==="line"?"in de lijn":o.kind==="zone"?"in het gebied eromheen":"rondom";
-   if(o.c.type===1)return res([i],`Kijk naar ${nm}. De haakjes in ${t} betekenen: de ${o.c.cnt} blauwe vakjes ${where} liggen aan elkaar, als één groepje. Als dit vakje ${col(1-f)} zou zijn, kan dat groepje niet meer aaneengesloten liggen. Dit vakje is dus ${col(f)}.`);
-   if(o.c.type===2)return res([i],`Kijk naar ${nm}. De streepjes in ${t} betekenen: de ${o.c.cnt} blauwe vakjes ${where} liggen níet allemaal aan elkaar, er zijn minstens twee groepjes. Als dit vakje ${col(1-f)} zou zijn, zouden ze wél één groepje vormen. Dit vakje is dus ${col(f)}.`)}
+   const U=unk(o),ways=[];if(U.length<=12)for(let m=0;m<1<<U.length;m++){const mp=new Map();U.forEach((p,b)=>mp.set(p,m>>b&1));const v=o.c.pos.map(p=>p<0?0:a[p]>=0?a[p]:mp.get(p));let s=0;for(const x of v)s+=x;if(s===o.c.cnt&&(!o.c.type||hexType2(v,o.c)))ways.push(mp)}
+   const wtxt=ways.length&&ways.every(mp=>mp.get(i)===f)?`Er ${ways.length===1?"is nog maar één manier":"zijn nog "+nw(ways.length)+" manieren"} waarop dat kan, en in ${ways.length===1?"die manier":ways.length===2?"allebei":"al die manieren"} is dit vakje ${col(f)}.`:`Als dit vakje ${col(1-f)} zou zijn, ${o.c.type===1?"kan dat groepje niet meer aaneengesloten liggen":"zouden ze wél één groepje vormen"}.`;
+   if(o.c.type===1)return res([i],[ST(`Kijk naar ${nm}. De haakjes betekenen: de ${o.c.cnt} blauwe vakjes ${where} liggen aan elkaar, als één groepje.`,o),ST(wtxt,o,U)]);
+   if(o.c.type===2)return res([i],[ST(`Kijk naar ${nm}. De streepjes betekenen: de ${o.c.cnt} blauwe vakjes ${where} liggen níet allemaal aan elkaar, er zijn minstens twee groepjes.`,o),ST(wtxt,o,U)])}
   if(keep.length===2&&keep.some(o=>o.kind==="rest")){const o=keep.find(x=>x.kind!=="rest"),Uo=unk(o),uS=new Set(Uo),out=[];for(let p=0;p<n;p++)if(!rev.has(p)&&!uS.has(p))out.push(p);
    const R=need(keep.find(x=>x.kind==="rest")),m=need(o),nm=nmC(o),bv=n=>n+" "+(n===1?"blauw vakje":"blauwe vakjes");
    if(!o.c.type&&out.includes(i)){
-    if(R===m&&!f)return res(out,`Kijk naar de teller "nog te vinden": er ${R===1?"moet":"moeten"} nog maar ${bv(R)} gevonden worden. ${cap(nm)} heeft er zelf ook nog ${m} nodig, in de paars omrande vakjes. Alle blauwe vakjes die nog over zijn, zitten dus daar. Alle andere onbekende vakjes zijn zwart.`,Uo);
-    if(R-m===out.length&&f)return res(out,`Kijk naar de teller "nog te vinden": er ${R===1?"moet":"moeten"} nog ${bv(R)} gevonden worden. ${cap(nm)} heeft daarvan precies ${m} nodig in de paars omrande vakjes. Daarbuiten ${R-m===1?"moet":"moeten"} er dus nog ${R-m} blauw zijn, en daar ${out.length===1?"is":"zijn"} ook precies ${out.length} onbekend${out.length===1?" vakje":"e vakjes"} over. ${out.length===1?"Dat vakje is":"Die zijn"} dus blauw.`,Uo)}
+    if(R===m&&!f)return res(out,[ST(`Kijk naar de teller "nog te vinden": er ${R===1?"moet":"moeten"} nog maar ${bv(R)} gevonden worden.`,null,[]),ST(`${cap(nm)} heeft er zelf ook nog ${m} nodig, in deze vakjes. Alle blauwe vakjes die nog over zijn, zitten dus daar.`,o,Uo)],null,`Dus alle andere onbekende vakjes zijn zwart.`);
+    if(R-m===out.length&&f)return res(out,[ST(`Kijk naar de teller "nog te vinden": er ${R===1?"moet":"moeten"} nog ${bv(R)} gevonden worden.`,null,[]),ST(`${cap(nm)} heeft daarvan precies ${m} nodig, in deze vakjes.`,o,Uo),ST(`Daarbuiten ${R-m===1?"moet":"moeten"} er dus nog ${R-m} blauw zijn, en daar ${out.length===1?"is":"zijn"} ook precies ${vk(out.length,"onbekend")} over.`,null,out)],null,`Dus ${out.length===1?"dat vakje is":"die zijn allemaal"} blauw.`)}
    return res([i],`Hier heb je de teller "nog te vinden" nodig: er ${R===1?"moet":"moeten"} nog ${bv(R)} gevonden worden. Bekijk dat samen met ${nm} (paars omrand). Als dit vakje ${col(1-f)} zou zijn, klopt het totaal niet meer met wat ${nm} nodig heeft. Dit vakje is dus ${col(f)}.`,Uo)}
   if(keep.length===2){for(const[A,B]of[[keep[0],keep[1]],[keep[1],keep[0]]]){const UA=unk(A),UB=unk(B),Sh=UA.filter(p=>UB.includes(p)),oA=UA.filter(p=>!Sh.includes(p)),oB=UB.filter(p=>!Sh.includes(p)),nA=need(A),nB=need(B);
     if(!Sh.length||!oB.includes(i))continue;const nA_=nmC(A),nB_=nmC(B),pl=(n,w1,w2)=>n===1?w1:w2;
     const minS=Math.max(0,nA-oA.length),maxS=Math.min(Sh.length,nA);
     const bv=n=>n+" "+pl(n,"blauw vakje","blauwe vakjes"),uv=n=>n?`maar ${n} onbekende ${pl(n,"vakje","vakjes")}`:"geen onbekende vakjes meer";
-    if(!f&&minS===nB&&minS>0)return res(oB,`Kijk naar ${nA_} en ${nB_} samen. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")} (paars omrand). ${cap(nA_)} heeft nog ${bv(nA)} nodig en heeft buiten die gedeelde vakjes ${uv(oA.length)}. In de gedeelde vakjes ${minS===1?"zit":"zitten"} dus minstens ${bv(minS)}. ${cap(nB_)} heeft er nog maar ${nB} nodig, en die zitten dus allemaal in de gedeelde vakjes. De andere vakjes van ${nB_} zijn zwart.`,Sh);
-    if(f&&maxS===nA&&nB-maxS===oB.length&&oB.length>0)return res(oB,`Kijk naar ${nA_} en ${nB_} samen. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")} (paars omrand). ${cap(nA_)} heeft nog maar ${bv(nA)} nodig, dus in de gedeelde vakjes zitten er hooguit ${nA}. ${cap(nB_)} heeft er nog ${nB} nodig, dus ${oB.length===1?"het andere vakje van "+nB_+" is":"de andere "+oB.length+" vakjes van "+nB_+" zijn"} blauw.`,Sh)}}
+    const kA=clueTxt(A.c),kB=clueTxt(B.c),sA=kA!==kB?"de "+kA:nA_,sB=kA!==kB?"de "+kB:nB_;
+    if(!f&&minS===nB&&minS>0)return res(oB,[ST(`Kijk naar ${nA_} en ${nB_}. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")}.`,null,Sh),
+      ST(`${cap(sA)} heeft nog ${bv(nA)} nodig en heeft buiten die gedeelde vakjes ${uv(oA.length)}. In de gedeelde vakjes ${minS===1?"zit":"zitten"} dus minstens ${bv(minS)}.`,A,UA),
+      ST(`${cap(sB)} heeft er nog maar ${nB} nodig. Die zitten dus allemaal in de gedeelde vakjes.`,B,UB)],null,`Dus ${oB.length===1?"het andere vakje":"de andere "+oB.length+" vakjes"} van ${sB} ${oB.length===1?"is":"zijn"} zwart.`);
+    if(f&&maxS===nA&&nB-maxS===oB.length&&oB.length>0)return res(oB,[ST(`Kijk naar ${nA_} en ${nB_}. Ze delen ${Sh.length} onbekende ${pl(Sh.length,"vakje","vakjes")}.`,null,Sh),
+      ST(`${cap(sA)} heeft nog maar ${bv(nA)} nodig. In de gedeelde vakjes ${nA===1?"zit":"zitten"} er dus hooguit ${nA}.`,A,UA),
+      ST(`${cap(sB)} heeft er nog ${nB} nodig. Buiten de gedeelde vakjes ${oB.length===1?"heeft die nog maar 1 vakje, en dat is dus nodig":"heeft die nog maar "+oB.length+" vakjes, en die zijn allemaal nodig"}.`,B,UB)],null,`Dus ${oB.length===1?"het andere vakje van "+sB+" is":"de andere "+oB.length+" vakjes van "+sB+" zijn"} blauw.`)}}
   /* Twee aanwijzingen samen: leg het uit met "stel dat". Neem de ene aanwijzing (X), bekijk alle manieren waarop die nog kan kloppen
      als dit vakje de andere kleur heeft, en laat zien waarom de andere aanwijzing (Y) dan in elk geval misgaat. */
   if(keep.length===2&&!keep.some(o=>o.kind==="rest")){let pick=null;
@@ -894,18 +909,18 @@ function hexHint(){const P=S.p,rev=S.hx.rev,n=P.n,cons=[];
     if(!ok||!ways)continue;const sc=(why.size===1?0:10)+Math.min(ways,9);if(!pick||sc<pick.sc)pick={sc,X,Y,ways,why:[...why],lo,hi,ux,one1}}
    if(pick){const{X,Y,ways,why:wy,lo,hi,ux,one1}=pick,nX=nmC(X),nY=nmC(Y),one=ways===1;
     const kx=X.c.pos.filter(p=>p>=0&&t0[p]===1).length,rest=X.c.cnt-kx,fixY=Y.c.pos.every(p=>p<0||t0[p]>=0||ux.includes(p));
-    let tx=`Stel dat dit vakje ${col(1-f)} is.`;
-    if(one&&(one1===0||one1===1))tx+=` Dan moet${ux.length===1?" het laatste onbekende vakje":"en de andere "+ux.length+" onbekende vakjes"} van ${nX} ${col(one1)} zijn, anders klopt ${X.kind==="line"?"die lijn":"dat getal"} niet.`;
-    else if(ways<=4)tx+=` Dan kan ${nX} nog maar op ${one?"één manier":nw(ways)+" manieren"} kloppen.`;
-    else tx+=` Dan moet ${nX} nog ${rest} blauw${rest===1?" vakje":"e vakjes"} kwijt in ${ux.length} onbekende vakjes.`;
+    const s0=`Stel dat dit vakje ${col(1-f)} is.`;let tx;
+    if(one&&(one1===0||one1===1))tx=`Dan moet${ux.length===1?" het laatste onbekende vakje":"en de andere "+ux.length+" onbekende vakjes"} van ${nX} ${col(one1)} zijn, anders klopt ${X.kind==="line"?"die lijn":"dat getal"} niet.`;
+    else if(one)tx=`Dan ligt precies vast welke vakjes van ${nX} blauw zijn: er is nog maar één manier waarop ${X.kind==="line"?"die lijn":"dat getal"} klopt.`;
+    else if(ways<=4)tx=`Dan kan ${nX} nog maar op ${nw(ways)} manieren kloppen.`;
+    else tx=`Dan moet ${nX} nog ${rest} blauw${rest===1?" vakje":"e vakjes"} kwijt in ${ux.length} onbekende vakjes.`;
     const C=one?"Maar dan":ways<=4?"Maar in elk van die gevallen":"Maar bij elke manier waarop dat kan";
     const V=wy.length>1?`klopt ${nY} niet meer (${wy.map(w=>w==="veel"?"te veel blauwe vakjes":w==="weinig"?"te weinig blauwe vakjes":"de blauwe vakjes liggen niet goed").join(" of ")}).`
      :wy[0]==="veel"?`krijgt ${nY} te veel blauwe vakjes: het moeten er ${Y.c.cnt} zijn, en het worden er ${fixY?"":"minstens "}${lo}.`
      :wy[0]==="weinig"?`kan ${nY} niet meer aan ${Y.c.cnt} blauwe vakjes komen: het worden er ${fixY?"":"hooguit "}${hi}.`
      :Y.c.type===1?`kunnen de blauwe vakjes van ${nY} niet meer aan elkaar liggen, terwijl de haakjes in ${clueTxt(Y.c)} dat vragen.`
      :`liggen de blauwe vakjes van ${nY} juist allemaal aan elkaar, terwijl de streepjes in ${clueTxt(Y.c)} zeggen dat dat niet mag.`;
-    tx+=" "+C+" "+V;
-    return res([i],tx+` Dit vakje kan dus niet ${col(1-f)} zijn: het is ${col(f)}.`,ux)}}
+    return res([i],[ST(s0,null,[i]),ST(tx,X,ux),ST(C+" "+V,Y)],null,`Dit vakje kan dus niet ${col(1-f)} zijn: het is ${col(f)}.`)}}
   const names=keep.map(nmC);
   return res([i],`Hier moet je ${keep.length===2?"twee":"drie"} aanwijzingen samen bekijken: ${lst(names)} (paars omrand). Elk los kan nog op meer manieren, maar samen niet: als dit vakje ${col(1-f)} zou zijn, kunnen ze niet allemaal tegelijk kloppen. Probeer het maar: vul in gedachten de vakjes eromheen in. Dit vakje is dus ${col(f)}.`)}
  return null}
