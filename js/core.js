@@ -248,7 +248,7 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
   const seed=practice?(sv0&&sv0.seed?sv0.seed:"q"+Math.random()):type+S.date+sf0,mv=type==="mur"?murVersion(seed,sv0):null,bv=type==="bin"?binVersion(seed,sv0):null,hv=type==="hex"?hexVersion(seed,sv0):null,ck=type+seed+(type==="nono"?"|"+S.nv:"")+(mv?"|"+mv:"")+(bv?"|"+bv:"")+(hv?"|"+hv:"");S.seed=seed;if(mv)S.mv=mv;if(bv)S.bv=bv;if(hv)S.hv=hv;
   const p=cache[ck+(S.hard?"|w":"")]||(cache[ck+(S.hard?"|w":"")]=genCached(type,seed,lvl0,S.hard,S.nv,mv,bv,hv));S.p=p;if(type==="star")STK=p.K||2;
   const N=p.N||0;
-  if(type==="bin")S.cur=p.giv.slice();else if(type==="kak")S.cur=Array(p.W*p.H).fill(0);else if(type==="m24"){S.r=0;setRound()}else if(type==="hex"){S.hx={rev:new Set([...p.rev0,...(p.zs||[])])};S.cs={}}else if(type==="mur"){S.cur=Array(N*N).fill(-1);S.ms=0;S.mxm=false;S.str=new Set()}else if(type==="plus"){S.cur=Array(p.W*p.H).fill(0);S.str=new Set()}else S.cur=Array(type==="nono"||type==="plus"?p.W*p.H:N*N).fill(0);
+  if(type==="bin")S.cur=p.giv.slice();else if(type==="kak")S.cur=Array(p.W*p.H).fill(0);else if(type==="m24"){S.r=0;setRound()}else if(type==="hex"){S.hx={rev:new Set([...p.rev0,...(p.zs||[])])};S.cs={}}else if(type==="mur"){S.cur=Array(N*N).fill(-1);S.ms=0;S.mxm=false;S.str=new Set();S.sstr=new Set()}else if(type==="plus"){S.cur=Array(p.W*p.H).fill(0);S.str=new Set()}else S.cur=Array(type==="nono"||type==="plus"?p.W*p.H:N*N).fill(0);
   const key=S.date+type+sf0;
   if(!practice&&localDone(key)){S.done=true;S.secs=store[key];
    if(type==="bin")S.cur=p.sol.slice();else if(type==="star")S.cur=p.sol.map(v=>v?2:0);else if(type==="nono")S.cur=p.sol.slice();else if(type==="kak")S.cur=p.sol.slice();else if(type==="hex")p.sol.forEach((v,i)=>S.hx.rev.add(i));else if(type==="plus")S.cur=p.sol.map(v=>v?1:2);else if(type==="mur")S.cur=solCur(p)}
@@ -256,7 +256,7 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
    if(sv0.cur&&S.cur&&sv0.cur.length===S.cur.length)S.cur=sv0.cur.slice();
    if(sv0.rev&&S.hx)S.hx.rev=new Set(sv0.rev);if(sv0.cs&&S.hx)S.cs=sv0.cs;
    if(type==="m24"&&sv0.r){S.r=sv0.r;setRound()}
-   if(sv0.str&&S.str)S.str=new Set(sv0.str);if(sv0.nt)S.nt=Object.assign({},sv0.nt);if(type!=="m24"){S.hist=Array.isArray(sv0.hist)?sv0.hist.slice(-60):[];S.redo=Array.isArray(sv0.redo)?sv0.redo.slice(-30):[]}S.pen=0;S.mist=sv0.mist||0;S.hints=sv0.hints||0;restoreHintUsage(sv0);S._saveAt=sv0.at||0;{const oldEl=+sv0.el||0,safeEl=oldEl>=0&&oldEl<=MAX_REASONABLE_MS?oldEl:0;S.start=Date.now()-safeEl}S.pauseAt=0;S.resumed=true}catch(e){}}
+   if(sv0.str&&S.str)S.str=new Set(sv0.str);if(sv0.sstr&&S.str)S.sstr=new Set(sv0.sstr);if(sv0.nt)S.nt=Object.assign({},sv0.nt);if(type!=="m24"){S.hist=Array.isArray(sv0.hist)?sv0.hist.slice(-60):[];S.redo=Array.isArray(sv0.redo)?sv0.redo.slice(-30):[]}S.pen=0;S.mist=sv0.mist||0;S.hints=sv0.hints||0;restoreHintUsage(sv0);S._saveAt=sv0.at||0;{const oldEl=+sv0.el||0,safeEl=oldEl>=0&&oldEl<=MAX_REASONABLE_MS?oldEl:0;S.start=Date.now()-safeEl}S.pauseAt=0;S.resumed=true}catch(e){}}
   $("#msg").textContent=S.done?(S.arch?"Al klaar in ":"Vandaag al klaar in ")+fmt(S.secs):(!practice&&type===featOf(S.date))?(PHONE?"⭐ Van de dag":"⭐ Puzzel van de dag"+(S.hard?" (weekend 💪)":"")):S.arch?"Dagpuzzel van "+dnl(S.date)+(S.hard?" 💪":""):S.hard?"Weekendpuzzel: wat pittiger 💪":"";setT(S.resumed?fmt(Math.round(playMs()/1000)):fmt(S.secs));
   try{updTabs()}catch(e){}render();ub();window.dispatchEvent(new CustomEvent("pdpuzzleloaded",{detail:{type,practice:!!practice,date:S.date}}));setTimeout(()=>pingOnline(true),0)},30)}
 
@@ -1202,7 +1202,8 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  main.append(lg);m.append(main);
  const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=(p.gc&&p.gc.length?`<h2>Algemene aanwijzing</h2><div class="mgen">${p.gc.map(g=>g.text).join(" ")}</div>`:"")+`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
  p.ppl.forEach((nm,s)=>{const li=document.createElement("li");li.dataset.c=s;li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",S.str.has(s)?"true":"false");const txt=s===p.V?"<b>Het slachtoffer.</b> Was alleen met de moordenaar.":p.cardTxt[s];
-  li.innerHTML=`${murTok(p,s,dark)}<span><b>${nm}:</b> ${txt}</span>`;ol.append(li)});cl.append(ol);
+  /* Elke zin apart afstrepen: tik op een zin; tik op de naam voor het hele kaartje. */
+  const zs=String(txt).split(/(?<=\.)\s+/);li.dataset.n=zs.length;li.innerHTML=`${murTok(p,s,dark)}<span><b class="cn">${nm}:</b> ${zs.length>1?zs.map((z,k)=>`<span class="zs" data-z="${k}">${z}</span>`).join(" "):txt}</span>`;ol.append(li)});cl.append(ol);
  const acc=document.createElement("div");acc.id="macc";cl.append(acc);m.append(cl);
  g.onpointerdown=e=>{const d=e.target.closest&&e.target.closest("[data-i]");if(!d)return;const mb=mouseLR(e);if(mb==="")return;e.preventDefault();const i=+d.dataset.i,oldMode=S.mxm;
   if(mb==="r")S.mxm=!oldMode;
@@ -1213,7 +1214,10 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
   if(mb!==null){S.mxm=oldMode;paintMur();return}
   if(!potlood&&!S.mxm&&!S.done)lpStart(e,()=>{if(S.done)return;murLastTap=null;S.cur=snap.cur;S.ms=snap.ms;S.hist.length=snap.h;S.redo=snap.r;ub();lpNote(i)})};
  pal.onpointerdown=e=>{const b=e.target.closest&&e.target.closest("[data-s]");if(!b||S.done)return;e.preventDefault();if(b.dataset.s==="x"){S.mxm=!S.mxm}else{const s=+b.dataset.s,wasCross=S.mxm;S.mxm=false;S.ms=S.ms===s&&!wasCross?-1:s}murLastTap=null;paintMur();ub()};
- const toggleMurClue=li=>{const c=+li.dataset.c;if(S.str.has(c))S.str.delete(c);else S.str.add(c);li.setAttribute("aria-pressed",S.str.has(c)?"true":"false");paintMur();persist()};let cluePress=null;ol.onpointerdown=e=>{const li=e.target.closest&&e.target.closest("[data-c]");if(!li)return;cluePress={li,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}};ol.onpointermove=e=>{if(!cluePress||e.pointerId!==cluePress.id)return;if(Math.hypot(e.clientX-cluePress.x,e.clientY-cluePress.y)>8)cluePress.moved=true};ol.onpointerup=e=>{if(!cluePress||e.pointerId!==cluePress.id)return;const p0=cluePress;cluePress=null;if(!p0.moved)toggleMurClue(p0.li)};ol.onpointercancel=()=>{cluePress=null};ol.onkeydown=e=>{const li=e.target.closest&&e.target.closest("[data-c]");if(!li||!(e.key==="Enter"||e.key===" "))return;e.preventDefault();toggleMurClue(li)};
+ const toggleMurClue=(li,z)=>{const c=+li.dataset.c,n=+li.dataset.n||1,ks=[...Array(n).keys()];if(!S.sstr)S.sstr=new Set();
+   if(z==null||n<2){if(S.str.has(c))S.str.delete(c);else S.str.add(c);ks.forEach(k=>S.sstr.delete(c+":"+k))}
+   else{if(S.str.has(c)){S.str.delete(c);ks.forEach(k=>{if(k!==z)S.sstr.add(c+":"+k)})}else{const id=c+":"+z;if(S.sstr.has(id))S.sstr.delete(id);else S.sstr.add(id);if(ks.every(k=>S.sstr.has(c+":"+k))){S.str.add(c);ks.forEach(k=>S.sstr.delete(c+":"+k))}}}
+   li.setAttribute("aria-pressed",S.str.has(c)?"true":"false");paintMur();persist()};let cluePress=null;ol.onpointerdown=e=>{const li=e.target.closest&&e.target.closest("[data-c]");if(!li)return;cluePress={li,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}};ol.onpointermove=e=>{if(!cluePress||e.pointerId!==cluePress.id)return;if(Math.hypot(e.clientX-cluePress.x,e.clientY-cluePress.y)>8)cluePress.moved=true};ol.onpointerup=e=>{if(!cluePress||e.pointerId!==cluePress.id)return;const p0=cluePress;cluePress=null;if(!p0.moved){const zt=e.target.closest&&e.target.closest("[data-z]");toggleMurClue(p0.li,zt&&p0.li.contains(zt)?+zt.dataset.z:null)}};ol.onpointercancel=()=>{cluePress=null};ol.onkeydown=e=>{const li=e.target.closest&&e.target.closest("[data-c]");if(!li||!(e.key==="Enter"||e.key===" "))return;e.preventDefault();toggleMurClue(li)};
  const fit=()=>{const t=cl.getBoundingClientRect().top;if(PHONE)cl.style.maxHeight=Math.max(120,innerHeight-t-pbh-HINTPAD-8)+"px";else if(wide)cl.style.maxHeight=Math.max(260,availBot()+14-t-14)+"px"};fit();
  paintMur()}
 function murNext(from){const N=S.p.N,pl=new Set(S.cur.filter(v=>v>=0));for(let k=1;k<=N;k++){const s=(from+k)%N;if(!pl.has(s))return s}return -1}
@@ -1240,7 +1244,7 @@ function paintMur(){const p=S.p,N=p.N,dark=isDark();if(!S.mcells||!S.mcells.leng
   d.classList.toggle("conf",v>=0&&(rc[i/N|0]>1||cc[i%N]>1));d.classList.toggle("hr",!!H&&H.why.includes(i));d.classList.toggle("ht",!!H&&H.cells.includes(i))});
  document.querySelectorAll("#mpal .pb").forEach(b=>{if(b.dataset.s==="x"){b.classList.toggle("on",!!S.mxm&&!S.done);return}const s=+b.dataset.s;b.classList.toggle("on",S.ms===s&&!S.mxm&&!S.done);b.classList.toggle("placed",placed.has(s))});
  const mg=$("#mgrid");if(mg){mg.classList.toggle("mxmode",!!S.mxm&&!S.done);mg.classList.toggle("pmode",!S.mxm&&!S.done)}
- {const sel=!S.mxm&&!S.done?S.ms:-1;document.querySelectorAll("#mclues li").forEach(li=>{const c=+li.dataset.c;li.classList.toggle("str",S.str.has(c));li.classList.toggle("hr",!!H&&!!H.cards&&H.cards.includes(c));li.classList.toggle("sel",c===sel)});
+ {const sel=!S.mxm&&!S.done?S.ms:-1;document.querySelectorAll("#mclues li").forEach(li=>{const c=+li.dataset.c;li.classList.toggle("str",S.str.has(c));{const ss=S.sstr||new Set();let part=false;li.querySelectorAll("[data-z]").forEach(z=>{const on=ss.has(c+":"+z.dataset.z);z.classList.toggle("zx",on);if(on)part=true});li.classList.toggle("part",part&&!S.str.has(c))}li.classList.toggle("hr",!!H&&!!H.cards&&H.cards.includes(c));li.classList.toggle("sel",c===sel)});
   }
  if(typeof syncInputModes==="function"&&$("#inputmode"))syncInputModes();paintNotes();const acc=$("#macc"),allOk=p.sol.every((cell,s)=>S.cur[cell]===s);
  if(S.done){acc.innerHTML=`<div class="mkill">Opgelost! De moordenaar was <b>${p.ppl[p.killer]}</b>: alleen met ${p.ppl[p.V]} ${p.arts[p.reg[p.sol[p.V]]]}.</div>`;return}
@@ -1648,11 +1652,11 @@ function pullCloudProgress(force){if(PHONE||!uid||uid==="x"||!window.PD_DB||!win
 function persist(forceCloud){if(S.discarded||!S.p||S.done||!S.start||!S.seed)return;const a=progAll();let pruned=false;
  const k=progKey(S.type,S.practice,S.date,S.sf),pc=progressPct();
  /* Alleen bordinvoer of eigen aantekeningen maken dit een lopende puzzel; hints bekijken en controleren niet. */
- if(pc<=0&&!(S.nt&&Object.values(S.nt).some(Boolean))&&!(S.cs&&Object.values(S.cs).some(Boolean))&&!(S.str&&S.str.size)){if(k in a){rememberProgressDeletion(k,Math.max(Date.now(),Number(a[k].at)||0));delete a[k];pruned=true;cloudClearProgress(k)}if(pruned)lsSet(PKEY,JSON.stringify(a));S._saveAt=0;UX.saves.delete(k);UX.paintStorage();return}
+ if(pc<=0&&!(S.nt&&Object.values(S.nt).some(Boolean))&&!(S.cs&&Object.values(S.cs).some(Boolean))&&!(S.str&&S.str.size)&&!(S.sstr&&S.sstr.size)){if(k in a){rememberProgressDeletion(k,Math.max(Date.now(),Number(a[k].at)||0));delete a[k];pruned=true;cloudClearProgress(k)}if(pruned)lsSet(PKEY,JSON.stringify(a));S._saveAt=0;UX.saves.delete(k);UX.paintStorage();return}
  const e={seed:S.seed,gv:GV,mv:S.mv||MGV,pv:PGV,el:playMs(),pen:0,mist:S.mist||0,hints:S.hints||0,hintLedger:S.hintLedger||{},hintLegacy:S.hintLegacy||0,seenErrors:S.seenErrors||{},pc,group:$("#group").value.trim()};
  if(S.type==="nono")e.nv=S.nv;
  if(S.type==="bin")e.bv=S.bv||BGV;if(S.type==="hex")e.hv=S.hv||HGV;
- if(S.hx){e.rev=[...S.hx.rev];e.cs=S.cs||{}}else if(S.type==="m24")e.r=S.r;else if(S.cur)e.cur=S.cur;if(S.str)e.str=[...S.str];if(S.nt&&Object.keys(S.nt).length)e.nt=S.nt;
+ if(S.hx){e.rev=[...S.hx.rev];e.cs=S.cs||{}}else if(S.type==="m24")e.r=S.r;else if(S.cur)e.cur=S.cur;if(S.str)e.str=[...S.str];if(S.sstr&&S.sstr.size)e.sstr=[...S.sstr];if(S.nt&&Object.keys(S.nt).length)e.nt=S.nt;
  /* Hervatten moet ook echt hervatten: bewaar een begrensde undo/redo-geschiedenis.
     Maak 24 heeft een eigen ronde-state en laten we hier bewust buiten. */
  if(S.type!=="m24"){if(S.hist&&S.hist.length)e.hist=S.hist.slice(-60);if(S.redo&&S.redo.length)e.redo=S.redo.slice(-30)}
