@@ -592,13 +592,15 @@ function starTech(st,N,U,maxK){const units=[];
  const near=(a,b)=>Math.abs((a/N|0)-(b/N|0))<=1&&Math.abs(a%N-b%N)<=1;
  const room=(cs,need)=>{if(need<=0)return true;if(!cs.length)return false;if(need<2)return true;for(let x=0;x<cs.length;x++)for(let y=x+1;y<cs.length;y++)if(!near(cs[x],cs[y]))return true;return false};
  const SW=n=>n===1?"ster":"sterren";
+ /* Uitleg in stappen, met per stap de vakjes die op het bord oplichten. */
+ const P=(o,steps,outro)=>Object.assign(o,{steps:steps.map(s=>s[0]),stepCells:steps.map(s=>s[1]),outro,text:[...steps.map(s=>s[0]),outro].join(" ")});
  for(const u of units){const stars=u.cells.filter(i=>st[i]===2),unk=u.cells.filter(i=>st[i]===0);if(!unk.length)continue;const nm=unitName(u.kind,u.k);
-  if(stars.length===STK)return{set:1,cells:unk,why:u.cells,proof:{rule:"complete",unit:u,stars:stars.length,open:unk.length},kind:"tech",btn:"Zet de kruisjes voor me",text:`In ${nm} ${STK>1?"staan al "+STK+" sterren":"staat al een ster"}. Dan kunnen alle andere vakjes daarin geen ster meer zijn: zet er kruisjes.`};
+  if(stars.length===STK)return P({set:1,cells:unk,why:u.cells,proof:{rule:"complete",unit:u,stars:stars.length,open:unk.length},kind:"tech",btn:"Zet de kruisjes voor me"},[[`Kijk naar ${nm}: daar ${STK>1?"staan al "+STK+" sterren":"staat al een ster"}, en meer ${STK>1?"mogen het er niet":"mag het er niet"} zijn.`,u.cells]],`Dus alle andere vakjes in ${nm} worden kruisjes.`);
   const need=STK-stars.length;
-  if(unk.length===need)return{set:2,cells:unk,why:u.cells,proof:{rule:"remaining",unit:u,stars:stars.length,open:unk.length},kind:"tech",btn:"Zet de "+(need===1?"ster":"sterren")+" voor me",text:`In ${nm} ${need===1?"moet":"moeten"} nog ${need} ${SW(need)} komen en er ${unk.length===1?"is":"zijn"} nog maar ${unk.length} vakje${unk.length===1?"":"s"} over. ${need===1?"Dat vakje is":"Die vakjes zijn"} dus ${need===1?"een ster":"sterren"}.`}}
+  if(unk.length===need)return P({set:2,cells:unk,why:u.cells,proof:{rule:"remaining",unit:u,stars:stars.length,open:unk.length},kind:"tech",btn:"Zet de "+(need===1?"ster":"sterren")+" voor me"},[[`Kijk naar ${nm}: daar ${need===1?"moet":"moeten"} nog ${need} ${SW(need)} komen.`,u.cells],[`Er ${unk.length===1?"is":"zijn"} nog maar ${unk.length} ${unk.length===1?"leeg vakje":"lege vakjes"} over.`,unk]],`Dus ${need===1?"dat vakje is een ster":"die vakjes zijn allebei een ster"}.`)}
  for(const u of units){const stars=u.cells.filter(i=>st[i]===2),unk=u.cells.filter(i=>st[i]===0);if(STK-stars.length!==2||unk.length<3)continue;
   for(const x of unk)if(!room(unk.filter(j=>j!==x),2)){const nm=unitName(u.kind,u.k);
-   return{set:2,cells:[x],why:u.cells,proof:{rule:"separate",unit:u,stars:stars.length,open:unk.length},kind:"tech",btn:"Zet de ster voor me",text:`In ${nm} moeten nog twee sterren komen. Kijk naar de vrije vakjes zonder dit vakje: die raken elkaar allemaal, dus daar past maar één ster in. De tweede ster moet dus hier staan.`}}}
+   return P({set:2,cells:[x],why:u.cells,proof:{rule:"separate",unit:u,stars:stars.length,open:unk.length},kind:"tech",btn:"Zet de ster voor me"},[[`Kijk naar ${nm}: daar moeten nog twee sterren komen.`,u.cells],[`Bekijk de andere lege vakjes van ${nm}. Die raken elkaar allemaal, dus daar past maar één ster in.`,unk.filter(j=>j!==x)]],`Dus de tweede ster moet op het overgebleven vakje staan.`)}}
  function conf(k){for(const kind of["r","c"]){const lines=kind==="r"?U.rows:U.cols;
   for(const comb of combos(N,k)){const inL=new Set();comb.forEach(x=>lines[x].forEach(i=>inL.add(i)));
    const cand=[...inL].filter(i=>st[i]!==1),touched=new Set(cand.map(i=>U.regOf[i])),inside=[];
@@ -606,10 +608,10 @@ function starTech(st,N,U,maxK){const units=[];
    const ln=lineNames(kind,comb),per=kind==="r"?"rij":"kolom",why=[...inL];
    if(inside.length===k){const tg=cand.filter(i=>st[i]===0&&!inside.includes(U.regOf[i]));
     if(tg.length){const rn=regNames(inside),one=k===1,txt=one?(STK===1?`Alle vrije vakjes van ${rn} liggen in ${ln}. De ster van dat gebied komt dus in ${ln}, en dat is meteen de enige ster van ${ln}.`:`Alle vrije vakjes van ${rn} liggen in ${ln}. De twee sterren van dat gebied komen dus in ${ln}, en meer dan twee sterren mag ${ln} niet hebben.`):`Alle vrije vakjes van ${rn} liggen in ${ln}. Samen hebben die gebieden ${STK*k} sterren nodig, en ${ln} hebben er samen ook precies ${STK*k}.`;
-     return{set:1,cells:tg,why,proof:{rule:"regionsInLines",kind,lines:comb,regions:inside},kind:"tech",btn:"Zet de kruisjes voor me",text:txt+` Alle andere vakjes in ${ln} worden dus kruisjes.`}}}
+     const rc=inside.flatMap(g=>U.regs[g].filter(i=>st[i]!==1)),sn=txt.split(/(?<=\.) /);return P({set:1,cells:tg,why,proof:{rule:"regionsInLines",kind,lines:comb,regions:inside},kind:"tech",btn:"Zet de kruisjes voor me"},[[sn[0],rc],[sn.slice(1).join(" "),why]],`Dus alle andere vakjes in ${ln} worden kruisjes.`)}}
    if(touched.size===k){const tg=[];touched.forEach(g=>U.regs[g].forEach(i=>{if(st[i]===0&&!inL.has(i))tg.push(i)}));
     if(tg.length){const rn=regNames([...touched]),one=k===1,txt=one?(STK===1?`In ${ln} kan alleen nog een ster komen in ${rn}. De ster van ${ln} ligt dus in dat gebied, en dat is meteen de enige ster van dat gebied.`:`In ${ln} kunnen alleen nog sterren komen in ${rn}. De twee sterren van ${ln} liggen dus allebei in dat gebied, en meer dan twee sterren heeft dat gebied niet.`):`In ${ln} kunnen alleen nog sterren komen in ${rn}. Die ${kind==="r"?"rijen":"kolommen"} hebben samen ${STK*k} sterren nodig, en die gebieden hebben er samen ook precies ${STK*k}.`;
-     return{set:1,cells:tg,why,proof:{rule:"linesInRegions",kind,lines:comb,regions:[...touched]},kind:"tech",btn:"Zet de kruisjes voor me",text:txt+` De vakjes van ${one?"dat gebied":"die gebieden"} buiten ${ln} worden dus kruisjes.`}}}}}
+     const rc=[...touched].flatMap(g=>U.regs[g]),sn=txt.split(/(?<=\.) /);return P({set:1,cells:tg,why,proof:{rule:"linesInRegions",kind,lines:comb,regions:[...touched]},kind:"tech",btn:"Zet de kruisjes voor me"},[[sn[0],why],[sn.slice(1).join(" "),rc]],`Dus de vakjes van ${one?"dat gebied":"die gebieden"} buiten ${ln} worden kruisjes.`)}}}}
   return null}
  function look(pass){for(let x=0;x<N*N;x++){if(st[x]!==0)continue;const t=st.slice();t[x]=2;crossAround(t,N,x);
    const own=units.filter(u=>u.cells.includes(x)),full=[];
@@ -622,7 +624,7 @@ function starTech(st,N,U,maxK){const units=[];
     else why=`Maar ${nm} heeft nog ${nw(need)} ${SW(need)} nodig, en dan is daar geen enkel vrij vakje meer over.`;
     const fn=full.map(f=>unitName(f.kind,f.k)),ext=full.length?` Bovendien ${full.length>1?"hebben":"heeft"} ${lst(fn)} dan al ${STK} sterren, dus worden ook ${full.length>1?"hun":"de"} andere vakjes${full.length>1?"":" van "+fn[0]} kruisjes.`:"";
     const ghost=[];for(let j=0;j<N*N;j++)if(st[j]===0&&t[j]===1)ghost.push(j);
-    return{set:1,cells:[x],why:u.cells,ghost,proof:{rule:"trial",unit:u,need,available:rest.length,full:full.map(f=>({kind:f.kind,k:f.k}))},kind:"tech",btn:"Zet het kruisje voor me",text:`Stel dat hier een ster komt. Dan worden alle vakjes eromheen kruisjes (de lichte oranje kruisjes).${ext} ${why} Hier kan dus geen ster: zet een kruisje.`}}}
+    return P({set:1,cells:[x],why:u.cells,ghost,proof:{rule:"trial",unit:u,need,available:rest.length,full:full.map(f=>({kind:f.kind,k:f.k}))},kind:"tech",btn:"Zet het kruisje voor me"},[[`Stel dat op dit vakje een ster komt. Dan worden alle vakjes eromheen kruisjes.${ext}`,[x,...ghost]],[why,u.cells]],`Hier kan dus geen ster: zet een kruisje.`)}}
   return null}
  /* Tellen over 1, 2 of 3 rijen/kolommen gaat voor: dat is de mooiste stap. Daarna pas "stel dat hier een ster komt". */
  for(let k=1;k<=maxK;k++){const r=conf(k);if(r){r.k=k;return r}}
