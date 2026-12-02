@@ -1241,8 +1241,7 @@ function paintMur(){const p=S.p,N=p.N,dark=isDark();if(!S.mcells||!S.mcells.leng
  document.querySelectorAll("#mpal .pb").forEach(b=>{if(b.dataset.s==="x"){b.classList.toggle("on",!!S.mxm&&!S.done);return}const s=+b.dataset.s;b.classList.toggle("on",S.ms===s&&!S.mxm&&!S.done);b.classList.toggle("placed",placed.has(s))});
  const mg=$("#mgrid");if(mg){mg.classList.toggle("mxmode",!!S.mxm&&!S.done);mg.classList.toggle("pmode",!S.mxm&&!S.done)}
  {const sel=!S.mxm&&!S.done?S.ms:-1;document.querySelectorAll("#mclues li").forEach(li=>{const c=+li.dataset.c;li.classList.toggle("str",S.str.has(c));li.classList.toggle("hr",!!H&&!!H.cards&&H.cards.includes(c));li.classList.toggle("sel",c===sel)});
-  /* iPhone: het kaartje van de gekozen persoon staat bovenaan; scroll daar naartoe als de keuze verandert. */
-  const mc=$("#mclues");if(typeof PHONE!=="undefined"&&PHONE&&mc&&mc.dataset.sel!==String(sel)){mc.dataset.sel=sel;if(sel>=0)mc.scrollTop=0}}
+  }
  if(typeof syncInputModes==="function"&&$("#inputmode"))syncInputModes();paintNotes();const acc=$("#macc"),allOk=p.sol.every((cell,s)=>S.cur[cell]===s);
  if(S.done){acc.innerHTML=`<div class="mkill">Opgelost! De moordenaar was <b>${p.ppl[p.killer]}</b>: alleen met ${p.ppl[p.V]} ${p.arts[p.reg[p.sol[p.V]]]}.</div>`;return}
  if(allOk){if(!acc.dataset.on){acc.dataset.on="1";acc.innerHTML=`<div class="mq"><b>Iedereen staat op de goede plek.</b><br>Wie is de moordenaar?</div><div class="mbtns"></div>`;
