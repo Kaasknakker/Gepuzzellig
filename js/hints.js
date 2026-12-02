@@ -126,7 +126,7 @@ function prepareHint(move){
 
  const out={move,key,level:1,scope,direction,reason,...brief,...thought,explanationSteps:brief.reasonSteps,cards,unit,lookCards,reasonCards,reasonScope:reasonScope||scope,lookHexLines,reasonHexLines,cells:[],why:scope};
  /* Murdoku: laat de echte redenering zien, stap voor stap, met per stap de bijbehorende vakjes op het bord (zoals in het boek). */
- if(t==="hex"&&move.steps&&move.steps.length){out.reasonSteps=[move.steps[0],"Wat betekent dat voor de onbekende vakjes eromheen?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=move.stepCells||[];out.explanationSteps=[...move.steps,move.outro]}
+ if((t==="hex"||t==="star")&&move.steps&&move.steps.length&&move.stepCells){out.reasonSteps=[move.steps[0],t==="star"?"Wat betekent dat voor de lege vakjes daar?":"Wat betekent dat voor de onbekende vakjes eromheen?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=move.stepCells||[];out.explanationSteps=[...move.steps,move.outro]}
  if(t==="mur"&&move.kind==="set"&&move.steps&&move.steps.length){out.thinkSteps=null;const more=move.steps.length>1;const q=more&&move.steps[1].match(/^(.*?“[^”]*”)/);out.reasonSteps=more?[move.steps[0],q?"Kijk nu welke van die vakjes afvallen. Let daarbij op "+q[1].replace(/^Algemene aanwijzing: /,"de algemene aanwijzing: ").replace(/^([^:“]+): “/,(m,n)=>n==="de algemene aanwijzing"?m:"het kaartje van "+n+": “")+".":"Kijk nu welke van die vakjes afvallen door de andere kaartjes."]:[move.steps[0]];out.reasonScopes=[(move.stepCells||[])[0]||[]];out.explanationSteps=[...move.steps,move.outro]}
  return out;
 }
@@ -158,7 +158,7 @@ function projectHint(h){
 
 }
 function hintConcrete(h){
- const m=h.move,text=m.steps?[m.intro,...m.steps,m.outro].join(" "):m.text;
+ const m=h.move,text=m.steps?[m.intro,...m.steps,m.outro].filter(Boolean).join(" "):m.text;
  // Oude kleurnamen vervangen door de betekenis van de nieuwe lijnpatronen.
  let out=text.replace(/(?:paars|blauw) omrand(e)?/g,"gestippeld omrand$1").replace(/de lichte oranje kruisjes/g,"de lichte voorbeeldkruisjes");
  if(S.type!=="hex"){
