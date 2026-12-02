@@ -251,9 +251,9 @@ function murE(c,pos,M){const N=M.N,a=pos[c.p],ra=a/N|0,ca=a%N,rg=M.reg,ob=M.obj,
    5 + "stel dat": heeft iemand nog 2 of 3 plekken, probeer er één en kijk of het dan met stap 1-4 vastloopt. */
 function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N|0,C=i=>i%N;
  const D=[];for(let p=0;p<N;p++)D.push(o.D0?o.D0[p].slice():o.fix&&o.fix[p]>=0?[o.fix[p]]:[...Array(N*N).keys()].filter(i=>murFree(i,M)));
- const W=o.why?D.map(()=>[]):null,U=o.why?D.map(()=>new Set()):null,pos=[];
+ const W=o.why?D.map(()=>[]):null,U=o.why?D.map(()=>new Set()):null,X=o.why?D.map(()=>({})):null,pos=[];
  const ord=[];D.forEach((d,p)=>{if(d.length===1)ord.push(p)});
- const cut=(p,keep,r,cj)=>{const a=D[p].filter(keep);if(a.length===D[p].length)return false;D[p]=a;if(a.length===1&&!ord.includes(p))ord.push(p);if(W){if(!W[p].includes(r))W[p].push(r);if(cj!=null)U[p].add(cj)}return true};
+ const cut=(p,keep,r,cj)=>{const a=D[p].filter(keep);if(a.length===D[p].length)return false;if(X)(X[p][r]=X[p][r]||[]).push(...D[p].filter(i=>!a.includes(i)));D[p]=a;if(a.length===1&&!ord.includes(p))ord.push(p);if(W){if(!W[p].includes(r))W[p].push(r);if(cj!=null)U[p].add(cj)}return true};
  const roomsOf=p=>new Set(D[p].map(i=>rg[i]));
  for(let it=0;it<300;it++){let ch=false;
   for(let p=0;p<N;p++)if(D[p].length===1){const x=D[p][0];for(let q=0;q<N;q++)if(q!==p)ch=cut(q,i=>R(i)!==R(x)&&C(i)!==C(x),"@"+p)||ch}
@@ -296,7 +296,7 @@ function murSolve(M,cl,o){o=o||{};const N=M.N,V=M.V,st=o.st||4,rg=M.reg,R=i=>i/N
    for(const i of D[q]){const D0=D.map(d=>d.slice()),out={};D0[q]=[i];
     if(!murSolve(M,cl,{st:4,D0,out})){ch=cut(q,x=>x!==i,"T|"+i+"|"+(out.empty>=0?out.empty:-1))||ch;break}}}
   if(!ch)break}
- return{D,W,U,ord}}
+ return{D,W,U,ord,X}}
 const murDone=r=>!!r&&r.D.every(d=>d.length===1);
 /* Lukt het (zelden, vooral op Moeilijk) niet om een goede puzzel te vinden, probeer dan nog een ronde, en anders een niveau lager.
    Zo blijft de app nooit hangen op "Puzzel maken...". Puzzels die het eerste keer al lukte, blijven precies hetzelfde. */
