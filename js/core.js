@@ -1295,7 +1295,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
     else if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number),ks=[...new Set(cs.map(i=>p.reg[i]))];const sr=new Set(cs.map(i=>i/N|0)),scn=new Set(cs.map(i=>i%N)),ln=sr.size===1?`, in rij ${[...sr][0]+1}`:scn.size===1?`, in kolom ${[...scn][0]+1}`:"";t+=ks.length===1&&cs.length>1?` ${nm(v)} kan alleen nog ${room(ks[0])} staan${ln}.`:` (${nm(v)} kan alleen nog op ${cs.map(cell).join(" of ")} staan)`;cc=cs}
     else if(cd.x!=null){const v=cd.p===hit?cd.x:cd.p;if(fix[v]>=0)t+=` ${nm(v)} staat al op ${cell(fix[v])}.`}
     else if(cd.x==null&&cd.t!=="alone"&&cd.t!=="nalone")cc=all.filter(i=>{const ps=Array(N).fill(null);ps[cd.p]=i;return murFree(i,M)&&murE(cd,ps,M)});add(t,cc)}
-   else if(c==="G"&&(f[2]==="ma"||f[2]==="mb")){const g=p.gc[+f[1]],sx=f[2]==="ma"?f[4]:f[3],w=sx==="v"?"vrouw":"man";add(f[2]==="ma"?`Algemene aanwijzing: “${g.text}” ${nm(+f[3])} is die ${w} al. Dus ${nm(hit)} kan daar niet ook nog staan.`:`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog als ${w} staan. Dus ${nm(hit)} staat daar.`,roomC(g.k))}
+   else if(c==="G"&&(f[2]==="ma"||f[2]==="mb")){const g=p.gc[+f[1]],sx=f[2]==="ma"?f[4]:f[3],w=sx==="v"?"vrouw":"man";const vb=hit===V?["liggen","ligt"]:["staan","staat"];add(f[2]==="ma"?`Algemene aanwijzing: “${g.text}” ${nm(+f[3])} is die ${w} al. Dus ${nm(hit)} kan daar niet ook nog ${vb[0]}.`:`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog als ${w} ${vb[0]}. Dus ${nm(hit)} ${vb[1]} daar.`,roomC(g.k))}
    else if(c==="G"){const g=p.gc[+f[1]],cc=g.t==="b"?all.filter(i=>murBeside(i,g.T,M)):f[3]!=null?roomC(+f[3]):[];add(f[2]==="a"?(g.t==="b"?`Algemene aanwijzing: “${g.text}” Dat is al ${nm(+f[3])}. Dus naast ${murA(g.T,[])} ${MOBJ[g.T].n} kan ${nm(hit)} niet staan.`:`Algemene aanwijzing: “${g.text}” Alleen ${room(+f[3])} kan nog leeg zijn. Dus daar staat niemand, ook ${nm(hit)} niet.`):(g.t==="b"?`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog staan. Dus ${nm(hit)} staat naast ${murA(g.T,[])} ${MOBJ[g.T].n}.`:`Algemene aanwijzing: “${g.text}” ${room(+f[3])[0].toUpperCase()+room(+f[3]).slice(1)} kan niet leeg zijn, en alleen ${nm(hit)} kan er nog staan. Dus ${nm(hit)} staat daar.`),cc)}
    else if(c==="V2")add(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar al twee anderen moeten staan.`);
    else if(c==="V0")add(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar niemand anders kan staan.`);
@@ -1311,12 +1311,15 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   /* De uitleg zoals een mens redeneert: begin bij de sterkste aanwijzing, tel welke vakjes overblijven en streep die één voor één weg. */
   const lie=hit===V?"lag":"stond",kale=k=>room(k).replace(/^\S+\s/,""),
    desc=cs=>{const by=new Map();cs.forEach(i=>by.set(p.reg[i],(by.get(p.reg[i])||0)+1));return list([...by].map(([k,n])=>n+" "+room(k)))},
-   gone=(cs,pool)=>{if(cs.length===1)return`valt ${cell(cs[0])} af`;const ks=[...new Set(cs.map(i=>p.reg[i]))];if(ks.length===1&&pool.filter(i=>p.reg[i]===ks[0]).length===cs.length)return`valt ${kale(ks[0])} af`;return`vallen ${cs.length} vakjes af (${desc(cs)})`},
+   gone=(cs,pool)=>{if(cs.length===1)return`valt ${cell(cs[0])} af`;const ks=[...new Set(cs.map(i=>p.reg[i]))];if(ks.length===1&&pool.filter(i=>p.reg[i]===ks[0]).length===cs.length)return`valt ${kale(ks[0])} af`;return ks.length===1?`vallen ${cs.length} vakjes ${room(ks[0])} af`:`vallen ${cs.length} vakjes af (${desc(cs)})`},
    kort=s=>s.replace(/\s*(Dus daar kan[^.]*|Daar is dus geen plek meer voor anderen|Daar kan verder niemand meer staan|Dus daar (stond|lag)[^.]*|Dus naast[^.]*)\.$/,"");
   const occP=WH.filter(w=>w[0]==="@").map(w=>+w.slice(1)),xs=occP.map(o=>fix[o]>=0?fix[o]:r.D[o][0]),
    c0=all.filter(i=>murFree(i,M)&&!xs.some(x=>(i/N|0)===(x/N|0)||i%N===x%N));
   /* Mag hit volgens deze ene reden op vakje i staan? (null = dat valt los niet te zeggen) */
-  const ownOk=(w,i)=>{const f=w.split("|");if(f[0]==="H")return(+f[1]?i%N:i/N|0)===+f[2];if(f[0][0]!=="#")return null;const cd=p.cd[+f[0].slice(1)];
+  const ownOk=(w,i)=>{const f=w.split("|");if(f[0]==="H")return(+f[1]?i%N:i/N|0)===+f[2];
+   if(f[0]==="G"){const g=p.gc[+f[1]];if(f[2]==="mb")return p.reg[i]===g.k;if(f[2]==="ma")return p.reg[i]!==g.k;if(g.t==="b")return f[2]==="b"?murBeside(i,g.T,M):!murBeside(i,g.T,M);if(f[3]!=null)return f[2]==="b"?p.reg[i]===+f[3]:p.reg[i]!==+f[3];return null}
+   if(f[0][0]!=="#")return null;
+   {const cd0=p.cd[+f[0].slice(1)];if(f[1]==null&&cd0.x!=null&&(cd0.p===hit||cd0.x===hit)){const v=cd0.p===hit?cd0.x:cd0.p,ds=fix[v]>=0?[fix[v]]:r.D[v];return ds.some(j=>{if(j===i||(j/N|0)===(i/N|0)||j%N===i%N)return false;const ps=Array(N).fill(null);ps[hit]=i;ps[v]=j;return murE(cd0,ps,M)})}}const cd=p.cd[+f[0].slice(1)];
    if(f[1]!=null&&/^[RS]/.test(f[2]))return p.reg[i]!==+f[2].slice(1);
    if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number);return cs.some(j=>{if(j===i||(j/N|0)===(i/N|0)||j%N===i%N)return false;const ps=Array(N).fill(null);ps[hit]=i;ps[v]=j;return murE(cd,ps,M)})}
    if(cd.p!==hit||cd.x!=null||cd.t==="alone"||cd.t==="nalone")return null;const ps=Array(N).fill(null);ps[hit]=i;return murE(cd,ps,M)};
@@ -1330,7 +1333,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   /* Welke reden streept welk overgebleven vakje weg? */
   const grp=new Map(),rest=cs.filter(i=>i!==at),why=i=>{const w1=WH.filter(w=>w!==anchor&&w!==anchor2&&w[0]!=="@").sort((a,b)=>pri(hit,a)-pri(hit,b));
    return w1.find(w=>ownOk(w,i)===false)||w1.find(w=>(X[w]||[]).includes(i))||null};
-  for(const i of rest){const w=why(i)||"?";if(!grp.has(w))grp.set(w,[]);grp.get(w).push(i)}
+  const base=w=>w==="?"?w:w[0]==="G"?w.split("|").slice(0,3).join("|"):w.split("|")[0],firstW=new Map();for(const i of rest){const w0=why(i)||"?",k=base(w0);if(!firstW.has(k))firstW.set(k,w0);const w=firstW.get(k);if(!grp.has(w))grp.set(w,[]);grp.get(w).push(i)}
   for(const [w,g] of [...grp].sort((a,b)=>a[0]==="?"?1:b[0]==="?"?-1:pri(hit,a[0])-pri(hit,b[0]))){
    if(w==="?"){steps.push(`${g.length===1?cell(g[0])[0].toUpperCase()+cell(g[0]).slice(1)+" valt":g.length+" vakjes vallen"} af door de andere aanwijzingen.`);sc.push(g);continue}
    steps.push(`${kort(say(w)[0])} Daarmee ${gone(g,cs)}.`);sc.push(g)}
