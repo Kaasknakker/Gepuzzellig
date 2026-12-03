@@ -1415,9 +1415,8 @@ details.hcontgroup{display:block;border:0;background:transparent;align-self:star
 
 
 /* Compacte multi-groepenweergave op Home. */
-.hgroupstack{display:grid;gap:12px}.hgroupcard{padding:16px 18px}.hghead{display:flex;align-items:center;justify-content:space-between;gap:14px}.hghead h4{margin:0 0 3px;font-size:1.02rem}.hghead button{flex:0 0 auto;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--ink);padding:7px 10px;font-weight:750}.hgsummary{margin:12px 0 7px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent);color:var(--mut);font-size:.78rem}.hgmembers{display:grid;gap:2px}.hgmember{display:grid;grid-template-columns:112px auto 38px;align-items:center;justify-content:start;gap:8px;min-height:34px;padding:3px 0}.hgmember>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hgchips{display:flex;justify-content:flex-start;gap:4px}.hgchip{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:7px;color:var(--mut);font-size:.72rem;font-style:normal;font-weight:850}.hgchip.done{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 38%,var(--line))}.hgcount{text-align:right;color:var(--mut);font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums}@media(max-width:600px){.hgroupcard{padding:14px}.hghead{align-items:flex-start}.hgmember{grid-template-columns:90px auto 34px;gap:6px}.hgchip{width:20px;height:20px}}
+.hgroupstack{display:grid;gap:12px}.hgroupcard{padding:16px 18px}.hghead{display:flex;align-items:center;justify-content:space-between;gap:14px}.hghead h4{margin:0 0 3px;font-size:1.02rem}.hghead button{flex:0 0 auto;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--ink);padding:7px 10px;font-weight:750}.hgmembers{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent)}.hgmember{display:grid;grid-template-columns:90px 62px minmax(0,1fr);align-items:center;gap:8px;min-height:34px}.hgmember>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hgchips{display:flex;flex-wrap:wrap;gap:6px}.hgcell{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:10px;background:color-mix(in srgb,var(--line) 22%,transparent);color:var(--mut);font-size:12px;font-weight:800}.hgcell em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}.hgcell .ticon{width:24px;height:24px;font-size:12px;border-radius:7px;box-shadow:none;opacity:.35}.hgcell.done{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--card))}.hgcell.busy{color:#c97a00;background:color-mix(in srgb,#c97a00 12%,transparent)}.hgcell.done .ticon,.hgcell.busy .ticon{opacity:1}.hgcount{color:var(--mut);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.hgmore{margin-top:4px;font-size:12px;font-weight:700}body.phone .hgmember{grid-template-columns:64px minmax(0,1fr) auto;gap:6px}body.phone .hgmember .hgcount{order:3}body.phone .hgcell{padding:0;background:transparent}body.phone .hgcell .ticon{width:26px;height:26px;opacity:.28}body.phone .hgcell.done .ticon{opacity:1}body.phone .hgcell.busy .ticon{opacity:.7;outline:2px dashed #c97a00;outline-offset:1px}body.phone .hgchips{gap:5px}
 
-.hgsegments{display:flex;width:132px;height:20px;align-items:stretch;gap:2px;padding:3px;border:1px solid var(--line);border-radius:7px;background:color-mix(in srgb,var(--line) 7%,transparent)}.hgsegments i{flex:1;min-width:2px;border-radius:2px;background:color-mix(in srgb,var(--line) 72%,transparent)}.hgsegments i.done{background:var(--ok)}@media(max-width:600px){.hgsegments{width:108px}}
 
 
 /* ===== Designronde 2026-10-25: rustige hiërarchie, minder dashboard/AI-look ===== */
@@ -1472,12 +1471,7 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 .hghead h4{font-size:.98rem}
 .hghead button{box-shadow:none;background:transparent;border-color:transparent;color:var(--mut)}
 .hghead button:hover{color:var(--fg);background:color-mix(in srgb,var(--line) 14%,transparent)}
-.hgsummary{font-size:.75rem}
-.hgsummary b{color:var(--fg)}
 .hgmember{min-height:32px}
-.hgchip{border-radius:50%;width:19px;height:19px;background:transparent;font-size:.66rem}
-.hgchip.done{background:transparent}
-.hgcount{font-weight:700}
 
 /* Instellingen: visuele secties, zonder voor ieder onderdeel een nieuwe kaartstijl. */
 .authform>.stylebox,.authform>.profileprefs,.authform>.profgroupcard,.authform>.accessinvite,
