@@ -3,7 +3,7 @@
   "updated": "2026-12-03",
   "limits": {
     "important": 376,
-    "repeatedSelectors": 314,
+    "repeatedSelectors": 313,
     "fontSizes": 74,
     "fontSizesBelow12px": 112,
     "hexColors": 194,
