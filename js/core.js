@@ -1346,6 +1346,12 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   let anchor=null,cs=c0,anchor2=null;for(const w of WH){if(w[0]==="@"||ownOk(w,at)!==true)continue;const a=c0.filter(i=>ownOk(w,i));if(a.length<cs.length){cs=a;anchor=w}}
   /* Blijven er nog veel vakjes over, neem dan een tweede aanwijzing mee in het begin. */
   if(anchor&&cs.length>6)for(const w of WH){if(w===anchor||w[0]==="@"||ownOk(w,at)!==true)continue;const a=cs.filter(i=>ownOk(w,i));if(a.length<=cs.length/2&&(!anchor2||a.length<cs.length)){cs=a;anchor2=w}}
+  /* Eerste duwtje: noem waar je moet beginnen en stel een vraag, zonder het antwoord te geven. */
+  const stn=hit===V?"liggen":"staan",af=anchor&&anchor.split("|"),nudge=!anchor?`Kijk naar ${nm(hit)}. Welke rijen, kolommen en ruimtes vallen voor ${nm(hit)} al af?`:
+   own(anchor)?`Begin bij ${nm(hit)}: “${p.cd[+anchor.slice(1)].text}” Waar kan ${nm(hit)} dan nog ${stn}?`:
+   af[0]==="G"?`Kijk naar de algemene aanwijzing: “${p.gc[+af[1]].text}” Wat betekent die voor ${nm(hit)}?`:
+   af[0]==="H"?`Kijk naar ${+af[1]?"kolom":"rij"} ${+af[2]+1}: wie kan daar nog ${stn}?`:
+   af[0][0]==="#"?`Kijk naar het kaartje van ${nm(p.cd[+af[0].slice(1)].p)}: “${p.cd[+af[0].slice(1)].text}” Wat zegt dat over ${nm(hit)}?`:`Kijk naar ${nm(hit)}. Waar kan ${nm(hit)} nog ${stn}?`;
   const steps=[],sc=[],occT=occP.length?`De ${occP.length>1?"rijen en kolommen":"rij en kolom"} van ${list(occP.map(nm))} ${occP.length>1?"zijn":"is"} al bezet. `:"";
   const one=w=>own(w)?`“${p.cd[+w.slice(1)].text}”`:kort(say(w)[0]),head=anchor?(own(anchor)?`Begin bij ${nm(hit)}: ${one(anchor)}${anchor2?" En: "+one(anchor2):""} `:"Begin hier: "+one(anchor)+(anchor2?" En: "+one(anchor2):"")+" "):`Kijk waar ${nm(hit)} nog kan ${hit===V?"liggen":"staan"}. `;
   steps.push(head+occT+(cs.length===1?`Dan blijft er maar één vakje over, ${room(p.reg[at])}.`:new Set(cs.map(i=>p.reg[i])).size===1?`Dan blijven er nog ${cs.length} vakjes over, ${cs.length===2?"allebei":"alle "+cs.length} ${room(p.reg[at])}.`:`Dan blijven er nog ${cs.length} vakjes over: ${desc(cs)}.`));sc.push(cs);
@@ -1356,7 +1362,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   for(const [w,g] of [...grp].sort((a,b)=>a[0]==="?"?1:b[0]==="?"?-1:pri(hit,a[0])-pri(hit,b[0]))){
    if(w==="?"){steps.push(`${g.length===1?cell(g[0])[0].toUpperCase()+cell(g[0]).slice(1)+" valt":g.length+" vakjes vallen"} af door de andere aanwijzingen.`);sc.push(g);continue}
    steps.push(`${kort(say(w)[0])} Daarmee ${gone(g,cs)}.`);sc.push(g)}
-  return{kind:"set",cells:[at],set:hit,cards,proof:{W:r.W,fix},intro:`Zo vind je waar ${nm(hit)} ${lie}:`,steps,stepCells:sc,outro:`Dus blijft alleen ${cell(at)} over: daar ${lie} ${nm(hit)}.`,text:`${nm(hit)} staat op ${cell(at)}.`,btn:`Zet ${nm(hit)} hier voor me`}}
+  return{kind:"set",cells:[at],set:hit,cards,proof:{W:r.W,fix},intro:`Zo vind je waar ${nm(hit)} ${lie}:`,nudge,steps,stepCells:sc,outro:`Dus blijft alleen ${cell(at)} over: daar ${lie} ${nm(hit)}.`,text:`${nm(hit)} staat op ${cell(at)}.`,btn:`Zet ${nm(hit)} hier voor me`}}
  const s=fix.findIndex(x=>x<0);return{kind:"set",cells:[p.sol[s]],cards:[s],set:s,text:`Dit is een lastige stap. ${nm(s)} staat op ${cell(p.sol[s])}.`,btn:`Zet ${nm(s)} hier voor me`}}
 /* ---- Foutloos en zonder hint; elkaars voortgang ---- */
 const MGV="m6",MUR6FROM="2026-12-15",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
