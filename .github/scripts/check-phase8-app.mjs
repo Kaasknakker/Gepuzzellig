@@ -13,8 +13,8 @@ need(fb,'["u-peter","u-aart"].includes(currentProfile.playerId)',"legacy groepsh
 need(fb,'f.where("group","==",gid)',"oude groepsresultaten worden niet groepsgewijs geladen");
 need(rules,"myPlayer() in ['u-peter', 'u-aart']","Firestore-founder whitelist ontbreekt");
 need(fb,'shareDailyPlan', "dagplanprojectie ontbreekt");
-need(core,'n+" van "+ts.length', "persoonlijke voortgang (n van m) ontbreekt op de groepspagina");
-need(core,'Puzzel van de dag, naast elkaar', "Puzzel van de dag naast elkaar ontbreekt");
+need(core,'n+"/"+ts.length', "persoonlijke voortgang (n van m) ontbreekt op de groepspagina");
+need(core,'Zelfde puzzel gedaan', "vergelijking van precies dezelfde puzzel ontbreekt");
 need(core,'hideT=(t,d)=>featOf(d)===t&&!meDone(t,d)', "tijden van de Puzzel van de dag moeten verborgen blijven tot je hem zelf speelde");
 need(core,'diffGroup', "moeilijkheid ontbreekt in de statistieken");
 for(const p of ['["dag","Dag"]','["week","Week"]','["maand","Maand"]','["jaar","Jaar"]','["alles","Alles"]'])need(core,p,"periodefilter ontbreekt: "+p);
