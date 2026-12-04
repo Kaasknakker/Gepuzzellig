@@ -1451,7 +1451,9 @@ function allRows(personal=false){const g=$("#group").value.trim().toLowerCase(),
  freeLoc().filter(r=>personal||String(r.group||legacyGroup()).toLowerCase()===g).forEach(r=>add({...r,name:$("#name").value||"Speler",group:g,uid}));
  for(const k in store){const m=/^(\d{4}-\d\d-\d\d)(.+)$/.exec(k);if(m&&(personal||scoreGroup(k).toLowerCase()===g))add({name:$("#name").value||"Speler",group:g,date:m[1],type:m[2],secs:store[k],uid})}
  return out}
-function streakOf(rows,u){const ds=new Set(rows.filter(r=>r.uid===u).map(r=>r.date));let d=dstr();if(!ds.has(d))d=addDays(d,-1);let n=0;while(ds.has(d)){n++;d=addDays(d,-1)}return n}
+/* Reeks: dagen achter elkaar waarvan je de dagpuzzel hebt opgelost. Telt op de puzzeldatum, dus een ingehaalde dagpuzzel (via Eerder) herstelt de reeks; de oplosdatum blijft gelden voor tijden en activiteit. */
+const streakDay=r=>r.puzzleDate||r.date;
+function streakOf(rows,u){const ds=new Set(rows.filter(r=>r.uid===u).map(streakDay));let d=dstr();if(!ds.has(d))d=addDays(d,-1);let n=0;while(ds.has(d)){n++;d=addDays(d,-1)}return n}
 function renderStats(){const raw=allRows(true),all=statsRows(raw),rows=all.filter(r=>!isFree(r)),frs=all.filter(isFree),today=dstr(),dow=(new Date().getDay()+6)%7,mon=addDays(today,-dow),sun=addDays(mon,6);
  const pl=new Map();groupPlayers().forEach(p=>pl.set(uidOf(p),playerName(p)));rows.forEach(r=>{if(!pl.has(r.uid))pl.set(r.uid,r.name)});
  const sc=new Map([...pl.keys()].map(u=>[u,{pts:0,n:0,w:0,fw:0,ft:0}])),grp=new Map();
@@ -1467,7 +1469,7 @@ function renderStats(){const raw=allRows(true),all=statsRows(raw),rows=all.filte
   const m=document.createElement("div");m.className="mut sm";m.textContent="🧩 "+x.fw+" vrij gepuzzeld ("+x.ft+" vandaag)";el.append(m)});
  const h2=document.createElement("h2");h2.textContent="Reeks";el.append(h2);
  [...pl.entries()].forEach(([u,nm])=>{const n=streakOf(rows,u),d=document.createElement("div");d.className="row";const a=document.createElement("span"),b=document.createElement("span");a.textContent=nm;b.textContent=(n?"🔥 ":"")+n+(n===1?" dag":" dagen");d.append(a,b);el.append(d)});
- const note=document.createElement("div");note.className="mut sm";note.style.marginTop="6px";note.textContent="Geen wedstrijd: gewoon kijken hoeveel we samen oplossen. = foutloos, = zonder hint. Reeks: dagen achter elkaar minstens één dagpuzzel.";el.append(note);
+ const note=document.createElement("div");note.className="mut sm";note.style.marginTop="6px";note.textContent="Geen wedstrijd: gewoon kijken hoeveel we samen oplossen. = foutloos, = zonder hint. Reeks: dagen achter elkaar minstens één dagpuzzel; een ingehaalde dagpuzzel (via Eerder) telt mee voor zijn eigen dag.";el.append(note);
 {const sv=streakOf(rows,uid);$("#streak b").textContent=sv;const su=$("#streak .streakunit");if(su)su.textContent=sv===1?"dag":"dagen";}renderOver(all,pl)}
 const TCOL=Object.fromEntries(Object.entries(PUZZLE_REGISTRY).map(([t,p])=>[t,p.color]));
 let OPER=lsGet("pdper")||"maand",ODAYS=21,SVIEW="today";
@@ -1501,7 +1503,7 @@ function renderOver(all,pl){const el=$("#sv-over");if(!el||el.hidden)return;el.i
    us.forEach(u=>{const o=st[u][t];x+="<td>"+(o&&o.km?""+pc(o.fl,o.km):"–")+(o&&o.kh?"<small>"+pc(o.nh,o.kh)+" zonder hint</small>":"")+"</td>"});tr.innerHTML=x;t2.append(tr)});
   el.append(t2);
   const rows=all.filter(r=>!isFree(r));
-  us.forEach(u=>{const ds=[...new Set(rows.filter(r=>r.uid===u).map(r=>r.date))].sort();let best=0,cur=0,prev=null;ds.forEach(d=>{cur=prev&&addDays(prev,1)===d?cur+1:1;best=Math.max(best,cur);prev=d});
+  us.forEach(u=>{const ds=[...new Set(rows.filter(r=>r.uid===u).map(streakDay))].sort();let best=0,cur=0,prev=null;ds.forEach(d=>{cur=prev&&addDays(prev,1)===d?cur+1:1;best=Math.max(best,cur);prev=d});
    const per={};all.forEach(r=>{if(r.uid===u&&TYPES[baseT(r)]&&inP(r.date))per[baseT(r)]=(per[baseT(r)]||0)+1});const fav=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
    const d=document.createElement("div");d.className="row";d.innerHTML="<span>"+pl.get(u)+"</span><span>🔥 langste reeks "+best+(best===1?" dag":" dagen")+(fav?" · ❤️ "+TYPES[fav[0]]:"")+"</span>";el.append(d)});
   const k2=document.createElement("div");k2.className="mut sm";k2.style.marginTop="4px";k2.textContent="= foutloos, = zonder hint (van de puzzels in deze periode). ❤️ = vaakst gespeeld in deze periode.";el.append(k2)}
@@ -1928,7 +1930,7 @@ function renderScore(h){if(SCOREWHO==="all"&&OPER==="dag")OPER="week";const raw=
  const variantNote=r=>{if(isFree(r))return"";const f=new Set(raw.filter(x=>!isFree(x)&&x.uid===r.uid&&x.date===(r.puzzleDate||r.date)&&baseT(x)===baseT(r)).map(dayForm)),a=[];if(f.has("large"))a.push("🖥️ Groot scherm ✓");if(f.has("phone"))a.push("📱 Telefoon ✓");return a.join(" · ")};
  const st=us.map((u,i)=>{const mine=all.filter(r=>r.uid===u&&TYPES[baseT(r)]&&inP(r.date)),d=mine.filter(r=>!isFree(r));let km=0,fl=0,kh=0,nh=0;
   d.forEach(r=>{const x=q(r);if(x.mist!=null){km++;if(x.mist===0)fl++}if(HINTT.includes(baseT(r))&&x.hints!=null){kh++;if(x.hints===0)nh++}});
-  const ds=[...new Set(rows.filter(r=>r.uid===u).map(r=>r.date))].sort();let best=0,cur=0,prev=null;ds.forEach(x=>{cur=prev&&addDays(prev,1)===x?cur+1:1;best=Math.max(best,cur);prev=x});
+  const ds=[...new Set(rows.filter(r=>r.uid===u).map(streakDay))].sort();let best=0,cur=0,prev=null;ds.forEach(x=>{cur=prev&&addDays(prev,1)===x?cur+1:1;best=Math.max(best,cur);prev=x});
   const per={},perD={};mine.forEach(r=>{const t=baseT(r);per[t]=(per[t]||0)+1;if(!isFree(r))perD[t]=(perD[t]||0)+1});const fav=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
   return{u,i,nm:pl.get(u),d:d.length,v:mine.length-d.length,fl,km,nh,kh,streak:streakOf(rows,u),best,fav:fav&&fav[0],per,perD,mine}});
  const together=st.reduce((a,x)=>a+x.d+x.v,0);
