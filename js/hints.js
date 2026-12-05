@@ -130,7 +130,7 @@ function prepareHint(move){
  /* Binair en Nonogram: de bestaande uitleg in losse zinnen, zodat stap 2 alleen de eerste zin geeft en stap 3 de hele redenering. */
  if((t==="bin"||t==="nono")&&move.kind!=="fix"&&!move.steps&&move.text){const ss=[];for(const z of move.text.split(/(?<=[.:])\s+(?=[A-Z0-9“])/).filter(Boolean)){if(ss.length>1&&z.split(/\s+/).length<6)ss[ss.length-1]+=" "+z;else ss.push(z)}
   if(ss.length>=2){out.reasonSteps=[ss[0],t==="bin"?"Wat betekent dat voor de lege vakjes in deze "+(move.proof&&move.proof.line&&move.proof.line.o?"kolom":"rij")+"?":"Welke vakjes liggen daardoor al vast?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=[move.why||[]];out.explanationSteps=ss}}
- if((t==="hex"||t==="star"||t==="plus")&&move.steps&&move.steps.length&&move.stepCells){out.reasonSteps=[move.steps[0],t==="star"?"Wat betekent dat voor de lege vakjes daar?":t==="plus"?"Welke getallen passen daar nog wel, en welke niet?":"Wat betekent dat voor de onbekende vakjes eromheen?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=move.stepCells||[];out.explanationSteps=[...move.steps,move.outro]}
+ if((t==="hex"||t==="star"||t==="plus")&&move.steps&&move.steps.length&&move.stepCells){out.reasonSteps=move.think?move.think.steps:[move.steps[0],t==="star"?"Wat betekent dat voor de lege vakjes daar?":t==="plus"?"Welke getallen passen daar nog wel, en welke niet?":"Wat betekent dat voor de onbekende vakjes eromheen?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=move.think?move.think.cells:move.stepCells||[];out.explanationSteps=[...move.steps,move.outro]}
  if(t==="mur"&&move.kind==="set"&&move.steps&&move.steps.length){out.thinkSteps=null;const more=move.steps.length>1;const q=more&&move.steps[1].match(/^(.*?“[^”]*”)/);out.reasonSteps=more?[move.steps[0],q?"Kijk nu welke van die vakjes afvallen. Let daarbij op "+q[1].replace(/^Algemene aanwijzing: /,"de algemene aanwijzing: ").replace(/^([^:“]+): “/,(m,n)=>n==="de algemene aanwijzing"?m:"het kaartje van "+n+": “")+".":"Kijk nu welke van die vakjes afvallen door de andere kaartjes."]:[move.steps[0]];out.reasonScopes=[(move.stepCells||[])[0]||[]];out.explanationSteps=[...move.steps,move.outro]}
  return out;
 }
@@ -158,7 +158,7 @@ function projectHint(h){
  h.ghost=full?m.ghost:null;h.cards=full?m.cards:h.level===1?h.lookCards||h.cards:h.reasonCards||h.cards;
  h.rest=m.rest;h.unit=full?m.unit:h.unit;
  h.focusScope=h.level===2&&h.thinkSteps?h.thinkScope:null;if(h.focusScope)h.why=h.focusScope;
- if(h.level===2&&h.focusStep!=null){const focus=hintStepScope(h,h.focusStep);if(focus){h.focusScope=focus.cells;h.why=focus.cells;h.hexLines=focus.lines||[];h.rest=false}}
+ if(h.level===2&&h.focusStep!=null){const focus=hintStepScope(h,h.focusStep);if(focus){h.focusScope=focus.cells;h.why=focus.cells;h.hexLines=focus.lines||[];h.rest=false}}else if(h.level===2&&h.move.think?.scope){h.why=h.move.think.scope;h.rest=false}
 
 }
 function hintConcrete(h){
