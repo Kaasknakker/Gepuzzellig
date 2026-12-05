@@ -306,7 +306,7 @@ function rGrid(){const{type,p}=S,N=type==="bin"||type==="nono"?p.W:p.N,M=type===
  if(type==="star"){drawStarLines(g,p,CS);paintAll()}
  if(type==="bin"){const cr=document.createElement("div");cr.className="corner";cr.innerHTML=`<b>${p.W/2}</b><i>${p.H/2}</i>`;g.append(cr);for(let c=0;c<N;c++){const k=mkCnt();S.colc[c]=k;g.append(k)}paintBin()}}
 
-/* Eén lijn per gedeelde rand; de buitenrand volgt de bestaande ronde hoeken. */
+/* Eén lijn per gedeelde rand. */
 function drawStarLines(g,p,cs){const N=p.N,size=N*cs,ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.classList.add("star-lines");svg.setAttribute("viewBox",`0 0 ${size} ${size}`);svg.setAttribute("aria-hidden","true");
  let thin="",regions="";
@@ -316,7 +316,8 @@ function drawStarLines(g,p,cs){const N=p.N,size=N*cs,ns="http://www.w3.org/2000/
    if(p.reg[(k-1)*N+j]!==p.reg[k*N+j])regions+=`M${a} ${x}H${b}`}}
  const path=(d,color,width)=>{const el=document.createElementNS(ns,"path");el.setAttribute("d",d);el.setAttribute("fill","none");el.setAttribute("stroke",color);el.setAttribute("stroke-width",width);el.setAttribute("stroke-linecap","square");svg.append(el)};
  path(thin,"var(--line)",2);path(regions,"var(--fg)",4);
- const frame=document.createElementNS(ns,"rect");for(const[k,v]of Object.entries({x:2,y:2,width:size-4,height:size-4,rx:12,fill:"none",stroke:"var(--fg)","stroke-width":4}))frame.setAttribute(k,v);svg.append(frame);g.append(svg)}
+ /* Geen eigen buitenrand: de gekleurde rand om het bord (zoals bij alle puzzels) is de buitenkant. */
+ g.append(svg)}
 
 /* ---- Binair: slepen over rijen/kolommen = controleren op gelijke lijnen (vult niets in) ---- */
 const SX='<svg viewBox="0 0 24 24"><path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" stroke="var(--fg)" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>',SO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3" stroke="var(--one)" stroke-width="2" fill="none"/></svg>';
