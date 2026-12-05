@@ -83,10 +83,11 @@ function starGuidance(move,scope){
  if(q.unit){
   const name=unitName(q.unit.kind,q.unit.k);guide.scope=q.unit.cells;
   guide.direction="Kijk naar "+name+".";
-  if(q.rule==="complete"||q.rule==="remaining"||q.rule==="separate")guide.reason="In "+name+" "+(q.stars===1?"staat":"staan")+" "+hintCount(q.stars,"ster","sterren")+" en "+(q.open===1?"is":"zijn")+" nog "+hintCount(q.open,"plek","plekken")+" vrij. Deze "+(q.unit.kind==="g"?"regio":"lijn")+" heeft in totaal "+hintCount(K,"ster","sterren")+" nodig.";
+  if(q.rule==="complete"||q.rule==="remaining"||q.rule==="separate"||q.rule==="ends")guide.reason="In "+name+" "+(q.stars===1?"staat":"staan")+" "+hintCount(q.stars,"ster","sterren")+" en "+(q.open===1?"is":"zijn")+" nog "+hintCount(q.open,"plek","plekken")+" vrij. Deze "+(q.unit.kind==="g"?"regio":"lijn")+" heeft in totaal "+hintCount(K,"ster","sterren")+" nodig.";
   if(q.rule==="complete"){guide.direction+=" Tel de geplaatste sterren.";guide.reason+=" Het vereiste aantal is al bereikt. Nog een ster zou er te veel zijn."}
   if(q.rule==="remaining"){guide.direction+=" Vergelijk de vrije plekken met het ontbrekende aantal sterren.";guide.reason+=" Er "+(K-q.stars===1?"ontbreekt":"ontbreken")+" nog "+hintCount(K-q.stars,"ster","sterren")+": evenveel als er vrije plekken over zijn. Een van die plekken uitsluiten zou te weinig ruimte overlaten."}
   if(q.rule==="separate"){guide.direction+=" Let op welke vrije plekken elkaar raken.";guide.reason+=" Er moeten nog twee sterren bij, maar sterren mogen elkaar ook schuin niet raken. Zoek welke vrije plekken onderling allemaal aan elkaar grenzen: in zo'n groep past hooguit één ster. Er moet daarnaast ruimte blijven voor de tweede."}
+  if(q.rule==="ends"){guide.direction+=" Let op de drie vrije plekken op een rij.";guide.reason+=" Er moeten nog twee sterren bij die elkaar niet raken. Het middelste vakje raakt de andere twee, dus de sterren komen op de buitenste."}
   if(q.rule==="trial"){
    guide.scope=regionCells;guide.reasonScope=[...new Set([...regionCells,...q.unit.cells])];
    guide.direction="Vergelijk de vrije plekken in "+regionName+" met "+name+". Let op de plekken die bij een ster zouden afvallen.";
@@ -224,6 +225,7 @@ function compactGuidance(move,guide){
   if(u){const which=u.kind==='g'?'dit vlak':u.kind==='r'?'deze rij':'deze kolom',need=K-q.stars;
    if(rule==='complete')return result('Kijk naar '+name+' en tel de sterren.','In '+which+' '+(K===1?'moet':'moeten')+' '+hintCount(K,'ster','sterren')+' staan. '+(K===1?'Die staat er al.':'Die staan er al.'),'Er mag dus geen ster meer bij. Je kunt de andere lege vakjes in '+which+' wegkruisen.');
    if(rule==='remaining')return result('Kijk naar de lege vakjes in '+name+'.',(q.stars===0?'In '+which+' staat nog geen ster.':'In '+which+' '+(q.stars===1?'staat':'staan')+' al '+hintCount(q.stars,'ster','sterren')+'.')+' Er '+(need===1?'moet':'moeten')+' nog '+hintCount(need,'ster','sterren')+' bij.',q.open===1?'Er is nog maar één vrij vakje. Dat vakje heb je dus nodig voor de ontbrekende ster.':'Er zijn nog maar '+q.open+' vrije vakjes. Je hebt ze dus allemaal nodig voor de ontbrekende sterren.');
+   if(rule==='ends')return result(name[0].toUpperCase()+name.slice(1)+' heeft nog twee sterren nodig, en er zijn nog maar drie lege vakjes op een rij. Waar passen twee sterren die elkaar niet raken?','Een ster in het middelste vakje raakt de twee andere vakjes, ook als het schuin is. Dan kan de tweede ster nergens meer.','Dus komen de sterren op de twee buitenste vakjes.');
    if(rule==='separate')return result(name[0].toUpperCase()+name.slice(1)+' heeft nog twee sterren nodig. Zie je daar een groepje lege vakjes dat elkaar allemaal raakt?','Er moeten nog twee sterren in '+which+' komen. Ze mogen elkaar niet raken, ook niet schuin.','Laat in gedachten een vrij vakje weg. Raken alle andere vrije vakjes elkaar? Dan past daar maar één ster. De tweede ster moet dus in het vakje komen dat je wegliet.');
   }
   if(rule==='chain')return result('Probeer in gedachten een ster in het gemarkeerde vlak.','Kruis de buurvakjes in gedachten weg. Kijk daarna waar er nog sterren kunnen komen.','Dan loop je vast: “'+q.conflict+'”. Dat betekent dat de keuze die je probeerde niet kan.');
@@ -272,6 +274,7 @@ function thoughtGuidance(move,guide){
   const cells=q.unit?q.unit.cells.filter(i=>disp(i)===0):move.cells;
   if(rule==='complete')return result(cells,'Er '+(K===1?'staat al één ster':'staan al '+K+' sterren')+' in deze rij, kolom of dit vlak. Wat gebeurt er met het aantal als je in een van deze vakjes nog een ster zet?');
   if(rule==='remaining')return result(cells,'Er '+(K-q.stars===1?'moet nog één ster':'moeten nog '+(K-q.stars)+' sterren')+' bij. Wat gebeurt er als je een van deze vrije vakjes wegkruist? Houd je dan genoeg plekken over?');
+  if(rule==='ends')return result(cells,'Er moeten nog twee sterren in drie vakjes op een rij. Wat gebeurt er met de andere twee als je de ster in het middelste vakje zet?');
   if(rule==='separate')return result(cells,'Er moeten nog twee sterren komen die elkaar niet raken. Laat in gedachten één vrij vakje weg. Passen beide sterren dan nog op de andere vrije plekken?');
   return result(move.cells,'Probeer in deze vakjes in gedachten een ster. Kruis de buurvakjes eromheen weg, ook schuin.','Kijk waar de overige sterren dan nog kunnen komen. Blijft er voor elke rij, kolom en elk vlak genoeg ruimte over?');
  }
