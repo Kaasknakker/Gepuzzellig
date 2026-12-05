@@ -173,7 +173,7 @@ const NIEUW=new URLSearchParams(location.search).get("oud")!=="1";
 const PHONE=(()=>{const q=new URLSearchParams(location.search).get("tel");if(q==="1")return true;if(q==="0")return false;
  return /iPhone|iPod/.test(navigator.userAgent)||(Math.min(screen.width,screen.height)<500&&matchMedia("(pointer:coarse)").matches)})();
 const LVN=Object.fromEntries(ACTIVE.map(t=>[t,(PUZZLE_REGISTRY[t].levels||{})[PHONE?"phone":"wide"]||[]])),LVL={1:"Makkelijk",2:"Normaal",3:"Moeilijk",4:"Makkelijk",5:"Normaal",6:"Moeilijk"};
-const lvLabel=l=>LVL[l]+(l>3?" · telefoon":"");
+const lvLabel=l=>LVL[l];
 const LVS=Object.fromEntries(ACTIVE.map(t=>[t,PUZZLE_REGISTRY[t].sizes||{}]));
 let LV={};try{LV=JSON.parse(lsGet("pdlvl")||"{}")}catch(e){}
 /* Voorkeursniveau voor vrije puzzels; dagpuzzels kiezen hun niveau op basis van dag en apparaat. */
@@ -1209,7 +1209,8 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
   {const gt=p.obj[i]==="water"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=["","hsl(28,22%,","hsl(45,60%,","hsl(200,55%,"][gt]+(dark?["","36%)","30%)","30%)"][gt]:["","62%)","80%)","70%)"][gt])}}
   if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");/* Eén kleed over alle vakjes, getekend vanuit het vakje linksboven. */
    if(!(r>0&&p.fl[i-N]===id)&&!(c>0&&p.fl[i-1]===id)){let w=1,h=1;while(c+w<N&&p.fl[i+w]===id)w++;while(r+h<N&&p.fl[i+h*N]===id)h++;const g=document.createElement("span");g.className="rugo"+(h>w?" vr":"");g.style.setProperty("--rw",w);g.style.setProperty("--rh",h);d.append(g)}}
-  d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
+  /* Geen eigen buitenmuur: de gekleurde rand om het bord is de buitenkant (zoals bij alle puzzels). */
+  d.style.borderTop=r===0?"0":edge(i,i-N);d.style.borderBottom=r===N-1?"0":edge(i,i+N);d.style.borderLeft=c===0?"0":edge(i,i-1);d.style.borderRight=c===N-1?"0":edge(i,i+1);
   if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];if(vert[k]){l.classList.add("vv");l.style.maxHeight=(vert[k]*ms-8)+"px"}else{let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px"}l.style.overflow="hidden";d.append(l)}
   const t=p.obj[i];if(t&&MOBJ[t].ground){d.classList.add("blk")}else if(t){if(p.scene)d.classList.add("oc");if(!MOBJ[t].seat)d.classList.add("blk");if(!murCont.has(i)){const e=document.createElement("span"),lo=p.mo&&p.mo[i];const vt=lo&&lo[0]==="v"&&t==="tafel";e.className="ob ot-"+t+(MOBJ[t].seat?" seat":" blk")+(lo?" long"+(vt?" vt":lo[0]==="v"?" v":"")+(lo[2]?" f":""):"");if(lo){e.style.setProperty("--ln",lo[1]);e.innerHTML=murLongIcon(t,lo[1],["gras","zand","steen"].includes(murTex(p.rooms[k])),vt)}else e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e)}}
   const x=document.createElement("span");x.className="mx";x.textContent="×";d.append(x);
@@ -1410,7 +1411,7 @@ let finT=0;
 function showFin(date,type){const f=$("#fin"),me=XS[date+type]||{},t=type.split(".")[0],lv=+(type.split(".")[1]||2),g=$("#group").value.trim().toLowerCase();
  f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);
  const h=document.createElement("div");h.className="ft";h.textContent="Klaar!";f.append(h);
- const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(LVN[t]?" · "+lvLabel(lv):"")+" · "+dnl(date)+(isWk(date)?" · weekend":"");f.append(sub);picLine(f);
+ const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(LVN[t]?" · "+LVL[lv]:"")+" · "+dnl(date);f.append(sub);picLine(f);
  const bl=badgeLong(me,t);if(bl){const b=document.createElement("div");b.className="fb";b.innerHTML=bl;f.append(b)}
  const peers=groupPlayers().filter(p=>uidOf(p)!==uid),doneRows=lastRows.filter(r=>r.uid!==uid&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t),doneIds=new Set(doneRows.map(r=>r.uid)),doneNames=peers.filter(p=>doneIds.has(uidOf(p))).map(playerName),o=document.createElement("div");o.className="fo";
  if(!peers.length)o.textContent="Je speelt deze puzzel solo.";

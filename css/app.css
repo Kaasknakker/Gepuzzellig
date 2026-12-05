@@ -1010,7 +1010,7 @@ body.phone:not(.home):not(.newpick) #prow #peerLive[hidden]{display:none!importa
 .peerlivepop[hidden]{display:none!important}.peerlivepop>b{display:block;margin-bottom:6px}.peerlivepop>div{display:flex;align-items:center;gap:8px;padding:5px 0;line-height:1.3}.peerlivepop i{display:block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#28a745}.peerlivepop span{min-width:0}
 /* Hexcells: de teller "nog te vinden" is een echte aanwijzing, dus die blijft ook op de iPhone in beeld. */
 body.phone:not(.home):not(.newpick)[data-t=hex] #prow #hexstat{display:flex!important;order:5;margin:0 8px 0 auto}
-body.phone:not(.home):not(.newpick)[data-t=hex] #prow #pm{order:9;margin-left:0}
+body.phone:not(.home):not(.newpick) #prow #pm{order:9;margin-left:0}
 body.phone #prow #tbHome,
 body.phone #prow #pm{
  position:static;
