@@ -632,7 +632,7 @@ function starTech(st,N,U,maxK){const units=[];
     else why=`Maar ${nm} heeft nog ${nw(need)} ${SW(need)} nodig, en dan is daar geen enkel vrij vakje meer over.`;
     const fn=full.map(f=>unitName(f.kind,f.k)),ext=full.length?` Bovendien ${full.length>1?"hebben":"heeft"} ${lst(fn)} dan al ${STK} sterren, dus worden ook ${full.length>1?"hun":"de"} andere vakjes${full.length>1?"":" van "+fn[0]} kruisjes.`:"";
     const ghost=[];for(let j=0;j<N*N;j++)if(st[j]===0&&t[j]===1)ghost.push(j);
-    return P({set:1,cells:[x],why:u.cells,ghost,proof:{rule:"trial",unit:u,need,available:rest.length,full:full.map(f=>({kind:f.kind,k:f.k}))},kind:"tech",btn:"Zet het kruisje voor me"},[[`Stel dat op dit vakje een ster komt. Dan worden alle vakjes eromheen kruisjes.${ext}`,[x,...ghost]],[why,u.cells]],`Hier kan dus geen ster: zet een kruisje.`)}}
+    return P({set:1,cells:[x],why:u.cells,ghost,proof:{rule:"trial",unit:u,need,available:rest.length,full:full.map(f=>({kind:f.kind,k:f.k}))},kind:"tech",btn:"Zet het kruisje voor me",think:{steps:[`Stel dat op dit vakje een ster komt. Dan worden alle vakjes eromheen kruisjes.${ext}`,`Kijk daarna naar ${nm}: ${need===1?"waar kan de ster daar dan nog komen":"waar kunnen de "+nw(need)+" sterren daar dan nog komen"}?`],cells:[[x,...ghost],u.cells],scope:u.cells}},[[`Stel dat op dit vakje een ster komt. Dan worden alle vakjes eromheen kruisjes.${ext}`,[x,...ghost]],[why,u.cells]],`Hier kan dus geen ster: zet een kruisje.`)}}
   return null}
  /* Tellen over 1, 2 of 3 rijen/kolommen gaat voor: dat is de mooiste stap. Daarna pas "stel dat hier een ster komt". */
  for(let k=1;k<=maxK;k++){const r=conf(k);if(r){r.k=k;return r}}
