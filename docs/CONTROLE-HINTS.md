@@ -12,6 +12,17 @@ Deze afspraken vervangen de eerdere presentatiebeschrijvingen hieronder:
 
 Doel: de speler krijgt zelf een AHA-moment. Schrijf waar de speler kijkt, wat al bekend is en waarom daaruit iets volgt. Gebruik rij/kolom/vlak in plaats van abstracte aantallen ‘lijnen en gebieden’. Let op enkelvoud en meervoud. Baseer de tekst en markering op dezelfde bewezen afleiding; verzin geen verklaring en lees bij Hexcells geen verborgen kleuren. Vakjes om over na te denken mogen bij stap 2 gemarkeerd zijn, maar de concrete oplossing en uitvoerknop horen bij stap 3.
 
+## Vuistregels voor hintteksten — 5 december 2026
+
+Een hint moet voor mensen duidelijk, logisch en makkelijk te volgen zijn. De toets: kan iemand die alleen het bord en de kaartjes ziet elke stap zelf narekenen? Deze regels gelden voor iedereen die hints bouwt of aanpast, mens of AI.
+
+1. **Geen verborgen kennis.** Een stap leunt alleen op wat de speler op het bord of de kaartjes ziet, of op wat de hint zelf al heeft uitgelegd. Weet de solver iets dat de speler niet kan zien (bijvoorbeeld waar een andere persoon nog kan staan), noem dat dan, met de reden of de kaartjes waar het uit volgt. Lukt dat niet eenvoudig, kies dan liever een andere zet om uit te leggen.
+2. **Redeneer zoals een mens.** Kies de eenvoudigste redenering, ook als de solver langs een andere weg kwam. Voorbeeld: bij twee sterren in drie lege vakjes op een rij is het "de middelste raakt beide", niet "een groepje dat elkaar allemaal raakt".
+3. **Noem wat je moet zien.** Wijs de rij, kolom, het gebied, het kruisje of het kaartje concreet aan. Vermijd vage zinnen als "gezien wat er al staat", "door de andere aanwijzingen", "daar" of "nergens meer" zonder uitleg.
+4. **Eén verhaal in alle stappen.** Klein duwtje, tweede duwtje en volledige hint gaan over dezelfde redenering en worden steeds concreter. Een duwtje mag niet naar iets anders verwijzen dan de volledige hint uitlegt.
+
+Controleer een wijziging aan hints op veel gegenereerde puzzels per soort (alle niveaus): lees per regel minstens één voorbeeld van alle drie de stappen, en zoek naar vage stockzinnen.
+
 ## Automatische controles
 
 - `node .github/scripts/check-app.mjs`: geslaagd; scripts, gezamenlijke laadvolgorde, serviceworker-syntax en consistente bestandsversie 89.
