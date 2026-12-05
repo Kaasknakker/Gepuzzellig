@@ -173,7 +173,7 @@ const NIEUW=new URLSearchParams(location.search).get("oud")!=="1";
 const PHONE=(()=>{const q=new URLSearchParams(location.search).get("tel");if(q==="1")return true;if(q==="0")return false;
  return /iPhone|iPod/.test(navigator.userAgent)||(Math.min(screen.width,screen.height)<500&&matchMedia("(pointer:coarse)").matches)})();
 const LVN=Object.fromEntries(ACTIVE.map(t=>[t,(PUZZLE_REGISTRY[t].levels||{})[PHONE?"phone":"wide"]||[]])),LVL={1:"Makkelijk",2:"Normaal",3:"Moeilijk",4:"Makkelijk",5:"Normaal",6:"Moeilijk"};
-const lvLabel=l=>LVL[l]+(l>3?" · telefoon":"");
+const lvLabel=l=>LVL[l];
 const LVS=Object.fromEntries(ACTIVE.map(t=>[t,PUZZLE_REGISTRY[t].sizes||{}]));
 let LV={};try{LV=JSON.parse(lsGet("pdlvl")||"{}")}catch(e){}
 /* Voorkeursniveau voor vrije puzzels; dagpuzzels kiezen hun niveau op basis van dag en apparaat. */
@@ -306,7 +306,7 @@ function rGrid(){const{type,p}=S,N=type==="bin"||type==="nono"?p.W:p.N,M=type===
  if(type==="star"){drawStarLines(g,p,CS);paintAll()}
  if(type==="bin"){const cr=document.createElement("div");cr.className="corner";cr.innerHTML=`<b>${p.W/2}</b><i>${p.H/2}</i>`;g.append(cr);for(let c=0;c<N;c++){const k=mkCnt();S.colc[c]=k;g.append(k)}paintBin()}}
 
-/* Eén lijn per gedeelde rand; de buitenrand volgt de bestaande ronde hoeken. */
+/* Eén lijn per gedeelde rand. */
 function drawStarLines(g,p,cs){const N=p.N,size=N*cs,ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.classList.add("star-lines");svg.setAttribute("viewBox",`0 0 ${size} ${size}`);svg.setAttribute("aria-hidden","true");
  let thin="",regions="";
@@ -316,7 +316,8 @@ function drawStarLines(g,p,cs){const N=p.N,size=N*cs,ns="http://www.w3.org/2000/
    if(p.reg[(k-1)*N+j]!==p.reg[k*N+j])regions+=`M${a} ${x}H${b}`}}
  const path=(d,color,width)=>{const el=document.createElementNS(ns,"path");el.setAttribute("d",d);el.setAttribute("fill","none");el.setAttribute("stroke",color);el.setAttribute("stroke-width",width);el.setAttribute("stroke-linecap","square");svg.append(el)};
  path(thin,"var(--line)",2);path(regions,"var(--fg)",4);
- const frame=document.createElementNS(ns,"rect");for(const[k,v]of Object.entries({x:2,y:2,width:size-4,height:size-4,rx:12,fill:"none",stroke:"var(--fg)","stroke-width":4}))frame.setAttribute(k,v);svg.append(frame);g.append(svg)}
+ /* Geen eigen buitenrand: de gekleurde rand om het bord (zoals bij alle puzzels) is de buitenkant. */
+ g.append(svg)}
 
 /* ---- Binair: slepen over rijen/kolommen = controleren op gelijke lijnen (vult niets in) ---- */
 const SX='<svg viewBox="0 0 24 24"><path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" stroke="var(--fg)" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>',SO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3" stroke="var(--one)" stroke-width="2" fill="none"/></svg>';
@@ -1208,7 +1209,8 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
   {const gt=p.obj[i]==="water"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=["","hsl(28,22%,","hsl(45,60%,","hsl(200,55%,"][gt]+(dark?["","36%)","30%)","30%)"][gt]:["","62%)","80%)","70%)"][gt])}}
   if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");/* Eén kleed over alle vakjes, getekend vanuit het vakje linksboven. */
    if(!(r>0&&p.fl[i-N]===id)&&!(c>0&&p.fl[i-1]===id)){let w=1,h=1;while(c+w<N&&p.fl[i+w]===id)w++;while(r+h<N&&p.fl[i+h*N]===id)h++;const g=document.createElement("span");g.className="rugo"+(h>w?" vr":"");g.style.setProperty("--rw",w);g.style.setProperty("--rh",h);d.append(g)}}
-  d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
+  /* Geen eigen buitenmuur: de gekleurde rand om het bord is de buitenkant (zoals bij alle puzzels). */
+  d.style.borderTop=r===0?"0":edge(i,i-N);d.style.borderBottom=r===N-1?"0":edge(i,i+N);d.style.borderLeft=c===0?"0":edge(i,i-1);d.style.borderRight=c===N-1?"0":edge(i,i+1);
   if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];if(vert[k]){l.classList.add("vv");l.style.maxHeight=(vert[k]*ms-8)+"px"}else{let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px"}l.style.overflow="hidden";d.append(l)}
   const t=p.obj[i];if(t&&MOBJ[t].ground){d.classList.add("blk")}else if(t){if(p.scene)d.classList.add("oc");if(!MOBJ[t].seat)d.classList.add("blk");if(!murCont.has(i)){const e=document.createElement("span"),lo=p.mo&&p.mo[i];const vt=lo&&lo[0]==="v"&&t==="tafel";e.className="ob ot-"+t+(MOBJ[t].seat?" seat":" blk")+(lo?" long"+(vt?" vt":lo[0]==="v"?" v":"")+(lo[2]?" f":""):"");if(lo){e.style.setProperty("--ln",lo[1]);e.innerHTML=murLongIcon(t,lo[1],["gras","zand","steen"].includes(murTex(p.rooms[k])),vt)}else e.innerHTML=MOBJ[t].e;e.title=MOBJ[t].n;d.append(e)}}
   const x=document.createElement("span");x.className="mx";x.textContent="×";d.append(x);
@@ -1409,7 +1411,7 @@ let finT=0;
 function showFin(date,type){const f=$("#fin"),me=XS[date+type]||{},t=type.split(".")[0],lv=+(type.split(".")[1]||2),g=$("#group").value.trim().toLowerCase();
  f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);
  const h=document.createElement("div");h.className="ft";h.textContent="Klaar!";f.append(h);
- const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(LVN[t]?" · "+lvLabel(lv):"")+" · "+dnl(date)+(isWk(date)?" · weekend":"");f.append(sub);picLine(f);
+ const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(LVN[t]?" · "+LVL[lv]:"")+" · "+dnl(date);f.append(sub);picLine(f);
  const bl=badgeLong(me,t);if(bl){const b=document.createElement("div");b.className="fb";b.innerHTML=bl;f.append(b)}
  const peers=groupPlayers().filter(p=>uidOf(p)!==uid),doneRows=lastRows.filter(r=>r.uid!==uid&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t),doneIds=new Set(doneRows.map(r=>r.uid)),doneNames=peers.filter(p=>doneIds.has(uidOf(p))).map(playerName),o=document.createElement("div");o.className="fo";
  if(!peers.length)o.textContent="Je speelt deze puzzel solo.";
@@ -1436,7 +1438,7 @@ function finActs(f,free,date,t){const td=dstr();date=free?td:date;
  const h=document.createElement("div");h.className="fsub";h.textContent="Of kies een andere puzzel:";f.append(h);
  const g=document.createElement("div");g.className="fother";
  [ft,...Object.keys(TYPES).filter(x=>x!==ft)].filter(x=>x!==t).forEach(x=>{const day=!myDone(date,x);
-  btn(g,tIcon(x)+`<span>${TYPES[x]}</span><small>${day?(x===ft&&date===td?"puzzel van de dag":"dagpuzzel"):"✓ · vrij"}</small>`+(day?'<i class="fdot"></i>':""),day?"day":"",()=>day?load(x,false,false,date===td?undefined:date):showNewFree(x,false))});
+  btn(g,tIcon(x)+`<span>${TYPES[x]}</span><small>${day?(x===ft&&date===td?"★ van de dag":"dagpuzzel"):"✓ · vrij"}</small>`+(day?'<i class="fdot"></i>':""),day?"day":"",()=>day?load(x,false,false,date===td?undefined:date):showNewFree(x,false))});
  f.append(g)}
 function showFinFree(type){const f=$("#fin"),t=type.split(".")[0],lv=+(type.split(".")[1]||2);f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);
  const h=document.createElement("div");h.className="ft";h.textContent="Klaar!";f.append(h);
@@ -1541,11 +1543,11 @@ function updatePeerLive(){
  const peers=livePeersNow();
  if(document.body.classList.contains("home")){
   const h=$("#home"),head=h&&h.querySelector(".htop,.stop");
-  /* Op de groepspagina staat al een online-banner; daar geen extra badge. */
-  if(head&&!h.querySelector(".gpage")&&!h.querySelector("[data-live-badge]")){const badge=document.createElement("button");badge.type="button";badge.className="peerlive hlivebadge";badge.dataset.liveBadge="";badge.innerHTML="<i></i><span></span>";head.after(badge)}
+  /* Zelfde online-knop op Home, de groepspagina en in de puzzel. */
+  if(head&&!h.querySelector("[data-live-badge]")){const badge=document.createElement("button");badge.type="button";badge.className="peerlive hlivebadge";badge.dataset.liveBadge="";badge.innerHTML="<i></i><span></span>";head.after(badge)}
  }
  document.querySelectorAll("#peerLive,[data-live-badge]").forEach(el=>{
-  el.hidden=!peers.length;if(!peers.length)el.setAttribute("aria-expanded","false");const sp=el.querySelector("span"),homeSingle=peers.length===1&&el.hasAttribute("data-live-badge")&&HVIEW==="";
+  el.hidden=!peers.length;if(!peers.length)el.setAttribute("aria-expanded","false");const sp=el.querySelector("span"),homeSingle=peers.length===1&&el.hasAttribute("data-live-badge");
   el.classList.toggle("liveactivity",homeSingle);if(sp){sp.replaceChildren();if(homeSingle){const name=document.createElement("b"),activity=document.createElement("small");name.textContent=playerName(peers[0].p)+" is online";activity.textContent=liveTitle(peers[0].st).split(" · ").slice(1).join(" · ");sp.append(name,activity)}else sp.textContent=peers.length===1?playerName(peers[0].p)+" · "+(liveTitle(peers[0].st).split(" · ")[1]||"online"):peers.length+" online"}
   el.title="Bekijk wie online is en welke puzzel ze spelen";el.setAttribute("aria-label",(peers.length===1?playerName(peers[0].p)+" is online":peers.length+" online")+" · bekijk wie er puzzelt");el.setAttribute("aria-controls","peerLivePop");
   el.onclick=e=>{e.stopPropagation();togglePeerLivePop(el)};
@@ -1729,7 +1731,7 @@ function doCheck(){if(S.done||!S.p||!["bin","star","nono","kak","mur","plus"].in
  const els=bad.map(i=>S.type==="kak"?$("#grid").children[i]:S.type==="mur"?S.mcells[i]:S.cells[i]).filter(Boolean);els.forEach(d=>d.classList.add("bad"));
  if(bad.length)registerErrors(bad);persist();
  const t=bad.length?(bad.length===1?"1 vakje klopt niet":bad.length+" vakjes kloppen niet"):"Alles wat je hebt ingevuld klopt",short=bad.length?bad.length+(bad.length===1?" fout":" fouten"):"Tot nu toe goed";
- m.setAttribute("role","status");m.setAttribute("aria-live","polite");m.setAttribute("aria-label",t);m.classList.remove("good","warn");m.classList.add(bad.length?"warn":"good");m._lv=[(bad.length?"⚠ ":"✓ ")+short,bad.length?"⚠ "+bad.length:"✓ Goed",bad.length?"⚠":"✓"];m.textContent=m._lv[0];placeCheckMsg(m);const shown=m.textContent;clearTimeout(m._timer);m._timer=setTimeout(()=>{els.forEach(d=>d.classList.remove("bad"));if(m.textContent===shown){m.textContent="";m.classList.remove("good","warn")}},bad.length?4500:2500)}
+ m.setAttribute("role","status");m.setAttribute("aria-live","polite");m.setAttribute("aria-label",t);m.classList.remove("good","warn");m.classList.add(bad.length?"warn":"good");m._lv=[(bad.length?"⚠ ":"✓ ")+short,bad.length?"⚠ "+bad.length:"✓ Klopt tot nu",bad.length?"⚠":"✓"];m.textContent=m._lv[0];placeCheckMsg(m);const shown=m.textContent;clearTimeout(m._timer);m._timer=setTimeout(()=>{els.forEach(d=>d.classList.remove("bad"));if(m.textContent===shown){m.textContent="";m.classList.remove("good","warn")}},bad.length?4500:2500)}
 /* De uitslag staat in de kop, tussen de Home-knop en de knoppen rechts, zodat hij het bord nooit afdekt. */
 function placeCheckMsg(m){const a=$("#tbHome")?.getBoundingClientRect(),t=$("#tbTitle")?.getBoundingClientRect(),tm=[$("#msg"),$("#time")].find(e=>e&&!e.hidden&&e.getBoundingClientRect().width>0),tr=tm?tm.getBoundingClientRect():null,rs=["#saveWarn","#peerLive","#tbMore","#pm"].map(id=>$(id)).filter(e=>e&&!e.hidden&&e.getBoundingClientRect().width>0).map(e=>e.getBoundingClientRect().left);
  if(!a||!a.width||!rs.length){m.style.top=m.style.height=m.style.left=m.style.maxWidth=m.style.minWidth="";return}
@@ -1961,7 +1963,6 @@ function renderScore(h){if(SCOREWHO==="all"&&OPER==="dag")OPER="week";const raw=
   const nameBtn=u=>`<button class="gname" data-group-person="${u}">${nmOf(u)}${u===uid?' <i>(jij)</i>':""}</button>`;
   let body="",sub=st.length+" "+(st.length===1?"lid":"leden")+" · samen deze week "+wkTot+" "+(wkTot===1?"puzzel":"puzzels");
   if(GTAB==="vandaag"){
-   const live=mem.filter(u=>u!==uid).map(u=>({u,s:liveOf(u)})).filter(x=>x.s).map(x=>{const s=x.s,bits=[TYPES[s.onlineType]||"",s.onlineType?(s.onlinePractice?"Vrij puzzelen":"Dagpuzzel"):"",s.onlineLvl&&LVL[s.onlineLvl]?LVL[s.onlineLvl]:""].filter(Boolean);return`<div class="hlivebar"><i></i><b>${nmOf(x.u)} is online</b><span>${bits.join(" · ")}</span></div>`}).join("");
    const todayTypes=u=>{const p=GROUP_PLANS.find(p=>p.playerId===u&&p.date===today),done=rows.filter(r=>r.uid===u&&dayOf(r)===today).map(baseT);return[...new Set([...(p&&Array.isArray(p.favoritePuzzleTypes)?p.favoritePuzzleTypes:[]),...done])].filter(t=>TYPES[t])};
    /* Mijlpalen die vandaag zijn bereikt: als klein tekstje bij iemands regel in Iedereen vandaag. */
    const MS=[10,25,50,100,150,200,250,300,400,500,750,1000,1500,2000],SM=[7,14,21,30,50,75,100,150,200,250,300,365,500],party={},addP=(u,t)=>(party[u]=party[u]||[]).push(t);
@@ -1994,7 +1995,7 @@ function renderScore(h){if(SCOREWHO==="all"&&OPER==="dag")OPER="week";const raw=
    /* Net opgelost: de laatste vijf van vandaag; tijd van de Puzzel van de dag pas na zelf spelen. */
    const hm=r=>r.completedAt?new Date(r.completedAt).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}):"",recent=todayAll.filter(r=>r.completedAt).map(q).sort((a,b)=>b.completedAt-a.completedAt).slice(0,5);
    const netop=recent.length?`<div class="hcard ptcard ptrecent"><div class="pthead"><b>Net opgelost</b></div>${recent.map(r=>{const t=baseT(r),free=isFree(r),f=!free&&t===ft,hid=!free&&hideT(t,today);return`<button class="ptrec" data-goto-day="${today}" data-goto-u="${r.uid}">${tIcon(t)}<span class="ptdn"><b>${nmOf(r.uid)}</b> ${free?"speelde vrij "+TYPES[t]:f?"loste de Puzzel van de dag op":"loste "+TYPES[t]+" op"}<small class="mut">${[f?TYPES[t]:"",!free&&dayLvl(r)?dayLvl(r):"",hid||!secOf(r)?"":fmt(secOf(r))].filter(Boolean).join(" · ")}</small></span><time class="mut">${hm(r)}</time></button>`}).join("")}</div>`:"";
-   body=(live?`<div class="ptlive">${live}</div>`:"")+samen+`<div class="ptgrid"><div class="ptcol">${pvd}${zelfde}</div><div class="ptcol">${ied}${netop}</div></div>`;
+   body=samen+`<div class="ptgrid"><div class="ptcol">${pvd}${zelfde}</div><div class="ptcol">${ied}${netop}</div></div>`;
   }else if(GTAB==="terug"){
    if(GACT!=="all"&&!mem.includes(GACT))GACT="all";
    const mx=Math.max(1,...wk),samen=`<div class="hcard ptcard"><div class="pthead"><b>Samen deze week</b><strong class="okc">${wkTot} ${wkTot===1?"puzzel":"puzzels"}</strong></div><div class="ptbars">${wd.map((d,i)=>`<button class="${d===today?"td":""}${d>today?" fut":""}" ${d>today?"disabled":`data-goto-day="${d}" aria-label="Bekijk ${dnl(d)}"`}><small>${d>today?"":wk[i]}</small><i style="height:${d>today?0:Math.max(wk[i]?6:2,Math.round(70*wk[i]/mx))}px"></i><span>${["ma","di","wo","do","vr","za","zo"][i]}</span></button>`).join("")}</div><div class="ptline warm">${gstreak?`Groepsreeks: al ${gstreak} ${gstreak===1?"dag":"dagen"} op rij deed iedereen de Puzzel van de dag.${todo?` Vandaag nog ${todo} te gaan.`:" Vandaag ook al!"}`:"Doen jullie vandaag allemaal de Puzzel van de dag? Dan begint er een groepsreeks."}</div></div>`;
