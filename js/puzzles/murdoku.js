@@ -42,6 +42,13 @@ const MOBJ={
  koffer:{e:murObjIcon('<path class="o" fill="none" d="M9 7V3.8h6V7"/><rect class="tp o" x="3" y="6.5" width="18" height="13.5" rx="2.2"/><path class="ln" d="M8 6.5v13.5m8-13.5v13.5"/><circle class="td" cx="6.5" cy="21.2" r="1.4"/><circle class="td" cx="17.5" cy="21.2" r="1.4"/>'),n:"koffer"},
  schommel:{e:murObjIcon('<path class="td o" d="M3 22L6.5 1.5h1.6L5 22zM21 22L17.5 1.5h-1.6L19 22z"/><rect class="td o" x="5.5" y="0.5" width="13" height="2.4" rx="1"/><path class="ln" d="M9.5 3v12.5M14.5 3v12.5"/><rect class="ta o" x="8" y="15" width="8" height="3" rx="1"/>'),n:"schommel",seat:1},
  auto:{e:murObjIcon('<path class="ta o" d="M2 17v-4.5l3-1.2 3-5h8l3.6 5 2.4 1v4.7z"/><path class="tk" d="M8.8 7.6h3v3.6H6.6zM13.2 7.6h2.4l2.3 3.6h-4.7z"/><circle class="td o" cx="7" cy="18" r="2.6"/><circle class="td o" cx="17" cy="18" r="2.6"/>'),n:"auto",seat:1,in:1},
+ fornuis:{e:murObjIcon('<rect class="tw o" x="2.5" y="2" width="19" height="20" rx="1.6"/><circle class="td" cx="8" cy="6.8" r="2.6"/><circle class="td" cx="16" cy="6.8" r="2.6"/><circle class="tk" cx="8" cy="6.8" r="1"/><circle class="tk" cx="16" cy="6.8" r="1"/><rect class="tb o" x="5" y="11.5" width="14" height="8.5" rx="1"/><rect class="td" x="7" y="13.5" width="10" height="4.5" rx=".6"/><path class="ln" d="M8 11.5h8"/>'),n:"fornuis"},
+ vitrine:{e:murObjIcon('<rect class="tb o" x="3" y="16" width="18" height="6" rx="1"/><rect class="tw o" x="3.5" y="1.5" width="17" height="15" rx="1"/><path class="tk" d="M5.2 3.2h3.4L5.2 7.4z"/><path class="tp o" d="M9.6 15c-1.6-1.2-2-3.4-.9-5.4h6.6c1.1 2 .7 4.2-.9 5.4z"/><rect class="tp o" x="10.4" y="7" width="3.2" height="2.8" rx=".6"/>'),n:"vitrine"},
+ beeld:{e:murObjIcon('<rect class="tb o" x="5.5" y="16" width="13" height="6" rx="1"/><circle class="tc o" cx="12" cy="3.6" r="2.8"/><path class="tc o" d="M8.5 16l1-8.5h5L15.5 16z"/><path class="tc o" d="M9.6 8.5L6.5 12.5l1.2.9 2.6-2.6zM14.4 8.5l3.1 4-1.2.9-2.6-2.6z"/>'),n:"beeld"},
+ schilderij:{e:murObjIcon('<rect class="tq o" x="2" y="2.5" width="20" height="18" rx="1"/><rect class="tk" x="4.5" y="5" width="15" height="13"/><path class="tg" d="M4.5 18l5-6.2 3.4 3.6 2.6-2.6 4 5.2z"/><circle class="ty" cx="15.8" cy="8.6" r="1.8"/>'),n:"schilderij"},
+ tent:{e:murObjIcon('<path class="ta o" d="M12 1.5L22.5 21h-21z"/><path class="tb o" d="M12 8l4.6 13h-9.2z"/><path class="ln" d="M12 1.5V8M1.5 21h21"/>'),n:"tent",seat:1,in:1},
+ kampvuur:{e:murObjIcon('<path class="tr o" d="M2.5 18.6l18-4.6.9 2.6-18 4.8zM21.5 18.6L3.5 14l-.9 2.6 18 4.8z"/><path class="tp o" d="M12 2c3 4 5.4 6.4 5.4 9.6a5.4 5.4 0 0 1-10.8 0c0-2.2 1-3.8 2.2-4.8 0 2 1 3.2 2 3.2-1-3 0-5.6 1.2-8z"/><path class="ty" d="M12 8.6c1.6 2 2.6 3.2 2.6 4.8a2.6 2.6 0 0 1-5.2 0c0-1.3.8-2.3 1.6-2.9 0 1 .5 1.6 1 1.6-.3-1.6 0-2.4 0-3.5z"/>'),n:"kampvuur"},
+ boot:{e:murObjIcon('<path class="ta o" d="M1.5 11.5h21l-3.8 8.5H5.3z"/><rect class="tb o" x="7" y="8.5" width="10" height="3.6" rx="1"/><path class="ln" d="M5 15.8h14"/><path class="tr o" d="M17.5 4l1.6-.8 2.4 9-1.6.6z"/>'),n:"boot",seat:1,in:1},
  water:{e:murObjIcon('<rect class="tk o" x="2" y="4" width="20" height="16" rx="5"/><path class="ln2" d="M5 10q2-2 4 0t4 0 4 0M7 15q2-2 4 0t4 0"/>'),n:"water",ground:1}
 };
 
@@ -56,7 +63,8 @@ function murLongIcon(T,len,out,vt){if(vt&&T==="tafel"){const H=24*len,R=(c,x,y,w
  else b=R("tc o",2,3,W-4,18,3)+R("tw o",4,5.5,9,13,3.5)+R("ta o",15,3,W-17,18,2.5);
  return '<svg class="mobjicon" viewBox="0 0 '+W+' 24" preserveAspectRatio="none" aria-hidden="true">'+b+'</svg>'}
 /* Lidwoord: "de/het" als er precies één van is op het bord (scène-modus), anders "een". */
-const murA=(T,u)=>T==="water"?"het":u&&u.includes(T)?(T==="bed"||T==="cadeau"?"het":"de"):"een";
+const MHET=["bed","cadeau","beeld","schilderij","fornuis","kampvuur"];
+const murA=(T,u)=>T==="water"?"het":u&&u.includes(T)?(MHET.includes(T)?"het":"de"):"een";
 const MLV={1:6,2:7,3:8,4:5,5:6,6:7};
 /* Scènes (m6): elke puzzel speelt in één plek met kamers die erbij horen en voorwerpen die in die kamers passen.
    Kamer = [lidwoord+naam, naam, tint, toegestane voorwerpen]. */
@@ -66,15 +74,18 @@ const MSCENE=[
  {n:"Het hotel",r:[["in de lobby","Lobby",40,["bank","plant","tafel","piano","koffer","prullenbak"]],["in de bar","Bar",350,["stoel","tafel","tv"]],["in het restaurant","Restaurant",25,["tafel","stoel","plant"]],["in kamer 1","Kamer 1",215,["bed","tv","kast","stoel","koffer"]],["in kamer 2","Kamer 2",160,["bed","tv","kast","stoel","koffer"]],["in de suite","Suite",280,["bed","bank","tv","kast","plant","koffer"]],["in de keuken","Keuken",60,["tafel","kast","prullenbak"]],["in de tuin","Tuin",120,["bank","tafel","boom","struik"]]]},
  {n:"Het kantoor",r:[["in de receptie","Receptie",40,["tafel","plant","stoel","prullenbak"]],["in de vergaderruimte","Vergaderruimte",215,["tafel","stoel","tv"]],["in de kantoortuin","Kantoortuin",150,["tafel","stoel","kast","plant","prullenbak"]],["in de pauzeruimte","Pauzeruimte",30,["bank","tv","tafel","plant"]],["in het archief","Archief",95,["kast"]],["in de directiekamer","Directiekamer",280,["tafel","stoel","kast","bank"]],["in de keuken","Keuken",60,["tafel","stoel","kast","prullenbak"]],["in de serverruimte","Serverruimte",190,["kast","tv"]]]},
  {n:"De verjaardag",r:[["in de woonkamer","Woonkamer",260,["bank","tv","stoel","cadeau","plant","tafel"]],["in de keuken","Keuken",32,["tafel","stoel","kast","prullenbak"]],["in de eetkamer","Eetkamer",45,["tafel","stoel","cadeau"]],["in de tuin","Tuin",120,["bank","tafel","boom","struik"]],["in de hal","Hal",54,["kast","cadeau","plant","koffer"]],["op de zolder","Zolder",300,["kast","bed","cadeau"]],["in de serre","Serre",150,["plant","stoel","tafel"]],["in de bibliotheek","Bibliotheek",20,["kast","stoel","tafel"]]]},
+ {n:"Het restaurant",r:[["in de eetzaal","Eetzaal",30,["tafel","stoel","plant"]],["in de keuken","Keuken",60,["fornuis","tafel","kast","prullenbak"]],["aan de bar","Bar",350,["stoel","tafel","tv"]],["op het terras","Terras",30,["tafel","stoel","plant","prullenbak"]],["in de privézaal","Privézaal",280,["tafel","stoel","plant"]],["bij de garderobe","Garderobe",54,["koffer","bank","plant"]],["in de voorraadkamer","Voorraad",95,["kast","prullenbak"]],["in de wijnkelder","Wijnkelder",300,["kast","tafel"]]]},
+ {n:"Het museum",r:[["in de schilderijenzaal","Schilderijenzaal",215,["schilderij","bank","plant"]],["in de beeldenzaal","Beeldenzaal",40,["beeld","bank","plant"]],["in de museumwinkel","Museumwinkel",330,["kast","tafel","prullenbak"]],["in de hal","Hal",54,["kast","plant","bank"]],["in de schatkamer","Schatkamer",280,["vitrine","bank"]],["in het museumcafé","Museumcafé",28,["tafel","stoel","plant","prullenbak"]],["in het depot","Depot",95,["kast","beeld","schilderij","vitrine"]],["in de kinderzaal","Kinderzaal",160,["tafel","stoel","vitrine"]],["in de beeldentuin","Beeldentuin",120,["beeld","boom","struik","bank"]]]},
+ {n:"De camping",r:[["op het kampeerveld","Kampeerveld",110,["tent","boom","kampvuur"]],["in de caravan","Caravan",215,["bed","tafel","stoel","kast"]],["op het strandje","Strandje",48,["boot","bank","boom"]],["in het toiletgebouw","Toiletgebouw",190,["plant","prullenbak"]],["in de speeltuin","Speeltuin",45,["schommel","bank","boom","prullenbak"]],["bij het kampvuur","Kampvuurplek",20,["kampvuur","bank","boom"]],["in de kampwinkel","Kampwinkel",340,["kast","tafel","prullenbak"]],["bij het meertje","Meertje",140,["water","bank","boom","boot"]],["op de parkeerplaats","Parkeerplaats",215,["auto","lantaarn","prullenbak"]]]},
  {n:"Het park",r:[["op het grasveld","Grasveld",110,["boom","struik","bank","tafel","prullenbak","lantaarn"]],["in de speeltuin","Speeltuin",45,["schommel","bank","boom","prullenbak"]],["bij de vijver","Vijver",140,["bank","boom","struik","lantaarn","water"]],["op het terras","Terras",30,["tafel","stoel","plant","prullenbak"]],["op de parkeerplaats","Parkeerplaats",215,["auto","lantaarn","prullenbak"]],["in het bos","Bos",125,["boom","struik","bank"]],["bij de ijssalon","IJssalon",340,["tafel","stoel","kast","prullenbak"]]]}
 ];
 
 /* Vloertextuur per kamer (m6): tegels in natte ruimtes en hallen, gras in de tuin, steen buiten, anders planken. */
-const MTEX={zand:["Speeltuin"],tegel:["IJssalon","Keuken","Badkamer","Hal","Kiosk","Stationshal","Lobby","Receptie","Kantine","Serverruimte","Pauzeruimte"],gras:["Tuin","Grasveld","Bos","Vijver"],steen:["Perron","Fietsenstalling","Serre","Terras","Parkeerplaats"]};
-const MNORUG=["Archief","Kantoortuin","Personeel","Kantoor","Wachtkamer"];
+const MTEX={zand:["Speeltuin","Strandje"],tegel:["Toiletgebouw","Voorraad","Keuken","Badkamer","Hal","Kiosk","Stationshal","Lobby","Receptie","Kantine","Serverruimte","Pauzeruimte"],gras:["Tuin","Grasveld","Bos","Vijver","Kampeerveld","Kampvuurplek","Meertje","Beeldentuin"],steen:["Wijnkelder","Perron","Fietsenstalling","Serre","Terras","Parkeerplaats"]};
+const MNORUG=["Voorraad","Wijnkelder","Depot","Schatkamer","Toiletgebouw","Caravan","Archief","Kantoortuin","Personeel","Kantoor","Wachtkamer"];
 const murTex=n=>Object.keys(MTEX).find(t=>MTEX[t].includes(n))||"hout";
 /* Plattegrond (m6): rechthoekige ruimtes in een snijpatroon, een buitenruimte als strook langs de rand, kleine hoekverschuivingen voor L-vormen. */
-const MWRAP=["Tuin","Perron","Fietsenstalling","Parkeerplaats"],MSZ={Grasveld:90,Bos:60,Vijver:70,Speeltuin:55,Terras:45,Parkeerplaats:45,IJssalon:40,Woonkamer:90,Kantoortuin:95,Restaurant:85,Wachtkamer:80,Vergaderruimte:75,Lobby:75,Stationshal:80,Suite:70,Eetkamer:60,Zolder:60,Kantoor:60,Directiekamer:55,Keuken:50,Slaapkamer:55,"Kamer 1":50,"Kamer 2":50,Bar:55,Personeel:50,Pauzeruimte:40,Kantine:50,Receptie:45,Werkkamer:45,Logeerkamer:40,Hal:35,Serre:40,Bibliotheek:30,Archief:25,Serverruimte:25,Badkamer:20,Kiosk:20};
+const MWRAP=["Tuin","Perron","Fietsenstalling","Parkeerplaats","Beeldentuin"],MSZ={Eetzaal:90,Privézaal:45,Garderobe:25,Voorraad:25,Wijnkelder:30,Schilderijenzaal:80,Beeldenzaal:70,Museumwinkel:45,Schatkamer:45,Museumcafé:50,Depot:30,Kinderzaal:45,Beeldentuin:60,Kampeerveld:90,Caravan:40,Toiletgebouw:30,Strandje:45,Kampvuurplek:35,Kampwinkel:35,Meertje:60,Grasveld:90,Bos:60,Vijver:70,Speeltuin:55,Terras:45,Parkeerplaats:45,IJssalon:40,Woonkamer:90,Kantoortuin:95,Restaurant:85,Wachtkamer:80,Vergaderruimte:75,Lobby:75,Stationshal:80,Suite:70,Eetkamer:60,Zolder:60,Kantoor:60,Directiekamer:55,Keuken:50,Slaapkamer:55,"Kamer 1":50,"Kamer 2":50,Bar:55,Personeel:50,Pauzeruimte:40,Kantine:50,Receptie:45,Werkkamer:45,Logeerkamer:40,Hal:35,Serre:40,Bibliotheek:30,Archief:25,Serverruimte:25,Badkamer:20,Kiosk:20};
 function murConn(reg,N,k,skip){const cs=[];reg.forEach((g,i)=>{if(g===k&&i!==skip)cs.push(i)});if(!cs.length)return false;const seen=new Set([cs[0]]),st=[cs[0]];while(st.length){const a=st.pop();for(const y of nb4(a,N))if(y!==skip&&reg[y]===k&&!seen.has(y)){seen.add(y);st.push(y)}}return seen.size===cs.length}
 function murPlan(N,K,wrap,R){for(let att=0;att<200;att++){const reg=Array(N*N).fill(-1);let r0=0,r1=N,c0=0,c1=N;
   if(wrap){const w=N>=8&&R()<.4?2:1,sd=R()*4|0,sd2=R()<.45?(R()<.5?(sd+1)%4:(sd+3)%4):-1;
@@ -95,7 +106,10 @@ function murPlan(N,K,wrap,R){for(let att=0;att<200;att++){const reg=Array(N*N).f
    (keuken en eetkamer, badkamer en slaapkamer) liggen zoveel mogelijk naast elkaar. */
 const MADJ=[["Keuken","Woonkamer"],["Keuken","Eetkamer"],["Eetkamer","Woonkamer"],["Badkamer","Slaapkamer"],["Slaapkamer","Logeerkamer"],["Serre","Woonkamer"],["Werkkamer","Woonkamer"],
  ["Kiosk","Stationshal"],["Wachtkamer","Stationshal"],["Kantine","Personeel"],["Kantoor","Personeel"],["Lobby","Bar"],["Bar","Restaurant"],["Restaurant","Keuken"],["Kamer 1","Kamer 2"],["Kamer 2","Suite"],
- ["Receptie","Kantoortuin"],["Vergaderruimte","Directiekamer"],["Pauzeruimte","Keuken"],["Archief","Serverruimte"],["Bibliotheek","Woonkamer"],["Zolder","Slaapkamer"]];
+ ["Receptie","Kantoortuin"],["Vergaderruimte","Directiekamer"],["Pauzeruimte","Keuken"],["Archief","Serverruimte"],["Bibliotheek","Woonkamer"],["Zolder","Slaapkamer"],
+ ["Eetzaal","Keuken"],["Eetzaal","Bar"],["Eetzaal","Terras"],["Keuken","Voorraad"],["Voorraad","Wijnkelder"],["Garderobe","Eetzaal"],["Privézaal","Eetzaal"],
+ ["Schilderijenzaal","Beeldenzaal"],["Beeldenzaal","Schatkamer"],["Museumwinkel","Museumcafé"],["Beeldenzaal","Beeldentuin"],["Kinderzaal","Museumcafé"],["Depot","Schatkamer"],
+ ["Kampeerveld","Kampvuurplek"],["Strandje","Meertje"],["Caravan","Kampeerveld"],["Toiletgebouw","Kampwinkel"],["Speeltuin","Kampeerveld"],["Parkeerplaats","Kampwinkel"]];
 function murLogPlan(N,K,scn,R){
  for(let att=0;att<40;att++){
   const pick=[0,1,2].concat(shuf([...Array(scn.r.length).keys()].slice(3),R)).slice(0,K).map(k=>scn.r[k][1]),reg=Array(N*N).fill(-1),names=[],
@@ -166,7 +180,30 @@ const MFUR={Woonkamer:[["bank","bank",1,1],["tv","facing",1,1],["tafel","tafel",
  Parkeerplaats:[["auto","bank",1,2],["lantaarn","corner",0,1],["prullenbak","wall",0,1]],
  Bos:[["boom","wall",2,3],["struik","wall",1,2],["bank","bank",0,1]],
  IJssalon:[["kast","wall",1,1],["tafel","tafel",1,1],["stoel","around",1,2]],
- Tuin:[["boom","corner",1,2],["bank","bank",0,1],["tafel","near",0,1],["struik","wall",1,2]]};
+ Tuin:[["boom","corner",1,2],["bank","bank",0,1],["tafel","near",0,1],["struik","wall",1,2]],
+ Eetzaal:[["tafel","tafel",1,2],["stoel","around",2,4],["plant","corner",0,1]],
+ "Het restaurant|Keuken":[["fornuis","wall",1,2],["kast","wall",1,1],["tafel","mid",0,1],["prullenbak","corner",0,1]],
+ "Het restaurant|Bar":[["tafel","tafel",1,1],["stoel","around",2,3],["tv","wall",0,1]],
+ Privézaal:[["tafel","tafel",1,1],["stoel","around",2,3],["plant","corner",0,1]],
+ Garderobe:[["koffer","wall",1,2],["bank","bank",0,1],["plant","corner",0,1]],
+ Voorraad:[["kast","wall",1,3],["prullenbak","corner",0,1]],
+ Wijnkelder:[["kast","wall",1,2],["tafel","mid",0,1]],
+ Schilderijenzaal:[["schilderij","wall",2,3],["bank","bank",1,1],["plant","corner",0,1]],
+ Beeldenzaal:[["beeld","mid",1,2],["beeld","corner",0,1],["bank","bank",0,1],["plant","corner",0,1]],
+ Museumwinkel:[["kast","wall",1,2],["tafel","tafel",1,1],["prullenbak","corner",0,1]],
+ "Het museum|Hal":[["plant","corner",1,1],["bank","bank",0,1],["kast","wall",0,1]],
+ Schatkamer:[["vitrine","mid",1,2],["vitrine","wall",0,1],["bank","bank",0,1]],
+ Museumcafé:[["tafel","tafel",1,1],["stoel","around",2,3],["plant","corner",0,1],["prullenbak","corner",0,1]],
+ Depot:[["kast","wall",1,2],["beeld","corner",0,1],["schilderij","wall",0,1],["vitrine","wall",0,1]],
+ Kinderzaal:[["tafel","tafel",1,1],["stoel","around",1,3],["vitrine","wall",0,1]],
+ Beeldentuin:[["beeld","mid",1,2],["boom","corner",1,1],["struik","wall",0,1],["bank","bank",0,1]],
+ Kampeerveld:[["tent","corner",1,2],["tent","wall",0,1],["kampvuur","mid",0,1],["boom","corner",0,1]],
+ Caravan:[["bed","bed",1,1],["tafel","tafel",0,1],["stoel","around",0,2],["kast","wall",0,1]],
+ Strandje:[["boot","wall",1,1],["bank","bank",0,1],["boom","corner",0,1]],
+ Toiletgebouw:[["prullenbak","corner",1,1],["plant","corner",0,1]],
+ Kampvuurplek:[["kampvuur","mid",1,1],["bank","bank",1,2],["boom","corner",0,1]],
+ Kampwinkel:[["kast","wall",1,2],["tafel","tafel",0,1],["prullenbak","corner",0,1]],
+ Meertje:[["bank","bank",0,1],["boom","corner",1,1],["boot","wall",0,1]]};
 function murFurnish(N,reg,rooms,occ,lab,R,sn,pre,skip){const obj=pre?pre.slice():Array(N*N).fill(null),mo={},D=[[-1,0],[1,0],[0,-1],[0,1]],
   at=(i,d)=>{const r=(i/N|0)+D[d][0],c=i%N+D[d][1];return r<0||c<0||r>=N||c>=N?-1:r*N+c},
   wall=(i,d)=>{const j=at(i,d);return j<0||reg[j]!==reg[i]},wl=i=>[0,1,2,3].filter(d=>wall(i,d)).length,
@@ -185,9 +222,9 @@ function murFurnish(N,reg,rooms,occ,lab,R,sn,pre,skip){const obj=pre?pre.slice()
       else{const od=d^1,j=at(i,od);if(j>=0&&reg[j]===k&&ok(i,T)&&ok(j,T)){const v=d<2,st=d===1||d===3?j:i;opt.push([st,v?"v":"h",2,d===1||d===3?1:0,[i,j],wl(i)+wl(j)>=3?1:0])}}}
      const b0=opt.filter(o=>!o[4].some(crowd)),b1=sl==="bed"?b0.filter(o=>o[5]):b0,o=pick(b1.length?b1:b0.length?b0:opt);
      if(o){if(sl==="bank")bk=[o[4],o[5]];o[4].forEach(j=>{obj[j]={t:T,m:1}});mo[o[0]]=o[3]?[o[1],o[2],1]:[o[1],o[2]];done=true;budget-=o[2]}}
-    else if(sl==="tafel"){const mid=cells.filter(i=>ok(i,T)&&wl(i)===0&&!crowd(i)),w1=cells.filter(i=>ok(i,T)&&wl(i)===1&&!crowd(i)),any=cells.filter(i=>ok(i,T)&&!crowd(i)),i=pick(mid.length?mid:w1.length?w1:any);
+    else if(sl==="tafel"||sl==="mid"){const mid=cells.filter(i=>ok(i,T)&&wl(i)===0&&!crowd(i)),w1=cells.filter(i=>ok(i,T)&&wl(i)===1&&!crowd(i)),any=cells.filter(i=>ok(i,T)&&!crowd(i)),i=pick(mid.length?mid:w1.length?w1:any);
      if(i!=null){const j=[3,1].map(d=>at(i,d)).find(j=>j>=0&&reg[j]===k&&ok(j,T)&&wl(j)===0&&!crowd(j));
-      if(j!=null&&cells.length>=12&&R()<.6){obj[i]={t:T,m:1};obj[j]={t:T,m:1};mo[i]=[j===i+1?"h":"v",2];budget-=2}else{obj[i]={t:T};budget--}done=true}}
+      if(sl==="tafel"&&j!=null&&cells.length>=12&&R()<.6){obj[i]={t:T,m:1};obj[j]={t:T,m:1};mo[i]=[j===i+1?"h":"v",2];budget-=2}else{obj[i]={t:T};budget--}done=true}}
     else if(sl==="facing"){if(!bk)break;const cand=[];for(const b of bk[0]){let j=b,n2=0;while(!wall(j,bk[1]^1)){j=at(j,bk[1]^1);n2++}if(n2>=2&&ok(j,T))cand.push(j)}
      const i=pick(cand);if(i!=null){obj[i]={t:T};budget--;done=true}}
     else{const tg=sl==="around"?"tafel":sl==="facing"?"bank":sl==="near"?"bank":null,tc=tg?cells.filter(i=>obj[i]&&obj[i].t===tg):[];if(tg&&!tc.length)break;
@@ -197,10 +234,10 @@ function murFurnish(N,reg,rooms,occ,lab,R,sn,pre,skip){const obj=pre?pre.slice()
     if(!done)break}}}
  return{obj,mo}}
 /* Park: ondergrond per vakje (1 pad, 2 zand) en een vijver (water, daar kan niemand staan). Het pad loopt als een lijn met één bocht over de buitenruimtes. */
-function murGround(N,reg,rooms,occ,lab,R){const gr=Array(N*N).fill(0),pre=Array(N*N).fill(null),nm=i=>rooms[reg[i]][1],out=i=>["Grasveld","Bos","Vijver"].includes(nm(i)),
+function murGround(N,reg,rooms,occ,lab,R){const gr=Array(N*N).fill(0),pre=Array(N*N).fill(null),nm=i=>rooms[reg[i]][1],out=i=>["Grasveld","Bos","Vijver","Kampeerveld","Meertje"].includes(nm(i)),
   nb=i=>[[-1,0],[1,0],[0,-1],[0,1]].map(([a,b])=>{const r=(i/N|0)+a,c=i%N+b;return r<0||c<0||r>=N||c>=N?-1:r*N+c}).filter(j=>j>=0);
- reg.forEach((k,i)=>{if(nm(i)==="Speeltuin")gr[i]=2});
- const vk=rooms.findIndex(r=>r[1]==="Vijver");if(vk>=0){const free=i=>reg[i]===vk&&!occ.has(i)&&!lab.has(i)&&!pre[i],st=shuf([...Array(N*N).keys()].filter(free),R)[0];
+ reg.forEach((k,i)=>{if(nm(i)==="Speeltuin"||nm(i)==="Strandje")gr[i]=2});
+ const vk=rooms.findIndex(r=>r[1]==="Vijver"||r[1]==="Meertje");if(vk>=0){const free=i=>reg[i]===vk&&!occ.has(i)&&!lab.has(i)&&!pre[i],st=shuf([...Array(N*N).keys()].filter(free),R)[0];
   if(st!=null){const w=[st];pre[st]={t:"water"};const n=2+(R()*3|0);for(let a=0;a<20&&w.length<n;a++){const j=shuf(nb(w[R()*w.length|0]).filter(free),R)[0];if(j!=null){w.push(j);pre[j]={t:"water"}}}
    if(R()<.6){const b=shuf(w.flatMap(nb).filter(j=>free(j)),R)[0];if(b!=null)gr[b]=2}}}
  let best=null;for(let att=0;att<12;att++){const v=R()<.5,l=1+(R()*(N-2)|0),bend=R()<.5?-1:1+(R()*(N-2)|0),l2=1+(R()*(N-2)|0),cs=[];
@@ -216,7 +253,7 @@ function murRooms(N,K,R){for(let att=0;att<300;att++){const reg=Array(N*N).fill(
 /* Aangrenzende kamers moeten duidelijk verschillende kleuren hebben: schuif een tint op als hij te dicht bij een buur zit. */
 /* Natuurlijke kleuren: buiten en groen blijven kloppen met de ondergrond (tint, verzadiging). */
 const MTHEME=[350,215,270,28,175,325];
-const MNAT={Grasveld:[105,45],Bos:[128,34],Vijver:[150,36],Speeltuin:[42,58],Terras:[30,16],Parkeerplaats:[215,8],Tuin:[108,45],Serre:[140,38],Perron:[215,9],Fietsenstalling:[35,10]};
+const MNAT={Kampeerveld:[105,45],Kampvuurplek:[95,40],Meertje:[150,36],Strandje:[44,58],Beeldentuin:[110,42],Grasveld:[105,45],Bos:[128,34],Vijver:[150,36],Speeltuin:[42,58],Terras:[30,16],Parkeerplaats:[215,8],Tuin:[108,45],Serre:[140,38],Perron:[215,9],Fietsenstalling:[35,10]};
 function murSpread(reg,h0,N,fx){fx=fx||[];const h=h0.slice(),dist=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)},nbr=h.map(()=>new Set());
  reg.forEach((k,i)=>{if(i%N<N-1&&reg[i+1]!==k){nbr[k].add(reg[i+1]);nbr[reg[i+1]].add(k)}if(i+N<reg.length&&reg[i+N]!==k){nbr[k].add(reg[i+N]);nbr[reg[i+N]].add(k)}});
  for(let k=0;k<h.length;k++)for(let t=0;t<6;t++){const j=[...nbr[k]].find(j=>j<k&&dist(h[j],h[k])<50&&!(fx[j]&&fx[k]));if(j==null)break;const s=fx[k]?j:k;h[s]=(h[s]+70)%360}return h}
@@ -322,7 +359,7 @@ function genMur0(R,lv,hard,enhanced,scenes,notpl){lv=lv||2;const N=MLV[lv]||6,V=
   if(!scn)sol.forEach(c=>{if(R()<.4)obj[c]={t:pk(seats)}});
   let nb=Math.round(N*N*.17),ns=Math.round(N*.7);
   const lab=new Set();reg.forEach((k,i)=>{if(![...lab].some(j=>reg[j]===k))lab.add(i)});
-  const grd=tp&&scn.n==="Het park"?murGround(N,reg,rooms0,occ,lab,R):null,fur=tp?murFurnish(N,reg,rooms0,occ,lab,R,scn.n,grd&&grd.pre,grd&&grd.skip):null;if(tp&&!fur)continue;if(fur)fur.obj.forEach((o,i)=>{obj[i]=o});
+  const grd=tp&&(scn.n==="Het park"||scn.n==="De camping")?murGround(N,reg,rooms0,occ,lab,R):null,fur=tp?murFurnish(N,reg,rooms0,occ,lab,R,scn.n,grd&&grd.pre,grd&&grd.skip):null;if(tp&&!fur)continue;if(fur)fur.obj.forEach((o,i)=>{obj[i]=o});
   if(scn&&!fur){/* Logische indeling: grote meubels langs de muur, planten in hoeken, tafels in het midden, stoelen bij een tafel of langs de muur. */
    const wl=i=>nb4(i,N).length<4?4-nb4(i,N).length+nb4(i,N).filter(y=>reg[y]!==reg[i]).length:nb4(i,N).filter(y=>reg[y]!==reg[i]).length,
     near=(i,t)=>[-1,0,1].some(dy=>[-1,0,1].some(dx=>{const r=(i/N|0)+dy,c=i%N+dx;if(r<0||c<0||r>=N||c>=N||!dy&&!dx)return false;const j=r*N+c;return reg[j]===reg[i]&&obj[j]&&obj[j].t===t})),
