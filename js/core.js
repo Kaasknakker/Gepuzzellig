@@ -1205,7 +1205,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const murCont=new Set();if(p.mo)for(const s in p.mo){const[dr,ln]=p.mo[s];for(let a=1;a<ln;a++)murCont.add(+s+a*(dr==="v"?N:1))}
  for(let i=0;i<N*N;i++){const k=p.reg[i],r=i/N|0,c=i%N,d=document.createElement("div");d.className="mc";d.dataset.i=i;
   d.style.backgroundColor=`hsl(${p.hues?p.hues[k]:HUES[k]},${dark?Math.min(30,p.sats&&p.sats[k]!=null?p.sats[k]:30)+"%,30%":(p.sats&&p.sats[k]!=null?p.sats[k]:50)+"%,87%"})`;if(p.scene)d.classList.add("tx-"+murTex(p.rooms[k]));
-  {const gt=p.obj[i]==="water"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=["","hsl(36,22%,","hsl(45,60%,","hsl(200,55%,"][gt]+(dark?["","44%)","30%)","30%)"][gt]:["","72%)","80%)","70%)"][gt])}}
+  {const gt=p.obj[i]==="water"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=["","hsl(36,20%,","hsl(45,60%,","hsl(200,55%,"][gt]+(dark?["","40%)","30%)","30%)"][gt]:["","74%)","80%)","70%)"][gt])}}
   if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");/* Eén kleed over alle vakjes, getekend vanuit het vakje linksboven. */
    if(!(r>0&&p.fl[i-N]===id)&&!(c>0&&p.fl[i-1]===id)){let w=1,h=1;while(c+w<N&&p.fl[i+w]===id)w++;while(r+h<N&&p.fl[i+h*N]===id)h++;const g=document.createElement("span");g.className="rugo"+(h>w?" vr":"");g.style.setProperty("--rw",w);g.style.setProperty("--rh",h);d.append(g)}}
   d.style.borderTop=r===0?thick:edge(i,i-N);d.style.borderBottom=r===N-1?thick:edge(i,i+N);d.style.borderLeft=c===0?thick:edge(i,i-1);d.style.borderRight=c===N-1?thick:edge(i,i+1);
