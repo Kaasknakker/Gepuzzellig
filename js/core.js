@@ -1220,7 +1220,8 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  const used=[...new Set(p.obj.filter(Boolean))],st=used.filter(t=>MOBJ[t].seat),bl=used.filter(t=>!MOBJ[t].seat);
  const lg=document.createElement("div");lg.id="mleg";lg.style.maxWidth=Math.max(ms*N,300)+"px";
  lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):MOBJ[t].e}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):MOBJ[t].e}</span>`).join(" ")} kan niemand staan. `:"")+(p.gr&&p.gr.includes(1)?`<span class="mlegpad" aria-hidden="true"></span> = het pad. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur).");
- main.append(lg);m.append(main);
+ /* iPhone: de uitleg over de voorwerpen staat in het menu (Uitleg), zodat er meer ruimte is voor de kaartjes. */
+ S.murLeg=lg.innerHTML;if(!PHONE)main.append(lg);m.append(main);
  const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=(p.gc&&p.gc.length?`<h2>Algemene aanwijzing</h2><div class="mgen">${p.gc.map(g=>g.text).join(" ")}</div>`:"")+`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
  p.ppl.forEach((nm,s)=>{const li=document.createElement("li");li.dataset.c=s;li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-pressed",S.str.has(s)?"true":"false");const txt=s===p.V?"<b>Het slachtoffer.</b> Was alleen met de moordenaar.":p.cardTxt[s];
   /* Elke zin apart afstrepen: tik op een zin; tik op de naam voor het hele kaartje. */
@@ -2144,8 +2145,8 @@ $("#cm").addEventListener("pointerdown",e=>{if(e.target===$("#cm"))$("#cm").hidd
 
 /* ---- Uitleg per puzzel ---- */
 function showHelp(){const t=S.type,m=$("#hm");$("#hmt").textContent="Zo werkt "+TYPES[t];const ul=$("#hmp");ul.innerHTML="";
- helpOf(t).split(/(?<=[.!?])\s+/).filter(Boolean).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});
- const tp=$("#hmtips");tp.innerHTML="";const tl=tipsOf(t);$("#hmth").hidden=!tl.length;tl.forEach(x=>{const li=document.createElement("li");li.textContent=x;tp.append(li)});m.hidden=false}
+ if(t==="mur"&&S.murLeg){const li=document.createElement("li");li.className="mhelpleg";li.innerHTML=S.murLeg;ul.append(li)}helpOf(t).split(/(?<=[.!?])\s+/).filter(Boolean).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});
+ const tp=$("#hmtips");tp.innerHTML="";const tl=tipsOf(t);$("#hmth").hidden=!tl.length;tl.forEach(x=>{const li=document.createElement("li");li.textContent=x;tp.append(li)});m.hidden=false;requestAnimationFrame(()=>{const hc=m.querySelector(".hc");if(hc)hc.scrollTop=0})}
 $("#helpb").onclick=showHelp;$("#hmx").onclick=()=>{$("#hm").hidden=true};
 $("#hm").addEventListener("pointerdown",e=>{if(e.target===$("#hm"))$("#hm").hidden=true});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("newpick")){showHome();return}$("#hm").hidden=true;$("#cm").hidden=true}});
