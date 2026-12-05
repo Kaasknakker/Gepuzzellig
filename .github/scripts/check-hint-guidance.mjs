@@ -71,7 +71,7 @@ for(const type of Object.keys(generators))for(const level of [1,2,3,4,5,6]){
    if(q.rule==='remaining')assert.equal(look.need,look.s0);
    if(q.rule==='tooLarge')assert.equal(q.excluded,look.U.filter(i=>p.num[i]>look.need).length);
   }
-  if(type==='star'&&q&&['complete','remaining','separate'].includes(q.rule)){
+  if(type==='star'&&q&&['complete','remaining','separate','ends'].includes(q.rule)){
    assert.equal(q.stars,q.unit.cells.filter(i=>disp(i)===2).length);
    assert.equal(q.open,q.unit.cells.filter(i=>disp(i)===0).length);
   }
