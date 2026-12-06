@@ -1683,16 +1683,15 @@ body.nieuw:not(.home)::before{opacity:.58}
  .daypeer.glance b{max-width:50px}
 }
 
-/* iPhone: dagpuzzelregel in twee nette regels. Boven: icoon, naam, knop en ⓘ op één hoogte; onder: status en "N klaar" naast elkaar. */
+/* iPhone: dagpuzzelregel als lijstcel. Links naam met daaronder status en "N klaar"; icoon, knop en ⓘ verticaal in het midden. */
 @media(max-width:430px){
  .daygroup summary{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;padding-right:42px;align-items:center}
- .daygroup summary>.ticon{grid-row:1;align-self:center}
- .daygroup .daycaption>.dname{grid-column:2/4;grid-row:1;align-self:center}
+ .daygroup summary>.ticon{grid-row:1/3;align-self:center}
+ .daygroup .daycaption>.dname{grid-column:2/4;grid-row:1;align-self:end}
  .daygroup .daycaption>.daystatus{grid-column:2;grid-row:2;padding-right:0;align-self:baseline}
  .daygroup summary{--dp-col:3;--dp-row:2;--dp-mt:0}
  .daygroup .daycaption>.daypeers{justify-self:start;align-self:baseline;margin-left:8px}
- .daygroup summary .daygo,.daygroup summary:not(:has(.daypeers)) .daygo{grid-column:4;grid-row:1;justify-self:end;align-self:center}
- .dayitem{--day-info-top:25px}
+ .daygroup summary .daygo,.daygroup summary:not(:has(.daypeers)) .daygo{grid-column:4;grid-row:1/3;justify-self:end;align-self:center}
 }
 
 /* Home/Puzzelen: dezelfde bewezen catalogus, twee rustige bestemmingen. */
@@ -1977,7 +1976,7 @@ body:not(.home):not(.newpick) #stage{overscroll-behavior:none}
 
 /* De infoactie blijft gekoppeld aan de kopregel, ook wanneer details uitklappen. */
 .dayitem .hdrow.dayaction,.dayitem .hdrow.dayaction:focus,.dayitem .hdrow.dayaction:active{top:var(--day-info-top,32px)!important;transform:translateY(-50%)!important}
-@media(min-width:431px) and (max-width:760px){.dayitem{--day-info-top:37px}}
+@media(max-width:760px){.dayitem{--day-info-top:37px}}
 
 /* Puzzelen blijft ook met een korte favorietenlijst een echt native scrolloppervlak. */
 body.home #home .hwrap:has(.hpuzzletabs){min-height:calc(100dvh + 3px);box-sizing:border-box}
