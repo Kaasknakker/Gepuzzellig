@@ -123,7 +123,7 @@ function prepareHint(move){
  if(t==="mur")Object.assign(guide,briefSource);
  const brief=compactGuidance(move,guide),thought=thoughtGuidance(move,guide);
  if(t!=="mur"){direction=brief.shortDirection;reason=brief.reasonSteps.join(" ")}
- else if(move.nudge)brief.shortDirection=move.nudge;
+ else if(move.nudge){brief.shortDirection=move.nudge;if(move.nudgeCards){lookCards=cards=move.nudgeCards;direction=move.nudge}}
 
  const out={move,key,level:1,scope,direction,reason,...brief,...thought,explanationSteps:brief.reasonSteps,cards,unit,lookCards,reasonCards,reasonScope:reasonScope||scope,lookHexLines,reasonHexLines,cells:[],why:scope};
  /* Murdoku: laat de echte redenering zien, stap voor stap, met per stap de bijbehorende vakjes op het bord (zoals in het boek). */

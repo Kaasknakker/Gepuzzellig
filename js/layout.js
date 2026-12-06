@@ -67,7 +67,7 @@ render=function(){
 function testRefit(){
  if(testOriginal||!S.p||document.body.classList.contains('home')||document.body.classList.contains('newpick'))return;
  const area=testAvailableRect();
- if(PHONE&&S.type==='mur'){const cl=$('#mclues');if(cl)cl.style.maxHeight=Math.max(60,area.bottom-testRect(cl).top)+'px';return}
+ if(S.type==='mur'){const cl=$('#mclues');if(cl)cl.style.maxHeight=Math.max(PHONE?60:240,(PHONE?area.bottom:innerHeight-12)-testRect(cl).top)+'px';if(PHONE)return}
  if(S.type==='hex'&&S._hexFit){
   const r=testRect($('#hexsvg')),ratio=Math.min((area.width-2)/r.width,(area.height-2)/r.height);
   if(ratio<1){S._hexFit.h=Math.max(20,(S._hexFit.h)*ratio-2);S._hexFit.wd=Math.max(20,S._hexFit.wd*ratio-2);rHex()}
@@ -231,10 +231,13 @@ function testGrowCard(b,c,h){
  const g={...c,top,height,bottom:top+height};
  return testHintElements(h,true).some(r=>testOverlap(g,r))?c:g;
 }
+/* Scrol het kaartje waar de hint over gaat in beeld, en niet onder de hint-kaart. */
 function testScrollClue(h){
- if(!PHONE||S.type!=='mur'||!h.cards?.length)return;
- const cl=$('#mclues'),el=cl.querySelector('[data-c="'+h.cards[0]+'"]');
- if(el){const c=testRect(cl),r=testRect(el);if(r.top<c.top)cl.scrollTop-=c.top-r.top+6;else if(r.bottom>c.bottom)cl.scrollTop+=r.bottom-c.bottom+6}
+ if(S.type!=='mur'||!h.cards?.length)return;
+ const cl=$('#mclues'),el=cl.querySelector('[data-c="'+h.cards[0]+'"]');if(!el)return;
+ const c=testRect(cl),r=testRect(el);if(r.top<c.top)cl.scrollTop-=c.top-r.top+6;else if(r.bottom>c.bottom)cl.scrollTop+=r.bottom-c.bottom+6;
+ const hb=testRect($('#hint')),r2=testRect(el);
+ if(hb.width&&testOverlap(hb,r2,4)){if(hb.top>c.top+r2.height+12)cl.scrollTop+=r2.bottom-(hb.top-10);else cl.scrollTop-=hb.bottom+10-r2.top}
 }
 function testHintPosition(h){
  if(!h)return;

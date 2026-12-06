@@ -2,7 +2,7 @@
 body.layout-modern.home #home .hwrap:not(.sco){padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
 body.home #home{touch-action:pan-y}
 body.layout-modern.phone #mclues{touch-action:pan-y!important;overscroll-behavior:contain;font-size:15px;padding:8px 10px}
-body.layout-modern:not(.phone) #mclues{max-height:none!important;overflow:visible}
+body.layout-modern:not(.phone) #mclues{overflow:auto}
 body.layout-modern.phone #home .hwrap{padding:12px 10px 24px!important}
 body.layout-modern.phone #home .hsection{margin-top:12px}
 /* Ook de buitenrand van het bord blijft los van de bovenste knoppen. */
