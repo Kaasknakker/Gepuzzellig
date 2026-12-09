@@ -446,13 +446,13 @@ function murClauseTxt(c,M,ppl,rooms,u){const N=M.N,X=c.x!=null?ppl[c.x][0]:"",o=
   case"dc":{const n=Math.abs(c.d)===1?"één kolom":"twee kolommen";return`Stond precies ${n} ten ${c.d>0?"oosten":"westen"} van ${X}.`}
   case"dr":{const n=Math.abs(c.d)===1?"één rij":"twee rijen";return`Stond precies ${n} ten ${c.d>0?"zuiden":"noorden"} van ${X}.`}case"notroom":return`Was niet ${rooms[c.k][0]}.`;
   case"sit":return`Zat ${MOBJ[c.T].in?"in":"op"} ${murA(c.T,u)} ${o}.`;case"gr":return`Stond op ${c.g===1?"het pad":"zand"}.`;case"ngr":return`Stond niet op ${c.g===1?"het pad":"zand"}.`;case"nobj":return`Bevond zich naast ${murA(c.T,u)} ${o}.`;case"lobj":return zh?`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in ${zh} ${c.d?"kolom":"rij"}, in dezelfde ruimte.`:`${murA(c.T,u)==="een"?"Er stond een "+o:murA(c.T,u)[0].toUpperCase()+murA(c.T,u).slice(1)+" "+o+" stond"} in dezelfde ${c.d?"kolom":"rij"} en in dezelfde ruimte.`;
-  case"corner":return"Bevond zich in een hoek.";case"tb":return"Bevond zich in de bovenste of de onderste rij.";case"lr":return"Bevond zich in de eerste of de laatste kolom.";
+  case"corner":return"Bevond zich in een hoek van het bord.";case"tb":return"Bevond zich in de bovenste of de onderste rij.";case"lr":return"Bevond zich in de eerste of de laatste kolom.";
   case"row":return`Bevond zich in de ${c.k?"onderste":"bovenste"} rij.`;case"col":return`Bevond zich in de ${c.k?"laatste":"eerste"} kolom.`;
   case"np":return`Stond naast ${X}.`;case"same":return`Was in dezelfde ruimte als ${X}.`;case"nsame":return`Was niet in dezelfde ruimte als ${X}.`;
   case"hi":return`Stond in een hogere rij dan ${X}.`;case"lo":return`Stond in een lagere rij dan ${X}.`;case"le":return`Stond meer naar links dan ${X}.`;case"ri":return`Stond meer naar rechts dan ${X}.`;
   case"alone":return"Was alleen.";case"nalone":return"Was niet alleen.";
   case"rcorner":return`Stond in een hoek van ${zh||"de"} ruimte.`;case"rmid":return"Stond niet tegen een muur.";case"empty":return"Stond op een leeg vakje, zonder meubel.";
-  case"robj":return zh?`Er stond ${murA(c.T,u)} ${o} in ${zh} ruimte.`:`In dezelfde ruimte stond ${murA(c.T,u)} ${o}.`;case"nrobj":return zh?`Er stond geen ${o} in ${zh} ruimte.`:`In dezelfde ruimte stond geen ${o}.`;
+  case"robj":return zh?(murA(c.T,u)==="een"?`Er stond een ${o} in ${zh} ruimte.`:`${murA(c.T,u)==="het"?"Het":"De"} ${o} stond in ${zh} ruimte.`):`In dezelfde ruimte stond ${murA(c.T,u)} ${o}.`;case"nrobj":return zh?`Er stond geen ${o} in ${zh} ruimte.`:`In dezelfde ruimte stond geen ${o}.`;
   case"cw":case"ce":case"cn":case"cs":{const hm=g==="v"?"haar":g==="m"?"hem":ppl[c.p][0],n=["nul","één","twee","drie","vier","vijf","zes","zeven"][c.k];return`Er ${c.k===1?"was":"waren"} precies ${n} ${c.k===1?"persoon":"personen"} ten ${{cw:"westen",ce:"oosten",cn:"noorden",cs:"zuiden"}[c.t]} van ${hm}.`}
   case"diag":return`Stond schuin naast ${X}, in dezelfde ruimte.`;case"osame":return`Zat op hetzelfde soort meubel als ${X}.`}return""}
 /* Kaartje: zinnen samenvoegen zoals in het boek ("Bevond zich in de keuken, naast een tafel."). */
