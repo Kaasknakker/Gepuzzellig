@@ -1353,9 +1353,9 @@ body[data-input-mode] :is(#mb,#mz).on{background:var(--mode-button)!important;bo
 /* Moduskleuren volgen de markeringen van iedere puzzel.
    Negatieve actie is wit; plaatsen/invullen gebruikt de eigen puzzelkleur.
    Hexcells behoudt zijn eigen blauw/donker-combinatie. */
-body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#e2d8c4;--mode-button:var(--fg);--mode-ring:var(--fg);--mode-fg:var(--bg);--mode-edge:var(--fg)}
-:root[data-theme=dark] body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0}}
+body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#e2d8c4;--mode-button:color-mix(in srgb,var(--fg) 75%,var(--bg));--mode-ring:var(--fg);--mode-fg:var(--bg);--mode-edge:color-mix(in srgb,var(--fg) 75%,var(--bg))}
+:root[data-theme=dark] body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0;--mode-button:var(--fg);--mode-edge:var(--fg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0;--mode-button:var(--fg);--mode-edge:var(--fg)}}
 body[data-t=bin][data-input-mode=fill]{--mode-tint:#7a52d6;--mode-button:#7a52d6;--mode-fg:#fff;--mode-edge:#7a52d6}
 body[data-t=star][data-input-mode=fill]{--mode-tint:#c97a00;--mode-button:#c97a00;--mode-fg:#fff;--mode-edge:#c97a00}
 body[data-t=nono][data-input-mode=fill]{--mode-tint:#0f9d8c;--mode-button:#0f9d8c;--mode-fg:#fff;--mode-edge:#0f9d8c}
