@@ -211,8 +211,8 @@ svg .shake{animation:shake .35s}
 .pb.placed{opacity:.55}
 #mclues{max-width:340px;min-width:220px;flex:1 1 250px;overflow:auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 14px}
 
-#mclues li{cursor:pointer;line-height:1.35;touch-action:pan-y}#mclues li:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
-#mclues li.str{text-decoration:line-through;opacity:.4}#mclues li .zs.zx{text-decoration:line-through;opacity:.4}#mclues li.part{background:linear-gradient(90deg,color-mix(in srgb,var(--fg) 35%,transparent) 0 4px,color-mix(in srgb,var(--fg) 5%,transparent) 4px)}
+#mclues [data-c]{cursor:pointer;line-height:1.35;touch-action:pan-y}#mclues [data-c]:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+#mclues .str{text-decoration:line-through;opacity:.4}#mclues .zs.zx{text-decoration:line-through;opacity:.4}#mclues li.part{background:linear-gradient(90deg,color-mix(in srgb,var(--fg) 35%,transparent) 0 4px,color-mix(in srgb,var(--fg) 5%,transparent) 4px)}
 #macc{margin-top:10px}
 .mq{margin-bottom:8px}
 .mbtns{display:flex;flex-wrap:wrap;gap:8px}
