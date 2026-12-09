@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8">
+<script>try{if(navigator.standalone===true||matchMedia("(display-mode: standalone)").matches)document.documentElement.dataset.standalone=""}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>try{var t=localStorage.getItem("pdtheme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Rekenraadsel Gepuzzellig</title>
 <style>
+/* Zelfde als de app (S27): op het beginscherm vervaagt iOS de bovenrand, tenzij er bovenaan een vast, bijna schermbreed vlak met achtergrondkleur staat. */
+#statusfill{display:none}html[data-standalone] #statusfill{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),6px);background:color-mix(in srgb,#efc76f 7%,var(--bg));z-index:5;pointer-events:none}
 /* Layout: één kolom met raadselkaarten, zoals een tabblad in Gepuzzellig; kleuren en vormen van de app. */
 :root{--paper:#fffefb;--grid:#e3e6ee;--ink:#1f2430;--blauw:#2f6fed;--rood:#d33b3b;--bg:#f6f4ef;--fg:#1f2430;--card:#fff;--line:#d8d4ca;--mut:#6b7080;--pc:#c2255c;--pcs:#fbe4ec;--ok:#1d8a4b;--oks:#e2f4e8;--bad:#d33b3b;--bads:#fde7e7;--hint:#9a6a00;--hints:#fff3cf;
  --f:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,sans-serif;color-scheme:light}
@@ -128,7 +131,7 @@ body{
 
 </style>
 <style>.terug{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 14px 0 11px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:16px;font-weight:800;box-shadow:0 3px 0 var(--line);flex:none}</style>
-</head><body>
+</head><body><div id="statusfill" aria-hidden="true"></div>
 <div class="app">
  <div class="links">
   <header><a class="terug" href="./" aria-label="Terug naar Gepuzzellig"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Home</span></a><span class="ticon" aria-hidden="true">÷</span><div class="htit"><h1>Rekenraadsel</h1><small>Proefversie</small></div></header>
