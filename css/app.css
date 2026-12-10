@@ -715,19 +715,16 @@ body.phone #nmode.ncolor>button{flex:0 0 32px!important;min-width:32px!important
 
 
 /* ===== Gepuzzellig visuele verfijning ===== */
-body.nieuw{--page-tone:var(--bg);--page-pattern:none;background-color:var(--page-tone);background-image:none;isolation:isolate;transition:background-color .24s ease}
+body.nieuw{--tone-home:7%;--tone-puz:11%;--page-tone:var(--bg);--page-pattern:none;background-color:var(--page-tone);background-image:none;isolation:isolate;transition:background-color .24s ease}
 /* Een echte vaste laag blijft ook in iOS staan wanneer de inhoud scrollt. */
 body.nieuw::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--page-pattern);background-repeat:repeat}
-:is(body.home,.stylepreview).skin-shared{--page-tone:color-mix(in srgb,#edb994 8%,var(--bg))}
-:is(body.home,.stylepreview).skin-peter{--page-tone:color-mix(in srgb,#8eb6c8 9%,var(--bg))}
-:is(body.home,.stylepreview).skin-aart{--page-tone:color-mix(in srgb,#efc76f 9%,var(--bg))}
-body.nieuw:not(.home)[data-t=star]{--page-tone:color-mix(in srgb,#c97a00 5%,var(--bg))}
-body.nieuw:not(.home)[data-t=bin]{--page-tone:color-mix(in srgb,#7a52d6 5%,var(--bg))}
-body.nieuw:not(.home)[data-t=nono]{--page-tone:color-mix(in srgb,#0f9d8c 5%,var(--bg))}
-body.nieuw:not(.home)[data-t=hex]{--page-tone:color-mix(in srgb,#e8590c 4%,var(--bg))}
-body.nieuw:not(.home)[data-t=plus]{--page-tone:color-mix(in srgb,#2b7bd6 4%,var(--bg))}
-body.nieuw:not(.home)[data-t=mur]{--page-tone:color-mix(in srgb,#b5483a 4%,var(--bg))}
-body.nieuw:not(.home)[data-t=m24],body.nieuw:not(.home)[data-t=kak]{--page-tone:color-mix(in srgb,var(--pc) 4%,var(--bg))}
+body.nieuw:not(.home)[data-t=star]{--page-tone:color-mix(in srgb,#c97a00 var(--tone-puz),var(--bg))}
+body.nieuw:not(.home)[data-t=bin]{--page-tone:color-mix(in srgb,#7a52d6 var(--tone-puz),var(--bg))}
+body.nieuw:not(.home)[data-t=nono]{--page-tone:color-mix(in srgb,#0f9d8c var(--tone-puz),var(--bg))}
+body.nieuw:not(.home)[data-t=hex]{--page-tone:color-mix(in srgb,#e8590c var(--tone-puz),var(--bg))}
+body.nieuw:not(.home)[data-t=plus]{--page-tone:color-mix(in srgb,#2b7bd6 var(--tone-puz),var(--bg))}
+body.nieuw:not(.home)[data-t=mur]{--page-tone:color-mix(in srgb,#b5483a var(--tone-puz),var(--bg))}
+body.nieuw:not(.home)[data-t=m24],body.nieuw:not(.home)[data-t=kak]{--page-tone:color-mix(in srgb,var(--pc) var(--tone-puz),var(--bg))}
 /* Achtergrondpatronen (gegenereerd): grote losse lijn-icoontjes, licht gedraaid, naadloos; aparte kleur voor donker. */
 body.nieuw{background-size:auto!important;background-position:0 0}
 :is(body.home,.stylepreview).skin-shared{--page-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M6 10h6a3.2 3.2 0 1 1 6 0h6v6a3.2 3.2 0 1 1 0 6v6h-6a3.2 3.2 0 1 0-6 0H6v-6a3.2 3.2 0 1 0 0-6z'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Crect x='5' y='5' width='22' height='22' rx='5'/%3E%3Cg fill='%239a6b4f' stroke='none'%3E%3Ccircle cx='11' cy='11' r='1.9'/%3E%3Ccircle cx='11' cy='16' r='1.9'/%3E%3Ccircle cx='11' cy='21' r='1.9'/%3E%3Ccircle cx='21' cy='11' r='1.9'/%3E%3Ccircle cx='21' cy='16' r='1.9'/%3E%3Ccircle cx='21' cy='21' r='1.9'/%3E%3C/g%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Crect x='5' y='5' width='22' height='22' rx='5'/%3E%3Cg fill='%239a6b4f' stroke='none'%3E%3Ccircle cx='11' cy='11' r='1.9'/%3E%3Ccircle cx='11' cy='16' r='1.9'/%3E%3Ccircle cx='11' cy='21' r='1.9'/%3E%3Ccircle cx='21' cy='11' r='1.9'/%3E%3Ccircle cx='21' cy='16' r='1.9'/%3E%3Ccircle cx='21' cy='21' r='1.9'/%3E%3C/g%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Ctext x='16' y='25' text-anchor='middle' font-size='26' font-weight='800' font-family='-apple-system,system-ui,Arial,sans-serif' stroke='none' fill='%239a6b4f'%3E6%3C/text%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%239a6b4f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.10'%3E%3Cuse href='%23a' transform='translate(172 -12) rotate(6) scale(1.21)'/%3E%3Cuse href='%23a' transform='translate(172 288) rotate(6) scale(1.21)'/%3E%3Cuse href='%23b' transform='translate(204 122) rotate(-23) scale(1.35)'/%3E%3Cuse href='%23a' transform='translate(26 130) rotate(-11) scale(1.02)'/%3E%3Cuse href='%23a' transform='translate(326 130) rotate(-11) scale(1.02)'/%3E%3Cuse href='%23b' transform='translate(-22 191) rotate(23) scale(1.13)'/%3E%3Cuse href='%23b' transform='translate(278 191) rotate(23) scale(1.13)'/%3E%3Cuse href='%23c' transform='translate(35 -15) rotate(9) scale(1.35)'/%3E%3Cuse href='%23c' transform='translate(35 285) rotate(9) scale(1.35)'/%3E%3Cuse href='%23d' transform='translate(130 213) rotate(-22) scale(1.23)'/%3E%3Cuse href='%23a' transform='translate(115 136) rotate(8) scale(0.96)'/%3E%3Cuse href='%23d' transform='translate(-11 47) rotate(-19) scale(1.26)'/%3E%3Cuse href='%23d' transform='translate(289 47) rotate(-19) scale(1.26)'/%3E%3Cuse href='%23a' transform='translate(82 62) rotate(17) scale(0.98)'/%3E%3Cuse href='%23d' transform='translate(245 266) rotate(1) scale(1.14)'/%3E%3C/g%3E%3C/svg%3E")}
@@ -970,7 +967,7 @@ body.phone .personview .spmeta{font-size:10px}body.phone .spdrow{grid-template-c
 
 /* ===== Persoonlijke en groepsstijlen =====
    Bestaande skins blijven presets: shared=Puzzellig, peter=Treinen, aart=Getallen. */
-:is(body.home,.stylepreview)[class*="skin-"]{--pc:var(--home-accent,#2f6fed);--page-tone:color-mix(in srgb,var(--home-accent,#2f6fed) 8%,var(--bg))}
+:is(body.home,.stylepreview)[class*="skin-"]{--pc:var(--home-accent,#2f6fed);--page-tone:color-mix(in srgb,var(--home-accent,#2f6fed) var(--tone-home),var(--bg))}
 
 
 
@@ -1283,7 +1280,7 @@ body.tablet #topbar #peerLive span{max-width:180px}
 .daycaption{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(150px,1fr) minmax(135px,.8fr);align-items:center;gap:24px;flex:1;min-width:0}.daycaption .dname{min-width:0}
 .daystatus{display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:11px;color:var(--mut)}.ownstatus{font-weight:750;white-space:nowrap}.daystatus .pdonut{width:31px;height:31px}.daystatus .pdonut b{font-size:8px}
 .daypeers{display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap}.daypeer{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--line) 25%,transparent);color:var(--mut);white-space:nowrap;font-size:10px;font-weight:700}.daypeer.done,.daypeer.busy{color:var(--fg)}.daypeer.done i{font-style:normal;color:var(--ok)}.daypeer.busy i{width:6px;height:6px;border-radius:50%;background:var(--mut)}.daypeer.idle{font-weight:600;opacity:.72}
-.daygo{display:flex;align-items:center;justify-content:center;min-width:66px;padding:7px 11px;border-radius:10px;border:1px solid transparent;color:#fff;font-size:11px;font-weight:900;letter-spacing:.01em;box-shadow:0 1px 2px rgba(0,0,0,.08)}.daygo.start{background:color-mix(in srgb,var(--ok) 82%,var(--card));border-color:color-mix(in srgb,var(--ok) 72%,var(--line))}.daygo.resume{background:color-mix(in srgb,#d9822b 84%,var(--card));border-color:color-mix(in srgb,#d9822b 72%,var(--line))}.daygo.view{background:color-mix(in srgb,var(--mut) 72%,var(--card));border-color:color-mix(in srgb,var(--mut) 60%,var(--line))}.daygroup summary:hover .daygo{filter:brightness(1.04)}
+.daygo{display:flex;align-items:center;justify-content:center;min-width:66px;padding:7px 11px;border-radius:10px;border:1px solid transparent;color:#fff;font-size:11px;font-weight:900;letter-spacing:.01em;box-shadow:0 1px 2px rgba(0,0,0,.08)}.daygo.start{background:var(--pc-btn,var(--pc));border-color:transparent;color:var(--on-pc,#fff)}.daygo.resume{background:color-mix(in srgb,#d9822b 84%,var(--card));border-color:color-mix(in srgb,#d9822b 72%,var(--line))}.daygo.view{background:color-mix(in srgb,var(--mut) 72%,var(--card));border-color:color-mix(in srgb,var(--mut) 60%,var(--line))}.daygroup summary:hover .daygo{filter:brightness(1.04)}
 .daygroup summary>.dot{width:16px;height:16px;box-sizing:border-box;border:2px solid var(--line);border-radius:50%;flex:none}.daygroup summary>.dot.done{background:var(--ok);border-color:var(--ok)}.daygroup summary>.dot.done:after{content:"✓";display:block;color:white;font-size:10px;line-height:12px;text-align:center;font-weight:900}.daygroup summary>.dot.busy{border-color:var(--dayc);border-style:dashed}.daygroup summary>.ticon{flex:none;box-shadow:none}
 .dayitem .hdrow.dayaction{position:absolute;top:14px;right:7px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;padding:0;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:50%;background:var(--card);box-shadow:none;color:var(--mut)}.dayitem .hdrow.dayaction:hover{border-color:var(--mut);background:color-mix(in srgb,var(--line) 18%,var(--card))}.dayinfo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:Georgia,serif;font-size:16px;font-weight:800;font-style:italic;line-height:36px;transform:translateY(-.5px)}
 .daygroup .ddpeople{display:block;margin:0 4px;padding:10px 0 12px}.daygroup .ddperson{white-space:normal;max-width:100%;flex-wrap:wrap;font-size:12px}.daygroup .daydetail{margin:0 4px 10px}.daygroup .ddmain{grid-template-columns:minmax(130px,1fr) auto}.daygroup .daydetail .ddpeople{margin-top:10px;padding-bottom:0}
@@ -1528,7 +1525,7 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 
 
 /* Thema-afstemming: patroon als textuur, kaarten als onderdeel van dezelfde achtergrond. */
-body.nieuw{--surface-card:color-mix(in srgb,var(--card) 96%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 90%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 82%,transparent);--surface-shadow:color-mix(in srgb,var(--sh) 70%,transparent)}
+body.nieuw{--surface-card:var(--card);--surface-soft:color-mix(in srgb,var(--card) 92%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 82%,transparent);--surface-shadow:color-mix(in srgb,var(--sh) 70%,transparent)}
 body.nieuw::before{opacity:.78}
 body.nieuw.home .hcard,body.nieuw.home .tile,body.nieuw.home .sgrouplist{background:var(--surface-card);border-color:var(--surface-line)}
 body.nieuw.home .hcard{box-shadow:0 4px 14px var(--surface-shadow)}
@@ -1542,11 +1539,11 @@ body.nieuw.home .pdonut::after{background:var(--surface-card)}
 /* Puzzelachtergronden zijn functionele sfeer en daarom nog rustiger dan Home-thema's. */
 body.nieuw:not(.home)::before{opacity:.58}
 @media(prefers-color-scheme:dark){
- :root:not([data-theme=light]) body.nieuw{--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
+ :root:not([data-theme=light]) body.nieuw{--tone-home:14%;--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
  :root:not([data-theme=light]) body.nieuw::before{opacity:.62}
  :root:not([data-theme=light]) body.nieuw:not(.home)::before{opacity:.48}
 }
-:root[data-theme=dark] body.nieuw{--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
+:root[data-theme=dark] body.nieuw{--tone-home:14%;--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
 :root[data-theme=dark] body.nieuw::before{opacity:.62}
 :root[data-theme=dark] body.nieuw:not(.home)::before{opacity:.48}
 
@@ -1800,25 +1797,11 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 
 
 /* Licht thema: warmer papier, duidelijkere lagen en iets meer Gepuzzellig-karakter. */
-:root[data-theme=light]{--bg:#f4efe3;--card:#fffdf8;--line:#d3c9b7;--sh:rgba(92,72,34,.11)}
-:root[data-theme=light] body.home.nieuw{--page-tone:color-mix(in srgb,#f0c84b 10%,var(--bg))}
+:root[data-theme=light]{--bg:#f6f7f8;--card:#ffffff;--line:#d9dde3;--sh:rgba(31,36,48,.08)}
 :root[data-theme=light] body.home.nieuw::before{opacity:1;filter:saturate(1.08) contrast(1.04)}
-:root[data-theme=light] body.home .hcard,
-:root[data-theme=light] body.home .daylist,
-:root[data-theme=light] body.home .continuecard,
-:root[data-theme=light] body.home .grouphomecard{background:color-mix(in srgb,var(--card) 96%,#f7df8a);border-color:color-mix(in srgb,var(--line) 88%,#d4a82f)}
-:root[data-theme=light] body.home .hsection{border-color:color-mix(in srgb,var(--line) 78%,#d4a82f)}
-:root[data-theme=light] body.home .hmorepuzzles{background:color-mix(in srgb,var(--card) 88%,#f4d96f)!important;border-color:color-mix(in srgb,var(--line) 75%,#d4a82f)!important}
 @media(prefers-color-scheme:light){
- :root:not([data-theme=dark]){--bg:#f4efe3;--card:#fffdf8;--line:#d3c9b7;--sh:rgba(92,72,34,.11)}
- :root:not([data-theme=dark]) body.home.nieuw{--page-tone:color-mix(in srgb,#f0c84b 10%,var(--bg))}
+ :root:not([data-theme=dark]){--bg:#f6f7f8;--card:#ffffff;--line:#d9dde3;--sh:rgba(31,36,48,.08)}
  :root:not([data-theme=dark]) body.home.nieuw::before{opacity:1;filter:saturate(1.08) contrast(1.04)}
- :root:not([data-theme=dark]) body.home .hcard,
- :root:not([data-theme=dark]) body.home .daylist,
- :root:not([data-theme=dark]) body.home .continuecard,
- :root:not([data-theme=dark]) body.home .grouphomecard{background:color-mix(in srgb,var(--card) 96%,#f7df8a);border-color:color-mix(in srgb,var(--line) 88%,#d4a82f)}
- :root:not([data-theme=dark]) body.home .hsection{border-color:color-mix(in srgb,var(--line) 78%,#d4a82f)}
- :root:not([data-theme=dark]) body.home .hmorepuzzles{background:color-mix(in srgb,var(--card) 88%,#f4d96f)!important;border-color:color-mix(in srgb,var(--line) 75%,#d4a82f)!important}
 }
 
 /* Pre-live scrollstabiliteit: voorkom horizontale sprong tussen korte en lange Puzzelen-tabs. */
@@ -1998,49 +1981,12 @@ body.home #home .hwrap:has(.hpuzzletabs) .puzzlecard{height:auto;align-self:star
  body.phone.home .hlivebadge.liveactivity small{font-size:10px}
 }
 
-/* Definitieve pre-live Home-sfeer: rustige dark basis en gelaagde light variant. */
-body.home .hhomehero{
- margin:-4px -10px 0;
- padding:10px 12px 12px;
- border:1px solid color-mix(in srgb,var(--home-accent,#7a52d6) 18%,var(--line));
- border-radius:16px;
- background:linear-gradient(120deg,color-mix(in srgb,#7a52d6 7%,var(--card)),color-mix(in srgb,#12b5a2 4%,var(--card)) 48%,color-mix(in srgb,#f2a000 6%,var(--card)));
-}
+/* Home-vlakken volgen het thema (S41a): geen vaste kleurverlopen meer. */
+body.home .hhomehero{margin:-4px -10px 0;padding:10px 12px 12px;border:1px solid var(--surface-line);border-radius:16px;background:var(--surface-card)}
 body.home .hhomehero .hbrand{margin-bottom:8px}
-body.home .daylist{
- background:linear-gradient(115deg,color-mix(in srgb,#f2a000 3%,var(--card)),var(--card) 38%,color-mix(in srgb,#12b5a2 2.5%,var(--card)));
- border-color:color-mix(in srgb,#f2a000 14%,var(--line));
-}
-body.home .continuecard,
-body.home .hcont{background:linear-gradient(110deg,color-mix(in srgb,var(--pc) 4%,var(--card)),var(--card) 46%,color-mix(in srgb,#2b9be6 2%,var(--card)))}
-body.home .continuecard{border-color:color-mix(in srgb,var(--pc) 14%,var(--line))}
-body.home .hsection{border-color:color-mix(in srgb,var(--home-accent,#7a52d6) 10%,var(--line))}
 @media(max-width:560px){body.phone.home .hhomehero{margin:-9px -4px 0;padding:9px 10px 10px;border-radius:14px}}
 body.tablet.home .hhomehero{padding:12px 14px 14px}
-
-:root[data-theme=light] body.home .hhomehero{
- background:linear-gradient(120deg,#f5f0ff 0%,#f2fbf8 50%,#fff7e5 100%);
- border-color:#d8cfea;box-shadow:0 5px 18px rgba(73,58,112,.055)
-}
-:root[data-theme=light] body.home .daylist{
- background:linear-gradient(115deg,#fff8e9 0%,#fffdf7 48%,#f3fbf7 100%);
- border-color:#dfcfaa;box-shadow:0 6px 18px rgba(99,77,36,.055)
-}
-:root[data-theme=light] body.home .dayitem:first-child{background:linear-gradient(90deg,rgba(242,160,0,.075),rgba(242,160,0,.018) 62%,transparent)}
-:root[data-theme=light] body.home .continuecard,
-:root[data-theme=light] body.home .hcont{
- background:linear-gradient(105deg,color-mix(in srgb,var(--pc) 7%,#fffdf8),#fffdf8 48%,#f5f8ff 100%);
- border-color:color-mix(in srgb,var(--pc) 18%,#d3c9b7)
-}
-:root[data-theme=light] body.home .hsection{border-color:#d8cfbd}
-@media(prefers-color-scheme:light){
- :root:not([data-theme=dark]) body.home .hhomehero{background:linear-gradient(120deg,#f5f0ff 0%,#f2fbf8 50%,#fff7e5 100%);border-color:#d8cfea;box-shadow:0 5px 18px rgba(73,58,112,.055)}
- :root:not([data-theme=dark]) body.home .daylist{background:linear-gradient(115deg,#fff8e9 0%,#fffdf7 48%,#f3fbf7 100%);border-color:#dfcfaa;box-shadow:0 6px 18px rgba(99,77,36,.055)}
- :root:not([data-theme=dark]) body.home .dayitem:first-child{background:linear-gradient(90deg,rgba(242,160,0,.075),rgba(242,160,0,.018) 62%,transparent)}
- :root:not([data-theme=dark]) body.home .continuecard,
- :root:not([data-theme=dark]) body.home .hcont{background:linear-gradient(105deg,color-mix(in srgb,var(--pc) 7%,#fffdf8),#fffdf8 48%,#f5f8ff 100%);border-color:color-mix(in srgb,var(--pc) 18%,#d3c9b7)}
- :root:not([data-theme=dark]) body.home .hsection{border-color:#d8cfbd}
-}
+body.home .dayitem.featured{background:color-mix(in srgb,var(--home-accent,var(--pc)) 7%,transparent)}
 
 /* v225 pre-live interactiepolish: functionele kleur, Murdoku-lagen en controlefeedback. */
 #potb:not(.on)>span:first-child{color:#7455b8;font-weight:850}
@@ -2073,7 +2019,7 @@ body.tablet.home .hhomehero{padding:12px 14px 14px}
 .appnav[hidden]{display:none}
 .appnavin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;max-width:1040px}
 .appnav button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:6px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:var(--mut);font:inherit;font-weight:700}
-.appnav button.on{background:color-mix(in srgb,var(--home-accent,var(--pc)) 13%,var(--card));color:var(--fg)}
+.appnav button.on{background:color-mix(in srgb,var(--home-accent,var(--pc)) 14%,var(--card));color:var(--fg)}
 .appnav .uiicon{width:18px;height:18px}
 .appnav button::before{content:none}
 .appnav button.on .uiicon{color:var(--home-accent,var(--pc))}
