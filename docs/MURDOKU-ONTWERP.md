@@ -21,7 +21,7 @@ Algemeen: één korte zin per persoon; kaartjes met "de X" betekent dat er één
 ## Gebouwd (PR #123, generator m6)
 - Scènes met passende voorwerpen per kamer; kleurspreiding van buurkamers; scènenaam in de lijst.
 - Makkelijk: minimaal één direct plaatsbare persoon (één kaartje). Gemiddeld: minimaal één plaatsing uit twee kaartjes. Moeilijk: geen beginhulp.
-- Dagpuzzels t/m 10 december blijven m5 (MUR6FROM = 2026-12-11, de dag na de release van 10 december).
+- Dagpuzzels t/m 9 december blijven m5 (MUR6FROM = 2026-12-10, de releasedag; op 10 december had nog niemand de Murdoku gespeeld).
 
 ## Bouwlijst, in volgorde
 1. **Voorwerpen "de" vs "een"** bij makkelijk: kaartjes verwijzen naar een voorwerp dat maar één keer voorkomt ("naast de boom").

@@ -5,14 +5,14 @@ Peter heeft op 10 december akkoord gegeven om develop naar main te zetten.
 ## Wat er verandert
 
 - Webclient v259 → v260 (index.html en sw.js), zodat de service worker de nieuwe bestanden ophaalt.
-- `MUR6FROM` = 2026-12-11: nieuwe Murdoku-scènes vanaf de dag na de release.
+- `MUR6FROM` = 2026-12-10: nieuwe Murdoku-scènes vanaf vandaag. Peter bevestigde dat nog niemand de Murdoku van 10 december had gespeeld; begonnen voortgang zou anders de oude versie houden (murVersion leest `mv` uit de voortgang).
 - Alleen de webclient. `firestore.rules`, `functions/`, `firebase.json`, workflows en `CNAME` (`gepuzzellig.nl`) zijn gelijk aan main.
 - `main` heeft geen commits die develop mist (alleen eerdere release-mergecommits en `CNAME`).
 
 ## Gecontroleerd
 
 - Alle CI-scripts en het codebudget zijn groen op de release-branch.
-- Dagpuzzels van 1 t/m 12 december zijn voor alle zes de types vergeleken tussen main en develop. Ze zijn gelijk, behalve Murdoku op 11 en 12 december (bedoeld: nieuwe scènes). Begonnen voortgang van vandaag en eerder blijft dus geldig.
+- Dagpuzzels van 1 t/m 12 december zijn voor alle zes de types vergeleken tussen main en develop. Ze zijn gelijk, behalve Murdoku vanaf 10 december (bedoeld: nieuwe scènes). Begonnen voortgang van eerdere dagen blijft dus geldig.
 - Kwaliteitsronde (reeksen, schermen, data-reads, sync) eerder deze week; zie de gesprekken van 6–9 december.
 
 ## Na het samenvoegen
