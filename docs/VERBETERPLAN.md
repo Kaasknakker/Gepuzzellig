@@ -157,6 +157,12 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S38 | Star Battle 8×8 is soms te makkelijk: na één rijtje van 4 kruisjes aan de rand valt de helft van het bord weg (Peter 9 dec). Idee: de generator meet de moeilijkheid met de hint-technieken en verwerpt puzzels die bijna alleen met eenvoudige stappen op te lossen zijn of één grote "lawine" hebben. | zichtbaar | — | open (na release) | |
 | S39 | Murdoku-hint rekende met mensen die nog niet op het bord stonden ("de rijen en kolommen van … zijn al bezet", melding Peter 10 dec). Opgelost: alleen geplaatste personen blokkeren een rij en kolom in de uitleg; "Dat is al X" bij een algemene aanwijzing zegt nu waarom. Tegelijk nieuwe regel m7 (vanaf 11 dec): wie óp een bank of bed zit, zit er niet naast; staat ook in de uitleg onder het bord. Vervolg: hintteksten korter (per persoon één reden, geen vakjes tellen) | zichtbaar | | gebouwd | |
 | S40 | Murdoku-hints korter en volgbaar (Peter 10 dec): duwtje is één vraag; uitleg hooguit drie regels, elk één reden ("dit, dus dat") met het aantal plekken dat overblijft, zonder tellen per ruimte; eigen kaartjes eerst, dan rijen/kolommen van geplaatste personen ("Rij 7 is al van Yara"), dan de rest; volledige hint alleen de conclusie in woorden; "Meer uitleg" weg bij Murdoku. Kiest bij meer dan drie stappen eerst iemand anders. Lange stel-dat-uitleg en paren ingekort | zichtbaar | S39 | gebouwd | |
+| S41a | Thema uit één kleur (B13): CSS-variabelen afgeleid van de persoonlijke kleur, licht zacht / donker getint, contrastcontrole, oranje met donkere knoptekst; groepsthema op groepsschermen; puzzelschermen met achtergrond van de puzzelsoort | zichtbaar | S8 | open | |
+| S41b | Profiel wordt de persoonlijke pagina (zelfde onderdeel als die van een ander) met Instellingen onderaan (B13) | zichtbaar | S41a | open | |
+| S41c | Groepsbeheer van Profiel naar Groepsinstellingen achter het tandwiel op de groepspagina; groep wisselen via de groepsnaam (B13) | zichtbaar | S41b | open | |
+| S41d | Groep · Vandaag-banner: samen gespeeld, Puzzel van de dag met vinkjes, Moment van de dag (B13) | zichtbaar | S41a | open | |
+| S41e | Home (opbouw gelijk, vaste kolommen, groepskaart + "Nog voor jou") en Puzzelen (vaste rij per puzzel) in de nieuwe stijl (B13) | zichtbaar | S41a | open | |
+| S41f | Puzzelschermen: bovenbalk, gereedschap, hintkaart en Klaar-kaart in de nieuwe stijl; bord ongewijzigd (B13) | zichtbaar | S41a | open | |
 | S29 | iPhone: de uitslag van Controleren ("Tot nu toe goed") liep over de Home-knop als er iemand online was, omdat de bovenbalk dan te weinig ruimte had (minimumbreedte 80 px). Nu kiest placeCheckMsg de langste tekstvariant die past (volledig, "✓ Goed" of alleen "✓"/"⚠ n"). Gecontroleerd op iPhone-breedtes in de testomgeving; echte iPhone nog door Peter te bekijken. | Open (PR klaar) |
 | S31 | Nieuwe gebruikers zien de app bij het eerste openen ingezoomd en kunnen moeilijk uitzoomen (melding Peter 9 nov). Eerste hypothese (invoervelden < 16 px) gemeten en onjuist: login/onboarding-velden zijn al 16 px, alleen het uitnodigingsveld is 11 px (PR #104 gesloten). Eerst gegevens verzamelen: Safari of beginscherm, welke pagina, screenshot, iOS-versie. | zichtbaar | – | open (onderzoek) | |
 | N1 | Nieuw-lid-proces en groepsdeel herontwerpen. Nu: uitnodigen → inloggen → daarna goedkeuring door Peter of groepsbeheerder (Peter 9 nov: te veel stappen, "een beetje overdreven"). Ontwerpvragen: vervalt de goedkeuring als iemand een uitnodiging/code heeft? Wat doet een uitnodiging precies (link, code, e-mail)? Wie mag uitnodigen? Wat als een uitnodiging uitlekt (intrekken, verloopt, max. gebruik)? Wat ziet iemand direct na het inloggen? Hoort daar ook het groepsdeel (groepspagina, beheer, Murdoku-cast door alle leden, concurrent spelen) bij? Raakt Firestore-rules en Functions: alleen na ontwerpbesluit en Peters akkoord per productiestap; niet tijdens het stabiliseren. Ontwerprichting sinds 6 dec: “aanschuiven bij de tafel” (zie S36). | besluit + bouw | B-besluit, E1 | idee | |
@@ -499,6 +505,22 @@ Idee uitgewerkt op 6 december 2026 (besluit **B12**). Uitvoeren na de release, a
 **Vangnet:** `home*`, `groep*`, `opgelost-kaart`, profielschermen.
 
 **Klaar wanneer:** persoonlijke pagina, Home en Klaar-kaart gebruiken dezelfde onderdelen als de puzzeltafel; geen cijfer staat op twee manieren in de app; een nieuw puzzeltype verschijnt overal na één registry-regel.
+
+### S41 — Eigen thema en nieuwe indeling (10 december)
+
+Besluit **B13** (`BESLUITEN.md`). Ontwerp: design-canvas "Gepuzzellig – nieuw stramien" (https://claude.ai/artifact/R9WBxGRWsFpcaRvkdH5RJW), met de schermen Groep · Vandaag/Terugkijken/Puzzelaars, Persoonlijke pagina, Profiel, Groepsinstellingen, Home, Puzzelen, iPad en het themablad.
+
+**Volgorde (elke stap een eigen PR, iPhone eerst, CSS van het onderdeel opruimen volgens regel 10):**
+
+1. **S8 — vaste balk.** Home · Puzzelen · Groepen · Profiel op alle hoofdschermen, iPhone onderaan, iPad bovenaan, overal exact dezelfde plek en hoogte (nu verspringt hij tussen Home en Puzzelen en verdwijnt hij bij Groepen en Profiel).
+2. **S41a — thema.** Eén kleur → alle themavariabelen. Licht: zachte tint als achtergrond, witte kaarten. Donker: diepe tint. Knoppen in een donkerdere variant met contrast ≥ 4,5:1 (oranje: donkere tekst). Groepsschermen in het groepsthema, iemands persoonlijke pagina in diens kleur, puzzelschermen met de achtergrond van de puzzelsoort (duidelijk, lichter dan Murdoku nu) en knoppen in je eigen kleur. Betekeniskleuren en de kleur per puzzelsoort blijven vast. Geen nieuwe losse kleuren: alles via variabelen.
+3. **S41b — Profiel = persoonlijke pagina** met Instellingen onderaan.
+4. **S41c — Groepsinstellingen** achter het tandwiel op de groepspagina.
+5. **S41d — banner Groep · Vandaag.**
+6. **S41e — Home en Puzzelen** in de nieuwe stijl; Home behoudt zijn opbouw.
+7. **S41f — puzzelschermen.**
+
+Na alle stappen één release naar main.
 
 ## 11. T — Teksten en hints
 
