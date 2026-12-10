@@ -116,9 +116,9 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | D4 | Knoppen en bediening gelijktrekken | zichtbaar | D1, D2 | open | |
 | D5 | `!important` afbouwen | onzichtbaar | D4 | open | |
 | D6 | Sneltoetsen kleurennonogram: cijfers 1 t/m 4 kiezen de kleur (volgorde van de knoppen), zichtbaar op de knoppen; eerst nakijken welke toetsen al in gebruik zijn (Spatie wisselt stand, Kakuro 0–9). Vooral voor toetsenbord/muis; laag in de rij | nieuw (klein) | D4 | open (Peter 3 nov) | |
-| S1 | Home | zichtbaar | D1–D4 | open | |
-| S2 | Groepspagina (iPhone eerst) ★ | zichtbaar | D1–D4, B5 | open | |
-| S3 | Klaar-kaart | zichtbaar | D1–D4 | open | |
+| S1 | Home (zie ook S36: zelfde rij per puzzeltype, groepskaart als voorproefje van de puzzeltafel) | zichtbaar | D1–D4 | open | |
+| S2 | Groepspagina (iPhone eerst) ★ — gebouwd als puzzeltafel: Vandaag · Terugkijken · Puzzelaars (3 dec) | zichtbaar | D1–D4, B5 | gebouwd, praktijkcontrole open | #152, #153, #154 |
+| S3 | Klaar-kaart (zie ook S36: wie deed dezelfde puzzel, doorlink naar de puzzeltafel) | zichtbaar | D1–D4 | open | |
 | S4 | Murdoku-bord | zichtbaar | D1–D4 | open | |
 | S5 | Puzzelen-pagina | zichtbaar | D1–D4 | deels: eigen “← Home”-knop weg, kop gelijk aan Home | #67 |
 | S6 | Hexcells-bediening en tellers | zichtbaar | D4 | open | |
@@ -151,9 +151,13 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S30 | iPhone: terugknop op de persoonlijke pagina deed niets als de pagina niet via de groepspagina was geopend. Oorzaak (gereproduceerd): variabele SCOREORIGIN nergens gedeclareerd, dus ReferenceError bij de eerste klik. Nu gedeclareerd en door showScore op "home" gezet. | Open (PR klaar) |
 | S32 | Favoriet-knop op Puzzels: na het opslaan gaf de afhandeling een ReferenceError (`h` niet gedefinieerd), dus knop en ster werden niet bijgewerkt. Gevonden met een no-undef-scan over alle scripts (verder schoon). Nu `$("#home")`. | Open (PR klaar) |
 | S33 | Vaste CI-check tegen verwijzingen naar niet-gedefinieerde variabelen (eslint no-undef over alle scripts in laadvolgorde + firebase.js). Had S30 (SCOREORIGIN) en S32 (`h`) automatisch gevonden. Vindt alleen dit soort fouten, geen fouten in bediening of synchronisatie. | Open (PR klaar) |
+| S35 | iPhone: bij een hoog bord (grote Hexcells) bleef er geen ruimte onder het bord voor de hinttekst en toonde de kaart alleen titel en knop (Peter 1 dec). Nu wordt het bord tijdelijk tot 60% kleiner zodat de tekst past (alleen niet-Murdoku). | Open (PR klaar) |
+| S36 | Puzzeltafel-stijl doortrekken naar persoonlijke pagina, Home, Klaar-kaart, Instellingen en nieuw-lid-flow (B12). Eerst gedeelde onderdelen, dan per pagina; zie §10 S36 | zichtbaar | S2, D1–D4, S28b | open (na de release; ontwerpkeuzes genomen 6 dec) | |
+| S37 | Nonogram: om de 5 vakjes een duidelijkere lijn in het bord (en bij de aanwijzingen), zodat tellen makkelijker gaat (idee Peter 9 dec). Eerst bekijken wat de bestaande groepering (`dg0`–`dg4` in `js/core.js`) al doet. | zichtbaar | — | open (na release) | |
+| S38 | Star Battle 8×8 is soms te makkelijk: na één rijtje van 4 kruisjes aan de rand valt de helft van het bord weg (Peter 9 dec). Idee: de generator meet de moeilijkheid met de hint-technieken en verwerpt puzzels die bijna alleen met eenvoudige stappen op te lossen zijn of één grote "lawine" hebben. | zichtbaar | — | open (na release) | |
 | S29 | iPhone: de uitslag van Controleren ("Tot nu toe goed") liep over de Home-knop als er iemand online was, omdat de bovenbalk dan te weinig ruimte had (minimumbreedte 80 px). Nu kiest placeCheckMsg de langste tekstvariant die past (volledig, "✓ Goed" of alleen "✓"/"⚠ n"). Gecontroleerd op iPhone-breedtes in de testomgeving; echte iPhone nog door Peter te bekijken. | Open (PR klaar) |
 | S31 | Nieuwe gebruikers zien de app bij het eerste openen ingezoomd en kunnen moeilijk uitzoomen (melding Peter 9 nov). Eerste hypothese (invoervelden < 16 px) gemeten en onjuist: login/onboarding-velden zijn al 16 px, alleen het uitnodigingsveld is 11 px (PR #104 gesloten). Eerst gegevens verzamelen: Safari of beginscherm, welke pagina, screenshot, iOS-versie. | zichtbaar | – | open (onderzoek) | |
-| N1 | Nieuw-lid-proces en groepsdeel herontwerpen. Nu: uitnodigen → inloggen → daarna goedkeuring door Peter of groepsbeheerder (Peter 9 nov: te veel stappen, "een beetje overdreven"). Ontwerpvragen: vervalt de goedkeuring als iemand een uitnodiging/code heeft? Wat doet een uitnodiging precies (link, code, e-mail)? Wie mag uitnodigen? Wat als een uitnodiging uitlekt (intrekken, verloopt, max. gebruik)? Wat ziet iemand direct na het inloggen? Hoort daar ook het groepsdeel (groepspagina, beheer, Murdoku-cast door alle leden, concurrent spelen) bij? Raakt Firestore-rules en Functions: alleen na ontwerpbesluit en Peters akkoord per productiestap; niet tijdens het stabiliseren. | besluit + bouw | B-besluit, E1 | idee | |
+| N1 | Nieuw-lid-proces en groepsdeel herontwerpen. Nu: uitnodigen → inloggen → daarna goedkeuring door Peter of groepsbeheerder (Peter 9 nov: te veel stappen, "een beetje overdreven"). Ontwerpvragen: vervalt de goedkeuring als iemand een uitnodiging/code heeft? Wat doet een uitnodiging precies (link, code, e-mail)? Wie mag uitnodigen? Wat als een uitnodiging uitlekt (intrekken, verloopt, max. gebruik)? Wat ziet iemand direct na het inloggen? Hoort daar ook het groepsdeel (groepspagina, beheer, Murdoku-cast door alle leden, concurrent spelen) bij? Raakt Firestore-rules en Functions: alleen na ontwerpbesluit en Peters akkoord per productiestap; niet tijdens het stabiliseren. Ontwerprichting sinds 6 dec: “aanschuiven bij de tafel” (zie S36). | besluit + bouw | B-besluit, E1 | idee | |
 | T1 | Woordenlijst doorvoeren, jargon weg | tekst | B1-O, S1–S7 | open | |
 | T2 | Uitleg per puzzel inkorten | tekst | T1 | open | |
 | T3 | Hints Murdoku herschrijven ★ | tekst | T1 | open | |
@@ -199,6 +203,7 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | 29 okt | Peter | Nieuwe puzzel (later, ná het verbeteren van de app): **gokvrije Minesweeper** met eigen retro-uitstraling (Windows 95-gevoel, maar eigen smiley, vlag en kleuren). Borden worden door de app zelf met logica opgelost; vastgelopen borden worden aangepast of opnieuw gemaakt. Dagpuzzel met vast open startgebied, zodat iedereen hetzelfde bord heeft. | Oplosser grotendeels hergebruiken van de Hexcells-generator. Moeilijkheid sturen op soort redenering (enkel getal, combinaties, mijnen tellen). Hints zoals bij de andere puzzels. Variant geïnspireerd door ColorSweeper (1 nov): aan het eind ontstaat een plaatje (zoals bij Nonogram) en per dag wisselende regels (bijv. tellers per kleur). Alleen de spelregels als inspiratie; eigen naam, vormgeving en puzzels. |
 | 2 nov | Claude | S12: de afgekapte hint zat alleen bij Murdoku op de iPhone (daar is de hint altijd een strook onderaan). Bij Binair, Star Battle, Nonogram en Hexcells zweeft de kaart vrij en past de tekst. De strook onder de vrije kaart (`testChooseCard`, tweede `tray`-tak, als er geen vrije plek is) heeft dezelfde beperking, maar kwam in de vangnetschermen op de iPhone niet voor. | Alleen Murdoku aangepast in de S12-PR. Strook bij andere puzzels nagaan bij kleinere schermen (iPhone SE) voordat daar iets verandert: een hogere strook dekt daar het bord af. De dode tak in `placeHint` (core.js) is nog niet opgeruimd. |
 | 27 okt | Claude | Puzzelkop bij zoom 130 %: “Puzzel van de dag” afgekapt, “tijd tonen” over twee regels. | Meenemen in D1. |
+| 6 dec | Peter/Claude | De ontwerpverbeteringen en logische indeling van de puzzeltafel (groepspagina) ook elders toepassen. | S36 (besluit B12). Raakt S1, S3, S8/S16 (profiel en persoonlijke pagina) en N1; die stappen verwijzen ernaar. |
 
 ---
 
@@ -376,6 +381,7 @@ Vanaf hier verandert het uiterlijk. Per stap: eerst op de testsite laten zien, P
 
 - **Waarom:** op de iPhone toont de groepspagina alleen periodeknoppen, een dichtgeklapte regel “Grafieken van alle 6 leden” en een voetnoot; ledenlijst en weekmatrix ontbreken. Op de iPad staat juist te veel tegelijk.
 - **Wat:** volgens B5 en `PRODUCT-UX.md` §16: Overzicht · Activiteit · Statistieken. iPhone begint met een compacte ledenlijst met de week. Per-puzzelgrafiek met namen in plaats van alleen voorletters (P S F M D Z). Kolom “gekozen” krijgt een begrijpelijke naam en past binnen de kaart. Groepen groter dan zes: eigen gebruiker en actieve leden eerst, “Alle leden” als route.
+- **Bijgewerkt 3 dec (B5 gewijzigd):** gebouwd als **puzzeltafel** met de tabs **Vandaag · Terugkijken · Puzzelaars** (#152–#154). Eén plek per soort informatie: statistieken per persoon op Puzzelaars, tijdlijn per persoon op Terugkijken. Doortrekken naar de rest van de app: S36.
 - **Vangnet:** `groep*`, `duo`, `groepen`.
 - **Klaar wanneer:** op de iPhone zie je zonder uitklappen wie deze week wat gedaan heeft; op de iPad past het overzicht zonder lang scrollen.
 
@@ -443,6 +449,54 @@ Vanaf hier verandert het uiterlijk. Per stap: eerst op de testsite laten zien, P
 - Eventueel later dezelfde stand voor andere aanwijzingen (Nonogram-, Pluszle-, Hexcells-lijnen); niet in deze stap.
 
 ---
+
+### S36 — Puzzeltafel-stijl door de hele app
+
+Idee uitgewerkt op 6 december 2026 (besluit **B12**). Uitvoeren na de release, als eigen blok; per onderdeel één PR.
+
+**Vertrekpunt.** Gepuzzellig draait om samen gezellig puzzelen: zien wat de anderen doen en vergelijken als je dezelfde puzzel deed, zonder competitie. De puzzeltafel (S2) is daar het eerste scherm van; de rest van de app volgt dezelfde logica.
+
+**Uitgangspunten (gelden voor elke pagina):**
+
+1. **Eén plek per soort informatie.** Statistieken per persoon staan op Puzzelaars, de tijdlijn per persoon op Terugkijken. Elders verwijs je ernaar of gebruik je hetzelfde onderdeel; geen tweede versie.
+2. **Zelfde principes, niet overal dezelfde pagina.** Bouwstenen (iconen, kleuren, typografie, persoonskaart, tijdlijnregel) bestaan één keer (hergebruik wat #154 bouwde). Elke pagina toont daarmee wat daar relevant is, met een eigen hoofdactie waar dat logisch is.
+3. **Schaalt mee.** Een nieuw puzzeltype (Nurikabe, Liquidum/Tracks) is één regel in de puzzelregistry, geen nieuw ontwerp. Ook mensen met verschillende dagpuzzels en niveaus passen erin (B11).
+4. **Vaste resultaat-iconen overal:** kruisje = fouten, dartbord = foutloos, lampje = zonder hint.
+5. **Samen voorop, geen competitie.** Vergelijken alleen bij exact dezelfde puzzel (zelfde soort, niveau en bordmaat, past bij B11); geen ranglijsten of tijdsdruk. Tijden van anderen pas na zelf spelen (zoals op Vandaag).
+6. **Hergebruik zit in de weergave, niet in het ophalen.** Een gedeeld onderdeel haalt zelf geen gegevens op. Groepskaart op Home en Klaar-kaart gebruiken wat al geladen is (scorebord, delta-start S28b); geen extra Firestore-query's per pagina.
+7. **Iconen ook zonder voorkennis begrijpelijk.** Elk resultaat-icoon heeft een toegankelijke naam (schermlezer, tooltip); op Puzzelaars staat één keer een korte uitleg van kruisje, dartbord en lampje.
+
+**Per pagina:**
+
+| Onderdeel | Wat verandert | Raakt stap |
+| --- | --- | --- |
+| Persoonlijke pagina | Een plek om je eigen prestaties terug te kijken, geen tweede puzzeltafel: **één doorlopende pagina met compacte secties, geen tabs**. Secties: eigen dagpuzzels van vandaag, statistieken (zelfde onderdeel als jouw kaart op Puzzelaars) en eigen tijdlijn (verder terug dan een week, totalen per type). Achtergrondpatroon en persoonlijke kleur blijven. | S8, S16 |
+| Home | Dagelijkse puzzels en Vrij puzzelen gebruiken dezelfde bouwstenen als de tafel (iconen, kleuren, typografie), maar elk een eigen inhoud en hoofdactie: bij een dagpuzzel status en resultaat (vinkje, resultaat-iconen), bij Vrij puzzelen snel een nieuwe puzzel starten. Groepskaart blijft lager staan, onder de eigen dagpuzzels, en wordt een voorproefje van de tafel (wie heeft vandaag al gepuzzeld); tik opent de tafel op Vandaag. | S1 |
+| Klaar-kaart | Alleen bij dagpuzzels die anderen ook hebben (vrije puzzels zijn willekeurig, dus zelden dezelfde): toont wie dezelfde puzzel al oploste en hoe, met de vaste iconen; tik gaat naar de tafel om te vergelijken. Hier voegt “samen” het meeste toe. | S3 |
+| Instellingen | Gesplitst in **Ik** (profiel, kleur, stijl, eigen niveau) en **Groep** (leden, uitnodigen, beheerders, groepsstijl). Groepszaken alleen zichtbaar voor wie ze mag wijzigen. | S8, S16 |
+| Nieuw-lid-flow | “Aanschuiven bij de tafel”: een uitnodiging van een beheerder geeft direct toegang, zonder aparte goedkeuring. Een doorgestuurde link mag geen onbeperkte toegang geven: de link verloopt, is intrekbaar en heeft een maximum aantal keer gebruik (uitwerking in N1). Teksten in de toon van de tafel. | N1 |
+
+**Bewust niet:** de puzzelschermen zelf (minimaal, alles om het spelen), de rekenraadsels (eigen pagina met kladpapier) en de verhaalpagina van Rekensukkels.
+
+**Volgorde:**
+
+1. Gedeelde onderdelen (rij per puzzeltype, persoonskaart, tijdlijnregel, resultaat-iconen) uit de puzzeltafel losmaken voor hergebruik.
+2. Persoonlijke pagina op die onderdelen.
+3. Home: rijen vervangen, groepskaart als voorproefje.
+4. Klaar-kaart: wie deed dezelfde puzzel, doorlink naar de tafel.
+5. Instellingen splitsen in Ik · Groep.
+6. Nieuw-lid-flow (N1): raakt Firestore-regels en uitnodigingen, dus als laatste, apart testen en alleen met Peters akkoord per productiestap.
+
+**Besluiten (Peter, 6 dec, na review door ChatGPT):**
+
+- Persoonlijke pagina: terugkijken op je eigen prestaties, één doorlopende pagina met compacte secties, geen tabs.
+- Klaar-kaart: eerst alleen gezamenlijke dagpuzzels.
+- Nieuwe leden: uitnodiging van een beheerder geeft direct toegang, met beperkte, intrekbare links.
+- Vergelijken: alleen exact dezelfde puzzel, niet alleen hetzelfde type.
+
+**Vangnet:** `home*`, `groep*`, `opgelost-kaart`, profielschermen.
+
+**Klaar wanneer:** persoonlijke pagina, Home en Klaar-kaart gebruiken dezelfde onderdelen als de puzzeltafel; geen cijfer staat op twee manieren in de app; een nieuw puzzeltype verschijnt overal na één registry-regel.
 
 ## 11. T — Teksten en hints
 

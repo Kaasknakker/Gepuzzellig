@@ -7,14 +7,17 @@ const c=vm.createContext({assert,console});
 vm.runInContext('let S={};const GROUP_INFO={},window={PD_SETUP:{group:"test"}};const $=()=>({value:"test"});',c);
 for(const file of ['puzzles/shared','puzzles/murdoku','hint-guidance','hints'])vm.runInContext(fs.readFileSync('js/'+file+'.js','utf8'),c);
 const core=fs.readFileSync('js/core.js','utf8');
-vm.runInContext('const MGV="m5";'+core.slice(core.indexOf('function murVersion('),core.indexOf('function genCached(')),c);
+vm.runInContext('const MGV="m6",MUR6FROM="2026-12-10";'+core.slice(core.indexOf('function murVersion('),core.indexOf('function genCached(')),c);
 for(const [a,b]of [['const murM=','\n'],['function murHint(){','/* ---- Foutloos']]){const i=core.indexOf(a);vm.runInContext(core.slice(i,core.indexOf(b,i)),c)}
 vm.runInContext(`
 assert.equal(murVersion('mur2026-10-23.3'),'m4');
 assert.equal(murVersion('mur2026-10-24.3'),'m5');
 assert.equal(murVersion('qold',{seed:'qold',mv:'m4'}),'m4');
-assert.equal(murVersion('qnew',{seed:'qold',mv:'m4'}),'m5');
+assert.equal(murVersion('qnew',{seed:'qold',mv:'m4'}),'m6');
+assert.equal(murVersion('mur2026-12-09.3'),'m5');
+assert.equal(murVersion('mur2026-12-10.3'),'m6');
 assert.equal(murVersion('qnew',{seed:'qnew',mv:'m5'}),'m5');
+assert.equal(murVersion('qnew',{seed:'qnew',mv:'m6'}),'m6');
 `,c);
 // Deze hashes zijn vastgelegd met de ongewijzigde generator van commit 4cfc7f8.
 const legacy=[
@@ -36,14 +39,18 @@ function countSolutions(p){const M=murM(p),pos=Array(p.N).fill(null),unary=p.cd.
  let count=0;
  const valid=()=>{const chosen=pos.filter(i=>i!=null);if(new Set(chosen.map(i=>i/p.N|0)).size!==chosen.length||new Set(chosen.map(i=>i%p.N)).size!==chosen.length)return false;
   for(const cl of p.cd){if(pos[cl.p]==null)continue;if(cl.x!=null){if(pos[cl.x]!=null&&!murE(cl,pos,M))return false}else if(cl.t==='alone'){if(!murE(cl,pos,M))return false}else if(cl.t==='nalone'){if(chosen.length===p.N&&!murE(cl,pos,M))return false}else if(!murE(cl,pos,M))return false}
+  if(chosen.length===p.N&&p.gc)for(const g of p.gc){/* Onafhankelijke telling van de algemene aanwijzing. */
+   if(g.t==='b'){let n=0;for(const i of pos){const r=i/p.N|0,c=i%p.N;if([[r-1,c],[r+1,c],[r,c-1],[r,c+1]].some(([y,x])=>y>=0&&x>=0&&y<p.N&&x<p.N&&p.reg[y*p.N+x]===p.reg[i]&&p.obj[y*p.N+x]===g.T))n++}if(n!==1)return false}
+   else if(g.t==='m'){const w=pos.map((i,q)=>p.reg[i]===g.k?p.gen[q]:null).filter(Boolean);if(w.length!==2||!w.includes('m')||!w.includes('v'))return false}
+   else{const rooms=new Set(p.reg);let e=0;for(const k of rooms)if(!pos.some(i=>p.reg[i]===k))e++;if(e!==1)return false}}
   if(pos[p.V]!=null){const neighbors=pos.filter((i,q)=>q!==p.V&&i!=null&&p.reg[i]===p.reg[pos[p.V]]).length;if(neighbors>1||chosen.length===p.N&&neighbors!==1)return false}return true};
  function visit(){if(count>=2)return;let who=-1,options=null;
   for(let q=0;q<p.N;q++)if(pos[q]==null){const a=candidates[q].filter(i=>{pos[q]=i;const ok=valid();pos[q]=null;return ok});if(!a.length)return;if(!options||a.length<options.length){who=q;options=a}}
   if(who<0){count++;return}for(const i of options){pos[who]=i;visit();pos[who]=null;if(count>=2)return}}
  visit();return count}
 let trials=0,generated=0,maxMs=0;
-for(const lv of [1,2,3,4,5,6])for(let n=0;n<2;n++){
- const begin=Date.now(),seed='nieuwe-murdoku-'+lv+'-'+n,p=genMur(rng(hash(seed)),lv,false);maxMs=Math.max(maxMs,Date.now()-begin);assert.ok(p);
+for(const sc of [false,true])for(const lv of [1,2,3,4,5,6])for(let n=0;n<2;n++){
+ const begin=Date.now(),seed='nieuwe-murdoku-'+(sc?'scene-':'')+lv+'-'+n,p=sc?genMur(rng(hash(seed)),lv,false,true,true):genMur(rng(hash(seed)),lv,false);maxMs=Math.max(maxMs,Date.now()-begin);assert.ok(p);if(sc)assert.equal(new Set(p.ppl.map(n=>n[0].toLocaleUpperCase('nl'))).size,p.ppl.length,'unieke beginletters '+seed);
  assert.equal(countSolutions(p),1,'één oplossing '+seed);
  assert.ok(murDone(murSolve(murM(p),p.cd,{st:5})),seed);
  const solved=murSolve(murM(p),p.cd,{st:5});assert.equal(JSON.stringify(solved.D.map(d=>d[0])),JSON.stringify(p.sol));

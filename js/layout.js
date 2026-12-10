@@ -13,7 +13,7 @@ function testAvailableRect(){
  return {left,right,top,bottom,width:Math.max(0,right-left),height:Math.max(0,bottom-top)};
 }
 function testFrame(){
- $('#playbox').style.setProperty('--phone-y','0px');
+ $('#playbox').style.setProperty('--phone-y','0px');$('#playbox').style.setProperty('--phone-s','1');
  const active=!PHONE&&!testOriginal&&!document.body.classList.contains('home')&&!document.body.classList.contains('newpick');
  document.body.classList.toggle('layout-wide',active);
  if(!active){document.body.classList.remove('layout-rail','layout-bottom');window.LAYOUT_BOTTOM=false;return}
@@ -67,7 +67,7 @@ render=function(){
 function testRefit(){
  if(testOriginal||!S.p||document.body.classList.contains('home')||document.body.classList.contains('newpick'))return;
  const area=testAvailableRect();
- if(PHONE&&S.type==='mur'){const cl=$('#mclues');if(cl)cl.style.maxHeight=Math.max(60,area.bottom-testRect(cl).top)+'px';return}
+ if(S.type==='mur'){const cl=$('#mclues');if(cl)cl.style.maxHeight=Math.max(PHONE?60:240,(PHONE?area.bottom:innerHeight-12)-testRect(cl).top)+'px';if(PHONE)return}
  if(S.type==='hex'&&S._hexFit){
   const r=testRect($('#hexsvg')),ratio=Math.min((area.width-2)/r.width,(area.height-2)/r.height);
   if(ratio<1){S._hexFit.h=Math.max(20,(S._hexFit.h)*ratio-2);S._hexFit.wd=Math.max(20,S._hexFit.wd*ratio-2);rHex()}
@@ -112,12 +112,13 @@ function testContextCells(h,all=false){
   let clues=(p.cd||[]).filter((c,j)=>cards.has(c.p)&&(!used.size||used.has(j)));
   if(!clues.length)clues=(p.cd||[]).filter(c=>cards.has(c.p));
   for(const c of clues){
-   if(c.t==='room'||c.t==='notroom')addRoom(c.k);
+   if(c.t==='room'||c.t==='notroom')addRoom(c.k);if(c.t==='rooms')c.ks.forEach(addRoom);if((c.t==='rug'||c.t==='norug')&&p.fl)p.fl.forEach((v,i)=>{if(v)ids.add(i)});
    if(c.t==='row')row(c.k);if(c.t==='col')col(c.k);
    if(c.t==='tb'){row(0);row(N-1)}if(c.t==='lr'){col(0);col(N-1)}
    if(c.t==='corner')for(const i of [0,N-1,(N-1)*N,N*N-1])ids.add(i);
    if(['sit','nobj','lobj'].includes(c.t))p.obj.forEach((v,i)=>{if(v===c.T){ids.add(i);if(c.t!=='sit')addRoom(p.reg[i])}});
    if(['same','nsame','np','alone','nalone'].includes(c.t))for(const person of [c.p,c.x]){if(person==null)continue;const i=placed(person);if(i>=0)addRoom(p.reg[i])}
+   if((c.t==='dc'||c.t==='dr')&&c.x!=null){const i=placed(c.x);if(i>=0){const r=i/N|0,k=i%N;if(c.t==='dr'){row(r);if(r-c.d>=0&&r-c.d<N)row(r-c.d)}else{col(k);if(k-c.d>=0&&k-c.d<N)col(k-c.d)}}}
    if(['hi','lo','le','ri'].includes(c.t)&&c.x!=null){const i=placed(c.x);if(i>=0){if(c.t==='hi'||c.t==='lo')row(i/N|0);else col(i%N)}}
   }
   if(m.kind==='kill'){const i=placed(p.V);if(i>=0)addRoom(p.reg[i])}
@@ -202,9 +203,17 @@ function testGrowTray(b,c){
   const play=testRect($('#playbox')),area=testAvailableRect(),y0=parseFloat($('#playbox').style.getPropertyValue('--phone-y'))||0;
   max=Math.min(max,Math.round(innerHeight-(play.top-y0+play.height+8)));
  }
- if(c.height>=max)return c;
  const missing=copy.scrollHeight-copy.clientHeight;
  if(missing<=0)return c;
+ /* Past de tekst niet onder het bord (hoog bord, zoals een grote Hexcells), dan wordt het bord tijdelijk kleiner in plaats van dat de tekst wegvalt. */
+ if(S.type!=='mur'&&c.height+missing>max){
+  const pb=$('#playbox'),s0=parseFloat(pb.style.getPropertyValue('--phone-s'))||1,play=testRect(pb),y0=parseFloat(pb.style.getPropertyValue('--phone-y'))||0;
+  const want=Math.min(Math.round(innerHeight*.42),c.height+missing),top0=play.top-y0,full=play.height/s0;
+  const s=Math.max(.6,Math.min(1,(innerHeight-want-8-top0)/full)),height=Math.min(want,Math.round(innerHeight-(top0+full*s+8)));
+  pb.style.setProperty('--phone-s',s.toFixed(3));
+  return {...c,height:Math.max(c.height,height),top:innerHeight-Math.max(c.height,height)};
+ }
+ if(c.height>=max)return c;
  const height=Math.min(max,c.height+missing);
  return {...c,height,top:innerHeight-height};
 }
@@ -222,10 +231,13 @@ function testGrowCard(b,c,h){
  const g={...c,top,height,bottom:top+height};
  return testHintElements(h,true).some(r=>testOverlap(g,r))?c:g;
 }
+/* Scrol het kaartje waar de hint over gaat in beeld, en niet onder de hint-kaart. */
 function testScrollClue(h){
- if(!PHONE||S.type!=='mur'||!h.cards?.length)return;
- const cl=$('#mclues'),el=cl.querySelector('[data-c="'+h.cards[0]+'"]');
- if(el){const c=testRect(cl),r=testRect(el);if(r.top<c.top)cl.scrollTop-=c.top-r.top+6;else if(r.bottom>c.bottom)cl.scrollTop+=r.bottom-c.bottom+6}
+ if(S.type!=='mur'||!h.cards?.length)return;
+ const cl=$('#mclues'),el=cl.querySelector('[data-c="'+h.cards[0]+'"]');if(!el)return;
+ const c=testRect(cl),r=testRect(el);if(r.top<c.top)cl.scrollTop-=c.top-r.top+6;else if(r.bottom>c.bottom)cl.scrollTop+=r.bottom-c.bottom+6;
+ const hb=testRect($('#hint')),r2=testRect(el);
+ if(hb.width&&testOverlap(hb,r2,4)){if(hb.top>c.top+r2.height+12)cl.scrollTop+=r2.bottom-(hb.top-10);else cl.scrollTop-=hb.bottom+10-r2.top}
 }
 function testHintPosition(h){
  if(!h)return;

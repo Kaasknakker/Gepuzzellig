@@ -67,10 +67,12 @@ function murGuidance(move){
  const direct=events.filter(e=>e.subject===person);
  const own=used.filter(c=>c.p===person),primary=own.length?own:used;
  const types=[...new Set(primary.map(c=>c.t))],focus=[];
- if(types.some(t=>t==="room"||t==="notroom"))focus.push("de genoemde ruimte");
- if(types.some(t=>["sit","nobj","lobj"].includes(t)))focus.push("de voorwerpen");
- if(types.some(t=>["corner","tb","lr","row","col"].includes(t)))focus.push("de genoemde rijen, kolommen of hoeken");
- if(types.some(t=>["np","same","nsame","hi","lo","le","ri","alone","nalone"].includes(t)))focus.push("de relatie met andere personen");
+ if(types.some(t=>t==="room"||t==="notroom"||t==="rooms"))focus.push("de genoemde ruimte");
+ if(types.some(t=>t==="rug"||t==="norug"))focus.push("de vloerkleden");
+ if(types.some(t=>t==="gr"||t==="ngr"))focus.push("de ondergrond (pad of zand)");
+ if(types.some(t=>["sit","nobj","lobj","robj","nrobj","empty"].includes(t)))focus.push("de voorwerpen");
+ if(types.some(t=>["corner","tb","lr","row","col","cw","ce","cn","cs","rcorner","rmid"].includes(t)))focus.push("de genoemde rijen, kolommen of hoeken");
+ if(types.some(t=>["np","same","nsame","hi","lo","le","ri","dc","dr","alone","nalone","diag","osame"].includes(t)))focus.push("de relatie met andere personen");
  const name=nm(person)||nm((move.cards||[])[0])||"deze persoon";
  const owners=[...new Set(primary.map(c=>nm(c.p)))];
  const direction="Bekijk "+(primary.length>1?"de aanwijzingen":"het kaartje")+" van "+(owners.length?join(owners):name)+". "+(focus.length?"Let op "+join(focus)+" en welke plekken daarbij passen.":"Welke mogelijkheden kun je met dit kaartje uitsluiten?");
@@ -78,6 +80,12 @@ function murGuidance(move){
  if(types.includes("sit"))parts.push("‘Zat op’ betekent dat de persoon op het vakje met dat zitmeubel staat.");
  if(types.includes("nobj")||types.includes("np"))parts.push("‘Naast’ is recht ernaast, in dezelfde ruimte; schuin of door een muur telt niet.");
  if(types.includes("lobj"))parts.push("Het voorwerp moet in dezelfde genoemde rij of kolom én in dezelfde ruimte staan; de persoon staat niet op dat voorwerp.");
+ if(types.some(t=>t==="dc"||t==="dr"))parts.push("‘Precies één kolom of rij’ betekent: de kolom of rij direct naast die van de ander. Kijk dus naar de buurkolommen of buurrijen van de mogelijke plekken van beide personen.");
+ if(types.some(t=>["cw","ce","cn","cs"].includes(t)))parts.push("In elke rij en elke kolom staat precies één persoon. ‘Precies twee personen ten westen’ betekent dus: in de derde kolom van links. Zo werkt het ook voor oost, noord en zuid.");
+ if(types.includes("rcorner"))parts.push("Een hoek van de ruimte is een vakje met een muur aan twee zijden die op elkaar aansluiten, bijvoorbeeld boven en links. Muren van het bord tellen ook.");
+ if(types.includes("rmid"))parts.push("‘Niet tegen een muur’ betekent dat er aan alle vier de kanten een vakje van dezelfde ruimte ligt.");
+ if(types.includes("diag"))parts.push("‘Schuin naast’ is één rij én één kolom verschoven, in dezelfde ruimte.");
+ if(types.some(t=>t==="robj"||t==="nrobj"))parts.push("Kijk welke ruimtes dat voorwerp wel of niet hebben; alleen die ruimtes blijven over.");
  if(types.some(t=>["hi","lo","le","ri"].includes(t)))parts.push("Vergelijk de mogelijke rijen of kolommen van beide personen en schrap combinaties die de genoemde volgorde omkeren.");
  const occupied=[...new Set(direct.filter(e=>e.kind==="occupied").map(e=>e.person))];
  const placed=occupied.filter(s=>proof.fix[s]>=0),derived=occupied.filter(s=>proof.fix[s]<0);
@@ -115,11 +123,19 @@ function prepareHint(move){
  if(t==="mur")Object.assign(guide,briefSource);
  const brief=compactGuidance(move,guide),thought=thoughtGuidance(move,guide);
  if(t!=="mur"){direction=brief.shortDirection;reason=brief.reasonSteps.join(" ")}
+ else if(move.nudge){brief.shortDirection=move.nudge;if(move.nudgeCards){lookCards=cards=move.nudgeCards;direction=move.nudge}}
 
- return {move,key,level:1,scope,direction,reason,...brief,...thought,explanationSteps:brief.reasonSteps,cards,unit,lookCards,reasonCards,reasonScope:reasonScope||scope,lookHexLines,reasonHexLines,cells:[],why:scope};
+ const out={move,key,level:1,scope,direction,reason,...brief,...thought,explanationSteps:brief.reasonSteps,cards,unit,lookCards,reasonCards,reasonScope:reasonScope||scope,lookHexLines,reasonHexLines,cells:[],why:scope};
+ /* Murdoku: laat de echte redenering zien, stap voor stap, met per stap de bijbehorende vakjes op het bord (zoals in het boek). */
+ /* Binair en Nonogram: de bestaande uitleg in losse zinnen, zodat stap 2 alleen de eerste zin geeft en stap 3 de hele redenering. */
+ if((t==="bin"||t==="nono")&&move.kind!=="fix"&&!move.steps&&move.text){const ss=[];for(const z of move.text.split(/(?<=[.:])\s+(?=[A-Z0-9“])/).filter(Boolean)){if(ss.length>1&&z.split(/\s+/).length<6)ss[ss.length-1]+=" "+z;else ss.push(z)}
+  if(ss.length>=2){out.reasonSteps=[ss[0],t==="bin"?"Wat betekent dat voor de lege vakjes in deze "+(move.proof&&move.proof.line&&move.proof.line.o?"kolom":"rij")+"?":"Welke vakjes liggen daardoor al vast?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=[move.why||[]];out.explanationSteps=ss}}
+ if((t==="hex"||t==="star"||t==="plus")&&move.steps&&move.steps.length&&move.stepCells){out.reasonSteps=move.think?move.think.steps:[move.steps[0],t==="star"?"Wat betekent dat voor de lege vakjes daar?":t==="plus"?"Welke getallen passen daar nog wel, en welke niet?":"Wat betekent dat voor de onbekende vakjes eromheen?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=move.think?move.think.cells:move.stepCells||[];out.explanationSteps=[...move.steps,move.outro]}
+ if(t==="mur"&&move.kind==="set"&&move.steps&&move.steps.length){out.thinkSteps=null;const more=move.steps.length>1;const q=more&&move.steps[1].match(/^(.*?“[^”]*”)/);out.reasonSteps=more?[move.steps[0],q?"Kijk nu welke van die vakjes afvallen. Let daarbij op "+q[1].replace(/^Algemene aanwijzing: /,"de algemene aanwijzing: ").replace(/^([^:“]+): “/,(m,n)=>n==="de algemene aanwijzing"?m:"het kaartje van "+n+": “")+".":"Kijk nu welke van die vakjes afvallen door de andere kaartjes."]:[move.steps[0]];out.reasonScopes=[(move.stepCells||[])[0]||[]];out.explanationSteps=[...move.steps,move.outro]}
+ return out;
 }
 function hintStepScope(h,index){
- if(h.reasonScopes?.[index])return {cells:h.reasonScopes[index]};
+ if(h.reasonScopes?.[index]){const sc=h.reasonScopes[index];return Array.isArray(sc)?{cells:sc}:sc}
  const q=h.move.proof||{},text=h.reasonSteps[index]||"",p=S.p,N=p.W||p.N;
  if(S.type==="hex"){
   const clues=q.clues||[],numbered=clues.filter(o=>o.kind!=="rest");
@@ -142,11 +158,11 @@ function projectHint(h){
  h.ghost=full?m.ghost:null;h.cards=full?m.cards:h.level===1?h.lookCards||h.cards:h.reasonCards||h.cards;
  h.rest=m.rest;h.unit=full?m.unit:h.unit;
  h.focusScope=h.level===2&&h.thinkSteps?h.thinkScope:null;if(h.focusScope)h.why=h.focusScope;
- if(h.level===2&&h.focusStep!=null){const focus=hintStepScope(h,h.focusStep);if(focus){h.focusScope=focus.cells;h.why=focus.cells;h.hexLines=focus.lines||[];h.rest=false}}
+ if(h.level===2&&h.focusStep!=null){const focus=hintStepScope(h,h.focusStep);if(focus){h.focusScope=focus.cells;h.why=focus.cells;h.hexLines=focus.lines||[];h.rest=false}}else if(h.level===2&&h.move.think?.scope){h.why=h.move.think.scope;h.rest=false}
 
 }
 function hintConcrete(h){
- const m=h.move,text=m.steps?[m.intro,...m.steps,m.outro].join(" "):m.text;
+ const m=h.move,text=m.steps?[m.intro,...m.steps,m.outro].filter(Boolean).join(" "):m.text;
  // Oude kleurnamen vervangen door de betekenis van de nieuwe lijnpatronen.
  let out=text.replace(/(?:paars|blauw) omrand(e)?/g,"gestippeld omrand$1").replace(/de lichte oranje kruisjes/g,"de lichte voorbeeldkruisjes");
  if(S.type!=="hex"){

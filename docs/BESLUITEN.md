@@ -1,6 +1,6 @@
 # Productbesluiten Gepuzzellig
 
-Genomen door Peter op 27 oktober 2026, bij Operatie Bezemwagen (`docs/VERBETERPLAN.md`, stappen B1–B8), aangevuld op 3 en 4 november (B9–B11).
+Genomen door Peter op 27 oktober 2026, bij Operatie Bezemwagen (`docs/VERBETERPLAN.md`, stappen B1–B8), aangevuld op 3 en 4 november (B9–B11) en 6 december (B12).
 Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een besluit wijzigen kan alleen Peter; noteer dan datum en reden in de tabel onderaan.
 
 | ID | Besluit | Gevolg in het verbeterplan |
@@ -16,6 +16,7 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 | **B9** | **Opslagstatus alleen bij een probleem**, als compact icoon in de kop; uitleg en “Opnieuw proberen” in het menu (optie b, gekozen 3 november). | Stap **S15** (klaar, live in v257). |
 | **B10** | **Penalty of puntensysteem voor het aantal controles: nog niet besloten.** Nu geldt: onbeperkt en vrij controleren. Voorstel voor later: stille teller of badge zonder straf; opnieuw beoordelen na een paar weken spelen. | Geen stap. Open besluit, zie `VERBETERPLAN.md` hoofdstuk 5. |
 | **B11** | **Indeling dagpuzzels (4 november).** Twee onderdelen: **Dagelijkse puzzels** (per soort een dagpuzzel op je eigen vaste niveau; één soort per dag is de **Puzzel van de dag**, voor iedereen gelijk op Normaal, met een bijna vierkante maat die op iPhone en iPad past) en **Vrij puzzelen**. Het vinkje betekent “deze soort vandaag gedaan”, los van niveau en apparaat; resultaten van elkaar zijn altijd zichtbaar (dagpuzzels én vrije puzzels); tijden alleen naast elkaar bij gelijke soort, niveau en bordmaat. **Eén reeks** voor de hele app: elke afgeronde dagpuzzel telt voor de dag; vrij puzzelen niet. Geen weekritme (nog). Telefoon en groot scherm houden eigen bordmaten. Langere termijn: formaat en moeilijkheid los kiezen. Delen van vrije puzzels: voorlopig altijd, later mogelijk een keuze “niet tonen” (raakt Firestore-regels, eerst Peters akkoord). | Uitwerken in B1-O, S1, S2, S8; nog **niet bouwen**. Details en open punten in `VERBETERPLAN.md` hoofdstuk 5. |
+| **B12** | **Puzzeltafel-stijl doortrekken (3 en 6 december).** De logica van de puzzeltafel (één plek per soort informatie, hergebruikte onderdelen, vaste resultaat-iconen, samen zonder competitie) geldt ook voor de persoonlijke pagina, Home, de Klaar-kaart, Instellingen en de nieuw-lid-flow. Niet voor de puzzelschermen zelf en de rekenraadsels. Zelfde principes, niet overal dezelfde pagina. Keuzes 6 dec: persoonlijke pagina = terugkijken, één doorlopende pagina zonder tabs; Klaar-kaart eerst alleen gezamenlijke dagpuzzels; uitnodiging door een beheerder geeft direct toegang (beperkte, intrekbare links); vergelijken alleen bij exact dezelfde puzzel. | Stap **S36**; raakt S1, S3, S8, S16 en N1. Uitwerking in `VERBETERPLAN.md` §10 S36. |
 
 ## Woordenlijst (B6)
 
@@ -38,3 +39,4 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
 | 4 nov | B8 | Ongewijzigd bevestigd: vlaggetje naast afstrepen, die twee sluiten elkaar uit. S10 in het plan was tijdelijk omgezet naar drie standen; teruggezet. “Deels afstrepen per aanwijzing” is een mogelijke uitbreiding en nog niet besloten. | Tegenstrijdigheid gevonden bij onafhankelijke review. |
+| 3 dec | B5 | Groepspagina als **puzzeltafel** met de tabs **Vandaag · Terugkijken · Puzzelaars** (gebouwd in #152–#154), in plaats van Overzicht · Activiteit · Statistieken. Peter koos de naam Puzzelaars boven Statistieken. | Eén plek per soort informatie; samen puzzelen centraal in plaats van cijfers. |
