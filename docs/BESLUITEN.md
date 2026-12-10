@@ -38,5 +38,6 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 10 dec | Murdoku | **Óp een voorwerp zitten is niet ernaast.** Vanaf de dagpuzzel van 11 december (versie m7) telt de andere helft van een bank of bed niet als buur. Oudere borden en begonnen voortgang houden de oude regel. | Peter: "Als je op een bank zit, zit je er niet naast." De oude regel stond nergens en maakte hints onnavolgbaar. |
 | 4 nov | B8 | Ongewijzigd bevestigd: vlaggetje naast afstrepen, die twee sluiten elkaar uit. S10 in het plan was tijdelijk omgezet naar drie standen; teruggezet. “Deels afstrepen per aanwijzing” is een mogelijke uitbreiding en nog niet besloten. | Tegenstrijdigheid gevonden bij onafhankelijke review. |
 | 3 dec | B5 | Groepspagina als **puzzeltafel** met de tabs **Vandaag · Terugkijken · Puzzelaars** (gebouwd in #152–#154), in plaats van Overzicht · Activiteit · Statistieken. Peter koos de naam Puzzelaars boven Statistieken. | Eén plek per soort informatie; samen puzzelen centraal in plaats van cijfers. |
