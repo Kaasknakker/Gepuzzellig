@@ -214,14 +214,14 @@ const GV="g17";
 /* Kleurnonogram: gemengde kleuren voor nieuwe vrije puzzels (seed "q…") en voor dagpuzzels vanaf 24 oktober 2026. Oudere puzzels blijven precies hetzelfde. */
 const nonoMixOn=seed=>{seed=String(seed);if(seed[0]==="q")return true;const m=seed.match(/^nono(\d{4}-\d{2}-\d{2})/);return!!m&&m[1]>="2026-10-24"};
 /* Oude dagpuzzels en lopende vrije Murdoku's behouden hun generator en bord. */
-function murVersion(seed,saved){if(saved&&saved.seed===seed&&["m4","m5",MGV].includes(saved.mv))return saved.mv;const day=String(seed).match(/^mur(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"m4":day[1]<MUR6FROM?"m5":MGV):MGV}
+function murVersion(seed,saved){if(saved&&saved.seed===seed&&["m4","m5","m6",MGV].includes(saved.mv))return saved.mv;const day=String(seed).match(/^mur(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"m4":day[1]<MUR6FROM?"m5":day[1]<MUR7FROM?"m6":MGV):MGV}
 /* Nieuwe Moeilijk-Binair vanaf 24 oktober; eerdere borden en vrije voortgang blijven gelijk. */
 function binVersion(seed,saved){if(saved&&saved.seed===seed)return saved.bv||"b1";const day=String(seed).match(/^bin(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"b1":BGV):BGV}
 /* Pittige Hexcells: nieuwe selectie vanaf 24 oktober, oudere borden behouden. */
 function hexVersion(seed,saved){if(saved&&saved.seed===seed)return saved.hv||"h1";const day=String(seed).match(/^hex(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"h1":HGV):HGV}
 function genCached(type,seed,lv,hard,nv,mv,bv,hv){const cmix=type==="nono"&&nv==="color"&&nonoMixOn(seed),vk=(type==="nono"&&nv==="color"?"|color"+(cmix?"|m2":""):"")+(type==="mur"?"|cast"+hash(murCastSig()).toString(36):"");const k=GV+(type==="mur"?(mv||MGV):type==="bin"?(bv==="b1"?"":BGV):type==="hex"?(hv==="h1"?"":HGV):type==="plus"?PGV:"")+"|"+type+"|"+seed+"|"+lv+(hard?"|w":"")+vk;let all={};try{all=JSON.parse(lsGet("pdgen")||"{}")}catch(e){all={}}
  if(all[k])try{return JSON.parse(all[k])}catch(e){}
- const p=type==="nono"&&nv==="color"?genColorNono(rng(hash(seed+"|color")),lv,!!hard,cmix):type==="mur"?genMur(rng(hash(seed)),lv,!!hard,mv!=="m4",mv==="m6"):type==="bin"?genBin(rng(hash(seed)),lv,!!hard,bv!=="b1"):type==="hex"?genHex(rng(hash(seed)),lv,!!hard,hv!=="h1"):GEN[type](rng(hash(seed)),lv,!!hard);try{all[k]=JSON.stringify(p);const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all))}catch(e){}
+ const p=type==="nono"&&nv==="color"?genColorNono(rng(hash(seed+"|color")),lv,!!hard,cmix):type==="mur"?genMur(rng(hash(seed)),lv,!!hard,mv!=="m4",mv==="m6"||mv==="m7",mv==="m7"):type==="bin"?genBin(rng(hash(seed)),lv,!!hard,bv!=="b1"):type==="hex"?genHex(rng(hash(seed)),lv,!!hard,hv!=="h1"):GEN[type](rng(hash(seed)),lv,!!hard);try{all[k]=JSON.stringify(p);const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all))}catch(e){}
  return p}
 /* Weekend (zaterdag en zondag): de dagpuzzel is wat pittiger. Het archief: dagpuzzels van de afgelopen week alsnog doen. */
 const isWk=ds=>{const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6};
@@ -1197,7 +1197,7 @@ function lpNote(i){const t=S.type;
 function setPotlood(on){potlood=!!on;setTimeout(()=>{try{syncA11y()}catch(e){}},0);const b=$("#potb");if(b)b.classList.toggle("on",potlood);document.body.classList.toggle("potlood",potlood)}
 /* ---- Murdoku ---- */const MHUE=[350,28,140,205,265,48,175];
 const solCur=p=>{const c=Array(p.N*p.N).fill(-1);p.sol.forEach((cell,s)=>{c[cell]=s});return c};
-const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen,fl:p.fl,gr:p.gr});
+const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen,fl:p.fl,gr:p.gr,oid:p.nx?murOid(p.N,p.mo||{}):null});
 const murTok=(p,s,dark)=>s===p.V?`<span class="tok vt">${murTag(p,s)}</span>`:`<span class="tok" style="background:hsl(${MHUE[s]},62%,${dark?"50%":"45%"})">${murTag(p,s)}</span>`;
 const murBlocked=(p,i)=>!!p.obj[i]&&!MOBJ[p.obj[i]].seat;
 let MURFIX=0,MURMS=0,murLastTap=null;
@@ -1231,7 +1231,7 @@ function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const 
  pal.style.maxWidth=Math.max(ms*N,300)+"px";main.append(pal);
  const used=[...new Set(p.obj.filter(Boolean))],st=used.filter(t=>MOBJ[t].seat),bl=used.filter(t=>!MOBJ[t].seat);
  const lg=document.createElement("div");lg.id="mleg";lg.style.maxWidth=Math.max(ms*N,300)+"px";
- lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):murIcon(t,p.scene)}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):murIcon(t,p.scene)}</span>`).join(" ")} kan niemand staan. `:"")+(p.gr&&p.gr.includes(1)?`<span class="mlegpad" aria-hidden="true"></span> = het pad. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur).");
+ lg.innerHTML=(st.length?`Op ${st.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):murIcon(t,p.scene)}</span>`).join(" ")} kun je zitten. `:"")+(bl.length?`Op ${bl.map(t=>`<span class="mlegicon ot-${t}" title="${MOBJ[t].n}">${t==="bank"||t==="bed"||t==="auto"?murLongIcon(t,2):murIcon(t,p.scene)}</span>`).join(" ")} kan niemand staan. `:"")+(p.gr&&p.gr.includes(1)?`<span class="mlegpad" aria-hidden="true"></span> = het pad. `:"")+(PHONE?"":"<b>Naast</b> = recht ernaast in dezelfde ruimte (niet schuin, niet door een muur)"+(p.nx?". Wie óp een voorwerp zit, zit er niet naast.":"."));
  /* iPhone: de uitleg over de voorwerpen staat in het menu (Uitleg), zodat er meer ruimte is voor de kaartjes. */
  S.murLeg=lg.innerHTML;if(!PHONE)main.append(lg);m.append(main);
  const cl=document.createElement("div");cl.id="mclues";cl.innerHTML=(p.gc&&p.gc.length?`<h2>Algemene aanwijzing</h2>${murGenCard(p)}`:"")+`<h2>Wie was waar?${p.scene?" · "+p.scene:""}</h2>`;const ol=document.createElement("ul");
@@ -1304,7 +1304,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
  const fix=Array(N).fill(-1);S.cur.forEach((v,i)=>{if(v>=0)fix[v]=i});
  if(fix.every(x=>x>=0)){const k=p.reg[p.sol[V]];return{kind:"kill",cells:[p.sol[V]],cards:[V],set:null,text:`Iedereen staat goed. ${nm(V)} (het slachtoffer) lag ${room(k)}. Wie stond daar als enige bij? Dat is de moordenaar.`,btn:"Oké"}}
  const list=a=>a.length>1?a.slice(0,-1).join(", ")+" en "+a[a.length-1]:a[0];
- for(const st of[1,2,3,4,5]){const r=murSolve(M,p.cd,{st,fix,why:true});if(!r)break;
+ for(const[st,hold]of[[1,1],[2,1],[3,1],[4,1],[5,1],[1,0],[2,0],[3,0],[4,0],[5,0]]){const r=murSolve(M,p.cd,{st,fix,why:true,hold});if(!r)break;
   /* Kies de persoon met de eenvoudigste uitleg: liefst bezette rijen en kaartjes, zo min mogelijk paren of "stel dat". */
   const pri=(h,w)=>w[0]==="@"?0:w[0]==="#"?(p.cd[+w.slice(1).split("|")[0]].p===h?1:2):w[0]==="G"||w[0]==="V"?3:w[0]==="H"?4:w[0]==="T"?8:5;
   const prune=h=>{const X=r.X?r.X[h]:null,need=new Set(r.W[h].flatMap(w=>(X&&X[w])||[])),pick=[];
@@ -1341,8 +1341,8 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
     else if(f[1]!=null){const v=+f[1],cs=f[2].split(",").map(Number),ks=[...new Set(cs.map(i=>p.reg[i]))];const sr=new Set(cs.map(i=>i/N|0)),scn=new Set(cs.map(i=>i%N)),ln=sr.size===1?`, in rij ${[...sr][0]+1}`:scn.size===1?`, in kolom ${[...scn][0]+1}`:"";t+=ks.length===1&&cs.length>1?` ${nm(v)} kan alleen nog ${room(ks[0])} staan${ln}${whyV(v,c)}.`:` ${nm(v)} kan alleen nog op ${cs.map(cell).join(" of ")} staan${whyV(v,c)}.`;cc=cs}
     else if(cd.x!=null){const v=cd.p===hit?cd.x:cd.p;if(fix[v]>=0)t+=` ${nm(v)} staat al op ${cell(fix[v])}.`;else{const wv=where(v);if(wv)t+=` ${wv}${whyV(v,c)}.`}}
     else if(cd.x==null&&cd.t!=="alone"&&cd.t!=="nalone")cc=all.filter(i=>{const ps=Array(N).fill(null);ps[cd.p]=i;return murFree(i,M)&&murE(cd,ps,M)});add(t,cc)}
-   else if(c==="G"&&(f[2]==="ma"||f[2]==="mb")){const g=p.gc[+f[1]],sx=f[2]==="ma"?f[4]:f[3],w=sx==="v"?"vrouw":"man";const vb=hit===V?["liggen","ligt"]:["staan","staat"];add(f[2]==="ma"?`Algemene aanwijzing: “${g.text}” ${nm(+f[3])} is die ${w} al. Dus ${nm(hit)} kan daar niet ook nog ${vb[0]}.`:`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog als ${w} ${vb[0]}. Dus ${nm(hit)} ${vb[1]} daar.`,roomC(g.k))}
-   else if(c==="G"){const g=p.gc[+f[1]],cc=g.t==="b"?all.filter(i=>murBeside(i,g.T,M)):f[3]!=null?roomC(+f[3]):[];add(f[2]==="a"?(g.t==="b"?`Algemene aanwijzing: “${g.text}” Dat is al ${nm(+f[3])}. Dus naast ${murA(g.T,[])} ${MOBJ[g.T].n} kan ${nm(hit)} niet staan.`:`Algemene aanwijzing: “${g.text}” Alleen ${room(+f[3])} kan nog leeg zijn. Dus daar staat niemand, ook ${nm(hit)} niet.`):(g.t==="b"?`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog staan. Dus ${nm(hit)} staat naast ${murA(g.T,[])} ${MOBJ[g.T].n}.`:`Algemene aanwijzing: “${g.text}” ${room(+f[3])[0].toUpperCase()+room(+f[3]).slice(1)} kan niet leeg zijn, en alleen ${nm(hit)} kan er nog staan. Dus ${nm(hit)} staat daar.`),cc)}
+   else if(c==="G"&&(f[2]==="ma"||f[2]==="mb")){const g=p.gc[+f[1]],sx=f[2]==="ma"?f[4]:f[3],w=sx==="v"?"vrouw":"man";const vb=hit===V?["liggen","ligt"]:["staan","staat"];add(f[2]==="ma"?`Algemene aanwijzing: “${g.text}” ${nm(+f[3])} is die ${w} al${fix[+f[3]]>=0?"":byCl(+f[3])}. Dus ${nm(hit)} kan daar niet ook nog ${vb[0]}.`:`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog als ${w} ${vb[0]}. Dus ${nm(hit)} ${vb[1]} daar.`,roomC(g.k))}
+   else if(c==="G"){const g=p.gc[+f[1]],cc=g.t==="b"?all.filter(i=>murBeside(i,g.T,M)):f[3]!=null?roomC(+f[3]):[];add(f[2]==="a"?(g.t==="b"?`Algemene aanwijzing: “${g.text}” ${fix[+f[3]]>=0?`Dat is al ${nm(+f[3])}`:`Dat moet ${nm(+f[3])} zijn: die kan alleen nog naast ${murA(g.T,[])} ${MOBJ[g.T].n} staan${byCl(+f[3])}`}. Dus naast ${murA(g.T,[])} ${MOBJ[g.T].n} kan ${nm(hit)} niet staan.`:`Algemene aanwijzing: “${g.text}” Alleen ${room(+f[3])} kan nog leeg zijn. Dus daar staat niemand, ook ${nm(hit)} niet.`):(g.t==="b"?`Algemene aanwijzing: “${g.text}” Alleen ${nm(hit)} kan daar nog staan. Dus ${nm(hit)} staat naast ${murA(g.T,[])} ${MOBJ[g.T].n}.`:`Algemene aanwijzing: “${g.text}” ${room(+f[3])[0].toUpperCase()+room(+f[3]).slice(1)} kan niet leeg zijn, en alleen ${nm(hit)} kan er nog staan. Dus ${nm(hit)} staat daar.`),cc)}
    else if(c==="V2")add(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar al twee anderen moeten staan.`);
    else if(c==="V0")add(`De moordenaar was alleen met het slachtoffer. Dus het slachtoffer lag niet in een ruimte waar niemand anders kan staan.`);
    else if(c==="V1")add(`Het slachtoffer lag ${room(+f[1])}, en ${nm(hit)} is de enige die daar nog kan staan. Iemand moet daar met het slachtoffer zijn geweest.`,roomC(+f[1]));
@@ -1393,7 +1393,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   return{kind:"set",cells:[at],set:hit,cards,nudgeCards,proof:{W:r.W,fix},intro:`Zo vind je waar ${nm(hit)} ${lie}:`,nudge,steps,stepCells:sc,outro:`Dus blijft alleen ${cell(at)} over: daar ${lie} ${nm(hit)}.`,text:`${nm(hit)} staat op ${cell(at)}.`,btn:`Zet ${nm(hit)} hier voor me`}}
  const s=fix.findIndex(x=>x<0);return{kind:"set",cells:[p.sol[s]],cards:[s],set:s,text:`Dit is een lastige stap. ${nm(s)} staat op ${cell(p.sol[s])}.`,btn:`Zet ${nm(s)} hier voor me`}}
 /* ---- Foutloos en zonder hint; elkaars voortgang ---- */
-const MGV="m6",MUR6FROM="2026-12-10",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
+const MGV="m7",MUR6FROM="2026-12-10",MUR7FROM="2026-12-11",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
 let XS={};try{XS=JSON.parse(lsGet("pdx")||"{}")}catch(e){XS={}}
 const xsSave=()=>lsSet("pdx",JSON.stringify(XS));
 let OLDRULES=false;

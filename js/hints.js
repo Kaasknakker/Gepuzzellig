@@ -78,7 +78,7 @@ function murGuidance(move){
  const direction="Bekijk "+(primary.length>1?"de aanwijzingen":"het kaartje")+" van "+(owners.length?join(owners):name)+". "+(focus.length?"Let op "+join(focus)+" en welke plekken daarbij passen.":"Welke mogelijkheden kun je met dit kaartje uitsluiten?");
  const parts=used.map(c=>nm(c.p)+": “"+c.text+"”");
  if(types.includes("sit"))parts.push("‘Zat op’ betekent dat de persoon op het vakje met dat zitmeubel staat.");
- if(types.includes("nobj")||types.includes("np"))parts.push("‘Naast’ is recht ernaast, in dezelfde ruimte; schuin of door een muur telt niet.");
+ if(types.includes("nobj")||types.includes("np"))parts.push("‘Naast’ is recht ernaast, in dezelfde ruimte; schuin of door een muur telt niet."+(S.p&&S.p.nx?" Wie óp een voorwerp zit, zit er niet naast.":""));
  if(types.includes("lobj"))parts.push("Het voorwerp moet in dezelfde genoemde rij of kolom én in dezelfde ruimte staan; de persoon staat niet op dat voorwerp.");
  if(types.some(t=>t==="dc"||t==="dr"))parts.push("‘Precies één kolom of rij’ betekent: de kolom of rij direct naast die van de ander. Kijk dus naar de buurkolommen of buurrijen van de mogelijke plekken van beide personen.");
  if(types.some(t=>["cw","ce","cn","cs"].includes(t)))parts.push("In elke rij en elke kolom staat precies één persoon. ‘Precies twee personen ten westen’ betekent dus: in de derde kolom van links. Zo werkt het ook voor oost, noord en zuid.");
