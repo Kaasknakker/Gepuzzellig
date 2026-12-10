@@ -64,7 +64,11 @@ for(const sc of [0,1,2])for(const lv of [1,2,3,4,5,6])for(let n=0;n<2;n++){
  const solved=murSolve(murM(p),p.cd,{st:5});assert.equal(JSON.stringify(solved.D.map(d=>d[0])),JSON.stringify(p.sol));
  if(p.need===5){trials++;assert.ok(!murDone(murSolve(murM(p),p.cd,{st:4})))}
  S={type:'mur',p,cur:Array(p.N*p.N).fill(-1),hints:0};
- for(let step=0;step<p.N;step++){const move=murHint();assert.ok(move.proof,'hint met afleiding '+seed);assert.equal(p.sol[move.set],move.cells[0]);const h=prepareHint(move);projectHint(h);assert.equal(h.cells.length,0);S.cur[move.cells[0]]=move.set}
+ for(let step=0;step<p.N;step++){const move=murHint();assert.ok(move.proof,'hint met afleiding '+seed);assert.equal(p.sol[move.set],move.cells[0]);const h=prepareHint(move);projectHint(h);assert.equal(h.cells.length,0);
+  /* S40: hooguit drie korte stappen, en alleen geplaatste personen bezetten een rij of kolom. */
+  assert.ok(h.reasonSteps.length>=1&&h.reasonSteps.length<=3,'hooguit drie stappen '+seed);assert.ok(move.full&&move.full.startsWith(p.ppl[move.set]),'conclusie in woorden '+seed);
+  for(const t of h.reasonSteps)for(const m of t.matchAll(/(?:rij|kolom) \d+ is al van ([^,.]+)/g))assert.ok(S.cur.includes(p.ppl.indexOf(m[1])),'alleen geplaatste personen bezet: '+m[1]+' '+seed);
+  S.cur[move.cells[0]]=move.set}
  generated++;
 }
 assert.ok(trials>0,'de nieuwe techniek wordt daadwerkelijk gebruikt');

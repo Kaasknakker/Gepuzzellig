@@ -131,7 +131,8 @@ function prepareHint(move){
  if((t==="bin"||t==="nono")&&move.kind!=="fix"&&!move.steps&&move.text){const ss=[];for(const z of move.text.split(/(?<=[.:])\s+(?=[A-Z0-9“])/).filter(Boolean)){if(ss.length>1&&z.split(/\s+/).length<6)ss[ss.length-1]+=" "+z;else ss.push(z)}
   if(ss.length>=2){out.reasonSteps=[ss[0],t==="bin"?"Wat betekent dat voor de lege vakjes in deze "+(move.proof&&move.proof.line&&move.proof.line.o?"kolom":"rij")+"?":"Welke vakjes liggen daardoor al vast?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=[move.why||[]];out.explanationSteps=ss}}
  if((t==="hex"||t==="star"||t==="plus")&&move.steps&&move.steps.length&&move.stepCells){out.reasonSteps=move.think?move.think.steps:[move.steps[0],t==="star"?"Wat betekent dat voor de lege vakjes daar?":t==="plus"?"Welke getallen passen daar nog wel, en welke niet?":"Wat betekent dat voor de onbekende vakjes eromheen?"];out.thinkSteps=out.reasonSteps;out.reasonScopes=move.think?move.think.cells:move.stepCells||[];out.explanationSteps=[...move.steps,move.outro]}
- if(t==="mur"&&move.kind==="set"&&move.steps&&move.steps.length){out.thinkSteps=null;const more=move.steps.length>1;const q=more&&move.steps[1].match(/^(.*?“[^”]*”)/);out.reasonSteps=more?[move.steps[0],q?"Kijk nu welke van die vakjes afvallen. Let daarbij op "+q[1].replace(/^Algemene aanwijzing: /,"de algemene aanwijzing: ").replace(/^([^:“]+): “/,(m,n)=>n==="de algemene aanwijzing"?m:"het kaartje van "+n+": “")+".":"Kijk nu welke van die vakjes afvallen door de andere kaartjes."]:[move.steps[0]];out.reasonScopes=[(move.stepCells||[])[0]||[]];out.explanationSteps=[...move.steps,move.outro]}
+ /* Murdoku (S40): stap 2 toont alle korte redenen, stap 3 alleen de conclusie. */
+ if(t==="mur"&&move.kind==="set"&&move.steps&&move.steps.length){out.thinkSteps=null;out.reasonSteps=move.steps.slice(0,3);out.reasonScopes=(move.stepCells||[]).slice(0,3);out.explanationSteps=null}
  return out;
 }
 function hintStepScope(h,index){
@@ -179,7 +180,7 @@ function hintConclusion(h){
  if(S.type==="nono")return S.p.color?m.set>0?"Kleur "+where+" "+NCN[m.set]+".":"Zet kruisjes in "+where+".":m.set===1?"Vul "+where+".":"Zet kruisjes in "+where+".";
  if(S.type==="plus")return (m.set===1?"Omcirkel de dubbel omrande getallen.":"Streep de dubbel omrande getallen weg.");
  if(S.type==="hex"){const color=m.f==null?S.p.sol[m.cells[0]]:m.f;return "Open "+where+" als "+(color?"blauw":"zwart")+"."}
- if(S.type==="mur")return m.kind==="kill"?m.text:"Plaats "+S.p.ppl[m.set]+" op "+where+".";
+ if(S.type==="mur")return m.kind==="kill"?m.text:m.full||"Plaats "+S.p.ppl[m.set]+" op "+where+".";
  return m.text;
 }
 function layoutHintCard(h){const b=$("#hint");
@@ -222,7 +223,7 @@ function showHintLevel(h,level,focusNext){
 }
  else{add("p","hintbody",level===1?h.shortDirection:hintConclusion(h));
  if(level===3&&h.explanationSteps){const explain=add("ol","hintbody hintsteps","");for(const text of h.explanationSteps){const li=document.createElement("li");li.textContent=text;explain.append(li)}}}
- if(level>1&&!h.thinkSteps&&(level===3||h.reason!==h.reasonSteps.join(" "))){const details=add("details","hintdetails","");details.open=!!(h.detailsOpen&&h.detailsOpen[level]);
+ if(level>1&&!h.thinkSteps&&S.type!=="mur"&&(level===3||h.reason!==h.reasonSteps.join(" "))){const details=add("details","hintdetails","");details.open=!!(h.detailsOpen&&h.detailsOpen[level]);
   const summary=document.createElement("summary");summary.textContent="Meer uitleg";details.append(summary);
   const body=document.createElement("p");body.className="hintbody";body.textContent=level===2?h.reason:hintConcrete(h);details.append(body);
   details.addEventListener("toggle",()=>{h.detailsOpen=h.detailsOpen||{};h.detailsOpen[level]=details.open;if(S.hint===h&&b.isConnected&&b.contains(details)&&(PHONE||innerWidth<1100))layoutHintCard(h)});
