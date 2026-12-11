@@ -40,7 +40,7 @@ fastPenUI();
 /* Details hebben op iPad geen betrouwbare vloeiende auto-hoogte-animatie.
    Animeer daarom het hele details-element; dit werkt gelijk voor touch, Pencil en muis. */
 function smoothDetails(){
- const selector='details.hcontgroup,.daybox,.groupswitch,#uit',running=new WeakMap();
+ const selector='details.hcontgroup,.daybox,#uit',running=new WeakMap();
  const setOpen=(details,opening)=>{
   if(!details?.matches?.(selector)||details.open===opening&&opening)return false;
   if(matchMedia?.('(prefers-reduced-motion: reduce)').matches||!details.animate){details.open=opening;return true}
@@ -108,16 +108,6 @@ function penScrollDialogs(){
  },true);
 }
 penScrollDialogs();
-/* De namenlijst is bij openen een leesvlak: een Pencil-veeg mag geen
-   handschriftinvoer starten. Bewerken wordt bewust met de knop aangezet. */
-function setMurdokuNameEditing(on,focus=false){
- const field=document.getElementById("murdokunames"),button=document.getElementById("murdokuedit");if(!field||!button)return;
- field.readOnly=!on;field.tabIndex=on?0:-1;
- button.textContent=on?"Klaar met bewerken":"Namen bewerken";button.setAttribute("aria-expanded",String(on));
- if(!on&&document.activeElement===field)field.blur();
- if(on&&focus)field.focus();
-}
-{const button=document.getElementById("murdokuedit");if(button)button.onclick=()=>setMurdokuNameEditing(document.getElementById("murdokunames").readOnly,true)}
 const ALLTYPES=Object.fromEntries(Object.entries(PUZZLE_REGISTRY).map(([t,p])=>[t,p.name]));
 /* Welke puzzels in de app staan. Kakuro en Maak 24 zitten nog in de code en kunnen later weer worden aangezet. */
 const ACTIVE=Object.keys(PUZZLE_REGISTRY).filter(t=>PUZZLE_REGISTRY[t].active);
@@ -1672,6 +1662,7 @@ addEventListener("pdhomegroups",e=>{HOME_GROUPS=Array.isArray(e.detail&&e.detail
 addEventListener("pdfavoritesaved",()=>{if(document.body.classList.contains("home")&&HVIEW==="puzzles")renderHome()});
 addEventListener("pdfavoriteerror",e=>{if(!document.body.classList.contains("home")||HVIEW!=="puzzles")return;renderHome();const s=$("#puzzlefavstatus");if(s)s.textContent=e.detail?.message||"Favoriet wijzigen lukt nu niet."});addEventListener("pddailydifficultyerror",e=>{const s=$("#prefstatus");if(s)s.textContent=e.detail?.message||"Dagmoeilijkheid opslaan lukt niet."});
 addEventListener("pdgroupready",()=>showScore("all"));
+addEventListener("pdgroupchanged",()=>{if(document.body.classList.contains("home")&&HVIEW==="groupset")renderHome()});
 addEventListener("pdgroupplans",e=>{const d=e.detail||{};GROUP_PLANS=Array.isArray(d.plans)?d.plans:[];try{board(lastRows);if(document.body.classList.contains("home")&&HVIEW==="score")renderHome()}catch(_){}});
 addEventListener("pdauthout",()=>{PLAYER_PREFS={favoritePuzzleTypes:[],dailyDifficulty:{}};DAILY_PLANS={};GROUP_PLANS=[];window.PD_PROFILE_LINKED=false;uid="x";$("#name").value="";PROFILE_NAMES={};GROUP_MEMBERS=[];GROUP_MEMBERSHIPS=[];HOME_GROUPS=[];GROUP_INFO={};PROFILE_STYLE={theme:"shared",accent:"blue"};GROUP_STYLE={theme:"shared",accent:"orange"};GROUP_NAME=SET.groupName||"Puzzelsukkels";$("#group").value=SET.group});
 addEventListener("pdadminview",e=>{const d=e.detail||{};ADMIN_READONLY=true;window.PD_ADMIN_READONLY=true;window.PD_PROFILE_LINKED=false;try{if(unsub){unsub();unsub=null}if(unsubS){unsubS();unsubS=null}}catch(x){}PROFILE_NAMES={};GROUP_MEMBERS=d.members||[];GROUP_INFO=d.group||{};(GROUP_MEMBERS||[]).forEach(x=>{if(x&&x.playerId&&x.displayName)PROFILE_NAMES[x.playerId]=x.displayName});GROUP_NAME=d.groupName||"Groep";GROUP_STYLE=cleanStyle(d.group||{},"shared","orange");$("#group").value=d.groupId||"";lastRows=d.rows||[];STAT=d.status||[];HVIEW="score";SCOREWHO=d.personId&&GROUP_MEMBERS.some(x=>x.playerId===d.personId)?d.personId:"all";SWK=0;document.body.classList.remove("newpick");document.body.classList.add("home","adminreadonly");const np=$("#npm");if(np)np.hidden=true;renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()});
@@ -1849,12 +1840,12 @@ function menuPageTop(scroller){const reset=()=>{const el=scroller||$("#home");if
 window.PD_MENU_PAGE_TOP=menuPageTop;
 /* Vaste navigatiebalk (S8, B13): één balk voor Home, Puzzelen, Groepen en Profiel, op elk hoofdscherm op dezelfde plek.
    iPhone onderaan, groot scherm bovenaan; weg tijdens het puzzelen. */
-function navActive(){const g=$("#groupaccount");if(g&&!g.hidden)return"profile";if(!document.body.classList.contains("home"))return"";return HVIEW==="puzzles"?"puzzles":HVIEW==="score"?(SCOREWHO===uid&&SCOREORIGIN==="profile"?"profile":"groups"):HVIEW===""?"home":""}
+function navActive(){if(!document.body.classList.contains("home"))return"";return HVIEW==="groupset"?"groups":HVIEW==="puzzles"?"puzzles":HVIEW==="score"?(SCOREWHO===uid&&SCOREORIGIN==="profile"?"profile":"groups"):HVIEW===""?"home":""}
 function syncNav(){const n=$("#appnav");if(!n)return;const a=navActive();n.hidden=!a;document.body.classList.toggle("hasnav",!!a);n.querySelectorAll("[data-nav]").forEach(b=>{const on=b.dataset.nav===a;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(a)document.documentElement.style.setProperty("--navh",n.offsetHeight+"px")}
-function navGo(n){const g=$("#groupaccount");if(g&&!g.hidden){g.hidden=true;window.dispatchEvent(new Event("pdrestorestyle"))}$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){showMe();return}
+function navGo(n){$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){showMe();return}
  if(n==="groups"){showScore("all");return}
  HVIEW=n==="puzzles"?"puzzles":"";renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()}
-{const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});{const e=$("#groupaccount");if(e)o.observe(e,{attributes:true,attributeFilter:["hidden"]})}addEventListener("resize",syncNav)}}
+{const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",syncNav)}}
 function showHome(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HDOPEN="";clearHint();const m=$("#more");if(m)m.classList.remove("open");toggleSide(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
 const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),phone)};
 const dayTypeDevice=(t,ds,phone)=>{const l=dayLvDevice(t,ds,phone);return t+sfx(l||dagLv(t,ds))};
@@ -1962,9 +1953,9 @@ function buttonColors(c){if(!/^#[0-9a-f]{6}$/i.test(c||""))return null;if(contra
 function setHomeSkin(style){const x=typeof style==="string"?cleanStyle({theme:style},style==="aart"?"aart":style==="peter"?"peter":"shared",style==="aart"?"orange":"blue"):cleanStyle(style);document.body.classList.remove(...STYLE_THEMES.map(t=>"skin-"+t));document.body.classList.add("skin-"+x.theme);document.body.classList.remove("season-autumn","season-sint","season-xmas","season-winter","season-spring","season-summer");if(x.theme==="season")document.body.classList.add("season-"+seasonNow());document.body.style.setProperty("--home-accent",STYLE_ACCENTS[x.accent]);document.body.style.setProperty("--pc",STYLE_ACCENTS[x.accent]);const bc=buttonColors(STYLE_ACCENTS[x.accent]);if(bc){document.body.style.setProperty("--pc-btn",bc.bg);document.body.style.setProperty("--on-pc",bc.fg)}}
 function clearHomeSkinAccent(){["--home-accent","--pc","--pc-btn","--on-pc"].forEach(v=>document.body.style.removeProperty(v))}
 function applyCurrentHomeStyle(){if(!document.body.classList.contains("home"))return;if(HVIEW==="score")setHomeSkin(SCOREWHO==="all"?GROUP_STYLE:styleForPlayer(SCOREWHO));else setHomeSkin(PROFILE_STYLE)}
-function updateStylePreview(style,kind,el){const box=el||$(kind==="group"?"#groupstylepreview":"#profstylepreview");if(!box)return;const x=cleanStyle(style,"shared",kind==="group"?"orange":"blue");
+function updateStylePreview(style,kind,el){const box=el||$("#profstylepreview");if(!box)return;const x=cleanStyle(style,"shared",kind==="group"?"orange":"blue");
  box.className="stylepreview skin-"+x.theme+(x.theme==="season"?" season-"+seasonNow():"");box.style.setProperty("--home-accent",STYLE_ACCENTS[x.accent])}
-addEventListener("pdpreviewstyle",e=>{const d=e.detail||{},style=cleanStyle(d,d.kind==="group"?"shared":PROFILE_STYLE.theme,d.kind==="group"?"orange":PROFILE_STYLE.accent);updateStylePreview(d,d.kind);if(document.body.classList.contains("home")||!$("#groupaccount")?.hidden)setHomeSkin(style)});
+addEventListener("pdpreviewstyle",e=>{const d=e.detail||{},style=cleanStyle(d,d.kind==="group"?"shared":PROFILE_STYLE.theme,d.kind==="group"?"orange":PROFILE_STYLE.accent);updateStylePreview(d,d.kind);if(document.body.classList.contains("home"))setHomeSkin(style)});
 addEventListener("pdrestorestyle",applyCurrentHomeStyle);
 let keyboardInput=false;
 document.addEventListener("keydown",e=>{if(e.key==="Tab"||e.key.startsWith("Arrow")){keyboardInput=true;document.body.classList.add("using-keyboard")}},true);
@@ -1995,21 +1986,22 @@ function settingsCard(){const mode=document.documentElement.dataset.theme||"syst
   row("account",'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',"Account",acc?(acc.anonymous?"niet gekoppeld":"Google gekoppeld"):"")+
   `<button class="setrow setout" data-set="out">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/>')}<b>Uitloggen</b></button></div>`}
 /* S41h: instellingen op de plek zelf. Naam in de regel; Mijn stijl en Account als paneel. */
-function nameEdit(h){const r=h.querySelector("[data-set-name]");if(!r)return;r.classList.add("setedit");const cur=playerName(uid);
- r.innerHTML=`${r.querySelector("svg").outerHTML}<b>Naam</b><form class="setform"><input id="setname" maxlength="30" autocomplete="nickname" aria-label="Naam"><button class="hbig" type="submit">Bewaar</button></form><small class="mut" role="status" id="setnamemsg">Deze naam zien de anderen in je groepen.</small>`;
- const inp=r.querySelector("#setname"),msg=r.querySelector("#setnamemsg");inp.value=cur;inp.focus();inp.select();
+function inlineEdit(r,o){if(!r)return;r.classList.add("setedit");
+ r.innerHTML=`${r.querySelector("svg")?.outerHTML||""}<b>${o.label}</b><form class="setform"><input maxlength="${o.max}" aria-label="${o.label}"><button class="hbig" type="submit">Bewaar</button></form><small class="mut" role="status">${o.hint}</small>`;
+ const inp=r.querySelector("input"),msg=r.querySelector("small");inp.value=o.value;inp.focus();inp.select();
  inp.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();renderHome()}};
  r.querySelector("form").onsubmit=e=>{e.preventDefault();const b=r.querySelector("button");b.disabled=true;msg.textContent="Opslaan…";
-  Promise.resolve().then(()=>{if(!window.PD_AUTH?.saveName)throw new Error("Opslaan kan nu niet, je bent offline of niet ingelogd.");return window.PD_AUTH.saveName(inp.value)}).then(t=>{msg.textContent=t||"Opgeslagen ✓";const n=$("#name");if(n)n.value=inp.value.trim();setTimeout(renderHome,700)}).catch(err=>{msg.textContent=err?.message||"Opslaan lukt niet.";b.disabled=false})}}
-function styleSheet(){const cur={theme:PROFILE_STYLE.theme,accent:PROFILE_STYLE.accent};UX.dialog("Mijn stijl",card=>{
- const prev=document.createElement("div");prev.id="profstylepreview";prev.innerHTML='<small class="stylepreviewlabel">Voorbeeld</small><div class="stylepreviewcard"><span class="stylepreviewtitle">Jouw stijl</span><span class="stylepreviewaction">Verder puzzelen →</span></div>';card.append(prev);
+  Promise.resolve().then(()=>{if(!o.save)throw new Error("Opslaan kan nu niet, je bent offline of niet ingelogd.");return o.save(inp.value)}).then(t=>{msg.textContent=t||"Opgeslagen ✓";o.done?.(inp.value.trim());setTimeout(renderHome,700)}).catch(err=>{msg.textContent=err?.message||"Opslaan lukt niet.";b.disabled=false})}}
+function nameEdit(h){inlineEdit(h.querySelector("[data-set-name]"),{label:"Naam",max:30,value:playerName(uid),hint:"Deze naam zien de anderen in je groepen.",save:window.PD_AUTH?.saveName,done:v=>{const n=$("#name");if(n)n.value=v}})}
+function styleSheet(kind){const group=kind==="group",base=group?GROUP_STYLE:PROFILE_STYLE,cur={theme:base.theme,accent:base.accent},save=group?window.PD_GROUP?.saveStyle:window.PD_AUTH?.saveStyle;UX.dialog(group?"Groepsstijl":"Mijn stijl",card=>{
+ const prev=document.createElement("div");prev.innerHTML=`<small class="stylepreviewlabel">Voorbeeld</small><div class="stylepreviewcard"><span class="stylepreviewtitle">${group?"Groepsstijl":"Jouw stijl"}</span><span class="stylepreviewaction">${group?"Groepsoverzicht":"Verder puzzelen"} →</span></div>`;card.append(prev);
  UX.text(card,"Kleur","h3");const cols=document.createElement("div");cols.className="stylecolors";cols.setAttribute("role","group");cols.setAttribute("aria-label","Kleur");
  Object.entries(STYLE_ACCENTS).forEach(([k,c])=>{const b=document.createElement("button");b.type="button";b.dataset.color=k;b.title=ACCENT_NL[k]||k;b.setAttribute("aria-label",b.title);b.style.setProperty("--sw",c);b.onclick=()=>{cur.accent=k;pick()};cols.append(b)});card.append(cols);
  UX.text(card,"Achtergrond","h3");const chips=document.createElement("div");chips.className="stylechips";chips.setAttribute("role","group");chips.setAttribute("aria-label","Achtergrond");
  STYLE_THEMES.forEach(t=>{const b=document.createElement("button");b.type="button";b.dataset.theme=t;b.textContent=STYLE_NL[t]||t;b.onclick=()=>{cur.theme=t;pick()};chips.append(b)});card.append(chips);
- const st=UX.text(card,"Seizoen wisselt vanzelf. Je keuze wordt meteen bewaard.");st.className="mut";st.setAttribute("role","status");
- const paint=()=>{cols.querySelectorAll("button").forEach(b=>{const on=b.dataset.color===cur.accent;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});chips.querySelectorAll("button").forEach(b=>{const on=b.dataset.theme===cur.theme;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});updateStylePreview(cur,"profile",prev)};
- const pick=()=>{paint();setHomeSkin(cur);st.textContent="Opslaan…";Promise.resolve().then(()=>{if(!window.PD_AUTH?.saveStyle)throw new Error("Opslaan kan nu niet, je bent offline of niet ingelogd.");return window.PD_AUTH.saveStyle(cur.theme,cur.accent)}).then(t=>{if(t)st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."})};
+ const st=UX.text(card,group?"Deze stijl zien alle leden op de groepspagina. Je keuze wordt meteen bewaard.":"Seizoen wisselt vanzelf. Je keuze wordt meteen bewaard.");st.className="mut";st.setAttribute("role","status");
+ const paint=()=>{cols.querySelectorAll("button").forEach(b=>{const on=b.dataset.color===cur.accent;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});chips.querySelectorAll("button").forEach(b=>{const on=b.dataset.theme===cur.theme;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});updateStylePreview(cur,kind,prev)};
+ const pick=()=>{paint();setHomeSkin(cur);st.textContent="Opslaan…";Promise.resolve().then(()=>{if(!save)throw new Error("Opslaan kan nu niet, je bent offline of niet ingelogd.");return save(cur.theme,cur.accent)}).then(t=>{if(t)st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."})};
  paint()});const c=$("#uxClose");if(c)c.addEventListener("click",()=>{if(document.body.classList.contains("home"))renderHome()},{once:true})}
 function accountSheet(){const a=window.PD_AUTH?.account?.();UX.dialog("Account",card=>{const list=document.createElement("div");list.className="uxlist";card.append(list);
  const row=document.createElement("div");row.className="uxitem";row.innerHTML=`<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Google-account</b><small class="mut">${!a?"niet ingelogd":a.anonymous?"nog niet gekoppeld":UX.esc(a.email||"gekoppeld")}</small></span>`;list.append(row);
@@ -2023,12 +2015,60 @@ function settingsGo(k){
    row.querySelectorAll("[data-daily-diff]").forEach(b=>b.onclick=()=>{const v=b.dataset.dailyDiff;PLAYER_PREFS.dailyDifficulty=Object.assign({},PLAYER_PREFS.dailyDifficulty,{[t]:v});row.querySelectorAll("[data-daily-diff]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))});st.textContent="";window.dispatchEvent(new CustomEvent("pdupdatedailydifficulty",{detail:{type:t,difficulty:v}}))});list.append(row)});
   UX.text(card,"Je favorieten kies je bij Puzzelen met het sterretje.").className="mut prefnote";card.append(st)});return}
   if(k==="name"){nameEdit($("#home"));return}
- if(k==="style"){styleSheet();return}
+ if(k==="style"){styleSheet("profile");return}
  if(k==="account"){accountSheet();return}
  if(k==="out"){window.PD_AUTH?.signOut?.();return}}
 /* Groepsbeheer op de groepspagina (S41c, B13): de groepsnaam opent het wisselen, het tandwiel (alleen groepsbeheerders) de instellingen. */
 function groupManager(){const g=($("#group").value||"").trim().toLowerCase();return GROUP_MEMBERSHIPS.some(m=>m&&String(m.groupId||"").toLowerCase()===g&&m.status==="approved"&&m.role==="admin")}
-function openGroupSettings(at){window.dispatchEvent(new Event("pdopengroup"));setTimeout(()=>{const e=$(at);if(e)e.scrollIntoView({block:"start"})},160)}
+function openGroupSettings(){HVIEW="groupset";renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()}
+/* S41h deel 3: Groepsinstellingen als pagina in de nieuwe stijl (alleen beheerders); groep kiezen, deelnemen en nieuwe groep als paneel voor iedereen. */
+function renderGroupSettings(h){const G=window.PD_GROUP?.info?.()||{gid:$("#group").value,name:GROUP_NAME,manager:groupManager(),code:"",murNames:[],members:groupPlayers().map(p=>({playerId:uidOf(p),name:playerName(p),admin:false}))};setHomeSkin(GROUP_STYLE);
+ const ic=d=>`<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
+  row=(k,d,label,val)=>`<button class="setrow" data-gs="${k}">${ic(d)}<b>${label}</b><span class="mut">${val||""}</span><span class="setgo" aria-hidden="true">›</span></button>`,
+  av=m=>`<span class="gsav" style="--c:${STYLE_ACCENTS[styleForPlayer(m.playerId).accent]||"var(--pc)"}">${UX.esc((m.name||"?")[0].toUpperCase())}</span>`,
+  members=G.members.slice().sort((a,b)=>(b.playerId===uid)-(a.playerId===uid)||a.name.localeCompare(b.name));
+ h.innerHTML=`<div class="hwrap gset"><button class="gsback" id="gsBack" type="button"><span aria-hidden="true">‹</span> ${UX.esc(G.name||GROUP_NAME)}</button><h1 class="htitle">Groepsinstellingen</h1><p class="mut hsub">${G.manager?"Alleen beheerders zien dit scherm.":"Alleen een beheerder kan de groep aanpassen."}</p>
+ ${G.manager?`<section class="hsec"><div class="hsechd"><h3>Groep</h3></div><div class="hcard ptcard setcard">`+
+  `<div class="setrow setname" data-gs-name>${ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>')}<b>Groepsnaam</b><button class="setlink" type="button" data-gs="name">${UX.esc(G.name||GROUP_NAME)} <span aria-hidden="true">›</span></button></div>`+
+  row("style",'<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="13.5" r="1"/>',"Groepsstijl",[STYLE_NL[GROUP_STYLE.theme],ACCENT_NL[GROUP_STYLE.accent]].filter(Boolean).join(" · "))+
+  row("cast",'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',"Murdoku-personages",G.murNames.length?G.murNames.length+" namen":"")+`</div></section>`:""}
+ <section class="hsec"><div class="hsechd"><h3>Leden</h3><span class="mut">${members.length} ${members.length===1?"puzzelaar":"puzzelaars"}</span></div><div class="hcard ptcard setcard gsmembers">${members.map(m=>`<div class="setrow gsmember">${av(m)}<b>${UX.esc(m.name)}${m.playerId===uid?' <i class="mut">(jij)</i>':""}</b><span class="mut">${m.admin?"beheerder":"lid"}</span></div>`).join("")}<div id="gspending"></div></div>
+ ${G.manager?`<button class="hbig gsinvite" type="button" data-gs="invite">+ Iemand uitnodigen</button><p class="mut hnote">Met een uitnodiging schuift iemand meteen aan, zonder aparte goedkeuring. De link is een week geldig.</p>`:""}</section>
+ ${G.code?`<section class="hsec"><div class="hsechd"><h3>Groepscode</h3></div><div class="hlist hli gscode"><code>${UX.esc(G.code)}</code><button class="hbig soft" type="button" data-gs="copy">Kopieer</button></div><p class="mut hnote">Deel deze code met iemand die bij jullie groep hoort.</p></section>`:""}
+ <section class="hsec"><div class="hsechd"><h3>Andere groepen</h3></div><div class="hcard ptcard setcard">${row("switch",'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',"Wisselen van groep","")}${row("new",'<path d="M12 5v14M5 12h14"/>',"Nieuwe groep maken","")}</div></section>
+ <p id="gsmsg" class="mut hnote" role="status"></p></div>`;
+ const msg=h.querySelector("#gsmsg");
+ h.querySelector("#gsBack").onclick=()=>showScore("all");
+ h.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{const k=b.dataset.gs;
+  if(k==="name")inlineEdit(h.querySelector("[data-gs-name]"),{label:"Groepsnaam",max:40,value:G.name||GROUP_NAME,hint:"Deze naam zien alle leden.",save:window.PD_GROUP?.saveName});
+  else if(k==="style")styleSheet("group");else if(k==="cast")castSheet(G);else if(k==="invite")inviteSheet();
+  else if(k==="copy"){const c=G.code;Promise.resolve().then(()=>navigator.clipboard.writeText(c)).then(()=>msg.textContent="Code gekopieerd ✓").catch(()=>msg.textContent="Code: "+c)}
+  else if(k==="switch")groupSheet();else if(k==="new")groupSheet("new")});
+ if(G.manager&&window.PD_GROUP?.pending)window.PD_GROUP.pending().then(list=>{const box=h.querySelector("#gspending");if(!box||!list.length)return;box.innerHTML=list.map(x=>`<div class="setrow gsmember">${av({playerId:x.playerId,name:x.name})}<b>${UX.esc(x.name)}</b><button class="hbig" type="button" data-approve="${UX.esc(x.playerId)}">Goedkeuren</button></div>`).join("");
+  box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{b.disabled=true;window.PD_GROUP.approve(b.dataset.approve).then(t=>{msg.textContent=t;renderHome()}).catch(e=>{msg.textContent=e?.message||"Goedkeuren lukt niet.";b.disabled=false})})});
+ UX.home();fitHomePage()}
+function castSheet(G){UX.dialog("Murdoku-personages",card=>{UX.text(card,"Eén naam per regel. Gebruik familie, vrienden of verzonnen namen. Extra namen worden neutraal aangevuld.").className="mut";
+ const ta=document.createElement("textarea");ta.className="uxarea";ta.rows=8;ta.maxLength=500;ta.spellcheck=false;ta.setAttribute("aria-label","Murdoku-personages");ta.value=(G.murNames||[]).join("\n");card.append(ta);
+ const st=UX.text(card,"");st.setAttribute("role","status");
+ const save=document.createElement("button");save.type="button";save.className="uxmain";save.textContent="Opslaan";save.onclick=()=>{save.disabled=true;st.textContent="Opslaan…";Promise.resolve().then(()=>window.PD_GROUP.saveCast(ta.value)).then(t=>{st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."}).finally(()=>save.disabled=false)};
+ const use=document.createElement("button");use.type="button";use.className="uxsoft";use.textContent="Gebruik groepsleden";use.onclick=()=>{const n=G.memberNames||[];ta.value=n.join("\n");st.textContent=n.length?"Groepsleden ingevuld. Voeg eventueel nog namen toe.":"Nog geen groepsleden gevonden."};
+ card.append(save,use)});const c=$("#uxClose");if(c)c.addEventListener("click",()=>{if(HVIEW==="groupset")renderHome()},{once:true})}
+function inviteSheet(){UX.dialog("Iemand uitnodigen",card=>{UX.text(card,"Vul het Google-e-mailadres in waarmee diegene gaat inloggen. Gepuzzellig stuurt de uitnodiging per e-mail en maakt ook een link die je zelf kunt delen.").className="mut";
+ const lab=document.createElement("label");lab.textContent="Google-e-mailadres";const inp=document.createElement("input");inp.type="email";inp.autocomplete="email";inp.placeholder="naam@gmail.com";lab.append(inp);card.append(lab);
+ const st=UX.text(card,"");st.setAttribute("role","status");const out=document.createElement("div");out.className="uxlinkout";out.hidden=true;const link=document.createElement("input");link.type="text";link.readOnly=true;link.setAttribute("aria-label","Uitnodigingslink");
+ const copy=document.createElement("button");copy.type="button";copy.className="uxsoft";copy.textContent="Kopieer link";copy.onclick=()=>Promise.resolve().then(()=>navigator.clipboard.writeText(link.value)).then(()=>st.textContent="Link gekopieerd ✓").catch(()=>st.textContent="Kopieer de link handmatig.");out.append(link,copy);
+ const go=document.createElement("button");go.type="button";go.className="uxmain";go.textContent="Stuur uitnodiging";go.onclick=()=>{go.disabled=true;st.textContent="Uitnodiging maken…";Promise.resolve().then(()=>window.PD_GROUP.invite(inp.value)).then(r=>{link.value=r.link;out.hidden=false;st.textContent=r.msg}).catch(e=>{st.textContent=e?.message||"Uitnodiging maken lukt niet."}).finally(()=>go.disabled=false)};
+ card.append(go,out)})}
+function groupSheet(focus){UX.dialog("Groep kiezen",card=>{const list=document.createElement("div");list.className="uxlist";list.innerHTML='<div class="uxitem mut">Groepen laden…</div>';card.append(list);
+ const st=UX.text(card,"");st.setAttribute("role","status");
+ Promise.resolve().then(()=>window.PD_GROUP?.list?.()||[]).then(rows=>{list.innerHTML="";if(!rows.length){list.innerHTML='<div class="uxitem mut">Je speelt nu solo.</div>';return}
+  rows.forEach(m=>{const b=document.createElement("button");b.type="button";b.className="uxpick";if(m.on)b.setAttribute("aria-current","true");b.disabled=m.status!=="approved";b.innerHTML=`<b>${UX.esc(m.name)}</b><span class="mut">${m.status==="pending"?"wacht op goedkeuring":m.on?"huidige groep":m.admin?"beheerder":"lid"}</span>${m.on?'<span class="uxcheck" aria-hidden="true">✓</span>':""}`;
+   b.onclick=()=>{if(m.on){$("#uxDialog").hidden=true;return}$("#uxDialog").hidden=true;window.dispatchEvent(new CustomEvent("pdswitchgroup",{detail:{groupId:m.groupId,openScore:true}}))};list.append(b)})}).catch(()=>{list.innerHTML='<div class="uxitem mut">Groepen laden lukt nu niet.</div>'});
+ const field=(h3,label,ph,max,btn,act)=>{UX.text(card,h3,"h3");const f=document.createElement("form");f.className="setform uxform";const i=document.createElement("input");i.maxLength=max;i.placeholder=ph;i.setAttribute("aria-label",label);const b=document.createElement("button");b.className="hbig";b.type="submit";b.textContent=btn;f.append(i,b);
+  f.onsubmit=e=>{e.preventDefault();b.disabled=true;st.textContent="Bezig…";Promise.resolve().then(()=>act(i.value)).then(t=>{st.textContent=t}).catch(er=>{st.textContent=er?.message||"Dat lukt nu niet."}).finally(()=>b.disabled=false)};card.append(f);return i};
+ field("Deelnemen met groepscode","Groepscode","Bijv. PUZZEL6",12,"Deelnemen",v=>window.PD_GROUP.join(v));
+ const nw=field("Nieuwe groep maken","Naam van de groep","Naam van de groep",40,"Maken",v=>window.PD_GROUP.create(v));
+ card.append(st);if(focus==="new")setTimeout(()=>nw.focus(),60)})}
 function showScore(who="all"){SCOREORIGIN="home";HVIEW="score";SCOREWHO=who||"all";SWK=0;renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
 function renderScore(h){if(SCOREWHO==="all"&&OPER==="dag")OPER="week";const raw=allRows(),all=statsRows(raw),rows=all.filter(r=>!isFree(r)),today=dstr(),dow=(new Date().getDay()+6)%7,mon0=addDays(today,-dow),TS=Object.keys(TYPES);
  const pl=new Map();groupPlayers().forEach(p=>pl.set(uidOf(p),playerName(p)));rows.forEach(r=>{if(!pl.has(r.uid))pl.set(r.uid,r.name)});if(SCOREWHO===uid&&!pl.has(uid))pl.set(uid,playerName(uid));const us=[...pl.keys()];
@@ -2127,12 +2167,12 @@ function renderScore(h){if(SCOREWHO==="all"&&OPER==="dag")OPER="week";const raw=
   h.querySelectorAll("[data-play-feat]").forEach(b=>b.onclick=()=>{const t=b.dataset.playFeat;withFreshProgress(()=>{const m=progressList({practice:false,type:t,date:today})[0];if(m)resumeProgress(m.k);else load(t,false)})});
  }
  h.querySelectorAll("[data-scroll-same]").forEach(b=>b.onclick=()=>{const e=h.querySelector(".ptsame")||h.querySelector(".ptpvd");e?.scrollIntoView({behavior:"smooth",block:"start"})});h.querySelectorAll(".setcard [data-set]").forEach(b=>b.onclick=()=>settingsGo(b.dataset.set));h.querySelectorAll(".setcard [data-set-online]").forEach(c=>c.onchange=()=>{lsSet("pdshowonline",c.checked?"1":"0");if(c.checked)pingOnline(true);else clearOnline(true)});h.querySelectorAll(".setcard [data-theme-mode]").forEach(b=>b.onclick=()=>{setThemeMode(b.dataset.themeMode);renderHome()});{const sb=$("#sBack");if(sb)sb.onclick=ADMIN_READONLY?()=>{location.href="admin.html"}:()=>{if(SCOREWHO!=="all"&&SCOREORIGIN==="group"){SCOREWHO="all";SWK=0;renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();return}SCOREORIGIN="home";showHome()}};
- {const ge=$("#scoreGroupEdit"),gs=$("#scoreGroupSwitch");if(ADMIN_READONLY){ge?.remove();if(gs)gs.disabled=true}else{if(ge)ge.onclick=()=>openGroupSettings("#groupownerbox");if(gs)gs.onclick=()=>openGroupSettings(".groupmembers")}}
+ {const ge=$("#scoreGroupEdit"),gs=$("#scoreGroupSwitch");if(ADMIN_READONLY){ge?.remove();if(gs)gs.disabled=true}else{if(ge)ge.onclick=openGroupSettings;if(gs)gs.onclick=()=>groupSheet()}}
  if(ADMIN_READONLY){const wrap=h.querySelector(".hwrap.sco");if(wrap&&!wrap.querySelector(".adminviewbar"))wrap.insertAdjacentHTML("afterbegin",'<div class="adminviewbar">👁 Beheerweergave <span>Alleen-lezen · terug met ← naar Beheer</span></div>')}
  h.querySelectorAll(".sviews button").forEach(b=>b.onclick=()=>{const next=b.dataset.who;if(SCOREWHO==="all"&&next!=="all")SCOREORIGIN="group";SCOREWHO=next;SWK=0;renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()});h.querySelectorAll("[data-group-person]").forEach(b=>b.onclick=()=>{SCOREORIGIN="group";SCOREWHO=b.dataset.groupPerson;SWK=0;renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()});
  h.querySelectorAll(".sper button[data-p]").forEach(b=>b.onclick=()=>{OPER=b.dataset.p;lsSet("pdper",OPER);renderHome()});
  h.querySelectorAll(".snav").forEach(b=>b.onclick=()=>{SWK=Math.min(0,SWK+ +b.dataset.w);renderHome()});h.querySelectorAll(".spmain").forEach(b=>b.onclick=()=>{const d=b.parentElement.querySelector(".spdetail"),open=!d.hidden;h.querySelectorAll(".spdetail").forEach(x=>x.hidden=true);h.querySelectorAll(".spmain").forEach(x=>{x.classList.remove("open");x.setAttribute("aria-expanded","false")});if(!open){d.hidden=false;b.classList.add("open");b.setAttribute("aria-expanded","true")}fitHomePage()});UX.home();updatePeerLive();fitHomePage()}
-function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return renderScore(h);setHomeSkin(PROFILE_STYLE);Object.keys(TYPES).forEach(latestFreeProgress);const td=dstr(),ft=featOf(td),now=new Date(),hr=now.getHours();
+function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return renderScore(h);if(HVIEW==="groupset")return renderGroupSettings(h);setHomeSkin(PROFILE_STYLE);Object.keys(TYPES).forEach(latestFreeProgress);const td=dstr(),ft=featOf(td),now=new Date(),hr=now.getHours();
  const groet=hr<6?"Goedenacht":hr<12?"Goedemorgen":hr<18?"Goedemiddag":"Goedenavond",me=($("#name").value||"").trim()||"puzzelaar";
  const datum=now.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"}),g=($("#group").value||"").trim().toLowerCase(),others=groupPlayers().filter(p=>uidOf(p)!==uid),types=favoriteTypes().filter(t=>TYPES[t]),dl=[...new Set([ft,...types])],allTypes=Object.keys(TYPES),raadselsOK=g==="peter-aart-jk4hv92t"||String(GROUP_NAME||"").trim().toLowerCase()==="rekensukkels";
  const pa=progAll(),busyMeta=t=>progressList({practice:false,type:t,date:td},pa)[0]||null;
@@ -2308,7 +2348,7 @@ UX.init();
    if(!list.length){e.preventDefault();focusFirst()}
    else if(e.shiftKey&&(i<=0)){e.preventDefault();list.at(-1).focus()}
    else if(!e.shiftKey&&(i<0||i===list.length-1)){e.preventDefault();list[0].focus()}}
-  if(e.key==='Escape'){const close={hm:'hmx',cm:'cmx',groupaccount:'groupx',uxDialog:'uxClose'}[active.id];
+  if(e.key==='Escape'){const close={hm:'hmx',cm:'cmx',uxDialog:'uxClose'}[active.id];
    if(close){e.preventDefault();document.getElementById(close)?.click()}}
  },true);
  sync();

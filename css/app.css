@@ -865,8 +865,6 @@ body.phone .personview .spmeta{font-size:10px}body.phone .spdrow{grid-template-c
 :is(body.home,.stylepreview)[class*="skin-"]{--pc:var(--home-accent,#2f6fed);--page-tone:color-mix(in srgb,var(--home-accent,#2f6fed) var(--tone-home),var(--bg))}
 
 :is(body.home,.stylepreview).skin-minimal{--page-pattern:none}
-.stylebox{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--line) 15%,var(--card))}
-.stylebox>small{display:block;font-weight:900;margin-bottom:7px}.stylebox label{margin-top:7px}.stylebox select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
 .stylecolors{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.stylecolors button{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;background:var(--sw);border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);font-size:0}.stylecolors button.on{box-shadow:0 0 0 3px var(--fg)}.stylecolors button::after{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:50%;background:rgba(255,255,255,.75);opacity:0}.stylecolors button.on::after{opacity:1}
 .stylepreview{--page-pattern:var(--pp-l,none);margin-top:14px;padding:22px 18px;border:1px solid var(--line);border-radius:14px;background-color:var(--page-tone,var(--bg));background-image:var(--page-pattern);background-size:220px;overflow:hidden}
 :root[data-theme=dark] .stylepreview{--page-pattern:var(--pp-d,none)}
@@ -874,8 +872,7 @@ body.phone .personview .spmeta{font-size:10px}body.phone .spdrow{grid-template-c
 .stylepreview.skin-minimal{background-image:none}
 .stylepreviewlabel{display:block;margin:0 0 24px;font-size:12px;font-weight:700;color:var(--fg)}
 .stylepreviewcard{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 4px 12px var(--sh);border-top:4px solid var(--home-accent)}
-.stylepreviewtitle,.stylepreviewtext,.stylepreviewaction{display:block}.stylepreviewtitle{font-size:14px;font-weight:800}.stylepreviewtext{font-size:12px;color:var(--mut);margin:3px 0 12px}.stylepreviewaction{padding:8px;border-radius:10px;background:var(--home-accent);color:#fff;text-align:center;font-size:12px;font-weight:700}
-.stylehint{font-size:10px;color:var(--mut);margin-top:6px}.stylebox>button{width:100%;margin-top:8px}.murcastbox{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--pc) 4%,var(--card))}.murcastbox>small{display:block;font-weight:900}.murcastbox>p{margin:4px 0 8px;font-size:11px;color:var(--mut)}.murcastbox textarea{display:block;width:100%;resize:vertical;min-height:108px;max-height:220px;font:inherit;line-height:1.45;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg)}.murcastactions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.murcastactions button{width:100%;margin:0}@media(max-width:560px){.murcastactions{grid-template-columns:1fr}}.adminviewbar{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));border-radius:13px;background:color-mix(in srgb,var(--pc) 9%,var(--card));font-size:12px;font-weight:800;margin-bottom:2px}.adminviewbar span{color:var(--mut);font-weight:600}.adminreadonly #scoreGroupEdit{display:none!important}
+.stylepreviewtitle,.stylepreviewtext,.stylepreviewaction{display:block}.stylepreviewtitle{font-size:14px;font-weight:800}.stylepreviewtext{font-size:12px;color:var(--mut);margin:3px 0 12px}.stylepreviewaction{padding:8px;border-radius:10px;background:var(--home-accent);color:#fff;text-align:center;font-size:12px;font-weight:700}.adminviewbar{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));border-radius:13px;background:color-mix(in srgb,var(--pc) 9%,var(--card));font-size:12px;font-weight:800;margin-bottom:2px}.adminviewbar span{color:var(--mut);font-weight:600}.adminreadonly #scoreGroupEdit{display:none!important}
 /* Home responsive finetuning: op iPhone geen dubbele puzzelnavigatie; op iPad grotere typografie zonder extra verticale ruimte. */
 /* iOS legt aan de bovenrand een visuele fade over scrollende inhoud. Houd de mobiele bediening daar bewust onder. */
 body.phone header{display:none!important}
@@ -928,14 +925,12 @@ body.tablet.home #home .hwrap:not(.sco) h2{font-size:30px;line-height:1.04}
 .authmsg{min-height:18px;margin-top:10px!important;font-size:11px!important}
 .authwho{display:flex;align-items:center;gap:10px;text-align:left;margin:14px 0;padding:11px;border-radius:14px;background:color-mix(in srgb,var(--line) 20%,transparent)}
 .authavatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--pc) 10%,var(--card));display:grid;place-items:center;font-weight:900}
-.authwho div{min-width:0;flex:1}.authwho b,.authwho small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.authwho small{color:var(--mut);font-size:11px;margin-top:2px}
-.authactions{display:flex;gap:8px}.authactions button{flex:1}.authsecondary{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.authwho div{min-width:0;flex:1}.authwho b,.authwho small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.authwho small{color:var(--mut);font-size:11px;margin-top:2px}.authsecondary{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 #authbtn .authdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#28a745}
 body.phone #authbtn{width:100%;text-align:left}
 .authform{position:relative;text-align:left}.authform h2,.authform>p{text-align:center}.authform label{display:block;margin:11px 0 0;font-size:12px;font-weight:850;color:var(--mut)}.authform input{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 15px inherit;font-family:inherit;outline:none}.authform input:focus{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 15%,transparent)}.authform>button:not(.authx){width:100%;margin-top:14px}.authx{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:11px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--mut);box-shadow:none}
-.profgroupcard,.groupcurrent,.groupinvite,.groupmembers{margin-top:13px;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--line) 14%,var(--card))}.profgroupcard small,.profgroupcard b,.groupcurrent small,.groupcurrent b,.groupinvite>small,.groupmembers>small{display:block}.profgroupcard b,.groupcurrent b{font-size:17px;margin:2px 0 8px}.profgroupcard button{width:100%;box-shadow:none}.groupform>div+div{margin-top:12px}.groupinvite>div{display:flex;align-items:center;gap:8px;margin-top:7px}.groupinvite code{flex:1;font:900 18px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;padding:9px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}.groupinvite button{width:auto;margin:0}.groupmembers #groupmembers{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.groupmember{padding:5px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:800}.groupswitch{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.groupswitch summary{cursor:pointer;font-weight:850}.groupswitch button{width:100%;margin-top:8px}.groupor{display:flex;align-items:center;gap:9px;margin:12px 0;color:var(--mut);font-size:11px}.groupor:before,.groupor:after{content:"";height:1px;background:var(--line);flex:1}.groupor span{flex:none}.scoregroupedit{margin-left:7px;width:30px;height:30px;padding:0;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mut);box-shadow:none;vertical-align:middle;font-size:14px;display:inline-grid;place-items:center}.scoregroupedit:hover{transform:none}
-.accessinvite{margin-top:13px;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--pc) 5%,var(--card))}.accessinvite>small{display:block;font-weight:900}.accessinvite>p{margin:4px 0 8px!important;text-align:left!important;font-size:11px!important}.accessinvite button{width:100%;margin-top:8px}.accessinvite #inviteout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:8px}.accessinvite #inviteout[hidden]{display:none}.accessinvite #inviteout input{margin:0;font-size:11px}.accessinvite #inviteout button{width:auto;margin:0;padding:8px 10px}.groupform>p{line-height:1.45}#onboardsuggest{width:100%;background:color-mix(in srgb,var(--pc) 10%,var(--card));border-color:var(--pc);color:var(--fg)}#signupout,#onboardout{width:100%;margin-top:8px}
-@media(max-width:560px){.authcard{padding:22px 18px}.groupform{max-height:calc(100dvh - 28px);overflow:auto}.accessinvite #inviteout{grid-template-columns:1fr}}
+.profgroupcard{margin-top:13px;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--line) 14%,var(--card))}.profgroupcard small,.profgroupcard b{display:block}.profgroupcard b{font-size:17px;margin:2px 0 8px}.profgroupcard button{width:100%;box-shadow:none}.groupor{display:flex;align-items:center;gap:9px;margin:12px 0;color:var(--mut);font-size:11px}.groupor:before,.groupor:after{content:"";height:1px;background:var(--line);flex:1}.groupor span{flex:none}.scoregroupedit{margin-left:7px;width:30px;height:30px;padding:0;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mut);box-shadow:none;vertical-align:middle;font-size:14px;display:inline-grid;place-items:center}.scoregroupedit:hover{transform:none}#onboardsuggest{width:100%;background:color-mix(in srgb,var(--pc) 10%,var(--card));border-color:var(--pc);color:var(--fg)}#signupout,#onboardout{width:100%;margin-top:8px}
+@media(max-width:560px){.authcard{padding:22px 18px}}
 /* Schakelaar voor puzzels met automatische kruisjes. */
 #autocross[hidden]{display:none!important}
 #autocross{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px}
@@ -999,17 +994,10 @@ html.tap body.hintside #stage{touch-action:pan-x pan-y}
 .stylepreviewlabel{margin:0}
 .stylepreviewcard{width:70%;max-width:210px;padding:9px;border-top-width:3px;border-radius:11px}
 .stylepreviewtitle{font-size:12px;margin-bottom:6px}.stylepreviewaction{font-size:11px;padding:6px}
-.stylehint,.murcastbox>p,.accessinvite>p,.authmsg{font-size:12px!important;line-height:1.5}
+.authmsg{font-size:12px!important;line-height:1.5}
 .ddmetric small,.ddstatus small,.smetric small,.smetric div>span,.srecent small,.spdlab{font-size:12px}
 .spmeta,body.phone .personview .spmeta{font-size:12px;line-height:1.5}
-.authmsg{min-height:24px;overflow-wrap:anywhere;text-align:left!important}
-.stylestatus{margin-bottom:0}
-#groupownerbox>label{margin-top:16px}#groupnamesave{margin:10px 0 4px;min-height:44px}
-#groupownerbox>.stylebox,#groupownerbox>.murcastbox{margin-top:20px}
-.groupinvite>div{flex-wrap:wrap;gap:12px}.groupinvite code{min-width:0;overflow-wrap:anywhere}
-.murcastactions{gap:12px}.murcastactions button,.groupswitch button{min-height:44px}
-#murdokunames[readonly]{pointer-events:none;resize:none}
-#murdokuedit{margin-bottom:10px}
+.authmsg{min-height:24px;overflow-wrap:anywhere;text-align:left!important}#groupnamesave{margin:10px 0 4px;min-height:44px}
 .authcard{touch-action:pan-y;overscroll-behavior:none}
 .mc .rl{font-size:max(10px,calc(var(--ms)*.16));font-weight:800;opacity:1;background:none;color:white;-webkit-text-stroke:max(2.2px,calc(var(--ms)*.05)) hsl(0 0% 6%);paint-order:stroke fill;text-transform:none;letter-spacing:0;line-height:1.2}.mc .rl.vv{writing-mode:vertical-rl;padding:3px 0}
 /* Meer lucht in de Home-kop, zonder de puzzellijsten uit te rekken. */
@@ -1190,8 +1178,7 @@ body[data-t=mur][data-input-mode=fill] #inputmode button.on{background:var(--mod
 /* Verder puzzelen klapt op Home zelf open. */
 details.hcontgroup{display:block;border:0;background:transparent;align-self:start}details.hcontgroup>summary{list-style:none;width:100%;cursor:pointer;position:relative;z-index:1;background:color-mix(in srgb,var(--tc,var(--pc)) 6%,var(--card));border-color:color-mix(in srgb,var(--tc,var(--pc)) 25%,var(--line))}details.hcontgroup>summary::-webkit-details-marker{display:none}.hresumeaction{flex:none;padding:5px 9px;border-radius:9px;background:color-mix(in srgb,var(--pc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 22%,var(--line));color:var(--fg);font-size:10px;font-weight:850;line-height:1.2}.hgroupaction{background:color-mix(in srgb,var(--tc,var(--pc)) 11%,var(--card));border-color:color-mix(in srgb,var(--tc,var(--pc)) 28%,var(--line))}.hgroupaction .hclose{display:none}details.hcontgroup[open] .hgroupaction .hchoose{display:none}details.hcontgroup[open] .hgroupaction .hclose{display:inline}.hcontgroupitems{display:grid;gap:5px;margin:-7px 0 2px;padding:15px 8px 8px;border:1px solid color-mix(in srgb,var(--tc,var(--pc)) 18%,var(--line));border-top:0;border-radius:0 0 16px 16px;background:color-mix(in srgb,var(--card) 72%,transparent);box-shadow:0 7px 16px rgba(0,0,0,.06)}.hcontgroupitems .hcontrow{margin:0}.hcontgroupitems .hcont{min-height:50px;padding:7px 10px;background:color-mix(in srgb,var(--card) 94%,var(--bg));border-color:color-mix(in srgb,var(--line) 70%,transparent);border-radius:11px;box-shadow:none}.hcontgroupitems .hdelete{box-shadow:none;background:color-mix(in srgb,var(--card) 94%,var(--bg));border-radius:11px}.hcontgroups{align-items:start}
 /* Uitklappers worden in core.js geanimeerd, omdat native details-autohoogte op iPad niet betrouwbaar animeert. */
-/* Lange profiel- en groepsvensters scrollen als één iOS-oppervlak; dat voelt soepeler dan een scrollvak ín een vaste overlay. */
-#groupaccount.authcover{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;padding-top:max(20px,var(--safe-top));padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}#groupaccount.authcover[hidden]{display:none}#groupaccount .authcard{max-height:none;overflow:visible;margin:0 auto;touch-action:auto}
+
 /* Compacte multi-groepenweergave op Home. */
 .gpage{display:flex;flex-direction:column;gap:14px}.pttabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.pttabs .gtabs{flex:1 1 260px;display:flex}.pttabs .gtabs button{flex:1}.gpage .gwho{align-self:flex-start;flex-wrap:wrap}.ptstreak{margin-left:auto;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,#f2a000 15%,var(--card));color:color-mix(in srgb,#c97a00 80%,var(--fg));font-size:13px;font-weight:800;white-space:nowrap}.gname{all:unset;cursor:pointer;font-weight:800;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gname i{font-style:normal;font-weight:600;color:var(--mut)}.gname:hover{text-decoration:underline}.gname:focus-visible{outline:2px solid var(--pc);outline-offset:2px;border-radius:4px}.ptgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}.ptcol{display:flex;flex-direction:column;gap:14px;min-width:0}.ptcard{padding:16px 20px}.ptcellbtn,.ptrec,button.ptic,.ptdots button,.ptbars button{all:unset;box-sizing:border-box;cursor:pointer}.ptcellbtn{display:flex;flex-direction:column;gap:2px;min-width:0;border-radius:10px}.ptbars button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:8px}.ptbars button[disabled]{cursor:default}.ptlink,.ptchip[role=button]{cursor:pointer}.ptcellbtn:focus-visible,.ptrec:focus-visible,button.ptic:focus-visible,.ptdots button:focus-visible,.ptbars button:focus-visible,.ptlink:focus-visible{outline:2px solid var(--pc);outline-offset:2px}.pthead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pthead b{font-size:18px}.pthead .mut{font-size:12px;font-weight:700}.ptsub{font-size:13px;margin:2px 0 4px}.ptrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}.ptics{display:flex;flex-wrap:wrap;gap:4px}.ptics .ticon,.ptsrow .ticon,.ptdet .ticon,.ptpbars .ticon{width:24px;height:24px;font-size:12px;border-radius:7px;box-shadow:none}.ptic .ticon{opacity:.25}.ptic.done .ticon{opacity:1}.ptic.busy .ticon{opacity:.7;outline:2px dashed #c97a00;outline-offset:1px}.ptn{color:var(--mut);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.ptpvdhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}.ptpvdhead b{display:block;font-size:18px}.ptpvdhead small{font-size:13px}.ptprow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.ptprow.faded{opacity:.5}.ptprow strong{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.ptprow strong.okc,.pthead .okc{color:var(--ok);font-size:14px}.ptprow strong.busyc{color:#c97a00;font-size:14px}.ptbadges{display:inline-flex;gap:4px}.ptline{margin-top:8px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700}.ptline.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card))}.ptline.warm{background:color-mix(in srgb,#f2a000 12%,var(--card))}.ptfoot{margin-top:6px;font-size:13px}.ptplay{margin-top:10px;width:100%;padding:11px;border-radius:12px;background:var(--pc);color:#fff;font-weight:800;border:0}.ptsrow{display:flex;gap:10px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.ptsrow>div{min-width:0}.ptsrow>div>span{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ptchip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--line) 22%,transparent);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.ptchip .rq{padding:0;background:transparent}.ptbars{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.ptbars i{width:100%;border-radius:6px;background:color-mix(in srgb,var(--ok) 40%,var(--card))}.ptbars .td i{background:var(--ok)}.ptbars small{font-size:12px;font-weight:800;color:var(--mut)}.ptbars span{font-size:12px;font-weight:700;color:var(--mut)}.ptbars .td span{color:var(--fg);font-weight:800}.ptdaylab{scroll-margin-top:16px;font-weight:800;font-size:13px;color:var(--mut);padding:0 4px;margin-bottom:-6px}.ptdays{padding:4px 18px}.ptday{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.ptday:first-child{border-top:0}.ptday>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer}.ptday>summary::-webkit-details-marker{display:none}.ptwho{flex:1;min-width:0}.ptwho b{display:block;font-size:15px}.ptwho small{font-size:12px;font-weight:700}.ptday .ptics .ticon{width:20px;height:20px;font-size:12px;border-radius:6px}.ptchev{display:inline-flex;width:18px;height:18px;color:var(--mut);transition:transform .2s}.ptchev svg{width:18px;height:18px}.ptday[open] .ptchev{transform:rotate(90deg)}.ptdet{display:flex;flex-direction:column;gap:7px;padding:0 0 12px 8px;max-width:620px}.ptdet>div{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.ptdn{flex:1;min-width:0}.ptdet b{font-variant-numeric:tabular-nums}.ptfree{font-size:12px}.ptper{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ptper .mut{font-size:13px;font-weight:700}.ptpeople{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.ptperson{display:flex;flex-direction:column;gap:12px;text-align:left;color:var(--fg);padding:16px 18px}.ptphead{display:flex;align-items:center;gap:10px}.ptphead>span:first-child{flex:1;min-width:0}.ptphead b{display:block;font-size:17px}.ptphead b i{font-style:normal;font-weight:600;color:var(--mut)}.ptphead small{font-size:12px;font-weight:700}.ptnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--line) 18%,transparent)}.ptnums b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.ptnums small{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:12px;font-weight:700}.ptnums>span{display:flex;flex-direction:column;gap:2px;min-width:0}.ptnums small.ptcnt{font-weight:600;display:block}.ptnums .rq,.ddpres .rq{padding:0;background:transparent}.ptpbars{display:flex;flex-direction:column;gap:5px}.ptme{cursor:default}.ddnums{margin:10px 0}.ddplab{font-size:12px;font-weight:800;color:var(--mut);margin-top:4px}.ddnote{font-size:12px;margin-top:6px}.ddpeople .ptprow+.ddplab{margin-top:12px}.ptprow strong.mutc{color:var(--mut);font-size:14px}.ddpeople .ptprow{padding:6px 0}.ptprow.ddprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ddprow .gname{min-width:72px}.ddpres{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:800}.ddpres strong{color:var(--fg);font-size:15px}.rqok{color:var(--ok);font-weight:800;white-space:nowrap}.ddstatus .rqok{margin-left:auto}.ptnums4{grid-template-columns:repeat(4,minmax(0,1fr))}.ptpbars>span{display:flex;align-items:center;gap:7px;max-width:340px}.ptpbars i{height:8px;border-radius:4px;opacity:.75}.ptpbars small{color:var(--mut);font-size:12px;font-weight:800}.ptsamen .ptnums{background:transparent;padding:0}.ptsamen .ptnums b{font-size:22px}.ptsamen .ptnums .ticon{width:18px;height:18px;font-size:12px;border-radius:5px;box-shadow:none}.ptdots{gap:4px;flex-wrap:wrap;margin-top:2px}.ptdots button{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--line) 90%,transparent);font-style:normal;font-size:12px;font-weight:800;color:var(--mut)}.ptdots button.done{position:relative;background:var(--ok);border-color:var(--ok);color:#fff}.ptdots button.busy{border-style:dashed;border-color:#c97a00}.ptrec{display:flex;width:100%;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:14px}.ptrec .ticon{width:26px;height:26px;font-size:12px;box-shadow:none}.ptrec small{display:block;font-size:12px}.ptrec time{font-size:12px;font-variant-numeric:tabular-nums}.mhelpleg{list-style:none;margin:0 0 10px -1.2em;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,transparent);line-height:1.9}.hexdot{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;stroke-width:1.6;stroke-linejoin:round}.hexdot.b{fill:#2f86bc;stroke:#fff}.hexdot.z{fill:#35363b;stroke:#fff}.ptmile{flex-basis:100%;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px}@media(max-width:640px){.ptgrid{display:flex;flex-direction:column;align-items:stretch}.ptrecent{order:4}.ptcol{display:contents}.ptied{order:1}.ptpvd{order:2}.ptsame{order:5}.ptcard{padding:14px 16px}.ptrow{grid-template-columns:72px minmax(0,1fr) auto;gap:8px}.ptstreak{margin-left:0}.ptpeople{grid-template-columns:1fr}.ptnums4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ===== Designronde 2026-10-25: rustige hiërarchie, minder dashboard/AI-look ===== */
@@ -1207,12 +1194,10 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 .hresumeaction{background:transparent;border:0;padding:4px 0 4px 8px;color:var(--fg);font-size:10px}
 .hcontgroupitems{box-shadow:none;background:color-mix(in srgb,var(--card) 86%,transparent)}
 /* Instellingen: visuele secties, zonder voor ieder onderdeel een nieuwe kaartstijl. */
-.authform>.stylebox,.authform>.profileprefs,.authform>.profgroupcard,.authform>.accessinvite,
-.groupform>.groupmembers,.groupform>.groupcurrent,.groupform #groupownerbox>.stylebox,
-.groupform .murcastbox,.groupform>.groupinvite{box-shadow:none}
-.authform>label,.profileprefs,.profgroupcard,.accessinvite,.groupmembers,.groupcurrent,.murcastbox,.groupinvite{scroll-margin-top:18px}
-.authform small,.groupform small{letter-spacing:.01em}
-.stylehint,.profileprefs .mut.sm,.groupinvite .mut.sm{line-height:1.45}
+.authform>.profileprefs,.authform>.profgroupcard{box-shadow:none}
+.authform>label,.profileprefs,.profgroupcard{scroll-margin-top:18px}
+.authform small{letter-spacing:.01em}
+.profileprefs .mut.sm{line-height:1.45}
 
 /* Designverfijning: functionele lijniconen en schaalbare groepsweergave. */
 .uiicon{width:18px;height:18px;flex:0 0 18px}
@@ -1233,8 +1218,6 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 /* Functionele iconenset: één rustige lijnstijl door de interface. */
 .htheme .thi{display:grid;place-items:center}.htheme .thi .uiicon{width:16px;height:16px}
 .scoregroupedit .uiicon{width:17px;height:17px;display:block}
-.sectionicon{display:flex!important;align-items:center;gap:7px}
-.sectionicon .uiicon{width:17px;height:17px;opacity:.75}
 #hintb,#helpb,#ctrlb{align-items:center;gap:7px}
 #hintb .uiicon,#helpb .uiicon,#ctrlb .uiicon{width:17px;height:17px;flex:0 0 17px}
 #more .ic{display:grid;place-items:center}
@@ -1340,17 +1323,7 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 @media(prefers-reduced-motion:reduce){
  .pagein,#more.open,.daydetail,#hm:not([hidden]),#cm:not([hidden]),.authcover:not([hidden]),#hm:not([hidden])>.hc,#cm:not([hidden])>.hc,.authcover:not([hidden])>.authcard,#fin:not([hidden]),.peerlivepop:not([hidden]),#archp.open,#pmp.open,body.newpick #npm{animation:none!important}
 }
-/* Profiel en Groep voelen op grotere schermen als volwaardige hoofdpagina's. */
-@media(min-width:761px){
- #groupaccount.authcover{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding:18px max(24px,calc((100vw - 1180px)/2)) 42px}
- #groupaccount .authcard{width:100%;max-width:1180px;min-height:calc(100dvh - 60px);box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;padding:18px 8px 36px}
- #groupaccount .authdialoghead{background:var(--bg)}
-}
-/* iPhone behoudt bewust de compacte éénkolomsweergave. */
-@media(max-width:760px){
- #groupaccount.authcover{padding-inline:max(12px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 94%,transparent)}
- #groupaccount .authcard{width:min(430px,100%)}
-}
+
 /* Groepsleden: bewust extra ademruimte rechts van de chevron. */
 .sgroupperson{grid-template-columns:38px minmax(120px,1fr) minmax(68px,auto) minmax(92px,auto) 32px;padding-right:24px}
 .sgopen{width:32px;height:32px}
@@ -1371,13 +1344,7 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 @keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gpDialogIn{from{opacity:.08;transform:translateY(10px) scale(.982)}to{opacity:1;transform:none}}
 @keyframes gpPanelIn{from{opacity:.08;transform:translateY(9px)}to{opacity:1;transform:none}}
-/* Profiel en Groep zijn echte pagina's, geen klikbare modal-achtergrond. */
-#groupaccount.authpage{position:fixed;inset:0;z-index:70;overflow:auto;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;cursor:default}
-#groupaccount.authpage .authcard{max-width:1180px;margin:0 auto;background:transparent;box-shadow:none;border:0;border-radius:0;min-height:100dvh}
-#groupaccount.authpage .authdialoghead{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#groupaccount.authpage .authx{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-#groupaccount.authpage .authx .uiicon{width:21px;height:21px}
-@media(max-width:760px){#groupaccount.authpage{padding:0 12px 28px}#groupaccount.authpage .authcard{width:100%;max-width:520px;padding-top:10px}}
+
 /* Persoonlijke uitklapper: geometrisch gecentreerd en het hele rondje draait. */
 .sphead strong{display:flex;align-items:center;justify-content:flex-end;gap:7px}
 .spchev{box-sizing:border-box;display:grid!important;place-items:center!important;width:28px!important;height:28px!important;min-width:28px;margin:0!important;padding:0!important;line-height:0;transform-origin:50% 50%}
@@ -1398,11 +1365,9 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 }
 /* Pre-live scrollstabiliteit: voorkom horizontale sprong tussen korte en lange Puzzelen-tabs. */
 @supports (scrollbar-gutter:stable){html{scrollbar-gutter:stable}}
-/* Murdoku-cast: het leesvlak zelf mag op touch/Pencil direct verticaal scrollen. */
-.murcastbox textarea{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+
 /* Pre-live polish v198: neutrale hoofdnavigatie, veilige iPad-randen en ruimere groepschevrons. */
-@supports (padding-top:env(safe-area-inset-top)){body{background-color:var(--bg)}#groupaccount.authpage{padding-top:var(--safe-top);background:var(--bg)}}
-#groupaccount.authpage .authcard{padding-top:0!important}
+@supports (padding-top:env(safe-area-inset-top)){body{background-color:var(--bg)}}
 .sgroupperson{padding-right:28px;grid-template-columns:38px minmax(120px,1fr) minmax(68px,auto) minmax(92px,auto) 34px}
 .sgopen{justify-self:center;margin-right:2px}
 /* Iets duidelijkere, maar rustige pagina-overgang. */
@@ -1420,18 +1385,11 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 #more .mlist #reset.arm{color:#c22}
 #more .mlist #reset.arm .ic{color:currentColor}
 /* v200: Profiel en Groep gebruiken op alle schermgroottes hetzelfde volledige-paginamodel. */
-#groupaccount.authpage{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(28px,env(safe-area-inset-bottom))}
-#groupaccount.authpage .authcard{width:100%;max-width:1180px;min-height:100dvh;margin:0 auto}
-@media(max-width:760px){#groupaccount.authpage .authcard{max-width:none;padding-top:0}.authdialoghead{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
+
+@media(max-width:760px){.authdialoghead{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
 #authbtn .authpersonicon{width:22px;height:22px;flex:0 0 22px}
 #more #authbtn{justify-content:flex-start}
-/* v202: laatste samenhangende pre-live UX-polish. */
-#groupaccount.authpage{background-color:var(--bg);background-image:var(--skin-bg,none);background-attachment:local;background-position:center top}
-#groupaccount.authpage .authdialoghead{top:0;border-bottom:1px solid color-mix(in srgb,var(--home-accent,var(--pc)) 26%,var(--line));background:color-mix(in srgb,var(--bg) 88%,transparent)}
-#groupaccount.authpage .authcard{padding-top:max(8px,var(--safe-top))!important}
-#groupaccount.authpage .authdialoghead{padding-top:calc(var(--auth-safe-top) + 4px)}
-@media(min-width:761px){#groupaccount .stylepreview{display:none}}
-@media(max-width:760px){#groupaccount .stylepreview{max-height:118px;overflow:hidden}}
+
 /* Actieve hoofdnavigatie is een duidelijke bestemming, niet alleen een klein bolletje. */
 /* Betekenisvolle kleur blijft zichtbaar zonder het hele menu bont te maken. */
 #more #streak{display:flex;align-items:center;gap:8px;color:var(--fg)}
@@ -1442,9 +1400,8 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 /* Pagina's komen als één geheel binnen; geen halve fade tijdens async invulling. */
 .pagein{animation:pageWholeIn 420ms cubic-bezier(.16,.78,.28,1) both!important}
 @keyframes pageWholeIn{0%{opacity:0;transform:translateY(16px)}55%{opacity:.72}100%{opacity:1;transform:none}}
-#groupaccount.authpage:not([hidden]){animation:pageWholeIn 420ms cubic-bezier(.16,.78,.28,1) both}
 /* Niet-puzzelweergaven houden overal een natuurlijk verticaal iOS-scrolloppervlak. */
-body.home #home,#groupaccount.authpage,#side,#more{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+body.home #home,#side,#more{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 body.home #home{min-height:calc(100dvh + 2px)}
 body:not(.home) #stage{overscroll-behavior:none}
 /* v203: touchzones onzichtbaar, chevrons lucht, echte scrolloppervlakken en stabiele reveals. */
@@ -1454,49 +1411,16 @@ body:not(.home) #stage{overscroll-behavior:none}
 /* Alle app-/menu-/overzichtspagina's zijn echte verticale scrollers; het puzzelbord blijft vast. */
 body.home{overflow:hidden}
 body.home #home{height:calc(100dvh - var(--safe-top));min-height:calc(100dvh - var(--safe-top));overflow-y:scroll!important;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:max(2px,env(safe-area-inset-bottom))}
-#groupaccount.authpage{height:100dvh;overflow-y:scroll!important;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
-#groupaccount.authpage .authcard{min-height:calc(100dvh + 2px)}
 #side,#more{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
 body:not(.home):not(.newpick){overflow:hidden}
 body:not(.home):not(.newpick) #stage{overscroll-behavior:none}
 /* Geen animatie meer over half-gerenderde kaarten: alleen een korte, uniforme fade van de reeds opgebouwde pagina. */
 .pagein{animation:pageReadyIn 180ms ease-out both!important}
 @keyframes pageReadyIn{from{opacity:.72}to{opacity:1}}
-#groupaccount.authpage:not([hidden]){animation:none!important}
-#groupaccount.authpage.ui-reveal{animation:pageReadyIn 180ms ease-out both!important}
-@media(prefers-reduced-motion:reduce){.pagein,#groupaccount.authpage.ui-reveal{animation:none!important}}
-/* v204: full-page instellingen volgen het echte thema en blijven volledig onder de iOS-statuszone. */
-#groupaccount.authpage{--auth-safe-top:max(var(--safe-top),12px);--auth-safe-bg:var(--bg);background-color:var(--page-tone,var(--bg))!important;background-image:var(--page-pattern,none)!important;padding-top:var(--auth-safe-top)!important}
-:root[data-theme=dark] #groupaccount.authpage{background-image:var(--pp-d,var(--page-pattern,none))!important}
-#groupaccount.authpage .authdialoghead{top:calc(-1 * var(--auth-safe-top))!important;margin-top:calc(-1 * var(--auth-safe-top))!important}
-#groupaccount.authpage .authcard{padding-top:0!important}
-/* Canonieke pre-live uitlijning voor thema-, catalogus- en dagregelpolish. */
-#groupaccount.authpage{
-  background-size:380px 380px!important;
-  background-position:center top!important;
-  background-attachment:fixed!important;
-}
-#groupaccount.authpage .authdialoghead{
-  border-bottom-color:color-mix(in srgb,var(--home-accent,var(--pc)) 52%,var(--line))!important;
-  box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--home-accent,var(--pc)) 24%,transparent);
-  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%);
-}
-#groupaccount.authpage .authdialoghead h2{color:var(--home-accent,var(--pc))}
-#groupaccount .stylebox{border-top:3px solid color-mix(in srgb,var(--home-accent,var(--pc)) 72%,var(--line))}
-#groupaccount .stylecolors button.on::before{box-shadow:0 0 0 3px var(--home-accent,var(--pc)),0 0 0 5px var(--card)!important}
+@media(prefers-reduced-motion:reduce){.pagein{animation:none!important}}
 
 /* Binair-potlood iets terug voor meer onderscheid met definitieve invoer. */
 body[data-t=bin] .c .nt{left:7%;top:6%;width:58%;height:58%;opacity:.54}
-/* Canonieke safe-area voor Profiel en Groep: één bron voor paginapadding en vaste bovenkap. */
-@media(max-width:760px){
- #groupaccount.authpage{--auth-safe-top:calc(var(--safe-top) + 4px);--auth-safe-bg:var(--page-tone,var(--bg))}
-}
-#groupaccount.authpage::before{
-  content:"";position:fixed;z-index:30;top:0;left:0;right:0;
-  height:var(--auth-safe-top);
-  background:var(--auth-safe-bg);
-  pointer-events:none;
-}
 
 /* v210: bestaande presence hersteld; op iPhone blijft de onlineknop bewust compact. */
 @media(max-width:560px){
@@ -1545,8 +1469,7 @@ body:not(.phone) .appnav{top:0;padding:calc(var(--safe-top,0px) + 8px) 16px 8px;
 body.phone .appnav{bottom:0;padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);border-top:1px solid var(--line)}
 body.phone .appnav button{flex-direction:column;gap:2px;min-height:50px;font-size:12px}
 body.hasnav:not(.phone){padding-top:var(--navh)}
-body.hasnav:not(.phone) #groupaccount.authpage,body.hasnav:not(.phone) #groupaccount.authcover{top:var(--navh)}
-body.phone.hasnav #home .hwrap,body.phone.hasnav #groupaccount .authcard{padding-bottom:calc(var(--navh) + 16px)}
+body.phone.hasnav #home .hwrap{padding-bottom:calc(var(--navh) + 16px)}
 /* Profiel = persoonlijke pagina (S41b): instellingen als rustige lijst onderaan. */
 .setcard{padding:8px 0}.setcard .shd1{padding:8px 20px 0}
 .setrow{display:grid;grid-template-columns:22px auto minmax(0,1fr) 14px;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 20px;border:0;border-top:1px solid var(--surface-line,var(--line));border-radius:0;background:transparent;box-shadow:none;color:var(--fg);font:inherit;text-align:left}
@@ -1651,3 +1574,26 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .uxnote{color:var(--mut);line-height:1.4}
 .uxadmin{margin:14px 2px 0;font-size:14px}
 .uxadmin a{color:var(--pc-btn,var(--pc));font-weight:800;text-decoration:none}
+/* S41h deel 3: Groepsinstellingen als pagina, groep kiezen als paneel. */
+.gsback{align-self:flex-start;display:inline-flex;gap:6px;padding:4px 0;border:0;background:transparent;box-shadow:none;color:var(--mut);font-size:15px;font-weight:800}
+.gset .setcard{padding:0;overflow:hidden}
+.gset .setcard>.setrow:first-child{border-top:0}
+.setrow.gsmember{grid-template-columns:32px minmax(0,1fr) auto}
+.gsmember b i{font-style:normal;font-weight:600}
+.gsav{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900}
+.gsmember .hbig{flex:none;min-height:36px;padding:0 14px;font-size:14px}
+.gsinvite{flex:none;width:100%}
+.gscode{justify-content:space-between}
+.gscode code{font-size:22px;font-weight:900;letter-spacing:.12em}
+.gscode .hbig{flex:none;min-height:40px}
+.uxarea{width:100%;box-sizing:border-box;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.uxlinkout{display:grid;gap:8px;margin-top:12px}
+.uxlinkout[hidden]{display:none}
+.uxlinkout input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.uxpick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--fg);text-align:left}
+.uxpick b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uxpick span{font-size:13px}
+.uxpick[aria-current]{background:color-mix(in srgb,var(--pc) 8%,var(--card))}
+.uxpick .uxcheck{color:var(--pc-btn,var(--pc));font-weight:900}
+.uxform{margin-top:2px}
+.uxform input{font-size:16px}
