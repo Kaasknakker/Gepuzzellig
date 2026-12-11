@@ -10,7 +10,9 @@ html[data-ui-pending],html[data-auth-pending]{overflow:hidden}
 /* iOS 26 tekent in een app op het beginscherm een vervagende rand over de bovenste ±40 pt, tenzij WebKit bovenaan een vast, bijna schermbreed vlak met achtergrondkleur vindt (LocalFrameView::fixedContainerEdges). Dit vlak vult alleen de veilige marge onder de statusbalk. Geen pointer-events:none: dan wordt het vlak niet gevonden. */
 #statusfill{display:none}
 /* S27: op iPad (vensterstand) is de veilige zone 0 px, het element had dan hoogte 0 en iOS blurde de bovenrand. iOS leest alleen een vast element van minstens 6 px hoog. */
-html[data-standalone] #statusfill{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),6px);background:var(--page-tone,var(--bg));z-index:1;pointer-events:none}
+html[data-standalone] #statusfill{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),6px);background:var(--page-tone,var(--bg));z-index:2147483647;pointer-events:none}
+/* S42: het vlak moet altijd bovenop liggen; een doorzichtig venster of een doorzichtige balk erboven zet de iOS-vervaging weer aan. Op groot scherm volgt het de navigatiebalk. */
+html[data-standalone] body.hasnav:not(.phone) #statusfill{background:var(--card)}
 html[data-ui-pending] #bootveil,html[data-auth-pending] #bootveil{display:grid}
 #bootveil .bootinner{display:flex;align-items:center;gap:5px}
 #bootveil .bootinner i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.28;animation:bootPulse 1s ease-in-out infinite}
@@ -1533,7 +1535,7 @@ body[data-t=bin] .c .nt{left:7%;top:6%;width:58%;height:58%;opacity:.54}
 .ot-auto{--ca:hsl(205 52% 58%);--cb:hsl(205 40% 36%);--cc:hsl(0 0% 92%)}
 .ot-schommel{--ca:hsl(8 62% 55%)}.ot-tent{--ca:hsl(22 72% 56%);--cb:hsl(22 60% 36%)}.ot-boot{--cc:hsl(45 60% 86%)}.ot-ligstoel{--ca:hsl(8 42% 56%);--cb:hsl(28 42% 40%);--cc:hsl(8 42% 90%)}.ot-beeld{--cb:hsl(30 10% 42%);--cc:hsl(40 18% 88%)}.ot-fornuis{--cb:hsl(210 10% 40%)}
 /* Vaste navigatiebalk (S8, B13): één balk, op elk hoofdscherm op dezelfde plek. iPhone onderaan, groot scherm bovenaan. */
-.appnav{position:fixed;left:0;right:0;z-index:80;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.appnav{position:fixed;left:0;right:0;z-index:80;display:flex;justify-content:center;background:var(--card)}
 .appnav[hidden]{display:none}
 .appnavin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;max-width:1040px}
 .appnav button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:6px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:var(--mut);font:inherit;font-weight:700}
