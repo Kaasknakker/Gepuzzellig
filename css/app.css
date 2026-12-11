@@ -1617,12 +1617,11 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .hsurprise .daytxt{flex:1}
 .hsurprise .daytxt>span{font-size:13px;color:color-mix(in srgb,var(--pc) 45%,var(--fg))}
 .hsurprise .hbig{flex:none;min-height:44px;padding:0 16px}
-.catrow{display:grid;grid-template-columns:30px minmax(0,1fr) 78px;align-items:center;column-gap:12px;padding:14px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.catrow{display:grid;grid-template-columns:30px minmax(0,1fr) 36px 78px;align-items:center;column-gap:12px;padding:14px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .catrow:first-child{border-top:0}
 .catrow .ticon{width:30px;height:30px;border-radius:8px;font-size:15px;box-shadow:none}
 .catrow .daytxt{gap:4px}
 .catrow .daytxt>.mut{font-size:13px;line-height:1.35}
-.catname{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .catfav,.catgo{border:0;box-shadow:none}
 .catfav{display:grid;place-items:center;width:36px;height:32px;padding:0;background:transparent;color:var(--mut)}
 .catfav[aria-checked="true"]{color:#c97a00}
