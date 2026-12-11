@@ -164,6 +164,12 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S41e | Home (opbouw gelijk, vaste kolommen, groepskaart + "Nog voor jou") in de nieuwe stijl (B13) | zichtbaar | S41a | gebouwd | Oude Home-CSS opgeruimd (−81 `!important`, −79 herhaalde blokken) |
 | S41e2 | Puzzelen (vaste rij per puzzel, Start rechts; dagniveau naar Profiel › Puzzelvoorkeuren) in de nieuwe stijl (B13) | zichtbaar | S41e | gebouwd | Tabs vervallen: favorieten + meer puzzels in één lijst; dagniveau in een eigen venster onder Profiel |
 | S41f | Puzzelschermen: bovenbalk, gereedschap, hintkaart en Klaar-kaart in de nieuwe stijl; bord ongewijzigd (B13) | zichtbaar | S41a | open | |
+| S42 | Vervagende bovenrand terug op de iPad na een venster (bijv. Willekeurig puzzelen). Oorzaak: `#statusfill` lag op de laagste laag; het halfdoorzichtige venster en de halfdoorzichtige navigatiebalk lagen erboven, dus iOS zag iets doorzichtigs bovenaan. | zichtbaar | — | gebouwd | `#statusfill` op de hoogste laag, vensters één lager; navigatiebalk egaal en het vlak erboven in dezelfde kleur. Peter controleert in de web-app. |
+| S41g | Ontwerp aanvullen: instellingenpanelen (Naam, Mijn stijl, Account, Groepsinstellingen) en één uitklapvorm voor de hele app | zichtbaar | — | open | Eerst laten zien, dan bouwen |
+| S41h | Instellingen op de plek zelf (paneel van onderen of in de regel); oude schermen Profiel en Groepsinstellingen weg; alle vensters (o.a. Willekeurig puzzelen) in de nieuwe vorm | zichtbaar | S41g | open | |
+| S41i | Persoonlijke pagina naar het ontwerp: vlak in de kleur van de persoon, periode via "deze maand ⌄", Per puzzel met laatste keren, Recent | zichtbaar | S41g | open | |
+| S41j | Groepspagina naar het ontwerp: Vandaag (banner in kleur, Iedereen vandaag, Puzzel van de dag, Net opgelost), Terugkijken, Puzzelaars | zichtbaar | S41g | open | |
+| S41k | Uitklapper op Home (dagpuzzels) in de nieuwe uitklapvorm | zichtbaar | S41g | open | |
 | S29 | iPhone: de uitslag van Controleren ("Tot nu toe goed") liep over de Home-knop als er iemand online was, omdat de bovenbalk dan te weinig ruimte had (minimumbreedte 80 px). Nu kiest placeCheckMsg de langste tekstvariant die past (volledig, "✓ Goed" of alleen "✓"/"⚠ n"). Gecontroleerd op iPhone-breedtes in de testomgeving; echte iPhone nog door Peter te bekijken. | Open (PR klaar) |
 | S31 | Nieuwe gebruikers zien de app bij het eerste openen ingezoomd en kunnen moeilijk uitzoomen (melding Peter 9 nov). Eerste hypothese (invoervelden < 16 px) gemeten en onjuist: login/onboarding-velden zijn al 16 px, alleen het uitnodigingsveld is 11 px (PR #104 gesloten). Eerst gegevens verzamelen: Safari of beginscherm, welke pagina, screenshot, iOS-versie. | zichtbaar | – | open (onderzoek) | |
 | N1 | Nieuw-lid-proces en groepsdeel herontwerpen. Nu: uitnodigen → inloggen → daarna goedkeuring door Peter of groepsbeheerder (Peter 9 nov: te veel stappen, "een beetje overdreven"). Ontwerpvragen: vervalt de goedkeuring als iemand een uitnodiging/code heeft? Wat doet een uitnodiging precies (link, code, e-mail)? Wie mag uitnodigen? Wat als een uitnodiging uitlekt (intrekken, verloopt, max. gebruik)? Wat ziet iemand direct na het inloggen? Hoort daar ook het groepsdeel (groepspagina, beheer, Murdoku-cast door alle leden, concurrent spelen) bij? Raakt Firestore-rules en Functions: alleen na ontwerpbesluit en Peters akkoord per productiestap; niet tijdens het stabiliseren. Ontwerprichting sinds 6 dec: “aanschuiven bij de tafel” (zie S36). | besluit + bouw | B-besluit, E1 | idee | |
@@ -213,6 +219,7 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | 2 nov | Claude | S12: de afgekapte hint zat alleen bij Murdoku op de iPhone (daar is de hint altijd een strook onderaan). Bij Binair, Star Battle, Nonogram en Hexcells zweeft de kaart vrij en past de tekst. De strook onder de vrije kaart (`testChooseCard`, tweede `tray`-tak, als er geen vrije plek is) heeft dezelfde beperking, maar kwam in de vangnetschermen op de iPhone niet voor. | Alleen Murdoku aangepast in de S12-PR. Strook bij andere puzzels nagaan bij kleinere schermen (iPhone SE) voordat daar iets verandert: een hogere strook dekt daar het bord af. De dode tak in `placeHint` (core.js) is nog niet opgeruimd. |
 | 27 okt | Claude | Puzzelkop bij zoom 130 %: “Puzzel van de dag” afgekapt, “tijd tonen” over twee regels. | Meenemen in D1. |
 | 6 dec | Peter/Claude | De ontwerpverbeteringen en logische indeling van de puzzeltafel (groepspagina) ook elders toepassen. | S36 (besluit B12). Raakt S1, S3, S8/S16 (profiel en persoonlijke pagina) en N1; die stappen verwijzen ernaar. |
+| 11 dec | Peter | Instellingen passen niet meer bij de nieuwe stijl; tik je op een instelling, dan ga je naar een ander (oud) scherm. Uitklappers (Home, groepspagina, persoonlijke pagina) onoverzichtelijk. Persoonlijke pagina saai. Groepspagina lijkt nog niet op het ontwerp. Vervagende bovenrand op de iPad na het venster Willekeurig puzzelen. | S42 (bovenrand), S41g–S41k. |
 
 ---
 
@@ -519,7 +526,9 @@ Besluit **B13** (`BESLUITEN.md`). Ontwerp: design-canvas "Gepuzzellig – nieuw 
 4. **S41c — Groepsinstellingen** achter het tandwiel op de groepspagina.
 5. **S41d — banner Groep · Vandaag.**
 6. **S41e — Home** in de nieuwe stijl; Home behoudt zijn opbouw. Daarna **S41e2 — Puzzelen**, in een eigen PR.
-7. **S41f — puzzelschermen.**
+7. **S42 — bovenrand** (tussendoor, na melding 11 december).
+8. **S41g — ontwerp aanvullen** (instellingenpanelen en uitklapvorm), dan **S41h — instellingen**, **S41i — persoonlijke pagina**, **S41j — groepspagina**, **S41k — uitklapper Home**.
+9. **S41f — puzzelschermen**, daarna één release.
 
 Na alle stappen één release naar main.
 
