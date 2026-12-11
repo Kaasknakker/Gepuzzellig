@@ -2035,3 +2035,6 @@ body.phone.hasnav #home .hwrap,body.phone.hasnav #authaccount .authcard,body.pho
 .setrow b{font-weight:700}.setrow .mut{font-size:14px;text-align:right}.setgo{color:var(--mut)}
 .setrow.setmode{grid-template-columns:22px minmax(0,1fr) auto}
 .setrow.setout,.setrow.setout .uiicon{color:var(--bad)}.setrow.setadmin{grid-template-columns:minmax(0,1fr) auto 14px}
+/* Groepspagina-kop (S41c): groepsnaam als knop om te wisselen. */
+.scoregroupname{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;border-radius:8px;background:transparent;box-shadow:none;color:inherit;font:inherit}
+.scoregroupname span{font-size:14px;color:var(--mut)}
