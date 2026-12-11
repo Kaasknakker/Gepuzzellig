@@ -550,6 +550,13 @@ service cloud.firestore {
         && (playerId != myPlayer()
           || (resource.data.status == 'approved' && resource.data.role == 'admin'
             && request.resource.data.status == 'approved' && request.resource.data.role == 'admin'));
+      // S43: een speler mag in zijn eigen lidmaatschap alleen zijn weergavenaam bijwerken,
+      // zodat andere leden een gewijzigde naam zien. Rol, status en data blijven ongemoeid.
+      allow update: if validMembership(playerId)
+        && ownsPlayer(playerId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','updatedAt'])
+        && request.resource.data.get('displayName','').size() > 0
+        && request.resource.data.updatedAt >= resource.data.updatedAt;
       allow delete: if hasProfile() && ownsPlayer(myPlayer())
         && groupAdmin(groupId, myPlayer()) && playerId != myPlayer()
         && !existsAfter(membershipIndexPath(groupId, playerId));
