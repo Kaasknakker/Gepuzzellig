@@ -1628,6 +1628,6 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .catfav svg{width:22px;height:22px}
 .catgo{padding:0}
 .catnv{align-self:flex-start;margin-top:4px}
-.prefrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.prefrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px}
 .prefrow .ticon{width:26px;height:26px;border-radius:7px;font-size:13px;box-shadow:none}
 @media(max-width:400px){.prefrow{grid-template-columns:26px minmax(0,1fr)}.prefrow .htheme{grid-column:2}}
