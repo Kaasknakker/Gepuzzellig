@@ -54,6 +54,10 @@ De actieve GitHub-ruleset **Bescherm main en develop** beschermt beide branches 
 4. **Alleen Peter** voegt de release-PR samen met **Create a merge commit**. **Geen Squash and merge, geen Rebase and merge, geen force push en geen reset van `main`.** De nieuwe `main`-SHA is een mergecommit en hoeft daarom niet gelijk te zijn aan de `develop`-SHA.
 5. Controleer de vereiste GitHub Actions en deployment op de **exacte nieuwe `main`-SHA**, inclusief GitHub Pages op **https://gepuzzellig.nl/**, HTTPS, inloggen, bestaande voortgang en de belangrijke gebruikerspaden. Productie-Firebase-rules of Functions alleen aanpassen volgens de eigen bestaande workflows en met expliciete toestemming. Rapporteer afwijkingen en stop bij problemen.
 
+### Een nieuwe puzzelregel of generatorversie invoeren
+
+Een wijziging die bepaalt **welk bord** een dagpuzzel krijgt (een nieuwe generatorversie zoals `m7`, een andere regel zoals "óp een voorwerp is niet ernaast") gaat pas in op een datum **minstens twee dagen na de productierelease**, nooit de dag erna. Reden: een app op het beginscherm kan de vorige versie blijven gebruiken tot hij helemaal is afgesloten; wie de puzzel dan voor het eerst opent, krijgt het oude bord en houdt dat (begonnen voortgang wordt bewust vastgehouden). Zo kregen Peter en Aart op 11 december verschillende Murdoku-borden. Zet de startdatum in de versieverhoging-PR van de release en noem in de releasecontrole dat iedereen de app één keer helemaal moet afsluiten en openen.
+
 ### Uitzonderingen en herstel
 
 Een urgente productiefix is **geen uitzondering op de ruleset**: bespreek eerst de route, pas een gerichte PR naar `main` toe na expliciete toestemming en zorg dat de fix daarna ook via een PR in `develop` terechtkomt. Bestaande productiewijzigingen mogen niet verloren gaan door de volgende release. Kies voor herstel een nieuwe controleerbare PR of een afzonderlijk expliciet goedgekeurd herstelplan; **nooit `main` overschrijven**.
