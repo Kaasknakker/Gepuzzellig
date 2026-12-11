@@ -95,6 +95,13 @@ try{
  {const x=db(member),b=writeBatch(x);b.set(doc(x,'groups',fx.group.id,'members',solo.playerId),soloApproved);b.set(doc(x,'playerMemberships',solo.playerId,'groups',fx.group.id),indexOf(soloApproved,fx.group.id));await assertSucceeds(b.commit())}
  const demoted={...promoted,role:'member',updatedAt:540};
  {const x=db(admin),b=writeBatch(x);b.set(doc(x,'groups',fx.group.id,'members',member.playerId),demoted);b.set(doc(x,'playerMemberships',member.playerId,'groups',fx.group.id),indexOf(demoted,fx.group.id));await assertSucceeds(b.commit())}
+ // S43: eigen naam in het eigen lidmaatschap wijzigen mag; rol, status of andermans naam niet.
+ await assertSucceeds(updateDoc(doc(db(member),'groups',fx.group.id,'members',member.playerId),{displayName:'Nieuwe naam',updatedAt:541}));
+ await assertFails(updateDoc(doc(db(member),'groups',fx.group.id,'members',member.playerId),{displayName:'Baas',role:'admin',updatedAt:542}));
+ await assertFails(updateDoc(doc(db(member),'groups',fx.group.id,'members',member.playerId),{status:'pending',updatedAt:543}));
+ await assertFails(updateDoc(doc(db(member),'groups',fx.group.id,'members',member.playerId),{displayName:'',updatedAt:544}));
+ await assertFails(updateDoc(doc(db(member),'groups',fx.group.id,'members',member.playerId),{displayName:'Te vroeg',updatedAt:1}));
+ await assertFails(updateDoc(doc(db(member),'groups',fx.group.id,'members',admin.playerId),{displayName:'Overgenomen',updatedAt:545}));
  // Laatste-adminbescherming: een admin kan zichzelf nooit degraderen/verwijderen.
  await assertFails(updateDoc(doc(db(admin),'groups',fx.group.id,'members',admin.playerId),{role:'member',updatedAt:550}));await assertFails(deleteDoc(doc(db(admin),'groups',fx.group.id,'members',admin.playerId)));
  // Eén speler kan naast de eerste groep een tweede approved membership hebben.
