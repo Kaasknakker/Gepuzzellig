@@ -543,9 +543,8 @@ body.nieuw.home main,body.nieuw.home #pbot,body.nieuw.home #topbar,body.nieuw.ho
 .pdonut::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--card)}.pdonut b{position:relative;z-index:1;font-size:8px;line-height:1;color:var(--fg);font-weight:900}
 .hpill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#c2255c 14%,var(--card));color:#c2255c;vertical-align:2px}
 .hgo{font-size:28px;color:var(--mut);font-weight:300}
-.hlinks{display:flex;gap:10px;flex-wrap:wrap}.hlinks button{padding:10px 14px;border-radius:14px}
-.hsection{display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}.hsection+.hsection{border-top:2px solid color-mix(in srgb,var(--line) 70%,transparent);padding-top:18px}.hsecthead{display:flex;align-items:center;justify-content:space-between;gap:12px}.hsecthead h3{margin:0!important;font-size:20px!important}.hsecthead>div>.mut{display:block;margin-top:2px;font-size:12px;font-weight:700}.daypeople{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.dayperson{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;background:color-mix(in srgb,var(--line) 22%,transparent);color:var(--mut)}.dayperson.done{color:var(--fg);background:color-mix(in srgb,var(--ok) 11%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 28%,var(--line))}.dayperson.me{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 38%,transparent)}.dayperson.busy{color:#c97a00;background:color-mix(in srgb,#c97a00 12%,transparent)}.dayperson .dbdg{letter-spacing:1px}.hlivebar{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;border:1px solid color-mix(in srgb,#28a745 35%,var(--line));background:color-mix(in srgb,#28a745 8%,var(--card));font-size:13px;font-weight:750}.hlivebar i{width:9px;height:9px;border-radius:50%;background:#28a745;box-shadow:0 0 0 3px color-mix(in srgb,#28a745 18%,transparent);flex:none}.hlivebar b{white-space:nowrap}.hlivebar span{color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dstate{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:12px}.dstate b{font-size:12px;color:var(--fg);white-space:nowrap}.dstate>.darrow{font-size:20px;font-weight:400}.dresult{display:flex;align-items:center;gap:6px;white-space:nowrap}.dresult>b{font-variant-numeric:tabular-nums}.rq{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:color-mix(in srgb,var(--line) 24%,transparent);font-size:11px;font-weight:850;line-height:1.2}.rq.good{background:color-mix(in srgb,var(--ok) 11%,var(--card));color:var(--ok)}.hsubhead{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}.hsubhead b{font-size:14px}.hsubhead .mut{font-size:11px}.hactive{padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--pc) 5%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 15%,var(--line))}.hcontlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}.hcont{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:13px;background:var(--card);box-shadow:none;text-align:left;min-width:0}.hcont:hover{background:color-mix(in srgb,var(--pc) 7%,var(--card));transform:none}.hcont{color:var(--fg)}.hcont .ctxt{min-width:0;flex:1}.hcont .ctxt b,.hcont .ctxt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcont .ctxt b{display:flex;align-items:center;gap:7px}.hcont .ctxt small{color:var(--mut);font-size:11px;margin-top:1px}.hcont .pdonut{width:32px;height:32px}.nvbadge{display:inline-flex!important;align-items:center;flex:none;padding:2px 7px;border-radius:999px;font-size:9px!important;line-height:1.25;font-weight:900;letter-spacing:.02em;text-transform:uppercase;overflow:visible!important}.nvbadge.classic{color:#0f8274;background:color-mix(in srgb,#0f9d8c 15%,var(--card));border:1px solid color-mix(in srgb,#0f9d8c 38%,var(--line))}.nvbadge.color{color:var(--fg);background:linear-gradient(90deg,color-mix(in srgb,#e84d5b 22%,var(--card)),color-mix(in srgb,#f2c94c 22%,var(--card)),color-mix(in srgb,#27ae60 22%,var(--card)),color-mix(in srgb,#2f80ed 22%,var(--card)));border:1px solid color-mix(in srgb,#2f80ed 30%,var(--line))}.hcont.nono-color{border-color:color-mix(in srgb,#2f80ed 24%,var(--line));background:linear-gradient(105deg,color-mix(in srgb,#e84d5b 3%,var(--card)),color-mix(in srgb,#2f80ed 5%,var(--card)))}.hcont.nono-color .ticon{background:linear-gradient(135deg,#e84d5b 0 25%,#f2c94c 25% 50%,#27ae60 50% 75%,#2f80ed 75% 100%)!important}.hcont.nono-classic .ticon{background:#0f9d8c!important}.hgo2{font-size:20px;color:var(--mut)}.hshuffle{padding:8px 12px;border-radius:12px;font-size:13px;white-space:nowrap}
-.hsamen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;padding:0;overflow:hidden}.hsamenp{padding:14px 16px;min-width:0}.hsamenp+.hsamenp{border-left:1px solid var(--line)}.hsamenp .livebadge{margin:8px 0 0;color:#218838;white-space:normal}.hsoff{font-size:11px;margin-top:8px}.hlinks{align-items:center}.hlinks>.mut{font-size:11px}.livebadge,.peerlive{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mut);white-space:nowrap}.livebadge i,.peerlive i{display:block;width:9px;height:9px;border-radius:50%;background:#28a745;box-shadow:0 0 0 3px color-mix(in srgb,#28a745 18%,transparent)}.livebadge{margin-left:auto;color:#218838}.peerlive{padding:5px 9px;border:1px solid color-mix(in srgb,#28a745 35%,var(--line));border-radius:999px;background:color-mix(in srgb,#28a745 8%,var(--card));color:var(--fg)}.peerlive[hidden]{display:none!important}body.tablet #topbar .peerlive{flex:none}@media(max-width:760px){.peerlive span{display:none}.peerlive{padding:7px}}@media(max-width:640px){.hsecthead{align-items:flex-start}.hsecthead h3{font-size:18px!important}.hcard.feat .fr{flex-wrap:wrap}.hsamen{grid-template-columns:1fr}.hsamenp+.hsamenp{border-left:0;border-top:1px solid var(--line)}.hcontlist{grid-template-columns:1fr}.dstate b{display:none}}
+.hlinks{display:flex;gap:10px;flex-wrap:wrap}.hlinks button{padding:10px 14px;border-radius:14px}.daypeople{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.dayperson{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;background:color-mix(in srgb,var(--line) 22%,transparent);color:var(--mut)}.dayperson.done{color:var(--fg);background:color-mix(in srgb,var(--ok) 11%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 28%,var(--line))}.dayperson.me{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 38%,transparent)}.dayperson.busy{color:#c97a00;background:color-mix(in srgb,#c97a00 12%,transparent)}.dayperson .dbdg{letter-spacing:1px}.hlivebar{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;border:1px solid color-mix(in srgb,#28a745 35%,var(--line));background:color-mix(in srgb,#28a745 8%,var(--card));font-size:13px;font-weight:750}.hlivebar i{width:9px;height:9px;border-radius:50%;background:#28a745;box-shadow:0 0 0 3px color-mix(in srgb,#28a745 18%,transparent);flex:none}.hlivebar b{white-space:nowrap}.hlivebar span{color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dstate{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:12px}.dstate b{font-size:12px;color:var(--fg);white-space:nowrap}.dstate>.darrow{font-size:20px;font-weight:400}.dresult{display:flex;align-items:center;gap:6px;white-space:nowrap}.dresult>b{font-variant-numeric:tabular-nums}.rq{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:color-mix(in srgb,var(--line) 24%,transparent);font-size:11px;font-weight:850;line-height:1.2}.rq.good{background:color-mix(in srgb,var(--ok) 11%,var(--card));color:var(--ok)}.hsubhead{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}.hsubhead b{font-size:14px}.hsubhead .mut{font-size:11px}.hactive{padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--pc) 5%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 15%,var(--line))}.hcontlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}.hcont{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:13px;background:var(--card);box-shadow:none;text-align:left;min-width:0}.hcont:hover{background:color-mix(in srgb,var(--pc) 7%,var(--card));transform:none}.hcont{color:var(--fg)}.hcont .ctxt{min-width:0;flex:1}.hcont .ctxt b,.hcont .ctxt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcont .ctxt b{display:flex;align-items:center;gap:7px}.hcont .ctxt small{color:var(--mut);font-size:11px;margin-top:1px}.hcont .pdonut{width:32px;height:32px}.nvbadge{display:inline-flex!important;align-items:center;flex:none;padding:2px 7px;border-radius:999px;font-size:9px!important;line-height:1.25;font-weight:900;letter-spacing:.02em;text-transform:uppercase;overflow:visible!important}.nvbadge.classic{color:#0f8274;background:color-mix(in srgb,#0f9d8c 15%,var(--card));border:1px solid color-mix(in srgb,#0f9d8c 38%,var(--line))}.nvbadge.color{color:var(--fg);background:linear-gradient(90deg,color-mix(in srgb,#e84d5b 22%,var(--card)),color-mix(in srgb,#f2c94c 22%,var(--card)),color-mix(in srgb,#27ae60 22%,var(--card)),color-mix(in srgb,#2f80ed 22%,var(--card)));border:1px solid color-mix(in srgb,#2f80ed 30%,var(--line))}.hcont.nono-color{border-color:color-mix(in srgb,#2f80ed 24%,var(--line));background:linear-gradient(105deg,color-mix(in srgb,#e84d5b 3%,var(--card)),color-mix(in srgb,#2f80ed 5%,var(--card)))}.hcont.nono-color .ticon{background:linear-gradient(135deg,#e84d5b 0 25%,#f2c94c 25% 50%,#27ae60 50% 75%,#2f80ed 75% 100%)!important}.hcont.nono-classic .ticon{background:#0f9d8c!important}.hgo2{font-size:20px;color:var(--mut)}
+.hsamen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;padding:0;overflow:hidden}.hsamenp{padding:14px 16px;min-width:0}.hsamenp+.hsamenp{border-left:1px solid var(--line)}.hsamenp .livebadge{margin:8px 0 0;color:#218838;white-space:normal}.hsoff{font-size:11px;margin-top:8px}.hlinks{align-items:center}.hlinks>.mut{font-size:11px}.livebadge,.peerlive{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mut);white-space:nowrap}.livebadge i,.peerlive i{display:block;width:9px;height:9px;border-radius:50%;background:#28a745;box-shadow:0 0 0 3px color-mix(in srgb,#28a745 18%,transparent)}.livebadge{margin-left:auto;color:#218838}.peerlive{padding:5px 9px;border:1px solid color-mix(in srgb,#28a745 35%,var(--line));border-radius:999px;background:color-mix(in srgb,#28a745 8%,var(--card));color:var(--fg)}.peerlive[hidden]{display:none!important}body.tablet #topbar .peerlive{flex:none}@media(max-width:760px){.peerlive span{display:none}.peerlive{padding:7px}}@media(max-width:640px){.hcard.feat .fr{flex-wrap:wrap}.hsamen{grid-template-columns:1fr}.hsamenp+.hsamenp{border-left:0;border-top:1px solid var(--line)}.hcontlist{grid-template-columns:1fr}.dstate b{display:none}}
 @media(max-width:640px){#home .hgrid2{grid-template-columns:1fr}#home h2{font-size:22px}}
 /* Scorebord-pagina vanaf Vandaag */
 .sco .stop{display:flex;align-items:center;gap:12px}.sco #sBack{width:44px;height:44px;border-radius:14px;font-size:22px;padding:0;flex:none}
@@ -816,10 +815,6 @@ html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-beh
 @media(min-width:761px){
  #home .hwrap{max-width:1040px;padding-top:10px;padding-bottom:28px;gap:9px}
  #home h2{font-size:25px;line-height:1.05}
- .hsection{gap:7px;padding:2px 0 8px}
- .hsection+.hsection{padding-top:12px}
- .hsecthead h3{font-size:19px!important}
- .hsecthead>div>.mut{margin-top:0;font-size:11px}
  .dstate.done{display:grid;grid-template-columns:68px 48px 48px 16px;gap:4px;align-items:center;justify-content:end;width:210px}
  .dstate.pending{display:flex;justify-content:flex-end;width:210px}
  .dmist,.dhint{display:flex;justify-content:center;min-width:0}.dmist:empty,.dhint:empty{visibility:hidden}
@@ -827,8 +822,6 @@ html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-beh
  .dpending{display:flex;align-items:center;justify-content:flex-end;gap:6px}
  .dstate>.darrow{justify-self:end}
  .hpill{font-size:9px;padding:2px 6px}
- .hfree .hsecthead{margin-bottom:-1px}
- .hshuffle{padding:6px 10px;font-size:12px}
 }
 @media(min-width:761px) and (max-width:900px){
  .dstate.done{grid-template-columns:62px 42px 42px 14px;width:184px}.dstate.pending{width:184px}
@@ -837,10 +830,6 @@ html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-beh
 /* iPhone: bewust eenvoudiger en puzzelgerichter dan tablet/desktop. */
 body.phone.home #home .hwrap{padding:9px 10px 24px;gap:9px}
 body.phone.home #home h2{font-size:21px}
-body.phone.home .hsection{gap:7px;padding-bottom:8px}
-body.phone.home .hsection+.hsection{padding-top:11px}
-body.phone.home .hsecthead h3{font-size:17px!important}
-body.phone.home .hsecthead>div>.mut{font-size:10px}
 body.phone.home .peerico{font-size:9px}
 body.phone.home .dstate{gap:4px}
 body.phone.home .dstate.done .dmist,body.phone.home .dstate.done .dhint{display:none}
@@ -927,9 +916,6 @@ body.phone #prow #pm{
 body.phone #prow #pm{margin-left:0}
 body.phone #pmp.open{top:calc(var(--safe-top) + 72px)}
 body.tablet.home #home .hwrap:not(.sco) h2{font-size:30px;line-height:1.04}
-body.tablet.home #home .hwrap:not(.sco) .hsecthead h3{font-size:21px!important}
-body.tablet.home #home .hwrap:not(.sco) .hsecthead>div>.mut{font-size:12px}
-body.tablet.home #home .hwrap:not(.sco) .hshuffle{font-size:13px}
 /* Google-login is de vaste ingang; speler en groep komen uitsluitend uit het gekoppelde profiel. */
 .authcover{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:max(20px,var(--safe-top)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .authcover[hidden]{display:none}
@@ -1211,10 +1197,7 @@ details.hcontgroup{display:block;border:0;background:transparent;align-self:star
 /* ===== Designronde 2026-10-25: rustige hiërarchie, minder dashboard/AI-look ===== */
 /* De bestaande Gepuzzellig-stijl blijft leidend. Deze laag maakt informatiehiërarchie
    explicieter en voorkomt dat kaarten, pills en decoratieve iconen met elkaar concurreren. */
-.hsection{margin-top:28px}
-.hsecthead{align-items:flex-end;gap:16px;margin-bottom:10px}
-.hsecthead h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
-.hsecthead .mut{font-size:.78rem}
+
 .hcard{box-shadow:0 5px 16px color-mix(in srgb,var(--sh) 72%,transparent)}
 /* Verder puzzelen: gesloten kaarten blijven keuzes, geen mini-dashboards. */
 .hcontgroups{gap:9px}
@@ -1230,13 +1213,9 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 .authform>label,.profileprefs,.profgroupcard,.accessinvite,.groupmembers,.groupcurrent,.murcastbox,.groupinvite{scroll-margin-top:18px}
 .authform small,.groupform small{letter-spacing:.01em}
 .stylehint,.profileprefs .mut.sm,.groupinvite .mut.sm{line-height:1.45}
-/* Kleine schermen krijgen dezelfde hiërarchie, maar geen samengeperste desktopkolommen. */
-@media(max-width:760px){
- .hsection{margin-top:24px}
-}
+
 /* Designverfijning: functionele lijniconen en schaalbare groepsweergave. */
 .uiicon{width:18px;height:18px;flex:0 0 18px}
-.hshuffle{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .sphead strong{display:inline-flex;align-items:center;gap:7px}
 .spchev{display:grid;place-items:center;width:24px;height:24px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:50%;background:color-mix(in srgb,var(--card) 92%,var(--bg));transition:transform .2s ease,border-color .2s ease}
 .spchev svg{width:15px;height:15px}.spmain.open .spchev{transform:rotate(180deg);border-color:color-mix(in srgb,var(--pc) 35%,var(--line))}
@@ -1335,11 +1314,7 @@ body.nieuw:not(.home)::before{opacity:.58}
 .personview .rq .stat-icon{width:16px;height:16px}
 .personview .rq-target{color:#c9576d}.personview .rq-hint,.ddpres .rq-hint{color:#b98818}.personview .rq-bad,.ddpres .rq-bad{color:#c45145}
 .personview .rq b{font-size:.76rem}
-/* Home/Puzzelen: dezelfde bewezen catalogus, twee rustige bestemmingen. */
-.hpuzzlecta{margin-top:20px}.hpuzzlectabtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;text-align:left;cursor:pointer}.hpuzzlectabtn>span:first-child{display:grid;gap:3px}.hpuzzlectabtn small{color:var(--mut);font-size:11px}.hpuzzlectabtn .hgo{white-space:nowrap;font-weight:850}
-@media(max-width:760px){.hpuzzlectabtn{padding:13px 14px}}
-/* Puzzelen is een zelfstandige appweergave, niet een verborgen Home-sectie. */
-.hpuzzlesview .hfree{margin-top:24px}
+
 /* Murdoku-objecten: vaste Gepuzzellig-lijniconen i.p.v. platformemoji. */
 .mobjicon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.24em;color:currentColor}.ob .mobjicon{width:100%;height:100%;vertical-align:0;filter:drop-shadow(0 2px 1.5px hsl(0 0% 0%/.38))}.mlegicon{display:inline-flex;width:1.8em;height:1.8em;align-items:center;justify-content:center;vertical-align:-.3em}.mlegicon .mobjicon{width:100%;height:100%}
 /* Murdoku: vriendelijke mini-illustraties, met één consistente kleurtaal. */
@@ -1349,9 +1324,8 @@ body.nieuw:not(.home)::before{opacity:.58}
 /* Fase 9: generieke, rustige stap-voor-stap tutorial. */
 .tutorialcard{max-width:34rem}.tutorialprogress{font-size:.82rem;color:var(--mut);margin:.15rem 0 .65rem}.tutorialtext{line-height:1.55;margin:.4rem 0 1rem}.tutorialactions{display:flex;gap:.55rem;justify-content:flex-end;flex-wrap:wrap}.tutorialactions .tutorialskip{margin-right:auto}.tutorialrestart{display:block;margin-top:.8rem;width:max-content;max-width:100%}@media(max-width:560px){.tutorialactions{display:grid;grid-template-columns:1fr 1fr}.tutorialactions .tutorialskip{grid-column:1/-1;width:100%}.tutorialactions button{width:100%}}
 /* Puzzelcatalogus: ontdekken, starten en Home-favorieten zijn aparte acties. */
-.puzzlecatalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:10px}.puzzlecard{display:grid;grid-template-columns:54px minmax(0,1fr);gap:13px;align-items:start;padding:15px;border:1px solid color-mix(in srgb,var(--tc) 24%,var(--line));border-radius:17px;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.04)}.puzzlecard>.ticon{width:50px;height:50px}.puzzlecardbody{min-width:0}.puzzlecardtitle{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.puzzlecard h4{margin:2px 0 0;font-size:1rem}.puzzlecard p{margin:6px 0 12px;color:var(--mut);font-size:.8rem;line-height:1.42}.puzzlefav{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 9px;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--mut);font-weight:750}.puzzlefav>span:first-child{font-size:1.2rem;line-height:1}.puzzlefav.on{color:var(--tc);border-color:color-mix(in srgb,var(--tc) 48%,var(--line));background:color-mix(in srgb,var(--tc) 8%,var(--card))}.puzzlefav:focus-visible,.pcardstart:focus-visible,.pcardstarts button:focus-visible{outline:3px solid color-mix(in srgb,var(--tc) 45%,transparent);outline-offset:2px}.puzzlecardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}.puzzlecardfoot>small{color:var(--mut);font-size:.7rem}.pcardstart,.pcardstarts button{min-height:40px;padding:8px 13px;border:0;border-radius:11px;background:var(--tc);color:#fff;font-weight:850}.pcardstarts{display:flex;gap:6px}.puzzlefavstatus{min-height:1.25em;margin:8px 1px 2px;color:var(--mut);font-size:.76rem}.puzzlefav:disabled{opacity:.55}.profileprefs .prefrow label{min-width:0}.profileprefs .prefrow b{font-size:.86rem}@media(max-width:560px){.puzzlecatalog{grid-template-columns:1fr}.puzzlecard{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:13px}.puzzlecard>.ticon{width:42px;height:42px}.puzzlecardtitle{align-items:center}.puzzlefav{min-height:42px}.puzzlecardfoot{align-items:flex-end}.puzzlefavlabel{font-size:.72rem}}@media(max-width:370px){.puzzlefavlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.puzzlecardfoot{flex-wrap:wrap}.pcardstarts{width:100%}.pcardstarts button{flex:1}}
-/* Puzzelen: favorieten en volledige catalogus */
-.hpuzzletabs{display:flex;gap:5px;width:max-content;max-width:100%;margin:2px 0 12px;padding:4px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--line) 12%,var(--card))}.hpuzzletabs button{min-height:40px;padding:8px 15px;border:0;border-radius:9px;background:transparent;color:var(--mut);box-shadow:none;font-weight:850;touch-action:manipulation}.hpuzzletabs button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 4px #00000012}.pcarddaily{margin:10px 0 2px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}.pcarddailyopen{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 2px;border:0;background:transparent;color:var(--fg);box-shadow:none;text-align:left;font-weight:750;touch-action:manipulation}.pcarddailyopen>span:last-child{font-size:20px;color:var(--mut);transition:transform .18s ease}.pcarddailyopen[aria-expanded="true"]>span:last-child{transform:rotate(90deg)}.pcarddailychoices{padding:0 0 11px}.pcarddailychoices>span{display:block;margin:1px 0 7px;color:var(--mut);font-size:.72rem;font-weight:750}.pcarddailychoices>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.pcarddailychoices button{min-height:40px;padding:7px 5px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--fg);box-shadow:none;font-size:.76rem;font-weight:800;touch-action:manipulation}.pcarddailychoices button.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--card));color:var(--tc)}.pcarddailychoices small{display:block;margin-top:7px;color:var(--mut);font-size:.68rem;line-height:1.35}@media(max-width:560px){.hpuzzletabs{width:100%}.hpuzzletabs button{flex:1}.pcarddailychoices button{min-height:44px}}
+.puzzlefavstatus{margin:0 4px;color:var(--mut);font-size:13px}.puzzlefavstatus:empty{display:none}.profileprefs .prefrow label{min-width:0}.profileprefs .prefrow b{font-size:.86rem}
+
 /* Rustige, niet-blokkerende motion-laag. State en puzzeltimers wachten nooit op animaties. */
 :root{--motion-fast:160ms;--motion-ui:210ms;--motion-ease:cubic-bezier(.2,.7,.3,1)}
 #hm:not([hidden]),#cm:not([hidden]),.authcover:not([hidden]){animation:gpCoverIn var(--motion-ui) var(--motion-ease) both}
@@ -1510,17 +1484,7 @@ body:not(.home):not(.newpick) #stage{overscroll-behavior:none}
 #authaccount.authpage .authdialoghead h2,#groupaccount.authpage .authdialoghead h2{color:var(--home-accent,var(--pc))}
 #authaccount .stylebox,#groupaccount .stylebox{border-top:3px solid color-mix(in srgb,var(--home-accent,var(--pc)) 72%,var(--line))}
 #authaccount .stylecolors button.on::before,#groupaccount .stylecolors button.on::before{box-shadow:0 0 0 3px var(--home-accent,var(--pc)),0 0 0 5px var(--card)!important}
-/* Puzzelen blijft ook met een korte favorietenlijst een echt native scrolloppervlak. */
-body.home #home .hwrap:has(.hpuzzletabs){min-height:calc(100dvh + 3px);box-sizing:border-box}
-/* Favorieten houden een vaste tweekolomsmaat en intern dezelfde verticale ritmiek. */
-@media(min-width:561px){
- body.home #home .hwrap:has(.hpuzzletabs) .puzzlecatalog{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-body.home #home .hwrap:has(.hpuzzletabs) .puzzlecard{height:100%;min-height:246px;box-sizing:border-box}
-body.home #home .hwrap:has(.hpuzzletabs) .puzzlecardbody{display:flex;flex-direction:column;height:100%}
-body.home #home .hwrap:has(.hpuzzletabs) .puzzlecard p{min-height:2.84em}
-body.home #home .hwrap:has(.hpuzzletabs) .pcarddaily{margin-top:auto}
-body.home #home .hwrap:has(.hpuzzletabs) .puzzlecardfoot{margin-top:10px}
+
 /* Binair-potlood iets terug voor meer onderscheid met definitieve invoer. */
 body[data-t=bin] .c .nt{left:7%;top:6%;width:58%;height:58%;opacity:.54}
 /* Canonieke safe-area voor Profiel en Groep: één bron voor paginapadding en vaste bovenkap. */
@@ -1533,9 +1497,7 @@ body[data-t=bin] .c .nt{left:7%;top:6%;width:58%;height:58%;opacity:.54}
   background:var(--auth-safe-bg);
   pointer-events:none;
 }
-body.home #home .hwrap:has(.hpuzzletabs) .puzzlecatalog{align-items:start}
-body.home #home .hwrap:has(.hpuzzletabs) .puzzlecard{height:auto;align-self:start}
-@media(prefers-reduced-motion:reduce){.pcarddailychoices{transition:none!important}}
+
 /* v210: bestaande presence hersteld; op iPhone blijft de onlineknop bewust compact. */
 @media(max-width:560px){
  body.phone .peerlive{min-height:30px;padding:4px 8px;gap:5px;font-size:11px}
@@ -1648,3 +1610,23 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .hnote{margin:0 4px;font-size:12px}
 @media(max-width:640px){.daybox>:not(summary){margin-left:14px}}
 @media(max-width:400px){.hbig{font-size:14px;padding:0 6px}}
+/* ===== S41e2 Puzzelen (B13): vaste rij per puzzel, Start rechts ===== */
+.hsurprise{margin-top:10px;padding:16px 18px;border:0;background:color-mix(in srgb,var(--pc) 12%,var(--card))}
+.hsurprise .daytxt{flex:1}
+.hsurprise .daytxt>span{font-size:13px;color:color-mix(in srgb,var(--pc) 45%,var(--fg))}
+.hsurprise .hbig{flex:none;min-height:44px;padding:0 16px}
+.catrow{display:grid;grid-template-columns:30px minmax(0,1fr) 78px;align-items:center;column-gap:12px;padding:14px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.catrow:first-child{border-top:0}
+.catrow .ticon{width:30px;height:30px;border-radius:8px;font-size:15px;box-shadow:none}
+.catrow .daytxt{gap:4px}
+.catrow .daytxt>.mut{font-size:13px;line-height:1.35}
+.catname{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.catfav,.catgo{border:0;box-shadow:none}
+.catfav{display:grid;place-items:center;width:36px;height:32px;padding:0;background:transparent;color:var(--mut)}
+.catfav[aria-checked="true"]{color:#c97a00}
+.catfav svg{width:22px;height:22px}
+.catgo{padding:0}
+.catnv{align-self:flex-start;margin-top:4px}
+.prefrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.prefrow .ticon{width:26px;height:26px;border-radius:7px;font-size:13px;box-shadow:none}
+@media(max-width:400px){.prefrow{grid-template-columns:26px minmax(0,1fr)}.prefrow .htheme{grid-column:2}}
