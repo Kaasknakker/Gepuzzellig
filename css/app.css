@@ -1432,7 +1432,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 @media(max-width:640px){.daybox>:not(summary){margin-left:14px}}
 @media(max-width:400px){.hbig{font-size:14px;padding:0 6px}}
 /* ===== S41e2 Puzzelen (B13): vaste rij per puzzel, Start rechts ===== */
-.hsurprise{margin-top:10px;padding:16px 18px;border:0;background:color-mix(in srgb,var(--pc) 12%,var(--card))}
+.hsurprise{margin-top:10px;padding:16px 18px}
 .hsurprise .daytxt{flex:1}
 .hsurprise .daytxt>span{font-size:13px;color:color-mix(in srgb,var(--pc) 45%,var(--fg))}
 .hsurprise .hbig{flex:none;min-height:44px;padding:0 16px}
@@ -1502,7 +1502,8 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .pvhead .mut{font-size:14px}
 .pvq{margin:0 4px;font-size:15px;font-weight:700;color:var(--mut)}
-.pvhero{padding:18px;border-radius:20px;background:color-mix(in srgb,var(--pc) 12%,var(--card));color:color-mix(in srgb,var(--pc) 55%,var(--fg))}
+.pvhero,.hsurprise{border:1px solid color-mix(in srgb,var(--pc) 30%,var(--card));background:color-mix(in srgb,var(--pc) 20%,var(--card))}
+.pvhero{padding:18px;border-radius:20px;color:color-mix(in srgb,var(--pc) 60%,var(--fg))}
 .pvtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .pvmain{display:flex;flex-direction:column}
 .pvhero b{color:var(--fg);font-size:32px;font-weight:900;line-height:1.05}
