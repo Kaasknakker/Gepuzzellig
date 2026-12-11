@@ -161,7 +161,8 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S41b | Profiel wordt de persoonlijke pagina (zelfde onderdeel als die van een ander) met Instellingen onderaan (B13) | zichtbaar | S41a | gebouwd (10 dec): Profiel in de balk opent je eigen persoonlijke pagina (ook solo), zonder terugknop en personenkeuze; onderaan Instellingen (naam, stijl, licht/donker direct, online, puzzelvoorkeuren, mijn groep, account, uitloggen, beheer voor app-beheerders). Een regel opent het bestaande instellingenscherm op de juiste plek; dat scherm zelf wordt later opgeschoond. Nog open: lijstje Recent | |
 | S41c | Groepsbeheer van Profiel naar Groepsinstellingen achter het tandwiel op de groepspagina; groep wisselen via de groepsnaam (B13) | zichtbaar | S41b | gebouwd (10 dec): groepspagina zonder terugknop; groepsnaam ⌄ opent wisselen/andere groep, tandwiel (alleen groepsbeheerders) opent de groepsinstellingen; Mijn groep en Gepuzzellig uitnodigen weg uit Profiel, uitnodigen staat nu bij de groepsinstellingen; scherm heet Groepsinstellingen. De volgorde van dat scherm zelf volgt het ontwerp nog niet helemaal | |
 | S41d | Groep · Vandaag-banner: samen gespeeld, Puzzel van de dag met vinkjes, Moment van de dag (B13) | zichtbaar | S41a | gebouwd | Ook: Recent (laatste 5 puzzels) op de persoonlijke pagina |
-| S41e | Home (opbouw gelijk, vaste kolommen, groepskaart + "Nog voor jou") en Puzzelen (vaste rij per puzzel) in de nieuwe stijl (B13) | zichtbaar | S41a | open | |
+| S41e | Home (opbouw gelijk, vaste kolommen, groepskaart + "Nog voor jou") in de nieuwe stijl (B13) | zichtbaar | S41a | gebouwd | Oude Home-CSS opgeruimd (−81 `!important`, −79 herhaalde blokken) |
+| S41e2 | Puzzelen (vaste rij per puzzel, Start rechts; dagniveau naar Profiel › Puzzelvoorkeuren) in de nieuwe stijl (B13) | zichtbaar | S41e | open | |
 | S41f | Puzzelschermen: bovenbalk, gereedschap, hintkaart en Klaar-kaart in de nieuwe stijl; bord ongewijzigd (B13) | zichtbaar | S41a | open | |
 | S29 | iPhone: de uitslag van Controleren ("Tot nu toe goed") liep over de Home-knop als er iemand online was, omdat de bovenbalk dan te weinig ruimte had (minimumbreedte 80 px). Nu kiest placeCheckMsg de langste tekstvariant die past (volledig, "✓ Goed" of alleen "✓"/"⚠ n"). Gecontroleerd op iPhone-breedtes in de testomgeving; echte iPhone nog door Peter te bekijken. | Open (PR klaar) |
 | S31 | Nieuwe gebruikers zien de app bij het eerste openen ingezoomd en kunnen moeilijk uitzoomen (melding Peter 9 nov). Eerste hypothese (invoervelden < 16 px) gemeten en onjuist: login/onboarding-velden zijn al 16 px, alleen het uitnodigingsveld is 11 px (PR #104 gesloten). Eerst gegevens verzamelen: Safari of beginscherm, welke pagina, screenshot, iOS-versie. | zichtbaar | – | open (onderzoek) | |
@@ -517,7 +518,7 @@ Besluit **B13** (`BESLUITEN.md`). Ontwerp: design-canvas "Gepuzzellig – nieuw 
 3. **S41b — Profiel = persoonlijke pagina** met Instellingen onderaan.
 4. **S41c — Groepsinstellingen** achter het tandwiel op de groepspagina.
 5. **S41d — banner Groep · Vandaag.**
-6. **S41e — Home en Puzzelen** in de nieuwe stijl; Home behoudt zijn opbouw.
+6. **S41e — Home** in de nieuwe stijl; Home behoudt zijn opbouw. Daarna **S41e2 — Puzzelen**, in een eigen PR.
 7. **S41f — puzzelschermen.**
 
 Na alle stappen één release naar main.
