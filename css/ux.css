@@ -1,26 +1,13 @@
-.uxcover{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}.uxcover[hidden]{display:none}.uxcard{width:min(560px,100%);max-height:85dvh;overflow:auto;box-sizing:border-box}.uxcard h2{margin-top:0}.uxcard label{display:grid;gap:6px;margin:12px 0}.uxcard input,.uxcard select{font:inherit;max-width:100%;box-sizing:border-box;padding:9px}.uxcard .uxcheck{display:flex;gap:10px;align-items:center}.uxcard button{margin:5px;max-width:100%}.uxmembers{display:grid;gap:8px;max-height:45dvh;overflow:auto}.uxmember{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:12px;text-align:left;overflow-wrap:anywhere}.uxmember span{font-size:13px;color:var(--mut)}.uxsave{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.uxsave button{font:inherit}.uxsmallstatus{max-width:230px;flex:0 1 230px}.uxexplain{font-size:12px;color:var(--mut);line-height:1.5}.uxmodes{display:flex;justify-content:center;gap:8px;margin:5px auto}.uxmodes[hidden]{display:none}.uxmodes button{font:inherit;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}.uxmodes button[aria-pressed=true]{outline:2px solid var(--pc)}[data-ux-cell]:focus-visible{outline:3px solid var(--pc);outline-offset:-3px;z-index:3}.uxpeople{display:block;margin:4px 8px 8px auto;font:inherit;font-size:12px;max-width:calc(100% - 16px)}.uxcharts summary{padding:12px;cursor:pointer}.uxsummary{white-space:normal;overflow-wrap:anywhere}.uxpractice{min-height:52px;min-width:160px}.uxcard li{line-height:1.5;margin:8px 0}.hhomeviews b,.sviews button,.daypeer b{overflow-wrap:anywhere}.daypeer b{display:inline!important}.hhomeviews>*{min-width:0}.hwrap,.hsection,.dayitem{min-width:0}.daypeer{flex-wrap:wrap}.uxmember b{white-space:normal}
-@media(max-width:600px){.uxsmallstatus{display:none}.uxmodes{width:100%}.uxsummary{font-size:11px}.uxpeople{padding:6px 10px}.hdrow .dname{min-width:0}.uxcard{padding:18px}.sviews{flex-wrap:wrap}}
-
-.uxsmallstatus.storage-warning{display:block!important;color:var(--fg)}
+.uxcover{position:fixed;inset:0;z-index:2147483646;background:rgba(31,36,48,.42);display:grid;place-items:center;padding:16px}.uxcover[hidden]{display:none}.uxmembers{display:grid;gap:8px;max-height:45dvh;overflow:auto}.uxmember{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:12px;text-align:left;overflow-wrap:anywhere}.uxmember span{font-size:13px;color:var(--mut)}.uxsave{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.uxsave button{font:inherit}.uxexplain{font-size:12px;color:var(--mut);line-height:1.5}[data-ux-cell]:focus-visible{outline:3px solid var(--pc);outline-offset:-3px;z-index:3}.uxcharts summary{padding:12px;cursor:pointer}.sviews button{overflow-wrap:anywhere}.hwrap{min-width:0}.uxmember b{white-space:normal}
+@media(max-width:600px){.sviews{flex-wrap:wrap}}
 #grid,#grid .c,#mgrid,#mgrid .mc,#hexsvg,#hexsvg svg,#mpal,#mpal .pb{touch-action:pinch-zoom!important}
-.uxcharts .soverheroes{max-height:55dvh;overflow:auto}.uxcharts .sh2{max-height:70dvh;overflow:auto}.uxcharts .sweek{min-width:600px}.uxsave span{overflow-wrap:anywhere}
-.htop{flex-wrap:wrap}.htop>div{min-width:0}.daypeer>span{max-width:100%;min-width:0}.daypeer b{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uxsummary{min-width:0}.sviews button{max-width:100%}
-@media(max-width:600px){.dayitem .hdrow{display:flex;flex-wrap:wrap;gap:7px}.hdrow .dname{flex:1 1 80px}.hdrow .dstate{margin-left:auto;flex:0 1 auto}.hdrow .daypeer{order:5;flex:1 1 100%;width:auto;margin-left:0!important;justify-content:flex-start}.daypeer>span{width:auto!important;max-width:100%;white-space:normal}.daypeer b{max-width:210px}.htop .hactions{margin-left:auto}.hdrow .dpending b{display:inline!important;font-size:11px}.hdrow .dpending{gap:4px;flex-wrap:wrap}.hdrow .uxsummary{font-size:12px}}
-.scontrols,.sper{flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}.sper button{min-width:0}.stop>div{min-width:0}.stop h2{overflow-wrap:anywhere}.uxcharts{min-width:0;max-width:100%}.uxcharts .sh2{box-sizing:border-box}
+.uxcharts .soverheroes{max-height:55dvh;overflow:auto}.uxcharts .sh2{max-height:70dvh;overflow:auto}.uxcharts .sweek{min-width:600px}.uxsave span{overflow-wrap:anywhere}.sviews button{max-width:100%}
 
-.daypeer b{min-width:0}[data-ux-clue]:focus-visible,[data-ux-line]:focus-visible{outline:3px solid var(--pc);outline-offset:-2px}
-
-/* Groepsdetails blijven een aparte knop, in dezelfde compacte puzzelregel. */
-.dayitem:has(>.uxpeople){position:relative}.dayitem:has(>.uxpeople) .hdrow>.daypeer{visibility:hidden}.uxpeople{position:absolute;right:218px;top:25px;transform:translateY(-50%);width:126px;margin:0;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);box-shadow:none;font-size:11px;line-height:1.4}.uxcard button.uxmember{background:var(--card);color:var(--fg);box-shadow:none;margin:0;width:100%}.uxcard button.uxmember:hover{background:color-mix(in srgb,var(--pc) 8%,var(--card))}
-@media(min-width:601px) and (max-width:1100px){.uxpeople{right:190px;width:112px}}
-@media(max-width:600px){.dayitem:has(>.uxpeople) .hdrow>.daypeer{display:none!important}.uxpeople{position:static;transform:none;width:auto;max-width:calc(100% - 12px);margin:0 6px 6px auto;padding:4px 9px}}
-.hdrow .uxsummary{font-size:11px;line-height:1.4;white-space:nowrap}
-
+.scontrols,.sper{flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}.sper button{min-width:0}.stop>div{min-width:0}.stop h2{overflow-wrap:anywhere}.uxcharts{min-width:0;max-width:100%}.uxcharts .sh2{box-sizing:border-box}[data-ux-clue]:focus-visible,[data-ux-line]:focus-visible{outline:3px solid var(--pc);outline-offset:-2px}
 
 /* UX-dialogs volgen dezelfde korte motion als de rest van de app. */
 .uxcover:not([hidden]){animation:gpCoverIn var(--motion-ui,210ms) var(--motion-ease,cubic-bezier(.2,.7,.3,1)) both}
-.uxcover:not([hidden])>.uxcard{animation:gpDialogIn var(--motion-ui,210ms) var(--motion-ease,cubic-bezier(.2,.7,.3,1)) both}
-@media(prefers-reduced-motion:reduce){.uxcover:not([hidden]),.uxcover:not([hidden])>.uxcard{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.uxcover:not([hidden]){animation:none!important}}
 .savewarn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;padding:0;margin-right:6px;color:var(--hint-look)}.savewarn[hidden]{display:none}.savewarn svg{width:22px;height:22px}
 .savepop{position:fixed;right:8px;z-index:90;width:min(300px,calc(100vw - 16px));padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 24px var(--sh)}.savepop[hidden]{display:none}.savepop p{margin:0 0 10px;font-size:14px;line-height:1.4}.savepop button{width:100%;min-height:44px}
 .uxsave[hidden]{display:none}
@@ -28,3 +15,36 @@ body.phone:not(.home) .savewarn{margin-left:auto}
 .savewarn.idle{visibility:hidden;pointer-events:none}
 #authaccount .proonline{display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:15px;font-weight:700;line-height:1.35;color:var(--fg)}#authaccount .proonline input{width:22px;height:22px;margin:1px 0 0;flex:none}#authaccount .proonline small{display:block;margin-top:2px;font-size:12.5px;font-weight:400}
 @media(max-width:360px){body.phone .savewarn.idle{display:none}body.phone #prow #peerLive{max-width:32vw}}
+
+/* S41h: één paneelvorm voor alle vensters. iPhone: paneel van onderen; groot scherm: paneel in het midden. */
+body.phone .uxcover{place-items:end stretch;padding:0}
+.uxsheet{width:min(520px,100%);max-height:85dvh;overflow:auto;box-sizing:border-box;padding:16px 18px 20px;border-radius:22px;background:var(--card);color:var(--fg);box-shadow:0 18px 50px rgba(31,36,48,.25)}
+body.phone .uxsheet{width:100%;border-radius:22px 22px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom))}
+body.phone .uxsheet::before{content:"";display:block;width:40px;height:5px;margin:0 auto 10px;border-radius:3px;background:var(--line)}
+.uxcover:not([hidden])>.uxsheet{animation:gpDialogIn var(--motion-ui,210ms) var(--motion-ease,cubic-bezier(.2,.7,.3,1)) both}
+.uxhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.uxhead h2{margin:0;font-size:20px;font-weight:800}
+.uxdone,.uxmain,.uxsoft,.uxsheet button.uxmember{border:0;box-shadow:none}
+.uxdone{padding:6px 0;background:transparent;color:var(--pc-btn,var(--pc));font-size:15px;font-weight:800}
+.uxbody>p{margin:6px 0 0;font-size:14px;line-height:1.4}
+.uxbody h3{margin:16px 0 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.uxbody label{display:grid;gap:6px;margin:12px 0}
+.uxbody input[type=search],.uxbody input[type=text],.uxbody select{font:inherit;box-sizing:border-box;max-width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.uxlist{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.uxlist>*{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.uxlist>:first-child{border-top:0}
+.uxbody label.uxrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;margin:0;padding:6px 12px;min-height:44px;box-sizing:border-box;cursor:pointer}
+.uxrow .ticon{width:26px;height:26px;border-radius:7px;font-size:13px;box-shadow:none}
+.uxswitch{appearance:none;-webkit-appearance:none;position:relative;width:46px;height:28px;margin:0;border-radius:999px;background:var(--line);cursor:pointer;transition:background .15s}
+.uxswitch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.uxswitch:checked{background:var(--pc-btn,var(--pc))}
+.uxswitch:checked::after{transform:translateX(18px)}
+.uxswitch:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
+.uxmain,.uxsoft{display:block;width:100%;min-height:48px;margin:16px 0 0;border-radius:14px;font-size:15px;font-weight:800}
+.uxmain{background:var(--pc-btn,var(--pc));color:var(--on-pc,#fff)}
+.uxsoft{background:color-mix(in srgb,var(--line) 45%,var(--card));color:var(--fg)}
+.uxmain+.uxsoft,.uxsoft+.uxsoft{margin-top:8px}
+.uxsoft.uxdanger{color:var(--bad)}
+.uxsheet button.uxmember{width:100%;margin:0;background:var(--card);color:var(--fg)}
+.uxsheet button.uxmember:hover{background:color-mix(in srgb,var(--pc) 8%,var(--card))}
+.uxsheet li{line-height:1.5;margin:8px 0}
