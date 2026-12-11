@@ -1586,6 +1586,9 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .gscode{justify-content:space-between}
 .gscode code{font-size:22px;font-weight:900;letter-spacing:.12em}
 .gscode .hbig{flex:none;min-height:40px}
+.uxitem.gscode{justify-content:space-between}
+.uxitem.gscode>span{flex:1}
+.uxitem.gscode code{font-size:17px;font-weight:900;letter-spacing:.1em}
 .uxarea{width:100%;box-sizing:border-box;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
 .uxlinkout{display:grid;gap:8px;margin-top:12px}
 .uxlinkout[hidden]{display:none}
