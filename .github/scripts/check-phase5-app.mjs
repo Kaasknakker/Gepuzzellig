@@ -13,7 +13,7 @@ const must=[
  ['persoonlijke voortgang','progress",o.uid,"items"']
 ];
 for(const [name,needle] of must)if(!src.includes(needle))throw new Error('Fase 5 ontbreekt: '+name);
-const join=src.match(/const joinGroup=async\(\)=>\{[^\n]+/s)?.[0]||'';
+const join=src.match(/const joinGroup=async raw=>\{[^\n]+/s)?.[0]||'';
 if(!join.includes('requestMembership')||join.includes('profiles",auth.currentUser.uid'))throw new Error('Groepscode moet pending membership maken en profiel.groupId niet wijzigen');
 const finish=src.match(/const finishOnboarding=async[^\n]+/)?.[0]||'';
 if(!finish.includes('requestMembership')||finish.includes('profiles",auth.currentUser.uid'))throw new Error('Onboarding mag groupId niet direct wisselen');
