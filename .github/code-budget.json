@@ -1,10 +1,10 @@
 {
   "note": "Code-budget (Operatie Bezemwagen F0). Mag alleen omlaag. Bijwerken: node .github/scripts/check-code-budget.mjs --update",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "limits": {
     "important": 214,
     "repeatedSelectors": 161,
-    "fontSizes": 65,
+    "fontSizes": 64,
     "fontSizesBelow12px": 46,
     "hexColors": 138,
     "silentCatches": 56,
