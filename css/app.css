@@ -676,8 +676,6 @@ body.tablet #more.open,body.tablet #side.open{animation:panelIn .16s cubic-bezie
 @media(prefers-reduced-motion:reduce){
  #hint,#hint.closing,body.tablet #hint.side,body.tablet #hint.side.closing,body.tablet #more.open,body.tablet #side.open,#fin:not([hidden]),#hm:not([hidden]) .hc{animation:none!important}
 }
-body.phone #nvclassic::after{content:"■";font-size:16px}
-body.phone #nvcolor::after{content:"🎨";font-size:15px}
 body.phone #nmode.ncolor{flex:0 0 auto!important}
 body.phone #nmode.ncolor>button{flex:0 0 32px!important;min-width:32px!important;padding:6px 2px!important}
 /* Klassiek/Kleur wordt buiten het speelveld gekozen; hier staan alleen invoerstanden. */
@@ -1145,6 +1143,7 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 
 /* Designverfijning: functionele lijniconen en schaalbare groepsweergave. */
 .uiicon{width:18px;height:18px;flex:0 0 18px}
+.uiinl{width:1em;height:1em;flex:none;vertical-align:-.15em}
 .sgrouplist{padding:0;overflow:hidden}.sgrouphead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 17px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent)}
 .sgroupperson{display:grid;width:100%;grid-template-columns:38px minmax(120px,1fr) minmax(68px,auto) minmax(92px,auto) 28px;align-items:center;gap:10px;padding:11px 18px 11px 15px;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:0;background:transparent;color:var(--ink);text-align:left;box-shadow:none;cursor:pointer;touch-action:manipulation}
 .sgroupperson:last-child{border-bottom:0}.sgroupperson:focus-visible{background:color-mix(in srgb,var(--pc) 5%,var(--card))}

@@ -89,6 +89,8 @@ jobs:
         run: node .github/scripts/check-score-back.mjs
       - name: Favoriet-afhandeling
         run: node .github/scripts/check-fav-handler.mjs
+      - name: Geen emoji in de app
+        run: node .github/scripts/check-no-emoji.mjs
       - name: Momentenmotor (stille situaties, spelregels, rekentijd)
         run: node .github/scripts/check-moments.mjs
       - name: Linter voor niet-gedefinieerde variabelen installeren
