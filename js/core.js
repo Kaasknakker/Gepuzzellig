@@ -190,7 +190,7 @@ const nonoDayVariant=ds=>{if(ds<NONORANDOMVANAF)return nonoLegacyVariant(ds);con
  return b};
 
 let TSHOW=lsGet("pdtime")==="1",lastT="0:00";
-function setT(t){lastT=t;const e=$("#time");e.textContent=TSHOW?t:"Tijd tonen";e.classList.toggle("hid",!TSHOW)}
+function setT(t){lastT=t;const e=$("#time");e.textContent=TSHOW?t:"Tijd tonen";e.classList.toggle("hid",!TSHOW);const tt=$("#tbTitle .tbtime");if(tt)tt.textContent=TSHOW?t:"tijd tonen"}
 const MAX_REASONABLE_SECS=6*3600,MAX_REASONABLE_MS=MAX_REASONABLE_SECS*1000;
 const playMs=()=>!S||!S.start?0:Math.max(0,(S.pauseAt||Date.now())-S.start);
 const playScreenActive=()=>!!(S&&S.start&&!S.done&&!document.hidden&&!document.body.classList.contains("home")&&!document.body.classList.contains("newpick"));
@@ -1439,18 +1439,14 @@ function updTabs(){const td=dstr(),ft=featOf(td);
 function toggleSide(on){const sd=$("#side");if(sd)sd.classList.toggle("open",on)}
 /* Korte opgelost-kaart: hoe het ging en wat de ander van deze puzzel heeft. Verdwijnt vanzelf of met een tik. */
 let finT=0;
+function finHead(f,sub){f.innerHTML="";const x=document.createElement("button");x.className="hx";x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};
+ const h=document.createElement("div");h.className="fhd";h.innerHTML='<span class="fchk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b class="ft">Klaar!</b><span class="mut">'+UX.esc(sub)+'</span></span>';h.append(x);f.append(h)}
+function finResult(f,r,t){const secs=TSHOW?Math.round(S&&S.done&&S.secs||0):0,z=r||{},clean=z.mist===0&&!(HINTT.includes(t)&&z.hints>0),d=document.createElement("div");d.className="fres";d.innerHTML=(secs?`<b>${fmt(secs)}</b>`:"")+`<span class="pvm">${clean?'<span class="pvok">✓ foutloos'+(HINTT.includes(t)&&z.hints===0?" · zonder hint":"")+"</span>":markHtml(z,t)}</span>`;f.append(d)}
 function showFin(date,type){const f=$("#fin"),me=XS[date+type]||{},t=type.split(".")[0],lv=+(type.split(".")[1]||2),g=$("#group").value.trim().toLowerCase();
- f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);
- const h=document.createElement("div");h.className="ft";h.textContent="Klaar!";f.append(h);
- const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(LVN[t]?" · "+LVL[lv]:"")+" · "+dnl(date);f.append(sub);picLine(f);
- const bl=badgeLong(me,t);if(bl){const b=document.createElement("div");b.className="fb";b.innerHTML=bl;f.append(b)}
- const peers=groupPlayers().filter(p=>uidOf(p)!==uid),doneRows=lastRows.filter(r=>r.uid!==uid&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t),doneIds=new Set(doneRows.map(r=>r.uid)),doneNames=peers.filter(p=>doneIds.has(uidOf(p))).map(playerName),o=document.createElement("div");o.className="fo";
- if(!peers.length)o.textContent="Je speelt deze puzzel solo.";
- else if(peers.length===1){const n=playerName(peers[0]);o.textContent=n+(doneIds.has(uidOf(peers[0]))?" heeft deze puzzel al af.":" heeft deze puzzel nog niet af.")}
- else if(!doneNames.length)o.textContent="Nog niemand in je groep heeft deze puzzel af.";
- else if(doneNames.length<=2)o.textContent=(doneNames.length===2?doneNames.join(" en "):doneNames[0])+(doneNames.length===1?" heeft":" hebben")+" deze puzzel al af.";
- else o.textContent=doneNames.length+" van de "+peers.length+" anderen hebben deze puzzel al af.";
- f.append(o);
+ finHead(f,TYPES[t]+(LVN[t]?" · "+LVL[lv]:"")+" · "+dnl(date));finResult(f,me,t);picLine(f);
+ const peers=groupPlayers().filter(p=>uidOf(p)!==uid),res=u=>lastRows.find(r=>r.uid===u&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t);
+ if(peers.length){const o=document.createElement("div");o.className="fo ddpeople";const list=peers.map(p=>({nm:playerName(p),r:res(uidOf(p))})).sort((a,b)=>!!b.r-!!a.r||(a.r&&b.r?(a.r.secs||0)-(b.r.secs||0):0));
+  o.innerHTML=list.map(x=>`<span class="ddnm">${UX.esc(x.nm)}</span>${x.r?`<b>${fmt(Math.round(x.r.secs||0))}</b><span class="pvm">${markHtml(x.r,t)}</span>`:'<span class="mut ddwide">nog niet gespeeld</span>'}`).join("");f.append(o)}
  if(OLDRULES){const w=document.createElement("div");w.className="mut sm";w.style.marginTop="6px";w.textContent="Let op: foutloos/hintstatus wordt nog niet gedeeld. Werk in Firebase de regels bij (stappenplan, stap 3).";f.append(w)}
  finActs(f,false,date,t);finShow(f)}
 function showDayResult(date,t){const r=ownDayResult(date,t);if(!r)return;const f=$("#fin"),ty=r.type||t+sfx(dagLv(t,date)),lv=+(ty.split(".")[1]||dagLv(t,date));f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);const h=document.createElement("div");h.className="ft";h.textContent="Klaar ✓";f.append(h);const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(t==="nono"?" · "+(nonoDayVariant(date)==="color"?"Kleur":"Klassiek"):"")+(LVN[t]?" · "+lvLabel(lv):"")+" · "+dnl(date);f.append(sub);const rs=document.createElement("div");rs.className="fb fres";rs.innerHTML="<b>"+fmt(r.secs||0)+"</b>"+quickBadges(r,t);f.append(rs);const bl=badgeLong(r,t);if(bl){const b=document.createElement("div");b.className="mut";b.style.marginTop="6px";b.innerHTML=bl;f.append(b)}const a=document.createElement("div");a.className="fa fnext";const b=document.createElement("button");b.className="pr";b.textContent="Puzzel bekijken";b.onclick=()=>{f.hidden=true;load(t,false,false,date)};a.append(b);f.append(a);finShow(f)}
@@ -1461,20 +1457,17 @@ function finActs(f,free,date,t){const td=dstr();date=free?td:date;
  const btn=(par,txt,cls,fn)=>{const b=document.createElement("button");b.innerHTML=txt;if(cls)b.className=cls;b.onclick=()=>{f.hidden=true;fn()};par.append(b);return b};
  const ft=featOf(date),open=Object.keys(TYPES).filter(x=>!myDone(date,x));
  const q=document.createElement("div");q.className="fq2";
- q.textContent=!open.length?(date===td?"Alle dagpuzzels van vandaag zijn af.":"Alles van "+dnl(date)+" is af."):(date===td?(open.length===1?"Nog 1 dagpuzzel te gaan":"Nog "+open.length+" dagpuzzels te gaan"):"Nog "+open.length+" van "+dnl(date)+" open")+(open.length?".":"");f.append(q);
+ q.innerHTML='<span>Verder</span><span class="mut">'+(!open.length?(date===td?"alle dagpuzzels van vandaag zijn af":"alles van "+dnl(date)+" is af"):(date===td?(open.length===1?"nog 1 dagpuzzel te gaan":"nog "+open.length+" dagpuzzels te gaan"):"nog "+open.length+" van "+dnl(date)+" open"))+'</span>';f.append(q);
  const a=document.createElement("div");a.className="fa fnext";
  const curNv=t==="nono"&&S&&S.nv?S.nv:null,curName=FREE_NAME(t,curNv);
  if(free&&RANDOM){const rp=randomPick(t),rn=FREE_NAME(rp.t,rp.nv),rl=LVN[rp.t]?LVL[rp.l]:"";btn(a,"Volgende: "+rn+(rl?" · "+rl:""),"pr",()=>startRandomPick(rp));btn(a,"Stop random · "+curName,"",()=>{RANDOM=false;showNewFree(t,false,false,curNv)})}
  else btn(a,"Nog een "+curName,"pr",()=>showNewFree(t,false,false,curNv));if(NIEUW)btn(a,"Naar Vandaag","",showHome);f.append(a);
- const h=document.createElement("div");h.className="fsub";h.textContent="Of kies een andere puzzel:";f.append(h);
- const g=document.createElement("div");g.className="fother";
- [ft,...Object.keys(TYPES).filter(x=>x!==ft)].filter(x=>x!==t).forEach(x=>{const day=!myDone(date,x);
-  btn(g,tIcon(x)+`<span>${TYPES[x]}</span><small>${day?(x===ft&&date===td?"★ van de dag":"dagpuzzel"):"✓ · vrij"}</small>`+(day?'<i class="fdot"></i>':""),day?"day":"",()=>day?load(x,false,false,date===td?undefined:date):showNewFree(x,false))});
+ const g=document.createElement("div"),dayOpen=[ft,...Object.keys(TYPES).filter(x=>x!==ft)].filter(x=>x!==t&&!myDone(date,x));g.className="fother";
+ (dayOpen.length?dayOpen:Object.keys(TYPES).filter(x=>x!==t)).forEach(x=>{const day=dayOpen.includes(x);
+  btn(g,tIcon(x)+`<span>${TYPES[x]}</span><small>${day?(x===ft?"van de dag":"dagpuzzel"):"vrij"}</small>`,"",()=>day?load(x,false,false,date===td?undefined:date):showNewFree(x,false))});
  f.append(g)}
-function showFinFree(type){const f=$("#fin"),t=type.split(".")[0],lv=+(type.split(".")[1]||2);f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);
- const h=document.createElement("div");h.className="ft";h.textContent="Klaar!";f.append(h);
- const sub=document.createElement("div");sub.className="mut";sub.textContent="Vrij puzzelen · "+FREE_NAME(t,S&&S.nv?S.nv:"classic")+(LVN[t]?" · "+lvLabel(lv):"");f.append(sub);picLine(f);
- const bl=badgeLong(XS_FREE(),t);if(bl){const b=document.createElement("div");b.className="fb";b.innerHTML=bl;f.append(b)}
+function showFinFree(type){const f=$("#fin"),t=type.split(".")[0],lv=+(type.split(".")[1]||2);
+ finHead(f,"Vrij puzzelen · "+FREE_NAME(t,S&&S.nv?S.nv:"classic")+(LVN[t]?" · "+lvLabel(lv):""));finResult(f,XS_FREE(),t);picLine(f);
  finActs(f,true,S.date,t);finShow(f)}
 const XS_FREE=()=>({mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals()});
 document.addEventListener("pointerdown",e=>{const f=$("#fin");if(f&&!f.hidden&&!e.target.closest("#fin")){f.hidden=true}},true);
@@ -1810,10 +1803,10 @@ const FREE_NAME=(t,nv)=>t==="nono"&&nv==="color"?"Kleurnonogram":TYPES[t]||t;
 const tIcon=(t,big,nv)=>{const bg=t==="nono"&&nv==="color"?"linear-gradient(135deg,#e84d5b 0 25%,#f2c94c 25% 50%,#27ae60 50% 75%,#2f80ed 75% 100%)":TCOL[t]||"#888";return `<span class="ticon${big?" big":""}" style="background:${bg}">${TGLYPH[t]||"•"}</span>`};
 function nieuwLayout(){const B=document.body;B.classList.add("nieuw");
  /* Terug naar Vandaag */
- if(PHONE){const bk=document.createElement("button");bk.id="tbHome";bk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>';bk.setAttribute("aria-label","Terug naar Vandaag");bk.title="Terug naar Vandaag";$("#prow").prepend(bk);bk.onclick=showHome}
+ if(PHONE){const bk=document.createElement("button");bk.id="tbHome";bk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';bk.setAttribute("aria-label","Terug naar Vandaag");bk.title="Terug naar Vandaag";$("#prow").prepend(bk);bk.onclick=showHome;const ti=document.createElement("div");ti.id="tbTitle";ti.setAttribute("role","button");ti.tabIndex=0;ti.setAttribute("aria-label","Tijd tonen of verbergen");ti.onclick=()=>$("#time").click();bk.after(ti)}
  else{B.classList.add("tablet");
   const tb=document.createElement("div");tb.id="topbar";
-  tb.innerHTML='<button id="tbHome" title="Terug naar Vandaag" aria-label="Terug naar Vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div id="tbTitle"></div><div id="tbMid"></div><button type="button" id="peerLive" class="peerlive" hidden><i></i><span></span></button><button id="tbMore" title="Meer" aria-label="Meer">⋯</button>';
+  tb.innerHTML='<button id="tbHome" title="Terug naar Vandaag" aria-label="Terug naar Vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div id="tbTitle"></div><div id="tbMid"></div><button type="button" id="peerLive" class="peerlive" hidden><i></i><span></span></button><button id="tbMore" title="Meer" aria-label="Meer">⋯</button>';
   $("main").before(tb);$("#tbMid").append($("#msg"),$("#hexstat"),$("#time"));
   const pbot=document.createElement("div");pbot.id="pbot";document.body.append(pbot);
   const g1=document.createElement("div");g1.className="pgrp g1";g1.append($("#undo"),$("#redo"));
@@ -1835,7 +1828,9 @@ function nieuwLayout(){const B=document.body;B.classList.add("nieuw");
  const home=document.createElement("section");home.id="home";$("main").before(home)}
 function updTop(){if(!S||!S.p)return;document.querySelectorAll("#pbot .pgrp").forEach(mg=>mg.classList.toggle("leeg",![...mg.children].some(x=>getComputedStyle(x).display!=="none")));const t=S.type,ti=$("#tbTitle");document.documentElement.style.setProperty("--tc",TCOL[t]);
  const fnv=t==="nono"&&S.practice?S.nv:"",ttl=FREE_NAME(t,fnv),W=S.p.W||S.p.N||0,H=S.p.H||S.p.N||0,size=W&&H?`${W}×${H}`:"",sub=[S.practice?"Vrij puzzelen":S.arch?"Dagpuzzel van "+dnl(S.date):"Dagpuzzel",t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":"Klassiek"):"",LVN[t]?LVL[S.lvl]:"",size,!S.practice&&featOf(S.date)===t?"⭐":""].filter(Boolean).join(" · ");
- if(ti)ti.innerHTML=tIcon(t,false,fnv)+`<div><b>${ttl}</b><small>${sub}</small></div>`;updatePeerLive()}
+ /* iPhone: alleen het niveau (of vrij) onder de naam, met de tijd erachter; tik op de titel om de tijd te tonen of te verbergen. */
+ const psub=[S.practice?"Vrij":"",t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":"Klassiek"):"",LVN[t]?LVL[S.lvl]:""].filter(Boolean).join(" · ");
+ if(ti)ti.innerHTML=tIcon(t,false,fnv)+`<div><b>${ttl}</b><small>${PHONE?(psub?psub+" · ":"")+`<span class="tbtime">${TSHOW?lastT:"tijd tonen"}</span>`:sub}</small></div>`;updatePeerLive()}
 function menuPageTop(scroller){const reset=()=>{const el=scroller||$("#home");if(el)el.scrollTop=0;const root=document.scrollingElement;if(root)root.scrollTop=0;window.scrollTo(0,0)};reset();if(typeof requestAnimationFrame==="function")requestAnimationFrame(reset)}
 window.PD_MENU_PAGE_TOP=menuPageTop;
 /* Vaste navigatiebalk (S8, B13): één balk voor Home, Puzzelen, Groepen en Profiel, op elk hoofdscherm op dezelfde plek.
