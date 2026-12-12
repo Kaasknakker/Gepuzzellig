@@ -353,8 +353,8 @@ nav button .tdone[hidden]{display:none}
 #fin .fother{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin-top:10px}
 #fin .fother button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:12px;min-width:0;font-size:12px;font-weight:700;line-height:1.1;box-shadow:none;background:color-mix(in srgb,var(--line) 35%,var(--card));border-color:transparent}
 #fin .fother button span:not(.ticon){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#fin .fother button small{font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap}
-body.phone #fin .fnext button{flex:1 1 0;min-width:0;font-size:14.5px;padding:8px 6px;line-height:1.15}body.phone #fin .fother{gap:4px}body.phone #fin .fother button{padding:6px 1px 5px;font-size:10.5px}body.phone #fin .fother .ticon{width:26px;height:26px;font-size:13px}body.phone #fin .fother button small{font-size:9.5px}
+#fin .fother button small{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+body.phone #fin .fnext button{flex:1 1 0;min-width:0;font-size:14.5px;padding:8px 6px;line-height:1.15}body.phone #fin .fother{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}body.phone #fin .fother button{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;justify-items:start;padding:8px 10px;font-size:14px;text-align:left}body.phone #fin .fother .ticon{width:26px;height:26px;font-size:13px;grid-row:1/3}body.phone #fin .fother button small{font-size:12px}
 .rr{margin:2px 0 6px}
 .rx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 10px;font-size:14px;color:var(--fg)}
 .rx.mut{color:var(--mut);font-size:13px}
@@ -1519,11 +1519,12 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 @media(max-width:640px){.pvopen{margin-left:14px}.pvstats b{font-size:24px}}
 /* S41j: groepspagina Vandaag volgens het ontwerp: kop, vlak in de groepskleur, lijsten met vaste kolommen. */
 .ghd{display:flex;align-items:center;gap:12px;min-width:0}
-.ghname{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;color:var(--fg);font-size:30px;font-weight:900}
+.ghname{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;color:var(--fg);font-size:30px;font-weight:900;text-align:left}
 .ghname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ghname svg{flex:none;width:18px;height:18px;color:var(--mut)}
 .ghcount{font-size:15px;white-space:nowrap}
 .ghsp{flex:1}
+.ghd>.scoregroupedit{flex:none}
 .gbtop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:14px}
 .gbcell{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;color:inherit;text-align:left}
 .gbcell>b{color:var(--fg);font-size:32px;font-weight:900;line-height:1.05}
@@ -1557,7 +1558,8 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .glsres button{padding:3px 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--line) 30%,var(--card));box-shadow:none;color:var(--fg);font-size:13px;min-height:0}
 .glink{justify-self:start;padding:0;border:0;background:transparent;box-shadow:none;color:var(--pc-btn,var(--pc));font-size:13px;font-weight:800;text-decoration:underline;min-height:0}
 .glfree{padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--line) 40%,var(--card));color:var(--mut);font-size:12px;font-weight:800}
-body.phone .ghname{font-size:26px}
+body.phone .ghname{font-size:24px}
+body.phone .ghname span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.1}
 /* S41j deel 2: Terugkijken (week in het vlak, dagen als lijsten, samen gespeeld per dag). */
 .gtday{scroll-margin-top:16px}
 .gtsame{display:grid;grid-template-columns:minmax(0,auto) auto 1fr;align-items:center;gap:6px 16px;padding:12px 16px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:color-mix(in srgb,var(--line) 15%,var(--card));font-size:15px}
@@ -1575,6 +1577,7 @@ body.phone .ghname{font-size:26px}
 .gpersnum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gpersnum>span{display:flex;flex-direction:column;min-width:0}
 .gpersnum b{font-size:22px;font-variant-numeric:tabular-nums}
+.gpct{margin-left:6px;font-size:14px;font-style:normal;font-weight:700;color:var(--mut)}
 .gpersnum small,.gpers>small{font-size:13px}
 /* S41k: dagpuzzel op Home klapt open zoals de rest van de app: zacht vlak, vaste kolommen. */
 .ddpeople{display:grid;grid-template-columns:minmax(0,auto) auto 1fr;align-items:center;gap:6px 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
