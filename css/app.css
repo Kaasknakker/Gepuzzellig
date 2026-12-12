@@ -1513,6 +1513,28 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .pvm{gap:8px;font-size:13px}
 .pvmore{grid-column:1/-1;font-size:13px}
 .pvempty{margin:0;padding:14px;font-size:14px}
+/* Persoonlijke pagina (ontwerp 12 december): verhaal, mooie momenten, kalender, uitnodiging, ingang naar de statistieken. */
+.pvme{display:flex;flex-direction:column;gap:14px}
+.pvstory p{margin:10px 0 0;color:var(--fg);font-size:18px;font-weight:700;line-height:1.3}
+.pvkop{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.pvmom{display:flex;align-items:center;gap:12px}
+.pvemo{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--pc) 15%,var(--card));font-size:18px}
+.pvrow .pvemo{width:30px;height:30px;font-size:16px}
+.pvopen>.pvcalw{grid-column:1/-1;flex-direction:column;align-items:stretch;gap:6px;padding:8px 0}
+.pvcal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
+.pvcal i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,var(--card))}
+.pvcal i.on{background:var(--pc)}
+.pvcal i.fut{visibility:hidden}
+.pvcal i.td{box-shadow:inset 0 0 0 2px var(--fg)}
+.pvcalft{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.pvinv{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px}
+.pvinvt{flex:1;font-size:15px}
+.pvinv .hbig{flex:none;width:auto;padding:10px 18px}
+.pvnee{flex-basis:100%;padding:0;border:0;background:none;box-shadow:none;color:var(--mut);font-size:13px;text-align:left}
+.pvstat{display:flex;flex-direction:column;gap:2px;width:100%;padding:16px 18px;border:1px solid var(--line);background:var(--card);box-shadow:none;color:var(--fg);text-align:left}
+.pvsthd{display:flex;align-items:center;justify-content:space-between;font-size:20px}
+.pvstat .pvstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pvlink{margin-top:14px;color:var(--pc-btn,var(--pc));font-size:15px;font-weight:800}
 @media(max-width:640px){.pvopen{margin-left:14px}.pvstats b{font-size:24px}}
 /* S41j: groepspagina Vandaag volgens het ontwerp: kop, vlak in de groepskleur, lijsten met vaste kolommen. */
 .ghd{display:flex;align-items:center;gap:12px;min-width:0}
