@@ -54,7 +54,7 @@ PD_MOMENTS.get({
 | `mine()` | Persoonlijke pagina | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
 | `when(dag)` | overal | vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. |
 
-Elk moment ziet er zo uit: `{kind, key, emoji, text, day}`.
+Elk moment ziet er zo uit: `{kind, key, icon, text, day}`. `icon` is een naam (mijlpaal, record, eerste, oud, samen, welkom, vroeg, laat), geen emoji. De schermen tekenen er een eigen lijnicoon bij (`MICON` in core.js). In de app komen geen emoji.
 
 ## Spelregels in de code
 
