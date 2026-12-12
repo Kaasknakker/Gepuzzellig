@@ -3,10 +3,10 @@
   "updated": "2026-12-12",
   "limits": {
     "important": 214,
-    "repeatedSelectors": 160,
+    "repeatedSelectors": 159,
     "fontSizes": 64,
-    "fontSizesBelow12px": 46,
-    "hexColors": 138,
+    "fontSizesBelow12px": 44,
+    "hexColors": 136,
     "silentCatches": 56,
     "forbiddenWords": 22
   }
