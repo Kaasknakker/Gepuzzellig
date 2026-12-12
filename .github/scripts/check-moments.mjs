@@ -202,6 +202,17 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const api = run(rows);
   try { allText(api); } catch (e) { ok(false, "zuiver: motor wijzigt de invoer (" + e.message + ")"); }
 }
+// 14b. Geen emoji: niet in de motor en niet in wat hij teruggeeft; elk moment heeft een bekende icoonnaam
+{
+  const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\u2B55\uFE0F]/u;
+  ok(!EMOJI.test(src), "geen emoji in js/moments.js");
+  const api = run([...BASE, R("peter", TODAY, "nono.2", { h: 7 }), R("aart", TODAY, "nono.2", { h: 7 })]);
+  const t = allText(api);
+  ok(!EMOJI.test(t), "geen emoji in de teksten van de motor");
+  const ICONS = ["mijlpaal", "record", "eerste", "oud", "samen", "welkom", "vroeg", "laat"];
+  const all = [...api.today().moments, ...api.week(-1).moments, ...api.mine().moments, ...PEOPLE.map(p => api.person(p.uid).moment).filter(Boolean)];
+  ok(all.length && all.every(m => ICONS.includes(m.icon) && !("emoji" in m)), "elk moment heeft een icoonnaam: " + JSON.stringify(all.map(m => m.icon)));
+}
 // 15. Rekentijd met 15.000 resultaten (± 800 dagen, drie tot vijf puzzelaars)
 {
   const big = [];

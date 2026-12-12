@@ -16,6 +16,12 @@
   - Na het tonen: `seen = PD_MOMENTS.remember(seen, momenten, vandaag)`.
   - Na "nee, dank je" op een uitnodiging: `PD_MOMENTS.decline(seen, soort, vandaag)`.
 
+## Aangesloten schermen
+
+- **Persoonlijke pagina** (`mePageHtml` in core.js), alleen je eigen pagina.
+  - De motor krijgt precies dezelfde rijen als de statistiekenpagina (`statsRows`). Daarin is een dagpuzzel die je zowel op het grote scherm als op de telefoon maakte al samengevoegd, en de resultaten gelden voor de gekozen groep. Het totaal in het verhaal is daardoor gelijk aan "alles" op de statistiekenpagina.
+  - Zolang er geen nieuwe resultaten zijn, krijgt de motor dezelfde lijst (`PVROWS`) en rekent hij niet opnieuw.
+
 ## Wat de aanroeper moet meegeven
 
 ```js
@@ -48,7 +54,7 @@ PD_MOMENTS.get({
 | `mine()` | Persoonlijke pagina | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
 | `when(dag)` | overal | vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. |
 
-Elk moment ziet er zo uit: `{kind, key, emoji, text, day}`.
+Elk moment ziet er zo uit: `{kind, key, icon, text, day}`. `icon` is een naam (mijlpaal, record, eerste, oud, samen, welkom, vroeg, laat), geen emoji. De schermen tekenen er een eigen lijnicoon bij (`MICON` in core.js). In de app komen geen emoji.
 
 ## Spelregels in de code
 
