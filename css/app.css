@@ -1509,7 +1509,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .pvn small{font-size:12px}
 .pvchev{width:18px;height:18px;color:var(--mut);transition:transform .2s}
 .pvrow[aria-expanded="true"] .pvchev{color:var(--pc-btn,var(--pc));transform:rotate(180deg)}
-.pvopen{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:12px;margin:0 14px 12px 56px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
+.pvopen{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;column-gap:18px;margin:0 14px 12px 56px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
 .pvopen[hidden]{display:none}
 .pvopen>*{min-height:32px;display:flex;align-items:center}
 .pvopen>b{justify-content:flex-end;font-variant-numeric:tabular-nums}
