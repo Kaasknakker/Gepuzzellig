@@ -4,8 +4,8 @@
   "limits": {
     "important": 214,
     "repeatedSelectors": 159,
-    "fontSizes": 64,
-    "fontSizesBelow12px": 44,
+    "fontSizes": 62,
+    "fontSizesBelow12px": 41,
     "hexColors": 136,
     "silentCatches": 56,
     "forbiddenWords": 22
