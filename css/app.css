@@ -46,7 +46,7 @@ nav button .tfeat{font-style:normal;font-size:.8em;margin-left:3px}nav button .t
 #board h2.feat{color:var(--pc,#c97a00)}
 .pw.busy{background:transparent!important;color:var(--mut)!important;border:1.5px dashed currentColor;box-sizing:border-box;opacity:.85}.pw.busy.now{opacity:1;animation:busyp 1.6s ease-in-out infinite}@keyframes busyp{50%{opacity:.45}}
 #board .row.busy{color:var(--mut);font-style:italic}
-#potb.on{background:#7455b8;color:#fff;border-color:#7455b8}
+#potb.on{background:color-mix(in srgb,var(--tc) 18%,var(--card));color:var(--tc);border-color:transparent}
 .c{position:relative}.c .nt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.52;transform:scale(.42)}.c .nt svg{width:100%;height:100%}
 /* Potlood blijft bewust kleiner en zachter dan een definitieve zet. */
 body[data-t=bin] .c .nt{inset:auto;left:6%;top:5%;width:64%;height:64%;transform:none;opacity:.56}
@@ -136,7 +136,7 @@ nav{gap:10px;padding-bottom:12px}
 nav button{border-radius:999px;padding:9px 18px 9px 14px;display:flex;align-items:center;gap:8px}
 nav button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--tc)}
 nav button.on::before{background:#fff}
-#time{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 16px;font-weight:800;box-shadow:0 3px 0 var(--line)}
+#time{background:color-mix(in srgb,var(--line) 35%,var(--card));border:1px solid transparent;border-radius:999px;padding:2px 16px;font-weight:800;box-shadow:none}
 #msg{font-weight:700}
 #side{border-radius:20px;border-top:6px solid var(--pc);box-shadow:0 10px 28px var(--sh)}
 #side strong{font-weight:800}
@@ -331,12 +331,12 @@ nav button .tdone[hidden]{display:none}
 
 @media(max-width:760px),(max-aspect-ratio:1/1){#nmode{flex-direction:row}}
 /* ===== Opgelost-kaart met reactie ===== */
-#fin{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(520px,92vw);z-index:46;background:var(--card);border:2px solid var(--pc);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:15px;line-height:1.35;max-height:80vh;overflow:auto}
+#fin{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(520px,92vw);z-index:46;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px #0002;font-size:15px;line-height:1.35;max-height:80vh;overflow:auto}
 #fin[hidden]{display:none}
-#fin .hx{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--fg);font-size:16px;line-height:1;font-weight:700}
-#fin .ft{font-size:21px;font-weight:800;padding-right:40px}
-#fin .fb{margin:6px 0 2px;font-weight:600}#fin .fres{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--pc) 8%,var(--card))}#fin .fres>b{font-size:18px;font-variant-numeric:tabular-nums}#fin .fres .rq{font-size:12px}
-#fin .fo{margin:10px 0 4px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--pc) 10%,var(--card))}
+#fin .hx{margin-left:auto;flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--line) 35%,var(--card));border:0;color:var(--fg);display:grid;place-items:center;box-shadow:none}
+#fin .ft{display:block;font-size:22px;font-weight:900;line-height:1.15}
+#fin .fb{margin:6px 0 2px;font-weight:600}#fin .fres{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--pc) 12%,var(--card))}#fin .fres>b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}#fin .fres .rq{font-size:12px}
+#fin .fo{margin-top:10px}
 #fin .fo .rx{margin-top:2px}
 #fin .fq{margin:10px 0 6px}
 #fin .fq small{display:block;font-size:13px}
@@ -345,17 +345,15 @@ nav button .tdone[hidden]{display:none}
 #fin .fe button b{font-size:27px;line-height:1.15;font-weight:400}
 #fin .fe button.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 22%,var(--card));box-shadow:0 0 0 2px var(--pc)}
 #fin input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:16px;background:var(--bg);color:var(--fg);-webkit-user-select:text;user-select:text}
-#fin .fa{display:flex;gap:8px;margin-top:10px}
-#fin .fa button{padding:9px 18px;border-radius:12px;font-weight:700}
+#fin .fa{display:flex;gap:8px}
+#fin .fa button{padding:9px 18px;border-radius:14px;font-weight:800;border-color:transparent;background:color-mix(in srgb,var(--line) 35%,var(--card));box-shadow:none}
 #fin .fa button.pr{background:var(--pc);border-color:var(--pc);color:#fff}
-#fin .fq2{margin:10px 0 0;font-weight:700}#fin .fnext{flex-wrap:wrap}#fin .fnext button{flex:1 1 auto;min-height:46px;font-size:16px}#fin .fnext button.pr{flex:2 1 auto}
-#fin .fsub{margin:12px 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
-#fin .fother{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-#fin .fother button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:12px;min-width:0;font-size:12px;font-weight:700;line-height:1.1;box-shadow:none}
+#fin .fq2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#fin .fq2 .mut{letter-spacing:0;text-transform:none;font-weight:600}#fin .fnext{flex-wrap:wrap}#fin .fnext button{flex:1 1 auto;min-height:48px;font-size:15px}#fin .fnext button.pr{flex:2 1 auto}
+#fin .fother{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin-top:10px}
+#fin .fother button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:12px;min-width:0;font-size:12px;font-weight:700;line-height:1.1;box-shadow:none;background:color-mix(in srgb,var(--line) 35%,var(--card));border-color:transparent}
 #fin .fother button span:not(.ticon){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #fin .fother button small{font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap}
-#fin .fother button.day{border-color:color-mix(in srgb,var(--pc) 45%,var(--line))}
-#fin .fother .fdot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--pc)}
 body.phone #fin .fnext button{flex:1 1 0;min-width:0;font-size:14.5px;padding:8px 6px;line-height:1.15}body.phone #fin .fother{gap:4px}body.phone #fin .fother button{padding:6px 1px 5px;font-size:10.5px}body.phone #fin .fother .ticon{width:26px;height:26px;font-size:13px}body.phone #fin .fother button small{font-size:9.5px}
 .rr{margin:2px 0 6px}
 .rx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 10px;font-size:14px;color:var(--fg)}
@@ -371,7 +369,7 @@ nav button .bub[hidden]{display:none}
 
 :root:not([data-theme=light]) #mz.on{background:#0c0e12;border-color:#9aa3b5;color:#fff;box-shadow:0 3px 0 #000}:root:not([data-theme=light]) #hexbtns.mz .st,:root:not([data-theme=light]) #hexstat.mz .st{background:#0c0e12;box-shadow:inset 0 0 0 2px #4a4e58}}
 #hint{padding-right:44px}
-#hint .hx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--fg);font-size:16px;line-height:1;font-weight:700}
+#hint .hx{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--line) 35%,var(--card));border:0;color:var(--fg);display:grid;place-items:center;box-shadow:none}
 #hint{max-height:70vh;overflow:auto}
 /* Puzzels met twee standen: elke aanraking op de pagina is meteen een tik (zie tapMode). Lijsten die kunnen scrollen houden scrollen. */
 html.tap,html.tap body,html.tap main,html.tap #stage,html.tap #rail,html.tap #rail2{touch-action:none;-webkit-touch-callout:none}
@@ -429,7 +427,7 @@ body.phone header nav::-webkit-scrollbar{display:none}
 body.phone header nav button{height:32px;box-sizing:border-box;padding:0 9px;font-size:13px;line-height:1;gap:3px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--line);scroll-snap-align:center}
 body.phone header nav button::before{display:none}body.phone header nav button:not(.on){box-shadow:inset 0 -3px 0 var(--tc),0 2px 0 var(--line)}
 body.phone header nav button .tdone{display:none}body.phone header nav button .tfeat{line-height:1;margin-left:1px}
-body.phone #pm{display:flex;position:absolute;right:5px;top:6px;width:36px;height:32px;align-items:center;justify-content:center;padding:0;font-size:18px;line-height:1;box-shadow:0 2px 0 var(--line)}
+body.phone #pm{display:flex;position:absolute;right:5px;top:6px;width:36px;height:32px;align-items:center;justify-content:center;padding:0;font-size:18px;line-height:1;box-shadow:none}
 body.phone main{display:block;padding:0 4px}
 body.phone #rail,body.phone #rail2{display:none}
 body.phone #prow{display:flex;align-items:center;gap:6px;padding:2px 2px 6px;flex-wrap:nowrap;min-height:34px}
@@ -443,7 +441,7 @@ body.phone #hexw{gap:0}
 body.phone #mur{flex-direction:column;align-items:center;gap:6px;flex-wrap:nowrap}
 body.phone #mmain{gap:6px}body.phone #mpal{gap:4px}body.phone .pb{padding:2px 9px 2px 3px;font-size:13px;gap:4px}body.phone .pb .tok{width:24px;height:24px;font-size:13px}
 body.phone #mclues{max-width:none;width:100%;min-width:0;flex:none;overflow:auto;padding:4px 12px 10px;font-size:14px;box-sizing:border-box}body.phone #mclues h2{font-size:15px;margin:2px 0}body.phone #mclues li{padding:4px 8px;gap:8px}body.phone #mclues li .tok{width:20px;height:20px;min-width:20px;min-height:20px;font-size:12px}body.phone #mclues li span{padding-top:0}body.phone #mclues .mgen{padding:5px 8px;margin-bottom:4px}body.phone #mclues h2:first-child:not(:last-of-type){display:none}body.phone #mclues .mgen::before{content:"Algemeen: ";font-weight:700}body.phone #mclues ul{gap:4px}body.phone #mclues li.sel{box-shadow:inset 4px 0 0 var(--pc)}
-body.phone #pbot{display:flex;position:fixed;left:0;right:0;bottom:0;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:30;box-shadow:0 -6px 18px var(--sh)}
+body.phone #pbot{display:flex;position:fixed;left:0;right:0;bottom:0;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:30}
 body.phone #pbot>button,body.phone #pbot #nmode button{flex:1 1 0;min-width:0;padding:11px 4px;font-size:15px;border-radius:12px;white-space:nowrap}
 body.phone #pbot #undo,body.phone #pbot #redo{flex:0 0 46px;font-size:18px}
 body.phone #pbot #undo span,body.phone #pbot #redo span{display:none}
@@ -521,7 +519,7 @@ body.potlood #grid{outline-color:#d99600;outline-style:solid}
 #nmode,#pmode{padding:3px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--line) 20%,var(--card));gap:3px}
 #nmode button,#pmode button{box-shadow:none!important;border-color:transparent}
 
-body.phone #pbot #nmode,body.phone #pbot #pmode{padding:2px;gap:2px;border-radius:14px;background:color-mix(in srgb,var(--line) 26%,var(--card));border:1px solid var(--line)}
+body.phone #pbot #nmode,body.phone #pbot #pmode{padding:3px;gap:2px;border-radius:15px;background:color-mix(in srgb,var(--line) 35%,var(--card));border:0}
 body.phone #pbot #nmode button,body.phone #pbot #pmode button{border-radius:11px;box-shadow:none!important}
 body.phone #pbot #potb.on{transform:none}
 /* ===== Home- en speelweergave ===== */
@@ -587,11 +585,11 @@ body.tablet main{display:block;padding:6px 16px 96px;max-width:none}
 body.tablet #stage{width:auto;min-width:0}
 body.tablet #playbox{width:max-content;max-width:none}
 #topbar{display:none}
-body.tablet #topbar{display:flex;align-items:center;gap:12px;margin-top:calc(-1 * env(safe-area-inset-top));padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 6px;position:sticky;top:0;z-index:30;background:var(--bg)}
-#topbar>button{width:44px;height:44px;border-radius:14px;font-size:22px;padding:0;flex:none}
+body.tablet #topbar{display:flex;align-items:center;gap:12px;margin-top:calc(-1 * env(safe-area-inset-top));padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 6px;position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+#topbar>button{width:42px;height:42px;border-radius:50%;font-size:20px;padding:0;flex:none;box-shadow:none}
 #tbTitle{display:flex;align-items:center;gap:10px;min-width:0}#tbTitle b{display:block;font-size:18px}#tbTitle small{display:block;color:var(--mut);font-size:12px;font-weight:700}
 #tbMid{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
-body.tablet #time{font-size:22px;padding:6px 12px;border-radius:12px;box-shadow:none}body.tablet #time.hid{font-size:14px}
+body.tablet #time{font-size:18px;padding:6px 14px;border-radius:999px}body.tablet #time.hid{font-size:14px}
 body.tablet #pbot .pgrp.modes.leeg{display:none}
 body.tablet #msg{margin:0;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.tablet #hexstat{flex-direction:row;margin:0;gap:6px}
@@ -617,7 +615,7 @@ body.tablet #pbot button{min-height:48px;padding:6px 8px;font-size:14px;white-sp
 body.tablet #stage{margin-left:128px}
 body.tablet #pbot #pmode button{font-size:12.5px;padding:6px 6px;gap:4px}
 body.tablet #pbot #nmode button,body.tablet #pbot #pmode button{width:100%;border:1px solid var(--line)!important;border-radius:13px}
-body.tablet #pbot #nmode button:not(.on),body.tablet #pbot #pmode button:not(.on){background:var(--card);box-shadow:0 3px 0 var(--line)!important}
+body.tablet #pbot #nmode button:not(.on),body.tablet #pbot #pmode button:not(.on){background:color-mix(in srgb,var(--line) 35%,var(--card));box-shadow:none!important}
 body.tablet #pbot #nmode button.on,body.tablet #pbot #pmode button.on{border-color:transparent!important}
 /* Kleur Nonogram: compacte swatches in plaats van vijf grote verticale knoppen. */
 body.tablet #pbot #nmode.ncolor{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;padding:0}
@@ -834,7 +832,7 @@ body.phone:not(.home):not(.newpick) #prow{
  min-height:58px;
  padding:14px 6px 7px;
 }
-body.phone:not(.home):not(.newpick) #prow>:not(#tbHome):not(#pm):not(#hexstat):not(#peerLive):not(#saveWarn){display:none!important}
+body.phone:not(.home):not(.newpick) #prow>:not(#tbHome):not(#pm):not(#hexstat):not(#peerLive):not(#saveWarn):not(#tbTitle){display:none!important}
 body.phone:not(.home):not(.newpick) #prow #peerLive{display:flex!important;order:8;width:34px;height:34px;flex:0 0 34px;padding:0;justify-content:center;border-radius:50%;margin-left:auto}
 body.phone:not(.home):not(.newpick) #prow #peerLive span{max-width:170px;white-space:nowrap}
 body.phone:not(.home):not(.newpick) #prow #peerLive i{width:10px;height:10px}
@@ -854,10 +852,10 @@ body.phone #prow #pm{
  align-items:center;
  justify-content:center;
  padding:0;
- border-radius:14px;
- font-size:22px;
+ border-radius:50%;
+ font-size:20px;
  line-height:1;
- box-shadow:0 2px 0 var(--line);
+ box-shadow:none;
 }
 body.phone #prow #pm{margin-left:0}
 body.phone #pmp.open{top:calc(var(--safe-top) + 72px)}
@@ -891,14 +889,14 @@ body.phone #authbtn{width:100%;text-align:left}
 #autocross[aria-checked="true"] .autocrossstate::before{transform:translate(18px,-50%)}
 @media(prefers-reduced-motion:reduce){#autocross .autocrossstate::before,#autocross .autocrossstate::after{transition:none}}
 /* Hintvoorbeeld: lokale semantische kleuren; persoonlijke/groepsaccenten blijven intact. */
-#hint{--hint-ink:color-mix(in srgb,var(--fg) 82%,#40818a);--hint-soft:color-mix(in srgb,var(--card) 94%,#40818a);border:1px solid var(--line);border-radius:16px;background:var(--hint-soft);box-shadow:0 8px 24px #0002;padding:18px 54px 18px 18px;line-height:1.5;font-weight:400}
+#hint{--hint-ink:color-mix(in srgb,var(--fg) 82%,#40818a);--hint-soft:color-mix(in srgb,var(--card) 94%,#40818a);border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 10px 30px #0002;padding:18px 54px 18px 18px;line-height:1.5;font-weight:400}
 #hint .hht{font-size:18px;line-height:1.3;font-weight:700;color:var(--fg);margin:0 0 8px}
 #hint .hintprogress,#hint .hintusage{font-size:12px;line-height:1.5;color:var(--mut)}
 #hint .hintbody{font-size:15px;margin:12px 0;overflow-wrap:anywhere}
 #hint .hintlegend{font-size:12px;color:var(--fg);margin:12px 0}
-#hint button:not(.hx){min-height:44px;border-radius:10px;font-size:14px;line-height:1.4;padding:10px 12px;font-weight:600;box-shadow:none;transform:none}
-#hint .hintnext{background:var(--hint-ink);color:var(--card);border:1px solid var(--hint-ink);width:100%}
-#hint .hintback{background:transparent;color:var(--fg);border:1px solid var(--line);width:100%;margin:8px 0}
+#hint button:not(.hx){min-height:48px;border-radius:14px;font-size:15px;line-height:1.4;padding:10px 12px;font-weight:800;box-shadow:none;transform:none}
+#hint .hintnext{background:var(--pc);color:#fff;border:1px solid var(--pc);width:100%}
+#hint .hintback{background:color-mix(in srgb,var(--line) 35%,var(--card));color:var(--fg);border:1px solid transparent;width:100%;margin:8px 0}
 #hint .hintusage{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 #hint button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #hintb{background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:none;font-weight:700}
@@ -952,7 +950,7 @@ body.home #home .hwrap:not(.sco)>.uxsave{margin:2px 0 10px;line-height:1.6}
 /* Laat de persoonlijke achtergrond ook lege, hoge vensters vullen. */
 body.nieuw{min-height:100vh;min-height:100dvh;background-repeat:repeat}
 #tbHome{display:inline-flex;align-items:center;justify-content:center;line-height:1}
-#tbHome svg{display:block;width:22px;height:22px;flex:none}
+#tbHome svg{display:block;width:20px;height:20px;flex:none}
 /* Brede desktop: bediening en bord beginnen samen, binnen dezelfde speelruimte. */
 @media(min-width:1200px) and (min-aspect-ratio:23/20) and (hover:hover) and (pointer:fine){
  body.tablet.nieuw:not(.home):not(.newpick) main{max-width:1120px;margin-inline:auto;padding:24px 24px 24px 176px}
@@ -989,9 +987,9 @@ body.phone.home #home .hwrap:not(.sco)>.uxsave{margin:2px 0 5px;line-height:1.3;
 body.phone #grid>.nsize{font-size:10px;padding-right:3px;padding-bottom:3px}
 /* Gedeelde invulstanden: het bord blijft rustig; modus zit in omgeving, rand en knop. */
 #inputmode{display:flex;flex-direction:column;gap:6px}
-#inputmode{padding:3px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--line) 20%,var(--card))}
+#inputmode{padding:3px;border:0;border-radius:16px;background:color-mix(in srgb,var(--line) 35%,var(--card))}
 #inputmode button{font-weight:700;padding:10px 8px;border-radius:12px;white-space:nowrap;box-shadow:none;border-color:transparent;color:var(--mut);position:relative}
-#inputmode button.on{background:var(--mode-button);border-color:var(--mode-button);color:#fff;box-shadow:0 2px 0 color-mix(in srgb,var(--mode-button) 60%,#000)}
+#inputmode button.on{background:var(--mode-button);border-color:var(--mode-button);color:#fff}
 body[data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
 body[data-input-mode=cross]{--mode-tint:#626b77;--mode-button:#505965}
 body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srgb,var(--mode-tint) 7%,var(--bg))}
@@ -1021,15 +1019,15 @@ body.phone #pbot #inputmode button{font-size:19px;min-height:48px;overflow:hidde
 .hlivebadge{justify-self:start}
 body.phone:not(.home):not(.newpick) #prow #peerLive{width:auto;flex:0 0 auto;min-height:34px;padding:5px 9px;border-radius:999px;gap:6px}
 body.phone:not(.home):not(.newpick) #prow #peerLive span{display:inline;font-size:12px}
-#tbHome{gap:6px;width:auto!important;min-width:44px;padding:8px 12px!important;white-space:nowrap}
-#tbHome span{font-size:14px;font-weight:750}
-body.phone #prow #tbHome{width:auto;flex:0 0 auto;gap:4px;padding:8px!important}
-body.phone #prow #tbHome svg{width:23px;height:23px;flex:none}
+#tbHome{gap:4px;width:auto!important;min-width:44px;padding:8px 4px!important;white-space:nowrap;background:transparent;border-color:transparent;box-shadow:none;color:var(--mut)}
+#tbHome span{font-size:15px;font-weight:800}
+body.phone #prow #tbHome{width:auto;flex:0 0 auto;gap:2px;padding:8px 2px!important}
+body.phone #prow #tbHome svg{width:20px;height:20px;flex:none}
 .peerlivepop{max-height:min(420px,70dvh);overflow:auto;overscroll-behavior:contain;font-size:14px;width:min(340px,calc(100vw - 16px))}
 /* Eén vriendelijke modustaal: symbool + geselecteerde knop + duidelijke rand, zonder gekleurd speelveld. */
 body[data-t=hex][data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
 body[data-t=hex][data-input-mode=cross]{--mode-tint:#626b77;--mode-button:#505965}
-body[data-input-mode] #inputmode button.on,body[data-input-mode] #nmode button.on,body[data-input-mode] #pmode button.on,body[data-input-mode] #mb.on,body[data-input-mode] #mz.on{background:color-mix(in srgb,var(--mode-button) 88%,var(--card))!important;border-color:var(--mode-button)!important;color:#fff!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mode-button) 75%,#fff)!important}
+body[data-input-mode] #inputmode button.on,body[data-input-mode] #nmode button.on,body[data-input-mode] #pmode button.on,body[data-input-mode] #mb.on,body[data-input-mode] #mz.on{background:color-mix(in srgb,var(--mode-button) 88%,var(--card))!important;border-color:var(--mode-button)!important;color:#fff!important;box-shadow:none!important}
 
 .peerlive>span{display:inline;min-width:0;overflow:hidden;text-overflow:ellipsis}
 body.phone #prow #peerLive{max-width:44vw}
@@ -1077,9 +1075,9 @@ body[data-input-mode] #nmode .ncb.on i{box-shadow:0 0 0 2px #fff}
 body.phone #pbot #inputmode{padding:2px;border-radius:14px}
 /* Definitieve modusweergave: symbool + volle actieve knop + dezelfde bordrand.
    Geen extra tekst/statusstip; de inactieve keuze blijft bewust rustig. */
-body[data-input-mode] :is(#inputmode,#nmode,#pmode) button:not(.on){background:var(--card)!important;border-color:var(--line)!important;color:var(--mut)!important;box-shadow:none!important}
+body[data-input-mode] :is(#inputmode,#nmode,#pmode) button:not(.on){background:color-mix(in srgb,var(--line) 35%,var(--card))!important;border-color:transparent!important;color:var(--mut)!important;box-shadow:none!important}
 body[data-input-mode] :is(#inputmode,#nmode,#pmode) button.on,
-body[data-input-mode] :is(#mb,#mz).on{background:var(--mode-button)!important;border-color:var(--mode-button)!important;color:#fff!important;box-shadow:0 3px 0 color-mix(in srgb,var(--mode-button) 58%,#000)!important}
+body[data-input-mode] :is(#mb,#mz).on{background:var(--mode-button)!important;border-color:var(--mode-button)!important;color:#fff!important;box-shadow:none!important}
 /* Hexcells is bewust de uitzondering: ook het vlak achter de cellen volgt de modus. */
 /* Moduskleuren volgen de markeringen van iedere puzzel.
    Negatieve actie is wit; plaatsen/invullen gebruikt de eigen puzzelkleur.
@@ -1585,3 +1583,21 @@ body.phone .ghname{font-size:26px}
 .ddnm{font-weight:800}
 .ddwide{grid-column:2/-1}
 .ddnote{grid-column:1/-1;font-size:13px}
+/* S41f: puzzelschermen in de nieuwe stijl (bord ongewijzigd): plat gereedschap, kop met titel, hint- en Klaar-kaart als de panelen elders. */
+:is(#pbot,#prow,#topbar,#fin) button{box-shadow:none}
+#pbot button:not(.on){background:color-mix(in srgb,var(--line) 35%,var(--card));border-color:transparent}
+body.phone #prow #tbTitle{flex:1;justify-content:center;gap:8px;min-width:0;cursor:pointer}
+body.phone #prow #tbTitle>div{min-width:0}
+body.phone #prow #tbTitle b{font-size:15px}
+body.phone #prow #tbTitle small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.phone #prow #tbTitle .ticon{width:26px;height:26px;border-radius:7px;font-size:12px;box-shadow:none}
+body.phone #prow #tbTitle .tbtime{font-variant-numeric:tabular-nums}
+body.phone[data-t=hex] #prow #tbTitle{display:none}
+#hint .hhtic{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;background:color-mix(in srgb,#9a6a00 14%,var(--card));color:#9a6a00;vertical-align:middle}
+#hint .hhtic .pvic{width:17px;height:17px}
+#hint .hx svg,#fin .hx svg{width:16px;height:16px}
+.fhd{display:flex;align-items:center;gap:10px}
+.fhd .mut{display:block;font-size:13px}
+.fchk{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--pc);color:#fff}
+.fchk svg{width:20px;height:20px}
+#fin .fres .pvm{display:flex;gap:8px;font-size:14px}

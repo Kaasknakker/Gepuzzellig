@@ -213,9 +213,9 @@ function showHintLevel(h,level,focusNext){
  if(!S.start)S.start=Date.now();
  const b=$("#hint"),action=b.querySelector(".hintnext");clearTimeout(hintHideT);b.classList.remove("closing");b.replaceChildren();
  const add=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;b.append(e);return e};
- const close=add("button","hx","✕");close.setAttribute("aria-label","Hint sluiten");close.onclick=()=>clearHint();
+ const close=add("button","hx","");close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';close.setAttribute("aria-label","Hint sluiten");close.onclick=()=>clearHint();
  const names=["Klein duwtje","Denk eens verder","Volledige hint"];
- const title=add("h2","hht","💡 "+names[level-1]);title.id="hinttitle";b.setAttribute("aria-labelledby",title.id);
+ const title=add("h2","hht","");title.innerHTML='<span class="hhtic" aria-hidden="true">'+(typeof LAMP_SVG==="string"?LAMP_SVG:"")+"</span>"+names[level-1];title.id="hinttitle";b.setAttribute("aria-labelledby",title.id);
  add("div","hintprogress","Stap "+level+" van 3");
  if(level===2){const steps=add("ol","hintbody hintsteps","");for(const [index,text] of (h.thinkSteps||h.reasonSteps).entries()){const li=document.createElement("li");li.textContent=text;steps.append(li);
  if(!h.thinkSteps&&hintStepScope(h,index)){const focus=document.createElement("button");focus.className="hintfocus";focus.textContent="Toon op het bord";focus.setAttribute("aria-pressed","false");focus.onclick=()=>{if(h.stale)return;h.focusStep=h.focusStep===index?null:index;for(const b of bSteps())b.setAttribute("aria-pressed",String(b===focus&&h.focusStep===index));projectHint(h);layoutHintCard(h)};li.append(focus)}}
