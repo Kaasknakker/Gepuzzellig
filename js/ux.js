@@ -5,7 +5,13 @@ const UX={
  largeGroup(){const names=groupPlayers().map(playerName),longest=Math.max(8,...names.map(n=>n.length));return names.length>Math.max(2,Math.min(6,Math.floor((innerWidth-180)/(Math.min(longest,20)*7+36))))},
  dialog(title,build){
   let cover=document.getElementById('uxDialog');if(!cover){cover=document.createElement('div');cover.id='uxDialog';cover.className='uxcover';cover.hidden=true;cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-labelledby','uxTitle');document.body.append(cover)}
-  cover.replaceChildren();const card=document.createElement('div');card.className='uxsheet';const head=document.createElement('div');head.className='uxhead';const h=document.createElement('h2');h.id='uxTitle';h.textContent=title;const close=document.createElement('button');close.id='uxClose';close.type='button';close.className='uxdone';close.textContent='Sluiten';close.onclick=()=>cover.hidden=true;head.append(h,close);const body=document.createElement('div');body.className='uxbody';card.append(head,body);build(body,()=>cover.hidden=true);cover.append(card);cover.hidden=false;cover.onpointerdown=e=>{if(e.target===cover)cover.hidden=true};return cover;
+  cover.replaceChildren();const card=document.createElement('div');card.className='uxsheet';const head=document.createElement('div');head.className='uxhead';const h=document.createElement('h2');h.id='uxTitle';h.textContent=title;const close=document.createElement('button');close.id='uxClose';close.type='button';close.className='uxdone';close.textContent='Sluiten';close.onclick=()=>cover.hidden=true;head.append(h,close);const body=document.createElement('div');body.className='uxbody';card.append(head,body);build(body,()=>cover.hidden=true);cover.append(card);cover.hidden=false;cover.onpointerdown=e=>{if(e.target===cover)cover.hidden=true};if(document.body.classList.contains('phone'))this.swipeClose(card,()=>cover.hidden=true);return cover;
+ },
+ /* Telefoon: het grijze balkje belooft vegen, dus naar beneden vegen sluit het menu. Alleen als de inhoud bovenaan staat, anders scrollt hij gewoon. */
+ swipeClose(card,close){let y0=null,dy=0;const st=card.style;
+  card.addEventListener('touchstart',e=>{y0=card.scrollTop<=0&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
+  card.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(!dy)return;e.preventDefault();st.animation='none';st.transition='none';st.transform=`translateY(${dy}px)`},{passive:false});
+  card.addEventListener('touchend',()=>{if(y0===null)return;y0=null;st.transition='transform .2s cubic-bezier(.2,.8,.2,1)';if(dy>90){st.transform='translateY(100%)';setTimeout(close,190)}else st.transform=''});
  },
  text(parent,text,tag='p'){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el},
  members(title='Groepsleden',status,select,filter,variant=true){
