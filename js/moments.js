@@ -44,6 +44,8 @@ const PD_MOMENTS=(()=>{"use strict";
   const memo=new Map(),keep=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
   const F=u=>keep("f:"+u,()=>feiten(I.by.get(u)||[])),P=u=>I.pmap.get(u)||{},full=u=>!!P(u).full;
   const zichtVanaf=u=>P(u).full?null:(P(u).since||null);
+  /* Begin in de groep gezien: volledige geschiedenis, of iemand kwam erbij nadat jij al zicht had (joined ≥ since). */
+  const begin=u=>full(u)||!!(P(u).joined&&P(u).since&&P(u).joined>=P(u).since);
   /* Groepsteller: alleen als het hele groepsverleden zichtbaar is, anders geen groepsmijlpalen (geen schijnzekerheid). */
   const groep=()=>keep("groep",()=>{const ev=[];let n=0,eersteSamen=null;if(!groupFull)return{ev,eersteSamen};
    for(const x of I.all){const j=P(x.uid).joined;if(j&&x.day<j)continue;n++;if(isGroep(n))ev.push({k:"groep",n,day:x.day})}
@@ -67,7 +69,7 @@ const PD_MOMENTS=(()=>{"use strict";
    const line=who.length?zin(who):"De puzzels van vandaag liggen klaar.";
    for(const u of who){if(u===me)continue;const rs=I.by.get(u),i=rs.findIndex(x=>x.day===today),prev=i>0?rs[i-1].day:null,v=zichtVanaf(u);
     if(prev&&diff(today,prev)>=7&&diff(today,prev)>2*gewoon(rs.slice(Math.max(0,i-21),i))&&(!v||diff(today,v)>=7))c.push(mk("terug",u,`${nm(u)} is er weer bij.`,today));
-    else if(!prev&&full(u))c.push(mk("nieuw",u,`${nm(u)} puzzelt voor het eerst mee.`,today))}
+    else if(!prev&&begin(u))c.push(mk("nieuw",u,`${nm(u)} puzzelt voor het eerst mee.`,today))}
    for(const u of who)if(full(u))for(const e of F(u).ev)if(e.k==="eerste"&&e.day===today)c.push(mk("eerste",u+"."+e.base,`${nm(u)} speelde vandaag voor het eerst ${soort(e.base)}.`,today));
    const sm=samenOp(today);if(sm){const u=sm.uids,T=soort(baseOf(sm.type));c.push(mk("samen",u.slice().sort().join("+"),u.length===2?`${nm(u[0])} en ${nm(u[1])} maakten allebei de ${T} van vandaag.`:u.length===3?`${lijst(u.map(nm))} maakten alle drie de ${T} van vandaag.`:`${Hoofd(tal(u.length))} puzzelaars maakten de ${T} van vandaag.`,today))}
    for(const u of who){const rs=(I.days.get(today)||[]).filter(x=>x.uid===u&&x.at>0);if(!rs.length)continue;const a=rs[0].at,z=rs[rs.length-1].at;
@@ -86,8 +88,8 @@ const PD_MOMENTS=(()=>{"use strict";
    else if(gespeeld.length<=2){lines.push("Een rustige week aan de puzzeltafel.");if(gespeeld.length===1){const d=gespeeld[0];const w=wie(d);lines.push(`${dagNaam(d,today)} puzzelde${w.length>1?"n":""} ${lijst(w.map(nm))}.`)}else lines.push(`${dagNaam(gespeeld[0],today)} en ${dagNaam(gespeeld[1],today).toLowerCase()} werd er gepuzzeld.`)}
    else{lines.push(gespeeld.length===7?"Elke dag werd er gepuzzeld.":`Op ${tal(gespeeld.length)} dagen werd er gepuzzeld.`);const mx=Math.max(...telt),i=telt.indexOf(mx);if(telt.filter(x=>x===mx).length===1&&mx>1)lines.push(`${Hoofd(DAGEN[wd(dagen[i])])} was het drukst aan de puzzeltafel.`)}
    const c=[];for(const e of groep().ev)if(dagen.includes(e.day))c.push(mk("groep",e.n,`${dagNaam(e.day,today)} losten jullie samen de ${num(e.n)}e puzzel op.`,e.day));
-   for(const p of people)if(full(p.uid)){const rs=I.by.get(p.uid);if(rs.length&&dagen.includes(rs[0].day))c.push(mk("nieuw",p.uid,`${dagNaam(rs[0].day,today)} puzzelde ${nm(p.uid)} voor het eerst mee.`,rs[0].day));
-    for(const e of F(p.uid).ev)if(e.k==="eerste"&&dagen.includes(e.day))c.push(mk("eerste",p.uid+"."+e.base,`${dagNaam(e.day,today)} speelde ${nm(p.uid)} voor het eerst ${soort(e.base)}.`,e.day))}
+   for(const p of people){const rs=I.by.get(p.uid);if(begin(p.uid)&&rs.length&&dagen.includes(rs[0].day))c.push(mk("nieuw",p.uid,`${dagNaam(rs[0].day,today)} puzzelde ${nm(p.uid)} voor het eerst mee.`,rs[0].day));
+    if(full(p.uid))for(const e of F(p.uid).ev)if(e.k==="eerste"&&dagen.includes(e.day))c.push(mk("eerste",p.uid+"."+e.base,`${dagNaam(e.day,today)} speelde ${nm(p.uid)} voor het eerst ${soort(e.base)}.`,e.day))}
    let sb=null;for(const d of dagen){const sm=samenOp(d);if(sm&&(!sb||sm.uids.length>=sb.sm.uids.length))sb={sm,d}}
    if(sb){const u=sb.sm.uids,T=soort(baseOf(sb.sm.type)),dn=dagNaam(sb.d,today);c.push(mk("samen",u.slice().sort().join("+"),u.length===2?`${dn} maakten ${nm(u[0])} en ${nm(u[1])} allebei de ${T}.`:u.length===3?`${dn} maakten ${lijst(u.map(nm))} alle drie de ${T}.`:`${dn} maakten ${tal(u.length)} puzzelaars de ${T}.`,sb.d))}
    /* Wat vandaag gebeurde staat op Vandaag; Terugkijken neemt het pas morgen over (elk moment één plek). */

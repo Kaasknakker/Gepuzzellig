@@ -99,6 +99,10 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   ok(mine.moments.some(m => m.text === "Je eerste puzzel."), "nieuw: je eerste puzzel staat bij de mooie momenten");
   const nieuwVandaag = run([...BASE, R("noor", TODAY, "bin.1")], { people });
   ok(nieuwVandaag.today().moments.some(m => m.text === "Noor puzzelt voor het eerst mee."), "nieuw: welkom op de eerste dag");
+  const later = [...PEOPLE, { uid: "noor", name: "Noor", full: false, since: TODAY, joined: TODAY }];
+  ok(run([...BASE, R("noor", TODAY, "bin.1")], { people: later }).today().moments.some(m => m.text === "Noor puzzelt voor het eerst mee."), "nieuw: ook zonder volledige geschiedenis als Noor na jou lid werd");
+  const eerder = [...PEOPLE, { uid: "noor", name: "Noor", full: false, since: TODAY, joined: "2026-01-01" }];
+  ok(!run([...BASE, R("noor", TODAY, "bin.1")], { people: eerder }).today().moments.some(m => m.kind === "nieuw"), "nieuw: niet als Noor al lid was voordat jij zicht had");
   const leeg = run([], { people: [{ uid: "peter", name: "Peter", full: true }] }).mine();
   eq(leeg.story[0], "Je eerste puzzel ligt klaar.", "nieuw: helemaal leeg");
 }
