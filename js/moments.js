@@ -59,7 +59,7 @@ const PD_MOMENTS=(()=>{"use strict";
   const kies=(c,max)=>{const ok=c.filter(m=>!recent(m.key,7)),vers=ok.filter(m=>!recent("k:"+m.kind,3)),oud=ok.filter(m=>recent("k:"+m.kind,3)),out=[];
    for(const m of[...vers,...oud])if(out.length<max&&!out.some(o=>o.kind===m.kind))out.push(m);return out};
   /* Geen emoji: elk moment krijgt een icoonnaam; de schermen tekenen daar een eigen lijnicoon bij (MICON in core.js). */
-  const ICOON={terug:"welkom",nieuw:"welkom",eerste:"eerste",trend:"eerste",samen:"samen",vroeg:"vroeg",laat:"laat",groep:"mijlpaal",tot:"mijlpaal",soort:"mijlpaal",record:"record",oud:"oud"};
+  const ICOON={terug:"welkom",nieuw:"welkom",eerste:"eerste",trend:"eerste",samen:"samen",vroeg:"vroeg",laat:"laat",groep:"mijlpaal",tot:"mijlpaal",soort:"mijlpaal",record:"ster",oud:"oud"};
   const mk=(kind,subj,text,day,extra)=>Object.assign({kind,key:kind+":"+subj,icon:ICOON[kind]||"mijlpaal",text,day},extra||{});
 
   /* Vandaag (groepspagina): wie er was en hooguit twee dagmomenten. */

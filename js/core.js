@@ -63,9 +63,10 @@ function smoothDetails(){
  });
  return setOpen
 }
-/* Kleine lijniconen in plaats van emoji (besluit 12 december 2026: geen emoji in de app). */
-const UICON={ster:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',slachtoffer:'<path d="M5 11a7 7 0 1 1 14 0c0 2.2-1 3.7-2 4.6V19H7v-3.4C6 14.7 5 13.2 5 11z"/><circle cx="9.5" cy="11" r="1.5"/><circle cx="14.5" cy="11" r="1.5"/><path d="M10.5 19v-2M13.5 19v-2"/>'};
-const uic=k=>`<svg class="uiicon uiinl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UICON[k]}</svg>`;
+/* Eigen lijniconen in plaats van emoji (besluit 12 december 2026: geen emoji in de app), in de stijl van de instellingen.
+   Eén set voor de hele app: momenten (micon, met rondje in de kleur van de persoon) en kleine iconen in tekst (uic). */
+const MICON={mijlpaal:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',eerste:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',oud:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',samen:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',welkom:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/>',vroeg:'<path d="M12 3v5M5.6 9.6l1.4 1.4M18.4 9.6 17 11M2 18h20M7 18a5 5 0 0 1 10 0"/>',laat:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',ster:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',slachtoffer:'<path d="M5 11a7 7 0 1 1 14 0c0 2.2-1 3.7-2 4.6V19H7v-3.4C6 14.7 5 13.2 5 11z"/><circle cx="9.5" cy="11" r="1.5"/><circle cx="14.5" cy="11" r="1.5"/><path d="M10.5 19v-2M13.5 19v-2"/>'};
+const uic=k=>`<svg class="uiicon uiinl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MICON[k]}</svg>`;
 const setDetailsOpen=smoothDetails();
 /* Pencil-scroll in accountvensters: begin elke veeg binnen de echte grenzen,
    zodat terug omhoog na de onderrand niet in iOS-overscroll blijft hangen. */
@@ -2088,8 +2089,6 @@ function showScore(who="all"){SCOREORIGIN="home";HVIEW="score";SCOREWHO=who||"al
 /* Persoonlijke pagina (ontwerp 12 december): jouw puzzelverhaal, mooie momenten, de kalender ingeklapt, hooguit één uitnodiging
    en "Jouw statistieken" als ingang naar de bestaande cijferpagina. Alle zinnen komen uit de momentenmotor (js/moments.js),
    met precies dezelfde rijen als de statistiekenpagina, dus de getallen zijn gelijk. Leest niets extra uit Firestore. */
-/* Eigen lijniconen voor momenten (geen emoji), zelfde stijl als de instellingen; de kleur volgt de persoon. */
-const MICON={mijlpaal:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',record:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',eerste:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',oud:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',samen:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',welkom:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/>',vroeg:'<path d="M12 3v5M5.6 9.6l1.4 1.4M18.4 9.6 17 11M2 18h20M7 18a5 5 0 0 1 10 0"/>',laat:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const micon=k=>`<span class="pvico" aria-hidden="true"><svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MICON[k]||MICON.mijlpaal}</svg></span>`;
 let PVROWS={sig:"",rows:[]};
 function mePageHtml(o){const{nm,all,x,q,statSecs,today,mon0,noBack,chev}=o,seen=PD_MOMENTS.loadSeen();

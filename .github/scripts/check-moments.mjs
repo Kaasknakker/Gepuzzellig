@@ -209,7 +209,7 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const api = run([...BASE, R("peter", TODAY, "nono.2", { h: 7 }), R("aart", TODAY, "nono.2", { h: 7 })]);
   const t = allText(api);
   ok(!EMOJI.test(t), "geen emoji in de teksten van de motor");
-  const ICONS = ["mijlpaal", "record", "eerste", "oud", "samen", "welkom", "vroeg", "laat"];
+  const ICONS = ["mijlpaal", "ster", "eerste", "oud", "samen", "welkom", "vroeg", "laat"];
   const all = [...api.today().moments, ...api.week(-1).moments, ...api.mine().moments, ...PEOPLE.map(p => api.person(p.uid).moment).filter(Boolean)];
   ok(all.length && all.every(m => ICONS.includes(m.icon) && !("emoji" in m)), "elk moment heeft een icoonnaam: " + JSON.stringify(all.map(m => m.icon)));
 }
