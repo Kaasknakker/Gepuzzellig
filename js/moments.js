@@ -20,9 +20,10 @@ const PD_MOMENTS=(()=>{"use strict";
  const when=(day,today)=>{const n=diff(today,day);if(n===0)return"vandaag";if(n===1)return"gisteren";if(n>1&&n<7)return DAGEN[wd(day)];return+day.slice(8,10)+" "+MAANDEN[+day.slice(5,7)-1].slice(0,3)+(day.slice(0,4)===today.slice(0,4)?"":" "+day.slice(0,4))};
  const dagNaam=(day,today)=>{const n=diff(today,day);return n===0?"Vandaag":n===1?"Gisteren":Hoofd(DAGEN[wd(day)])};
 
- function index(rows,people){const pmap=new Map(people.map(p=>[p.uid,p])),seen=new Set(),all=[];
+ function index(rows,people,names){const pmap=new Map(people.map(p=>[p.uid,p])),seen=new Set(),all=[];
   for(const r of rows||[]){if(!r||!pmap.has(r.uid))continue;const date=String(r.puzzleDate||r.date||"").slice(0,10),type=String(r.type||"");if(!date||!type)continue;
-   const k=r.uid+"|"+date+"|"+type;if(seen.has(k))continue;seen.add(k);
+   /* Zelfde telling als de huidige persoonlijke pagina: alleen soorten die nu in de app zitten (names = TYPES). */
+   if(names&&!names[baseOf(type)])continue;const k=r.uid+"|"+date+"|"+type;if(seen.has(k))continue;seen.add(k);
    all.push({uid:r.uid,day:String(r.completedOn||date).slice(0,10),date,type,base:baseOf(type),free:type.startsWith("v~"),secs:+r.secs||0,hints:+r.hints||0,at:+r.completedAt||0})}
   all.sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:a.at-b.at);
   const by=new Map(people.map(p=>[p.uid,[]])),days=new Map();
@@ -39,7 +40,7 @@ const PD_MOMENTS=(()=>{"use strict";
 
  function build(inp){const t0=performance.now();
   const people=(inp.people||[]).filter(p=>p&&p.uid),me=inp.me,today=inp.today,names=inp.names||{},seen=inp.seen||{},groupFull=!!inp.groupFull;
-  const I=index(inp.rows,people),nm=u=>esc((I.pmap.get(u)||{}).name||"Iemand"),soort=b=>esc(names[b]||b),alone=people.length===1;
+  const I=index(inp.rows,people,inp.names),nm=u=>esc((I.pmap.get(u)||{}).name||"Iemand"),soort=b=>esc(names[b]||b),alone=people.length===1;
   const memo=new Map(),keep=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
   const F=u=>keep("f:"+u,()=>feiten(I.by.get(u)||[])),P=u=>I.pmap.get(u)||{},full=u=>!!P(u).full;
   const zichtVanaf=u=>P(u).full?null:(P(u).since||null);

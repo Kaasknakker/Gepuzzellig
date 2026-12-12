@@ -10,6 +10,7 @@
 - **Rekentijd.** De motor indexeert één keer per nieuwe rijenlijst (`PD_MOMENTS.get` onthoudt de uitkomst). Elke weergave wordt daarna ook onthouden. Hoe lang het rekenen duurt, staat in `api.ms`. Met `?perf=1` komt die tijd ook in het meetlogboek (`PDPERF`).
   - Lokaal gemeten met 15.000 regels: alle schermen samen gemiddeld zo'n 30 ms. De CI drukt bij elke controle de gemeten tijd af.
   - Grens in de test: 120 ms.
+- **Telling zoals de huidige app.** Dagpuzzels en vrije puzzels tellen allebei mee, alleen soorten die nu in de app zitten (`names`), en elke puzzel één keer (per persoon, dag en bord).
 - **Teksten zijn veilig als HTML.** Namen worden ge-escaped. Getallen in het verhaal staan in `<b>`.
 - **Variatie (`seen`).** Wat al getoond is, wordt alleen op het apparaat bewaard: localStorage-sleutel `pdmomenten`, opgeruimd na 90 dagen.
   - Na het tonen: `seen = PD_MOMENTS.remember(seen, momenten, vandaag)`.

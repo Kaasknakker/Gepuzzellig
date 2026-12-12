@@ -189,6 +189,11 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const api = run([R("x", TODAY, "bin.2"), R("peter", TODAY, "bin.2")], { people });
   ok(!allText(api).includes("<img"), "html: naam wordt ge-escaped");
 }
+// 13b. Zelfde telling als de huidige persoonlijke pagina: dagpuzzels én vrije puzzels, alleen soorten die nu in de app zitten, geen dubbelen
+{
+  const rows = [R("peter", "2026-12-01", "bin.2"), R("peter", "2026-12-01", "bin.2"), R("peter", "2026-12-02", "v~bin.2~x"), R("peter", "2026-12-03", "kakuro.1"), R("peter", "2026-12-04", "star.1")];
+  eq(run(rows).mine().story[0], "Je bent op 1 december begonnen en speelde al 3 puzzels.", "telling: dag + vrij, zonder dubbel en zonder oude soort");
+}
 // 14. Zuiver: geen Firestore of netwerk, invoer blijft onaangeroerd
 {
   const code = src.replace(/\/\*[\s\S]*?\*\//g, "");
