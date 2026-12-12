@@ -22,6 +22,11 @@
   - De motor krijgt precies dezelfde rijen als de statistiekenpagina (`statsRows`). Daarin is een dagpuzzel die je zowel op het grote scherm als op de telefoon maakte al samengevoegd, en de resultaten gelden voor de gekozen groep. Het totaal in het verhaal is daardoor gelijk aan "alles" op de statistiekenpagina.
   - Zolang er geen nieuwe resultaten zijn, krijgt de motor dezelfde lijst (`PVROWS`) en rekent hij niet opnieuw.
 
+- **Groep · Vandaag**: de puzzeltafel bovenaan (`today()`), met dezelfde rijen als de groepsstatistieken. `momentPeople` in core.js geeft de leden mee:
+  - alleen jijzelf hebt `full`;
+  - van anderen is `since` de dag vanaf wanneer jullie allebei lid waren, en `joined` hun eigen startdag in de groep.
+  - Wat al getoond is, wordt bewaard zodat er variatie in de momenten zit.
+
 ## Wat de aanroeper moet meegeven
 
 ```js
