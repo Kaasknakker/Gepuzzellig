@@ -741,9 +741,8 @@ body.home{--page-pattern:var(--pp-l,none)}
 .pagein{animation:gpPageIn .2s cubic-bezier(.2,.7,.3,1) both}
 @keyframes gpPageIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 #more.open{animation:gpPopup .16s ease-out both}
-@keyframes gpPopup{from{opacity:0;transform:translateY(-4px) scale(.99)}to{opacity:1;transform:none}}.daydetail{margin:0 3px 10px 44px;padding:13px 14px;border-radius:15px;background:color-mix(in srgb,var(--pc) 5%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 17%,var(--line));animation:ddIn .18s ease-out both}
-@keyframes ddIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
-.ddmain{display:grid;grid-template-columns:minmax(150px,1fr) auto auto;gap:14px;align-items:center}.ddstatus{display:flex;align-items:center;gap:10px}.ddcheck{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:white;font-weight:900}.ddstatus b,.ddstatus small{display:block}.ddstatus small{font-size:11px;color:var(--mut);margin-top:1px}.ddmetrics{display:flex;gap:8px}.ddmetric{display:grid;grid-template-columns:auto auto;gap:0 5px;align-items:center;min-width:62px}.ddmetric>span{grid-row:1/3;font-size:18px}.ddmetric b{font-size:14px}.ddmetric small{font-size:10px;color:var(--mut)}.ddmetric.good b{color:var(--ok)}.dayview{box-shadow:none;background:var(--pc);border-color:var(--pc);color:#fff;padding:9px 12px}.ddpeople{display:block;margin-top:11px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.ddperson{display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--line) 20%,transparent);font-size:11px;color:var(--mut)}.ddperson.done{color:var(--fg);background:color-mix(in srgb,var(--ok) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line))}.ddperson.otherdone{border:1px dashed color-mix(in srgb,var(--ok) 35%,var(--line))}.ddperson i{color:var(--ok);font-style:normal}.ddperson .rq{padding:1px 4px;font-size:10px}.ddother{color:var(--ok)!important;font-weight:800}.ddother{padding-left:4px;border-left:1px solid color-mix(in srgb,var(--line) 65%,transparent)}.peerdev{font-style:normal;font-size:10px;line-height:1}
+@keyframes gpPopup{from{opacity:0;transform:translateY(-4px) scale(.99)}to{opacity:1;transform:none}}
+.ddmain{display:grid;grid-template-columns:minmax(150px,1fr) auto auto;gap:14px;align-items:center}.dayview{box-shadow:none;background:var(--pc);border-color:var(--pc);color:#fff;padding:9px 12px}.ddperson{display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--line) 20%,transparent);font-size:11px;color:var(--mut)}.ddperson.done{color:var(--fg);background:color-mix(in srgb,var(--ok) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line))}.ddperson.otherdone{border:1px dashed color-mix(in srgb,var(--ok) 35%,var(--line))}.ddperson i{color:var(--ok);font-style:normal}.ddperson .rq{padding:1px 4px;font-size:10px}.ddother{color:var(--ok)!important;font-weight:800}.ddother{padding-left:4px;border-left:1px solid color-mix(in srgb,var(--line) 65%,transparent)}.peerdev{font-style:normal;font-size:10px;line-height:1}
 .hsamenp{position:relative;display:flex;align-items:center;justify-content:space-between;text-align:left;border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--fg);width:100%;cursor:pointer}.hsamenp:hover{background:color-mix(in srgb,var(--pc) 5%,var(--card));transform:none}.hsgo{font-size:25px;color:var(--mut);font-weight:300}.smetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.srecentlist{display:flex;flex-direction:column}
 body.tablet.nieuw:not(.home):not(.newpick){height:100dvh;overflow:hidden}body.tablet.nieuw:not(.home):not(.newpick) main{height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain;padding-bottom:10px}body.tablet.newpick{height:100dvh;overflow:hidden}body.tablet.newpick main{height:calc(100dvh - 62px);overflow:hidden;padding-bottom:0}body.tablet.newpick #stage{min-height:0;height:100%;overflow:hidden}body.tablet.newpick #npm{margin:clamp(12px,4vh,42px) auto 0;max-height:calc(100% - 16px);overflow:visible}.peerico{font-style:normal;font-size:11px;line-height:1;margin-left:2px}
 /* Pagina's die daadwerkelijk in het iPad-venster passen hoeven niet te rubber-banden/scrollen. */
@@ -808,7 +807,7 @@ body.phone .soverheroes{display:grid;grid-template-columns:1fr;gap:7px}
 body.phone .shero .sbig{font-size:32px}
 body.phone .shero .schips span{font-size:10px;padding:3px 6px}
 
-@media(max-width:760px){.ddmain{grid-template-columns:1fr}.daydetail{margin-left:8px}.ddmetrics{justify-content:flex-start}.smetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ddmain{grid-template-columns:1fr}.smetrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.smetrics{grid-template-columns:1fr}}
 /* ===== Persoonlijke en groepsstijlen =====
    Bestaande skins blijven presets: shared=Puzzellig, peter=Treinen, aart=Getallen. */
@@ -921,7 +920,6 @@ body.hintdock #hint{max-height:42dvh}
 body.hintdock #stage{max-height:var(--hint-board-height);overflow:auto;overscroll-behavior:contain;align-items:safe center}
 body.hintdock #playbox{flex-shrink:0}
 body.hintdock #hint.side{border-top-width:1px}
-.ddmetric b{overflow-wrap:anywhere}
 body.phone.hintdock #hint{max-height:min(46dvh,calc(100dvh - var(--safe-top) - 100px));overflow-y:auto;box-sizing:border-box}
 body.hintdock #stage{min-height:0}
 html.tap body.hintdock #stage{touch-action:pan-x pan-y}
@@ -945,7 +943,6 @@ html.tap body.hintside #stage{touch-action:pan-x pan-y}
 .stylepreviewcard{width:70%;max-width:210px;padding:9px;border-top-width:3px;border-radius:11px}
 .stylepreviewtitle{font-size:12px;margin-bottom:6px}.stylepreviewaction{font-size:11px;padding:6px}
 .authmsg{font-size:12px!important;line-height:1.5}
-.ddmetric small,.ddstatus small{font-size:12px}
 .authmsg{min-height:24px;overflow-wrap:anywhere;text-align:left!important}#groupnamesave{margin:10px 0 4px;min-height:44px}
 .authcard{touch-action:pan-y;overscroll-behavior:none}
 .mc .rl{font-size:max(10px,calc(var(--ms)*.16));font-weight:800;opacity:1;background:none;color:white;-webkit-text-stroke:max(2.2px,calc(var(--ms)*.05)) hsl(0 0% 6%);paint-order:stroke fill;text-transform:none;letter-spacing:0;line-height:1.2}.mc .rl.vv{writing-mode:vertical-rl;padding:3px 0}
@@ -1129,7 +1126,7 @@ details.hcontgroup{display:block;border:0;background:transparent;align-self:star
 /* Uitklappers worden in core.js geanimeerd, omdat native details-autohoogte op iPad niet betrouwbaar animeert. */
 
 /* Compacte multi-groepenweergave op Home. */
-.gpage{display:flex;flex-direction:column;gap:14px}.pttabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.pttabs .gtabs{flex:1 1 260px;display:flex}.pttabs .gtabs button{flex:1}.gname{all:unset;cursor:pointer;font-weight:800;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gname i{font-style:normal;font-weight:600;color:var(--mut)}.gname:hover{text-decoration:underline}.gname:focus-visible{outline:2px solid var(--pc);outline-offset:2px;border-radius:4px}.ptgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.ptcol{display:flex;flex-direction:column;gap:14px;min-width:0}.ptcard{padding:16px 20px}.ptrec,.ptbars button{all:unset;box-sizing:border-box;cursor:pointer}.ptbars button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:8px}.ptbars button[disabled]{cursor:default}.ptlink{cursor:pointer}.ptrec:focus-visible,.ptbars button:focus-visible,.ptlink:focus-visible{outline:2px solid var(--pc);outline-offset:2px}.ptrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}.ptics{display:flex;flex-wrap:wrap;gap:4px}.ptics .ticon{width:24px;height:24px;font-size:12px;border-radius:7px;box-shadow:none}.ptic .ticon{opacity:.25}.ptic.done .ticon{opacity:1}.ptic.busy .ticon{opacity:.7;outline:2px dashed #c97a00;outline-offset:1px}.ptn{color:var(--mut);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.ptprow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.ptprow strong{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}.ptprow strong.okc{color:var(--ok);font-size:14px}.ptprow strong.busyc{color:#c97a00;font-size:14px}.ptbars{display:flex;gap:8px;align-items:flex-end;margin-top:18px}.ptbars i{width:100%;border-radius:8px;background:color-mix(in srgb,var(--pc) 35%,var(--card))}.ptbars .td i{background:var(--pc)}.ptbars small{font-size:13px;font-weight:800}.ptbars span{font-size:13px;font-weight:700}.ptbars .td span{color:var(--fg);font-weight:800}.ptdn{flex:1;min-width:0}.ptnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--line) 18%,transparent)}.ptnums b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.ptnums small{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:12px;font-weight:700}.ptnums>span{display:flex;flex-direction:column;gap:2px;min-width:0}.ptnums .rq,.ddpres .rq{padding:0;background:transparent}.ddnums{margin:10px 0}.ddplab{font-size:12px;font-weight:800;color:var(--mut);margin-top:4px}.ddnote{font-size:12px;margin-top:6px}.ddpeople .ptprow+.ddplab{margin-top:12px}.ptprow strong.mutc{color:var(--mut);font-size:14px}.ddpeople .ptprow{padding:6px 0}.ptprow.ddprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ddprow .gname{min-width:72px}.ddpres{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:800}.ddpres strong{color:var(--fg);font-size:15px}.rqok{color:var(--ok);font-weight:800;white-space:nowrap}.ddstatus .rqok{margin-left:auto}.ptrec{display:flex;width:100%;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:14px}.ptrec .ticon{width:26px;height:26px;font-size:12px;box-shadow:none}.ptrec small{display:block;font-size:12px}.ptrec time{font-size:12px;font-variant-numeric:tabular-nums}.mhelpleg{list-style:none;margin:0 0 10px -1.2em;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,transparent);line-height:1.9}.hexdot{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;stroke-width:1.6;stroke-linejoin:round}.hexdot.b{fill:#2f86bc;stroke:#fff}.hexdot.z{fill:#35363b;stroke:#fff}.ptmile{flex-basis:100%;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px}@media(max-width:640px){.ptgrid{display:flex;flex-direction:column;align-items:stretch}.ptcol{display:contents}.ptcard{padding:14px 16px}.ptrow{grid-template-columns:72px minmax(0,1fr) auto;gap:8px}}
+.gpage{display:flex;flex-direction:column;gap:14px}.pttabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.pttabs .gtabs{flex:1 1 260px;display:flex}.pttabs .gtabs button{flex:1}.gname{all:unset;cursor:pointer;font-weight:800;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gname i{font-style:normal;font-weight:600;color:var(--mut)}.gname:hover{text-decoration:underline}.gname:focus-visible{outline:2px solid var(--pc);outline-offset:2px;border-radius:4px}.ptgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.ptcol{display:flex;flex-direction:column;gap:14px;min-width:0}.ptcard{padding:16px 20px}.ptrec,.ptbars button{all:unset;box-sizing:border-box;cursor:pointer}.ptbars button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:8px}.ptbars button[disabled]{cursor:default}.ptlink{cursor:pointer}.ptrec:focus-visible,.ptbars button:focus-visible,.ptlink:focus-visible{outline:2px solid var(--pc);outline-offset:2px}.ptrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}.ptics{display:flex;flex-wrap:wrap;gap:4px}.ptics .ticon{width:24px;height:24px;font-size:12px;border-radius:7px;box-shadow:none}.ptic .ticon{opacity:.25}.ptic.done .ticon{opacity:1}.ptic.busy .ticon{opacity:.7;outline:2px dashed #c97a00;outline-offset:1px}.ptn{color:var(--mut);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.ptbars{display:flex;gap:8px;align-items:flex-end;margin-top:18px}.ptbars i{width:100%;border-radius:8px;background:color-mix(in srgb,var(--pc) 35%,var(--card))}.ptbars .td i{background:var(--pc)}.ptbars small{font-size:13px;font-weight:800}.ptbars span{font-size:13px;font-weight:700}.ptbars .td span{color:var(--fg);font-weight:800}.ptdn{flex:1;min-width:0}.rqok{color:var(--ok);font-weight:800;white-space:nowrap}.ptrec{display:flex;width:100%;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:14px}.ptrec .ticon{width:26px;height:26px;font-size:12px;box-shadow:none}.ptrec small{display:block;font-size:12px}.ptrec time{font-size:12px;font-variant-numeric:tabular-nums}.mhelpleg{list-style:none;margin:0 0 10px -1.2em;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,transparent);line-height:1.9}.hexdot{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;stroke-width:1.6;stroke-linejoin:round}.hexdot.b{fill:#2f86bc;stroke:#fff}.hexdot.z{fill:#35363b;stroke:#fff}.ptmile{flex-basis:100%;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px}@media(max-width:640px){.ptgrid{display:flex;flex-direction:column;align-items:stretch}.ptcol{display:contents}.ptcard{padding:14px 16px}.ptrow{grid-template-columns:72px minmax(0,1fr) auto;gap:8px}}
 /* ===== Designronde 2026-10-25: rustige hiërarchie, minder dashboard/AI-look ===== */
 /* De bestaande Gepuzzellig-stijl blijft leidend. Deze laag maakt informatiehiërarchie
    explicieter en voorkomt dat kaarten, pills en decoratieve iconen met elkaar concurreren. */
@@ -1195,9 +1192,6 @@ body.nieuw:not(.home)::before{opacity:.58}
 /* Statistiekiconen: compact in gedeelde uitleg; persoonlijke statistieken verfijnen dit verder. */
 .stat-icon{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:0 0 auto}
 .sco .stat-icon{width:16px;height:16px;display:inline-block;vertical-align:-3px;flex:0 0 auto}
-/* Persoonlijke statistieken: functionele kleur, één lijniconentaal. */
-.ddpres .rq-hint{color:#b98818}.ddpres .rq-bad{color:#c45145}
-
 /* Murdoku-objecten: vaste Gepuzzellig-lijniconen i.p.v. platformemoji. */
 .mobjicon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.24em;color:currentColor}.ob .mobjicon{width:100%;height:100%;vertical-align:0;filter:drop-shadow(0 2px 1.5px hsl(0 0% 0%/.38))}.mlegicon{display:inline-flex;width:1.8em;height:1.8em;align-items:center;justify-content:center;vertical-align:-.3em}.mlegicon .mobjicon{width:100%;height:100%}
 /* Murdoku: vriendelijke mini-illustraties, met één consistente kleurtaal. */
@@ -1221,7 +1215,7 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 @keyframes gpPanelIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes gpFinIn{from{opacity:.2;transform:translate(-50%,7px) scale(.985)}to{opacity:1;transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
- .pagein,#more.open,.daydetail,#hm:not([hidden]),#cm:not([hidden]),.authcover:not([hidden]),#hm:not([hidden])>.hc,#cm:not([hidden])>.hc,.authcover:not([hidden])>.authcard,#fin:not([hidden]),.peerlivepop:not([hidden]),#archp.open,#pmp.open,body.newpick #npm{animation:none!important}
+ .pagein,#more.open,#hm:not([hidden]),#cm:not([hidden]),.authcover:not([hidden]),#hm:not([hidden])>.hc,#cm:not([hidden])>.hc,.authcover:not([hidden])>.authcard,#fin:not([hidden]),.peerlivepop:not([hidden]),#archp.open,#pmp.open,body.newpick #npm{animation:none!important}
 }
 
 /* Groepsleden: bewust extra ademruimte rechts van de chevron. */
@@ -1382,6 +1376,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .dayrow.feat{background:color-mix(in srgb,var(--pc) 9%,var(--card))}
 .daybox>summary{display:grid;grid-template-columns:30px minmax(0,1fr) 78px 40px;align-items:center;column-gap:10px;padding:10px 12px 10px 14px;min-height:56px;cursor:pointer;list-style:none}
 .daybox>summary::-webkit-details-marker{display:none}
+.daybox{display:flow-root}
 .daybox>:not(summary){margin:0 14px 12px 54px}
 .dayrow .ticon,.hraad .ticon{width:30px;height:30px;border-radius:8px;font-size:15px;box-shadow:none}
 .daytxt{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -1400,7 +1395,9 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .daybtn.resume{border:2px solid var(--pc-btn,var(--pc));color:var(--pc-btn,var(--pc))}
 .dayi,.hbig,.gchd button{border:0;box-shadow:none;min-height:0}
 .dayi{width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;background:transparent;color:var(--mut)}
-.dayi svg{width:22px;height:22px}
+.daybox[open] .dayi{color:var(--pc-btn,var(--pc))}
+.dayi svg{width:20px;height:20px;transition:transform .2s}
+.daybox[open] .dayi svg{transform:rotate(180deg)}
 .hraad .daytxt{flex:1}
 .hraad .daytxt .mut{font-size:13px}
 .hfreebtns{display:flex;gap:10px;padding:14px}
@@ -1569,6 +1566,7 @@ body.phone .ghname{font-size:26px}
 .gtsamehd{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--mut)}
 .gtsame .gtsn{font-weight:800}
 .gtsame>b{font-variant-numeric:tabular-nums}
+.gtsame .pvm,.ddpeople .pvm{gap:8px}
 .gtsame .pvm{display:flex;align-items:center}
 .gpopen>.mut{overflow:hidden;white-space:nowrap}
 /* S41j deel 3: Puzzelaars (puzzelaars als lijst met vaste kolommen, mooie momenten). */
@@ -1580,3 +1578,10 @@ body.phone .ghname{font-size:26px}
 .gpersnum>span{display:flex;flex-direction:column;min-width:0}
 .gpersnum b{font-size:22px;font-variant-numeric:tabular-nums}
 .gpersnum small,.gpers>small{font-size:13px}
+/* S41k: dagpuzzel op Home klapt open zoals de rest van de app: zacht vlak, vaste kolommen. */
+.ddpeople{display:grid;grid-template-columns:minmax(0,auto) auto 1fr;align-items:center;gap:6px 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
+.ddpeople>*{min-height:28px;display:flex;align-items:center;min-width:0}
+.ddpeople>b{justify-content:flex-end;font-variant-numeric:tabular-nums}
+.ddnm{font-weight:800}
+.ddwide{grid-column:2/-1}
+.ddnote{grid-column:1/-1;font-size:13px}
