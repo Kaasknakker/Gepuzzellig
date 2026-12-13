@@ -139,7 +139,7 @@ const UX={
 /* Knoppen indrukken (Peter 13 december: schokkerig, en tijdens scrollen deukten alle knoppen in). De indruk komt niet meer via :active,
    maar pas als de vinger even stil op een knop staat; bewegen of scrollen breekt hem af. Een snelle tik geeft een korte, zachte indruk.
    De CSS (button.pressed) doet de vloeiende overgang heen en terug. */
-(()=>{let el=null,t=null,x=0,y=0,quick=false;
+(()=>{if(typeof document==="undefined"||typeof addEventListener!=="function")return;let el=null,t=null,x=0,y=0,quick=false;
  const off=()=>{clearTimeout(t);t=null;if(el)el.classList.remove("pressed");el=null};
  document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");off();if(!b||b.disabled||e.button>0)return;el=b;x=e.clientX;y=e.clientY;quick=true;
   t=setTimeout(()=>{quick=false;if(el)el.classList.add("pressed")},e.pointerType==="mouse"?0:90)},{passive:true});
