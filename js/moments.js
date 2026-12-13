@@ -14,7 +14,7 @@ const PD_MOMENTS=(()=>{"use strict";
  const hhmm=ms=>{const d=new Date(ms);return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")},uur=ms=>new Date(ms).getHours();
  const baseOf=t=>String(t).replace(/^v~/,"").split(/[~.]/)[0];
  const isTot=n=>n===1||n===100||n===250||n===500||(n>=1000&&n%500===0),isSoort=n=>n===50||n===100||n===250||n===500||n===750||(n>=1000&&n%500===0),isGroep=n=>n===100||n===500||(n>=1000&&n%1000===0);
- const deel=h=>h<5?"nacht":h<12?"ochtend":h<18?"middag":"avond";
+ const deel=h=>h<5?"nacht":h<12?"ochtend":h<18?"middag":"avond",VORM={ochtend:"’s ochtends",middag:"’s middags",avond:"’s avonds",nacht:"’s nachts"},VORMG={ochtend:"’s Ochtends",middag:"’s Middags",avond:"’s Avonds",nacht:"’s Nachts"};
  const lijst=xs=>xs.length<2?(xs[0]||""):xs.length>3?xs.slice(0,2).join(", ")+" en "+(xs.length-2)+" anderen":xs.slice(0,-1).join(", ")+" en "+xs[xs.length-1];
  /* Wanneer, kort en vriendelijk: vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. */
  const when=(day,today)=>{const n=diff(today,day);if(n===0)return"vandaag";if(n===1)return"gisteren";if(n>1&&n<7)return DAGEN[wd(day)];return+day.slice(8,10)+" "+MAANDEN[+day.slice(5,7)-1].slice(0,3)+(day.slice(0,4)===today.slice(0,4)?"":" "+day.slice(0,4))};
@@ -32,7 +32,7 @@ const PD_MOMENTS=(()=>{"use strict";
 
  /* Feiten per persoon: mijlpalen, eerste keer per soort en eigen records, in één doorloop. */
  function feiten(rows){const per=new Map(),best=new Map(),ev=[];let n=0;
-  for(const x of rows){n++;if(isTot(n))ev.push({k:"tot",n,day:x.day});
+  for(const x of rows){n++;if(isTot(n))ev.push({k:"tot",n,day:x.day,base:x.base});
    const c=(per.get(x.base)||0)+1;per.set(x.base,c);if(c===1&&n>1)ev.push({k:"eerste",base:x.base,day:x.day});if(isSoort(c))ev.push({k:"soort",n:c,base:x.base,day:x.day});
    if(!x.free&&x.secs>0&&!x.hints){const b=best.get(x.type);if(b&&b.c>=10&&x.secs<b.s)ev.push({k:"record",base:x.base,secs:x.secs,day:x.day});best.set(x.type,{c:(b?b.c:0)+1,s:b?Math.min(b.s,x.secs):x.secs})}}
   const first=new Map();for(const x of rows)if(!first.has(x.base))first.set(x.base,x.day);
@@ -112,9 +112,30 @@ const PD_MOMENTS=(()=>{"use strict";
    const best=[...pair.entries()].sort((a,b)=>b[1]-a[1])[0];
    if(best&&best[1]>=10){const[a,b]=best[0].split("+"),n=best[1],r=n<100?Math.floor(n/10)*10:n<1000?Math.floor(n/50)*50:Math.floor(n/100)*100;
     out.push(mk("samen",best[0],`${nm(a)} en ${nm(b)} maakten al ${r<n?"ruim ":""}${num(r)} keer dezelfde puzzel.`,today,{sub:"op dezelfde dag, ieder op zijn eigen moment"}))}
-   const dd=people.map(p=>({u:p.uid,d:hoofdDeel(venster(p.uid))})).filter(x=>x.d),VORM={ochtend:"’s ochtends",middag:"’s middags",avond:"’s avonds",nacht:"’s nachts"},ORDE=["ochtend","middag","avond","nacht"];
+   const dd=people.map(p=>({u:p.uid,d:hoofdDeel(venster(p.uid))})).filter(x=>x.d),ORDE=["ochtend","middag","avond","nacht"];
    if(people.length<=4&&dd.length>=2&&new Set(dd.map(x=>x.d)).size>=2){dd.sort((a,b)=>ORDE.indexOf(a.d)-ORDE.indexOf(b.d));out.push(mk("dagdelen",dd.map(x=>x.u).join("+"),`Samen dekken jullie de dag: ${lijst(dd.map(x=>`${nm(x.u)} ${VORM[x.d]}`))}.`,today))}
    return out});
+  /* Jaaroverzicht: over ontdekkingen, niet over prestaties (geen snelste tijden, geen reeksen). Alleen bij minstens tien speeldagen in dat jaar.
+     Geeft dia's terug: {kind, kop, groot, tekst, base?, hist?, uids?}. Zelfde rijen als de persoonlijke pagina, dus dezelfde aantallen. */
+  const jaar=(y,opt)=>keep("j:"+y,()=>{const ys=String(y),start=ys+"-01-01",rs=(I.by.get(me)||[]).filter(x=>x.day.slice(0,4)===ys),dagen=new Set(rs.map(x=>x.day));
+   if(dagen.size<10)return null;const f=F(me),per=new Map();for(const x of rs)per.set(x.base,(per.get(x.base)||0)+1);
+   const fav=[...per.entries()].sort((a,b)=>b[1]-a[1])[0],datum=d=>`${+d.slice(8,10)} ${MAANDEN[+d.slice(5,7)-1]}`,slides=[];
+   slides.push({kind:"intro",kop:`${nm(me)}, dit was`,groot:`jouw ${ys} in Gepuzzellig`,tekst:"Tik om verder te gaan."});
+   slides.push({kind:"dagen",kop:"Je zat dit jaar op",groot:`${num(dagen.size)} dagen`,tekst:`aan de puzzeltafel. Samen goed voor <b>${num(rs.length)} puzzels</b>.`});
+   slides.push({kind:"favoriet",base:fav[0],kop:f.first.get(fav[0])<start?"Je oude vertrouwde":"Je favoriet",groot:soort(fav[0]),tekst:`Die speelde je het vaakst: ${num(fav[1])} keer.`});
+   const evY=f.ev.filter(e=>e.day.slice(0,4)===ys),tot=evY.filter(e=>e.k==="tot"&&e.n>1).pop(),so=evY.filter(e=>e.k==="soort").sort((a,b)=>b.n-a.n)[0];
+   if(tot)slides.push({kind:"moment",kop:"Een mooi moment",groot:`Je ${num(tot.n)}e puzzel`,tekst:`op <b>${datum(tot.day)}</b>. Het was een ${soort(tot.base)}.`});
+   else if(so)slides.push({kind:"moment",kop:"Een mooi moment",groot:`Je ${num(so.n)}e ${soort(so.base)}`,tekst:`op <b>${datum(so.day)}</b>.`});
+   const nw=[...per.entries()].filter(([b])=>f.first.get(b)>=start&&b!==fav[0]).sort((a,b)=>b[1]-a[1])[0];
+   if(nw)slides.push({kind:"nieuw",base:nw[0],kop:"Iets nieuws",groot:soort(nw[0]),tekst:`speelde je op ${datum(f.first.get(nw[0]))} voor het eerst. Dit jaar werden het er ${num(nw[1])}.`});
+   const tijd=rs.filter(x=>x.at>0);if(tijd.length>=10){const hist=Array(24).fill(0);for(const x of tijd)hist[uur(x.at)]++;const piek=hist.indexOf(Math.max(...hist)),wdc=Array(7).fill(0);for(const d of dagen)wdc[wd(d)]++;const dl=hoofdDeel(rs);
+    slides.push({kind:"ritme",kop:"Je ritme",groot:dl?VORMG[dl]:"Verspreid over de dag",hist,tekst:`Meestal rond <b>${piek} uur</b>, het vaakst op <b>${DAGEN[wdc.indexOf(Math.max(...wdc))]}</b>.`})}
+   const anderen=people.filter(p=>p.uid!==me);if(anderen.length){const sd=[...dagen].filter(d=>(I.days.get(d)||[]).some(x=>x.uid!==me)).length;
+    if(sd>=5){const pair=new Map();for(const d of dagen){const m=new Map();for(const x of I.days.get(d)||[])if(!x.free){let st=m.get(x.type);if(!st)m.set(x.type,st=new Set());st.add(x.uid)}for(const st of m.values())if(st.has(me))for(const u of st)if(u!==me)pair.set(u,(pair.get(u)||0)+1)}
+     /* Van anderen is alleen de groepsactiviteit zichtbaar sinds jullie allebei lid zijn: begon dat na 1 januari, dan is het getal een ondergrens. */
+     const bp=[...pair.entries()].sort((a,b)=>b[1]-a[1])[0],minst=anderen.some(p=>zichtVanaf(p.uid)&&zichtVanaf(p.uid)>start);
+     slides.push({kind:"samen",kop:opt&&opt.groupName?`Samen met ${esc(opt.groupName)}`:"Samen",uids:[me,...anderen.map(p=>p.uid)].slice(0,6),groot:`${minst?"minstens ":""}${num(sd)} dagen`,tekst:`puzzelden jullie op dezelfde dag.${bp&&bp[1]>=5?` Met ${nm(bp[0])} deed je ${minst?"minstens ":""}<b>${num(bp[1])} keer</b> dezelfde puzzel.`:""}`})}}
+   slides[slides.length-1].tekst+=` Op naar ${y+1}!`;return{year:y,slides}});
   /* Puzzelaars: één vaste karakterzin (berekend tot het begin van de maand, dus een hele maand gelijk) en één wisselend moment. */
   const karakter=u=>keep("c:"+u,()=>{const rs=I.by.get(u)||[],f=F(u);if(!rs.length)return null;
    const bases=b=>[...b.entries()].sort((a,c)=>c[1]-a[1]);
@@ -156,7 +177,7 @@ const PD_MOMENTS=(()=>{"use strict";
    const vorig=Object.keys(seen).find(k=>k.startsWith("uitnodiging:")&&recent(k,7));if(vorig)return cand.includes(vorig.slice(12))?vorig.slice(12):null;
    return cand.find(b=>seen["uitnodiging:"+b]===today)||cand[0]||null};
 
-  const api={today:vandaag,home,week,person:persoon,together:samen,mine:mijn,when:d=>when(d,today)};
+  const api={today:vandaag,home,week,person:persoon,together:samen,mine:mijn,year:jaar,when:d=>when(d,today)};
   api.ms=Math.round((performance.now()-t0)*10)/10;return api}
 
  /* Wat al getoond is: alleen op dit apparaat (localStorage), nooit in Firestore. Ouder dan 90 dagen wordt opgeruimd. */

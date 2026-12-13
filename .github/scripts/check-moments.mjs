@@ -166,6 +166,29 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const een = run(BASE.filter(r => r.uid === "peter"), { people: [PEOPLE[0]] }).together();
   eq(een.length, 0, "samen: alleen in de groep geeft niets");
 }
+// 9c. Jaaroverzicht: ontdekkingen, geen prestaties; alleen bij minstens tien speeldagen; samen met "dezelfde dag"
+{
+  const zondag = BASE.filter(r => r.uid === "peter" && r.type === "bin.2" && (new Date(r.date + "T12:00:00Z").getUTCDay() === 0)).map(r => R("aart", r.date, "bin.2", { h: 10 }));
+  const extra = Array.from({ length: 20 }, (_, i) => R("peter", add("2026-05-01", i), "hex.1", { h: 21 }));
+  const J = run([...BASE, ...zondag, ...extra]).year(2026, { groupName: "Rekensukkels" });
+  const k = J.slides.map(s => s.kind);
+  eq(k.join(","), "intro,dagen,favoriet,moment,nieuw,ritme,samen", "jaar: volgorde van de dia's");
+  const d = J.slides.find(s => s.kind === "dagen"), f = J.slides.find(s => s.kind === "favoriet"), r = J.slides.find(s => s.kind === "ritme"), n = J.slides.find(s => s.kind === "nieuw"), s2 = J.slides.find(s => s.kind === "samen");
+  ok(/^\d+ dagen$/.test(d.groot), "jaar: dagen " + d.groot);
+  eq(f.groot + " / " + f.kop, "Binair / Je oude vertrouwde", "jaar: favoriet");
+  eq(r.groot, "’s Avonds", "jaar: ritme");
+  ok(/rond <b>21 uur<\/b>/.test(r.tekst), "jaar: piekuur " + r.tekst);
+  eq(n.groot, "Hexcells", "jaar: iets nieuws");
+  ok(/dezelfde dag/.test(s2.tekst) && !/tegelijk|samen gespeeld/.test(s2.tekst), "jaar: samen = dezelfde dag " + s2.tekst);
+  ok(!/minstens/.test(s2.groot), "jaar: zicht vanaf 1 januari is volledig: " + s2.groot);
+  const later = PEOPLE.map(p => p.uid === "ingrid" ? Object.assign({}, p, { since: "2026-06-01" }) : p);
+  const s3 = run([...BASE, ...zondag, ...extra], { people: later }).year(2026, { groupName: "Rekensukkels" }).slides.find(s => s.kind === "samen");
+  ok(/^minstens /.test(s3.groot), "jaar: zicht pas vanaf juni geeft een ondergrens: " + s3.groot);
+  ok(/Op naar 2027!$/.test(J.slides[J.slides.length - 1].tekst), "jaar: slot");
+  const t = JSON.stringify(J);
+  for (const re of [/snelst/i, /reeks/i, /sneller/i, /record/i]) ok(!re.test(t), "jaar: geen prestaties " + re);
+  eq(run(BASE.filter(r => r.date < "2026-01-08")).year(2026), null, "jaar: minder dan tien speeldagen geeft geen jaaroverzicht");
+}
 // 10. Mijlpalen alleen bij volledige geschiedenis (geen schijnzekerheid)
 {
   const many = [];
