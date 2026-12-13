@@ -130,6 +130,8 @@ h1{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;lette
 button{border-radius:12px;font-weight:600;box-shadow:0 3px 0 var(--line);transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .16s,background-color .16s,color .16s}
 /* Indrukken snel (0,07 s), loslaten rustig (0,24 s): de knop zakt een klein stukje en wordt iets kleiner, zoals een echte knop. */
 button.pressed{transform:translateY(1px) scale(.98);transition-duration:.07s,.16s,.16s,.16s}
+/* Rijen en kaarten (uitklappers, personen, groepskaart) deuken niet in: alleen een zachte kleur zolang je vinger erop staat. */
+.pvrow.pressed,.gpkaart.pressed,.gpers.pressed,.ptrec.pressed,.gcard.pressed,.pvstat.pressed{transform:none;background:color-mix(in srgb,var(--line) 28%,var(--card))}
 button:disabled{box-shadow:none}
 button.on{background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 55%,#000)}
 
@@ -949,7 +951,7 @@ body.home #home .hwrap:not(.sco)>.uxsave{margin:2px 0 10px;line-height:1.6}
 /* Laat de persoonlijke achtergrond ook lege, hoge vensters vullen. */
 body.nieuw{min-height:100vh;min-height:100dvh;background-repeat:repeat}
 #tbHome{display:inline-flex;align-items:center;justify-content:center;line-height:1}
-#tbHome svg{display:block;width:20px;height:20px;flex:none}
+#tbHome svg{display:block;width:18px;height:18px;flex:none;color:var(--pc-btn,var(--pc))}
 /* Brede desktop: bediening en bord beginnen samen, binnen dezelfde speelruimte. */
 @media(min-width:1200px) and (min-aspect-ratio:23/20) and (hover:hover) and (pointer:fine){
  body.tablet.nieuw:not(.home):not(.newpick) main{max-width:1120px;margin-inline:auto;padding:24px 24px 24px 176px}
@@ -1018,10 +1020,11 @@ body.phone #pbot #inputmode button{font-size:19px;min-height:48px;overflow:hidde
 .hlivebadge{justify-self:start}
 body.phone:not(.home):not(.newpick) #prow #peerLive{width:auto;flex:0 0 auto;min-height:34px;padding:5px 9px;border-radius:999px;gap:6px}
 body.phone:not(.home):not(.newpick) #prow #peerLive span{display:inline;font-size:12px}
-#tbHome{gap:4px;width:auto!important;min-width:44px;padding:8px 4px!important;white-space:nowrap;background:transparent;border-color:transparent;box-shadow:none;color:var(--mut)}
+/* Home-knop op het puzzelscherm: zelfde herkenbare knop als de terugknoppen (afgerond vlak, rand, chevron in de knopkleur). */
+#tbHome{gap:4px;width:auto!important;min-width:44px;padding:6px 14px 6px 9px!important;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:none;color:var(--fg)}
 #tbHome span{font-size:15px;font-weight:800}
-body.phone #prow #tbHome{width:auto;flex:0 0 auto;gap:2px;padding:8px 2px!important}
-body.phone #prow #tbHome svg{width:20px;height:20px;flex:none}
+body.phone #prow #tbHome{width:auto;flex:0 0 auto;gap:2px;padding:6px 12px 6px 7px!important}
+body.phone #prow #tbHome svg{width:18px;height:18px;flex:none}
 .peerlivepop{max-height:min(420px,70dvh);overflow:auto;overscroll-behavior:contain;font-size:14px;width:min(340px,calc(100vw - 16px))}
 /* Eén vriendelijke modustaal: symbool + geselecteerde knop + duidelijke rand, zonder gekleurd speelveld. */
 body[data-t=hex][data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
