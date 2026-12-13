@@ -34,6 +34,7 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 | Op de telefoon / op een groot scherm | telefoonvariant, apparaatvariant | alleen zolang B1 dat nodig maakt |
 | Fout | foutmoment | |
 | Hint, klein duwtje, volledige hint | zetje | |
+| In de groep, Vandaag in de groep, Wie er meepuzzelen | puzzeltafel, aan tafel | Peter 13 dec: het idee blijft, het woord niet |
 
 ## Wijzigingen
 

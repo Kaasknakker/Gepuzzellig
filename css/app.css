@@ -1563,7 +1563,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .ghd>.scoregroupedit{flex:none}
 .gban .ticon,.glist .ticon,.gpopen .ticon,.gtsame .ticon{width:26px;height:26px;font-size:13px;border-radius:7px;box-shadow:none}
 .gbavs{display:flex;flex-wrap:wrap;gap:6px}
-.gtafel .gbavs{margin-top:12px}
+.gverhaal .gbavs{margin-top:12px}
 .gtmoms{margin-top:12px;padding:2px 12px;border-radius:14px;background:var(--card)}
 .gtmoms .pvmom{padding:9px 0;color:var(--fg);font-size:15px;line-height:1.35}
 .gtmoms .pvmom+.pvmom{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
