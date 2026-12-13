@@ -46,7 +46,7 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const api = run(BASE);
   eq(api.today().line, "De puzzels van vandaag liggen klaar.", "niemand: zin op Vandaag");
   eq(api.today().moments.length, 0, "niemand: geen momenten op Vandaag");
-  eq(api.home().line, "Vandaag is het nog rustig aan tafel.", "niemand: zin op Home");
+  eq(api.home().line, "Vandaag is er nog niet gepuzzeld.", "niemand: zin op Home");
   eq(api.home().moment, null, "niemand: geen moment op Home");
   clean(api, "niemand");
 }
@@ -115,7 +115,7 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   eq(run(zonder, { today: start }).week(0).lines[0], "De week is net begonnen.", "maandag zonder puzzels");
   eq(run(BASE.filter(r => r.date < "2026-11-23" || r.date >= "2026-11-30"), { today: "2026-12-06" }).week(-1).lines[0], "Deze week werd er niet gepuzzeld.", "lege week in het verleden");
   const rustig = run([...zonder, R("aart", start, "mur.1")]).week(0);
-  eq(rustig.lines.join(" "), "Een rustige week aan de puzzeltafel. Maandag puzzelde Aart.", "rustige week");
+  eq(rustig.lines.join(" "), "Een rustige puzzelweek. Maandag puzzelde Aart.", "rustige week");
   const gewoon = run([...zonder, R("aart", start, "mur.1"), R("aart", add(start, 1), "mur.1"), R("peter", add(start, 2), "bin.2")]).week(0);
   eq(gewoon.lines[0], "Op drie dagen werd er gepuzzeld.", "gewone week: verhaal");
   eq(gewoon.moments.length, 0, "gewone week: geen opvulling met momenten");
