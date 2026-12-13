@@ -99,6 +99,8 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   ok(mine.moments.some(m => m.text === "Je eerste puzzel."), "nieuw: je eerste puzzel staat bij de mooie momenten");
   const nieuwVandaag = run([...BASE, R("noor", TODAY, "bin.1")], { people });
   ok(nieuwVandaag.today().moments.some(m => m.text === "Noor puzzelt voor het eerst mee."), "nieuw: welkom op de eerste dag");
+  const laterLid = [...PEOPLE, { uid: "noor", name: "Noor", full: false, since: "2026-12-10", joined: "2026-12-10" }];
+  eq(run([...BASE, R("noor", "2026-12-11", "bin.1"), R("noor", TODAY, "star.1")], { people: laterLid }).person("noor").character, "Is net begonnen en speelde al Binair en Star Battle.", "nieuw: ook zonder volledige geschiedenis als Noor na jou lid werd");
   const later = [...PEOPLE, { uid: "noor", name: "Noor", full: false, since: TODAY, joined: TODAY }];
   ok(run([...BASE, R("noor", TODAY, "bin.1")], { people: later }).today().moments.some(m => m.text === "Noor puzzelt voor het eerst mee."), "nieuw: ook zonder volledige geschiedenis als Noor na jou lid werd");
   const eerder = [...PEOPLE, { uid: "noor", name: "Noor", full: false, since: TODAY, joined: "2026-01-01" }];
@@ -184,6 +186,9 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const later = PEOPLE.map(p => p.uid === "ingrid" ? Object.assign({}, p, { since: "2026-06-01" }) : p);
   const s3 = run([...BASE, ...zondag, ...extra], { people: later }).year(2026, { groupName: "Rekensukkels" }).slides.find(s => s.kind === "samen");
   ok(/^minstens /.test(s3.groot), "jaar: zicht pas vanaf juni geeft een ondergrens: " + s3.groot);
+  const nieuwLid = PEOPLE.map(p => p.uid === "ingrid" ? Object.assign({}, p, { since: "2026-06-01", joined: "2026-06-01" }) : p);
+  const s4 = run([...BASE, ...zondag, ...extra], { people: nieuwLid }).year(2026, { groupName: "Rekensukkels" }).slides.find(s => s.kind === "samen");
+  ok(!/minstens/.test(s4.groot), "jaar: wie pas later lid werd, maakt de telling niet onvolledig: " + s4.groot);
   ok(/Op naar 2027!$/.test(J.slides[J.slides.length - 1].tekst), "jaar: slot");
   const t = JSON.stringify(J);
   for (const re of [/snelst/i, /reeks/i, /sneller/i, /record/i]) ok(!re.test(t), "jaar: geen prestaties " + re);
