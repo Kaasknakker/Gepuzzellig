@@ -1391,7 +1391,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .dayi,.hbig{border:0;box-shadow:none;min-height:0}
 .dayi{width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;background:transparent;color:var(--mut)}
 .daybox[open] .dayi{color:var(--pc-btn,var(--pc))}
-.dayi svg{width:20px;height:20px;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.dayi svg{width:20px;height:20px;transition:transform .34s cubic-bezier(.22,1,.36,1)}
 .daybox[open] .dayi svg{transform:rotate(180deg)}
 .hraad .daytxt{flex:1}
 .hraad .daytxt .mut{font-size:13px}
@@ -1506,7 +1506,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .pvn{display:flex;flex-direction:column;align-items:flex-end}
 .pvn b{font-size:15px}
 .pvn small{font-size:12px}
-.pvchev{width:18px;height:18px;color:var(--mut);transition:transform .24s cubic-bezier(.2,.8,.2,1),color .24s}
+.pvchev{width:18px;height:18px;color:var(--mut);transition:transform .34s cubic-bezier(.22,1,.36,1),color .24s}
 .pvrow[aria-expanded="true"] .pvchev{color:var(--pc-btn,var(--pc));transform:rotate(180deg)}
 .pvopen{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;column-gap:18px;margin:0 14px 12px 56px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
 .pvopen[hidden]{display:none}
@@ -1656,5 +1656,12 @@ body.phone[data-t=hex] #prow #tbTitle{display:none}
 .fchk svg{width:20px;height:20px}
 #fin .fres .pvm{display:flex;gap:8px;font-size:14px}
 /* Eén rustige bewegingsstijl: pagina's komen kort en zacht binnen (220 ms), uitklappen 240 ms, indrukken 120 ms, allemaal met dezelfde curve. */
-.pagein{animation:gpPageIn .22s cubic-bezier(.2,.8,.2,1) both}
+.pagein{animation:gpPageIn .32s cubic-bezier(.22,1,.36,1) both}
+/* View Transitions: de pagina vervaagt zacht in de volgende; de navigatiebalk blijft staan. */
+#appnav{view-transition-name:appnav}
+::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both gpVtUit}
+::view-transition-new(root){animation:.34s cubic-bezier(.22,1,.36,1) both gpVtIn}
+::view-transition-old(appnav),::view-transition-new(appnav){animation:none}
+@keyframes gpVtUit{to{opacity:0}}
+@keyframes gpVtIn{from{opacity:0}}
 @keyframes gpPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
