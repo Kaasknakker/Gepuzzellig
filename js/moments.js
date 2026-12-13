@@ -61,7 +61,7 @@ const PD_MOMENTS=(()=>{"use strict";
   const kies=(c,max)=>{const ok=c.filter(m=>!recent(m.key,7)),vers=ok.filter(m=>!recent("k:"+m.kind,3)),oud=ok.filter(m=>recent("k:"+m.kind,3)),out=[];
    for(const m of[...vers,...oud])if(out.length<max&&!out.some(o=>o.kind===m.kind))out.push(m);return out};
   /* Geen emoji: elk moment krijgt een icoonnaam; de schermen tekenen daar een eigen lijnicoon bij (MICON in core.js). */
-  const ICOON={terug:"welkom",nieuw:"welkom",eerste:"eerste",trend:"eerste",samen:"samen",vroeg:"vroeg",laat:"laat",groep:"mijlpaal",tot:"mijlpaal",soort:"mijlpaal",record:"ster",oud:"oud"};
+  const ICOON={dagdelen:"vroeg",terug:"welkom",nieuw:"welkom",eerste:"eerste",trend:"eerste",samen:"samen",vroeg:"vroeg",laat:"laat",groep:"mijlpaal",tot:"mijlpaal",soort:"mijlpaal",record:"ster",oud:"oud"};
   const mk=(kind,subj,text,day,extra)=>Object.assign({kind,key:kind+":"+subj,icon:ICOON[kind]||"mijlpaal",text,day},extra||{});
 
   /* Vandaag (groepspagina): wie er was en hooguit twee dagmomenten. */
@@ -101,15 +101,29 @@ const PD_MOMENTS=(()=>{"use strict";
     for(const p of people)if(full(p.uid)){const e=F(p.uid).ev.find(e=>e.k==="eerste"&&e.day===t);if(e)return mk("oud",p.uid+"."+t,`${woord} geleden speelde ${nm(p.uid)} voor het eerst ${soort(e.base)}.`,t)}}
    return null};
 
+  /* Het dagdeel waarin iemand het meest puzzelt (minstens tien keer met tijdstip, minstens de helft in dat dagdeel), anders null. */
+  const hoofdDeel=w=>{const tijd=w.filter(x=>x.at>0),cnt={};for(const x of tijd)cnt[deel(uur(x.at))]=(cnt[deel(uur(x.at))]||0)+1;const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return tijd.length>=10&&top&&top[1]/tijd.length>=.5?top[0]:null};
+  const venster=u=>{const ms=today.slice(0,8)+"01",rs=I.by.get(u)||[];let w=rs.filter(x=>x.day<ms&&x.day>=add(ms,-90));if(w.length<15)w=rs.filter(x=>x.day<ms&&x.day>=add(ms,-365));return w};
+  /* Puzzelaars, blok Samen: wat de groep samen kenmerkt, zonder iemand te vergelijken. Getallen zijn een ondergrens ("al ruim"),
+     want van anderen is alleen de groepsactiviteit zichtbaar sinds jullie allebei lid zijn. */
+  const samen=()=>keep("samen",()=>{const out=[],pair=new Map();
+   for(const rs of I.days.values()){const m=new Map();for(const x of rs)if(!x.free){let st=m.get(x.type);if(!st)m.set(x.type,st=new Set());st.add(x.uid)}
+    for(const st of m.values()){const u=[...st].sort();for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){const k=u[i]+"+"+u[j];pair.set(k,(pair.get(k)||0)+1)}}}
+   const best=[...pair.entries()].sort((a,b)=>b[1]-a[1])[0];
+   if(best&&best[1]>=10){const[a,b]=best[0].split("+"),n=best[1],r=n<100?Math.floor(n/10)*10:n<1000?Math.floor(n/50)*50:Math.floor(n/100)*100;
+    out.push(mk("samen",best[0],`${nm(a)} en ${nm(b)} maakten al ${r<n?"ruim ":""}${num(r)} keer dezelfde puzzel.`,today,{sub:"op dezelfde dag, ieder op zijn eigen moment"}))}
+   const dd=people.map(p=>({u:p.uid,d:hoofdDeel(venster(p.uid))})).filter(x=>x.d),VORM={ochtend:"’s ochtends",middag:"’s middags",avond:"’s avonds",nacht:"’s nachts"},ORDE=["ochtend","middag","avond","nacht"];
+   if(people.length<=4&&dd.length>=2&&new Set(dd.map(x=>x.d)).size>=2){dd.sort((a,b)=>ORDE.indexOf(a.d)-ORDE.indexOf(b.d));out.push(mk("dagdelen",dd.map(x=>x.u).join("+"),`Samen dekken jullie de dag: ${lijst(dd.map(x=>`${nm(x.u)} ${VORM[x.d]}`))}.`,today))}
+   return out});
   /* Puzzelaars: één vaste karakterzin (berekend tot het begin van de maand, dus een hele maand gelijk) en één wisselend moment. */
   const karakter=u=>keep("c:"+u,()=>{const rs=I.by.get(u)||[],f=F(u);if(!rs.length)return null;
    const bases=b=>[...b.entries()].sort((a,c)=>c[1]-a[1]);
    if(full(u)&&(f.n<20||diff(today,f.eerste)<30)){const s=bases(f.per).slice(0,2).map(e=>soort(e[0]));return`Is net begonnen en speelde al ${s.join(" en ")}.`}
    const ms=today.slice(0,8)+"01";let w=rs.filter(x=>x.day<ms&&x.day>=add(ms,-90));if(w.length<15)w=rs.filter(x=>x.day<ms&&x.day>=add(ms,-365));if(w.length<15){if(!full(u))return null;w=rs}
-   const tijd=w.filter(x=>x.at>0),cnt={};for(const x of tijd)cnt[deel(uur(x.at))]=(cnt[deel(uur(x.at))]||0)+1;const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+   const tijd=w.filter(x=>x.at>0),top=hoofdDeel(w);
    let wieZin="Een puzzelaar";const dagSet=new Set(w.map(x=>x.day)),span=Math.max(1,diff(w[w.length-1].day,w[0].day)+1),wk=[...dagSet].filter(d=>wd(d)>=5).length;
    if(dagSet.size>=6&&wk/dagSet.size>=.6)wieZin="Een weekendpuzzelaar";
-   else if(tijd.length>=10&&top&&top[1]/tijd.length>=.5){const h=tijd.map(x=>uur(x.at)).sort((a,b)=>a-b)[tijd.length>>1];wieZin={ochtend:h<9?"Een vroege vogel":"Een ochtendpuzzelaar",middag:"Een middagpuzzelaar",avond:"Een avondpuzzelaar",nacht:"Een nachtuil"}[top[0]]}
+   else if(top){const h=tijd.map(x=>uur(x.at)).sort((a,b)=>a-b)[tijd.length>>1];wieZin={ochtend:h<9?"Een vroege vogel":"Een ochtendpuzzelaar",middag:"Een middagpuzzelaar",avond:"Een avondpuzzelaar",nacht:"Een nachtuil"}[top]}
    else if(dagSet.size/span>=.7)wieZin="Een dagelijkse puzzelaar";
    const per=new Map();for(const x of w)per.set(x.base,(per.get(x.base)||0)+1);const b=bases(per),tot=w.length;
    let wat="die van afwisseling houdt";const nr2=b[1]?b[1][1]:0,nr3=b[2]?b[2][1]:0;
@@ -142,7 +156,7 @@ const PD_MOMENTS=(()=>{"use strict";
    const vorig=Object.keys(seen).find(k=>k.startsWith("uitnodiging:")&&recent(k,7));if(vorig)return cand.includes(vorig.slice(12))?vorig.slice(12):null;
    return cand.find(b=>seen["uitnodiging:"+b]===today)||cand[0]||null};
 
-  const api={today:vandaag,home,week,person:persoon,mine:mijn,when:d=>when(d,today)};
+  const api={today:vandaag,home,week,person:persoon,together:samen,mine:mijn,when:d=>when(d,today)};
   api.ms=Math.round((performance.now()-t0)*10)/10;return api}
 
  /* Wat al getoond is: alleen op dit apparaat (localStorage), nooit in Firestore. Ouder dan 90 dagen wordt opgeruimd. */

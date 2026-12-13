@@ -29,6 +29,8 @@
 
 - **Terugkijken**: het verhaal van deze week en hooguit twee weekmomenten (`week(0)`), plus uit de oude doos (`oud`). `gMom` in core.js is de gedeelde aanroep voor de groep; Vandaag gebruikt dezelfde.
 
+- **Puzzelaars**: per persoon `person(uid)` (karakterzin en nieuwste moment) en het blok Samen (`together()`).
+
 ## Wat de aanroeper moet meegeven
 
 ```js
@@ -57,6 +59,7 @@ PD_MOMENTS.get({
 | `today()` | Vandaag | `line` (wie er was) en 0–2 dagmomenten. De tweede alleen als het om iets anders gaat. |
 | `home()` | Home | `line`, plus een groepsmijlpaal alleen op de dag zelf. |
 | `week(offset)` | Terugkijken | `lines` (weekverhaal), 0–2 weekmomenten (niet van vandaag), `oud` (uit de oude doos of `null`), `days`. |
+| `together()` | Puzzelaars, blok Samen | "X en Y maakten al ruim N keer dezelfde puzzel" (een ondergrens, vanaf 10 keer) en "Samen dekken jullie de dag: …" (alleen bij 2 tot 4 mensen met verschillende dagdelen). |
 | `person(uid)` | Puzzelaars | `character` (vast per kalendermaand; "Is net begonnen…" de eerste maand of de eerste 20 puzzels) en het nieuwste `moment`. |
 | `mine()` | Persoonlijke pagina | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
 | `when(dag)` | overal | vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. |
