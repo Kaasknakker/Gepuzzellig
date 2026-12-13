@@ -136,3 +136,16 @@ const UX={
   document.body.append(b,p);
  });
 })();
+/* Knoppen indrukken (Peter 13 december: schokkerig, en tijdens scrollen deukten alle knoppen in). De indruk komt niet meer via :active,
+   maar pas als de vinger even stil op een knop staat; bewegen of scrollen breekt hem af. Een snelle tik geeft een korte, zachte indruk.
+   De CSS (button.pressed) doet de vloeiende overgang heen en terug. */
+(()=>{if(typeof document==="undefined"||typeof addEventListener!=="function")return;let el=null,t=null,x=0,y=0,quick=false;
+ const off=()=>{clearTimeout(t);t=null;if(el)el.classList.remove("pressed");el=null};
+ document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");off();if(!b||b.disabled||e.button>0)return;el=b;x=e.clientX;y=e.clientY;quick=true;
+  t=setTimeout(()=>{quick=false;if(el)el.classList.add("pressed")},e.pointerType==="mouse"?0:90)},{passive:true});
+ document.addEventListener("pointermove",e=>{if(el&&Math.hypot(e.clientX-x,e.clientY-y)>8)off()},{passive:true});
+ document.addEventListener("pointerup",()=>{if(!el)return;const b=el;clearTimeout(t);el=null;
+  if(quick){b.classList.add("pressed");setTimeout(()=>b.classList.remove("pressed"),110)}else b.classList.remove("pressed")},{passive:true});
+ for(const ev of["pointercancel","dragstart"])document.addEventListener(ev,off,{passive:true});
+ addEventListener("scroll",off,{passive:true,capture:true});
+})();
