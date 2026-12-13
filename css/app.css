@@ -778,7 +778,7 @@ html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-beh
 }
 /* Compactere Home op tablet/desktop: dezelfde informatie, minder lege hoogte. */
 @media(min-width:761px){
- #home .hwrap{max-width:1040px;padding-top:10px;padding-bottom:28px;gap:9px}
+ #home .hwrap{max-width:1040px;padding-top:10px;padding-bottom:calc(48px + env(safe-area-inset-bottom));gap:9px}
  #home h2{font-size:25px;line-height:1.05}
  .dstate.done{display:grid;grid-template-columns:68px 48px 48px 16px;gap:4px;align-items:center;justify-content:end;width:210px}
  .dstate.pending{display:flex;justify-content:flex-end;width:210px}
@@ -1406,7 +1406,7 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .hgzin{font-size:15px;line-height:1.4}
 .hnote{margin:0 4px;font-size:12px}
 .gcard .pvlink{margin-top:0}
-.ptic.none{width:24px;height:24px}
+.ptic.none{width:24px;height:24px;border-radius:7px;background:color-mix(in srgb,var(--line) 30%,transparent)}
 @media(max-width:640px){.daybox>:not(summary){margin-left:14px}}
 @media(max-width:400px){.hbig{font-size:14px;padding:0 6px}}
 /* ===== S41e2 Puzzelen (B13): vaste rij per puzzel, Start rechts ===== */
