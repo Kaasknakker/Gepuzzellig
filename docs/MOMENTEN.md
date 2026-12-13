@@ -27,6 +27,8 @@
   - van anderen is `since` de dag vanaf wanneer jullie allebei lid waren, en `joined` hun eigen startdag in de groep.
   - Wat al getoond is, wordt bewaard zodat er variatie in de momenten zit.
 
+- **Terugkijken**: het verhaal van deze week en hooguit twee weekmomenten (`week(0)`), plus uit de oude doos (`oud`). `gMom` in core.js is de gedeelde aanroep voor de groep; Vandaag gebruikt dezelfde.
+
 ## Wat de aanroeper moet meegeven
 
 ```js
