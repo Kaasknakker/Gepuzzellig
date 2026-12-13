@@ -133,13 +133,13 @@ const PD_MOMENTS=(()=>{"use strict";
    const anderen=people.filter(p=>p.uid!==me);if(anderen.length){const sd=[...dagen].filter(d=>(I.days.get(d)||[]).some(x=>x.uid!==me)).length;
     if(sd>=5){const pair=new Map();for(const d of dagen){const m=new Map();for(const x of I.days.get(d)||[])if(!x.free){let st=m.get(x.type);if(!st)m.set(x.type,st=new Set());st.add(x.uid)}for(const st of m.values())if(st.has(me))for(const u of st)if(u!==me)pair.set(u,(pair.get(u)||0)+1)}
      /* Van anderen is alleen de groepsactiviteit zichtbaar sinds jullie allebei lid zijn: begon dat na 1 januari, dan is het getal een ondergrens. */
-     const bp=[...pair.entries()].sort((a,b)=>b[1]-a[1])[0],minst=anderen.some(p=>zichtVanaf(p.uid)&&zichtVanaf(p.uid)>start);
+     const bp=[...pair.entries()].sort((a,b)=>b[1]-a[1])[0],minst=anderen.some(p=>zichtVanaf(p.uid)&&zichtVanaf(p.uid)>start&&!begin(p.uid));
      slides.push({kind:"samen",kop:opt&&opt.groupName?`Samen met ${esc(opt.groupName)}`:"Samen",uids:[me,...anderen.map(p=>p.uid)].slice(0,6),groot:`${minst?"minstens ":""}${num(sd)} dagen`,tekst:`puzzelden jullie op dezelfde dag.${bp&&bp[1]>=5?` Met ${nm(bp[0])} deed je ${minst?"minstens ":""}<b>${num(bp[1])} keer</b> dezelfde puzzel.`:""}`})}}
    slides[slides.length-1].tekst+=` Op naar ${y+1}!`;return{year:y,slides}});
   /* Puzzelaars: één vaste karakterzin (berekend tot het begin van de maand, dus een hele maand gelijk) en één wisselend moment. */
   const karakter=u=>keep("c:"+u,()=>{const rs=I.by.get(u)||[],f=F(u);if(!rs.length)return null;
    const bases=b=>[...b.entries()].sort((a,c)=>c[1]-a[1]);
-   if(full(u)&&(f.n<20||diff(today,f.eerste)<30)){const s=bases(f.per).slice(0,2).map(e=>soort(e[0]));return`Is net begonnen en speelde al ${s.join(" en ")}.`}
+   if(begin(u)&&(f.n<20||diff(today,f.eerste)<30)){const s=bases(f.per).slice(0,2).map(e=>soort(e[0]));return`Is net begonnen en speelde al ${s.join(" en ")}.`}
    const ms=today.slice(0,8)+"01";let w=rs.filter(x=>x.day<ms&&x.day>=add(ms,-90));if(w.length<15)w=rs.filter(x=>x.day<ms&&x.day>=add(ms,-365));if(w.length<15){if(!full(u))return null;w=rs}
    const tijd=w.filter(x=>x.at>0),top=hoofdDeel(w);
    let wieZin="Een puzzelaar";const dagSet=new Set(w.map(x=>x.day)),span=Math.max(1,diff(w[w.length-1].day,w[0].day)+1),wk=[...dagSet].filter(d=>wd(d)>=5).length;
