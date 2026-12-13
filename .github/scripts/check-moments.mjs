@@ -156,6 +156,16 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   eq(run(BASE).person("aart").character, "Een ochtendpuzzelaar die graag Nonogram en Murdoku speelt.", "karakter: Aart");
   eq(run(BASE).person("ingrid").character, "Een weekendpuzzelaar die van afwisseling houdt.", "karakter: Ingrid");
 }
+// 9b. Puzzelaars, blok Samen: zelfde puzzel als ondergrens, dagdelen alleen bij verschil
+{
+  const zondag = BASE.filter(r => r.uid === "peter" && r.type === "bin.2" && (new Date(r.date + "T12:00:00Z").getUTCDay() === 0)).map(r => R("aart", r.date, "bin.2", { h: 10 }));
+  const t = run([...BASE, ...zondag]).together();
+  const s1 = t.find(m => m.kind === "samen"), s2 = t.find(m => m.kind === "dagdelen");
+  ok(s1 && /^(Aart en Peter|Peter en Aart) maakten al (ruim )?[\d.]+ keer dezelfde puzzel\.$/.test(s1.text), "samen: zelfde puzzel " + (s1 && s1.text));
+  eq(s2 && s2.text, "Samen dekken jullie de dag: Aart ’s ochtends, Ingrid ’s middags en Peter ’s avonds.", "samen: dagdelen");
+  const een = run(BASE.filter(r => r.uid === "peter"), { people: [PEOPLE[0]] }).together();
+  eq(een.length, 0, "samen: alleen in de groep geeft niets");
+}
 // 10. Mijlpalen alleen bij volledige geschiedenis (geen schijnzekerheid)
 {
   const many = [];
