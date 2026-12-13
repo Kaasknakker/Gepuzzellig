@@ -1448,7 +1448,9 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .uxadmin{margin:14px 2px 0;font-size:14px}
 .uxadmin a{color:var(--pc-btn,var(--pc));font-weight:800;text-decoration:none}
 /* S41h deel 3: Groepsinstellingen als pagina, groep kiezen als paneel. */
-.gsback{align-self:flex-start;display:inline-flex;gap:6px;padding:4px 0;border:0;background:transparent;box-shadow:none;color:var(--mut);font-size:15px;font-weight:800}
+/* Terugknop linksboven (Peter 13 december: moet herkenbaar zijn als knop): afgerond vlak met rand, chevron in de knopkleur. */
+.gsback{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:0;padding:7px 14px 7px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:none;color:var(--fg);font-size:15px;font-weight:800}
+.gsback svg{width:18px;height:18px;flex:none;color:var(--pc-btn,var(--pc))}
 .gset .setcard{padding:0;overflow:hidden}
 .gset .setcard>.setrow:first-child{border-top:0}
 .setrow.gsmember{grid-template-columns:32px minmax(0,1fr) auto}
