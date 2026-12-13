@@ -31,6 +31,8 @@
 
 - **Puzzelaars**: per persoon `person(uid)` (karakterzin en nieuwste moment) en het blok Samen (`together()`).
 
+- **Home · groepskaart**: `home()` per groep, met `PD_MOMENTS.build` in plaats van `get`. Home rekent met de groepsactiviteit die het al heeft (een paar dagen); `get` heeft één geheugenplek en die blijft zo voor de groepspagina.
+
 ## Wat de aanroeper moet meegeven
 
 ```js
