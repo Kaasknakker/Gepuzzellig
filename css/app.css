@@ -1534,6 +1534,24 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 .pvsthd{display:flex;align-items:center;justify-content:space-between;font-size:20px}
 .pvstat .pvstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pvlink{margin-top:14px;color:var(--pc-btn,var(--pc));font-size:15px;font-weight:800}
+/* Jaaroverzicht: banner op de persoonlijke pagina (december tot half januari) en de dia's. */
+.pvjaar{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:linear-gradient(120deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#000));box-shadow:none;color:#fff;text-align:left}
+.pvjaar>span{flex:1;display:flex;flex-direction:column;gap:2px}
+.pvjaar b{font-size:16px}
+.pvjaar small{font-size:13px;opacity:.85}
+.pvjaar>.uiinl{font-size:26px}
+.jaar{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 22px);color:#fff;cursor:pointer}
+.jaarbar{display:flex;gap:4px}
+.jaarbar i{flex:1;height:3px;border-radius:2px;background:#fff;opacity:.3}
+.jaarbar i.on{opacity:1}
+.jaardicht{align-self:flex-end;width:40px;height:40px;margin-top:10px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,#fff 20%,transparent);box-shadow:none;color:#fff}
+.jaarin{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;width:100%;max-width:520px;margin:0 auto}
+.jaarkop,.jaartekst{font-size:17px;line-height:1.35;opacity:.92}
+.jaargroot{font-size:42px;line-height:1.05;font-weight:900}
+.jaarico{display:grid;place-items:center;width:96px;height:96px;border-radius:24px;background:#fff;font-size:44px;font-weight:900}
+.jaarhist{display:flex;align-items:flex-end;gap:3px;height:70px}
+.jaarhist i{flex:1;min-height:2px;border-radius:2px;background:#fff;opacity:.85}
+.jaar .gbavs .gbav{width:48px;height:48px;background:var(--c);border-color:#fff;color:#fff;font-size:20px}
 @media(max-width:640px){.pvopen{margin-left:14px}.pvstats b{font-size:24px}}
 /* S41j: groepspagina Vandaag volgens het ontwerp: kop, vlak in de groepskleur, lijsten met vaste kolommen. */
 .ghd{display:flex;align-items:center;gap:12px;min-width:0}

@@ -33,6 +33,8 @@
 
 - **Home · groepskaart**: `home()` per groep, met `PD_MOMENTS.build` in plaats van `get`. Home rekent met de groepsactiviteit die het al heeft (een paar dagen); `get` heeft één geheugenplek en die blijft zo voor de groepspagina.
 
+- **Jaaroverzicht**: `year(jaar, {groupName})` op de persoonlijke pagina, van 1 december tot en met 15 januari, als banner boven het verhaal. Dezelfde aanroep als de groepspagina (`get` met dezelfde rijen en mensen), dus gedeeld geheugen.
+
 ## Wat de aanroeper moet meegeven
 
 ```js
@@ -63,6 +65,7 @@ PD_MOMENTS.get({
 | `week(offset)` | Terugkijken | `lines` (weekverhaal), 0–2 weekmomenten (niet van vandaag), `oud` (uit de oude doos of `null`), `days`. |
 | `together()` | Puzzelaars, blok Samen | "X en Y maakten al ruim N keer dezelfde puzzel" (een ondergrens, vanaf 10 keer) en "Samen dekken jullie de dag: …" (alleen bij 2 tot 4 mensen met verschillende dagdelen). |
 | `person(uid)` | Puzzelaars | `character` (vast per kalendermaand; "Is net begonnen…" de eerste maand of de eerste 20 puzzels) en het nieuwste `moment`. |
+| `year(jaar, {groupName})` | Jaaroverzicht | Dia's `{kind, kop, groot, tekst, base?, hist?, uids?}`: intro, dagen, favoriet, een mooi moment, iets nieuws, ritme, samen ("op dezelfde dag"; "minstens" als het zicht pas na 1 januari begon). `null` bij minder dan tien speeldagen. Geen snelste tijden of reeksen. |
 | `mine()` | Persoonlijke pagina | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
 | `when(dag)` | overal | vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. |
 
