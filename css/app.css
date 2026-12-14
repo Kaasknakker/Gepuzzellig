@@ -1,6 +1,6 @@
-:root{--bad:color-mix(in srgb,#d84b4b 82%,var(--fg));--bg:#f6f4ef;--fg:#1f2430;--card:#fff;--line:#c9c5bb;--acc:#2f6fed;--mut:#6b7080;--ok:#1d8a4b;--fill:#1f2430;--sel:#ffe9a8;--dup:#c9f58f;--one:#7a52d6;color-scheme:light;--safe-top:env(safe-area-inset-top)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171c;--fg:#ecebe6;--card:#20232b;--line:#3a3e4a;--acc:#6f9bff;--mut:#9a9eab;--ok:#4cc380;--fill:#ecebe6;--sel:#5a4a14;--dup:#3d6b1c;--one:#a98bff;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#15171c;--fg:#ecebe6;--card:#20232b;--line:#3a3e4a;--acc:#6f9bff;--mut:#9a9eab;--ok:#4cc380;--fill:#ecebe6;--sel:#5a4a14;--dup:#3d6b1c;--one:#a98bff;color-scheme:dark}
+:root{--bad:color-mix(in srgb,#d84b4b 82%,var(--fg));--bg:#f7f3ec;--fg:#2b2722;--card:#fffdf9;--line:#c9c5bb;--acc:#2f6fed;--mut:#736b60;--ok:#1d8a4b;--fill:#1f2430;--sel:#ffe9a8;--dup:#c9f58f;--one:#7a52d6;color-scheme:light;--safe-top:env(safe-area-inset-top)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1815;--fg:#ecebe6;--card:#25221e;--line:#3f3a33;--acc:#6f9bff;--mut:#a59c8f;--ok:#4cc380;--fill:#ecebe6;--sel:#5a4a14;--dup:#3d6b1c;--one:#a98bff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1a1815;--fg:#ecebe6;--card:#25221e;--line:#3f3a33;--acc:#6f9bff;--mut:#a59c8f;--ok:#4cc380;--fill:#ecebe6;--sel:#5a4a14;--dup:#3d6b1c;--one:#a98bff;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}html{background:var(--bg)}
 /* iOS 26 vervaagt in een app op het beginscherm de bovenste ±95 pt (statusbalk + ±36 pt). Op de telefoon beginnen kop en inhoud daarom lager (gemeten 9 nov op iOS 27: 6 px is genoeg, gelijk aan de hoogte van #statusfill; eerder 40 px); Profiel en de aanmeldpagina's gebruiken env() en liggen al buiten dat bereik. */
 @media(max-width:600px){html[data-standalone]{--safe-top:calc(env(safe-area-inset-top) + 6px)}}
@@ -116,7 +116,7 @@ h2{font-size:15px;margin:10px 0 4px}
 #rail #hexbtns{gap:8px}#rail #hexbtns button{font-size:16px;padding:13px 6px;white-space:nowrap}#rail .st{min-width:0;padding:7px 10px 5px;border-radius:12px}#rail .st b{font-size:28px}#rail #hexstat{margin-bottom:2px}
 @media(max-width:760px),(max-aspect-ratio:1/1){#rail #hexbtns{flex-direction:row;flex-wrap:wrap}#rail #hexstat{flex-direction:row}}
 /* ===== Uiterlijk ===== */
-:root{--pc:#2f6fed;--sh:rgba(30,40,80,.10)}
+:root{--pc:#2f6fed;--sh:rgba(70,50,20,.10)}
 body[data-t=bin]{--pc:#7a52d6}body[data-t=star]{--pc:#c97a00}body[data-t=nono]{--pc:#0f9d8c}
 body[data-t=plus]{--pc:#2b7bd6}body[data-t=kak]{--pc:#e0486b}body[data-t=hex]{--pc:#e8590c}body[data-t=m24]{--pc:#2f9e44}body[data-t=mur]{--pc:#b5483a}
 nav button[data-t=bin]{--tc:#7a52d6}nav button[data-t=star]{--tc:#e9a100}nav button[data-t=nono]{--tc:#12b5a2}
@@ -683,7 +683,7 @@ body.phone #nmode.ncolor{flex:0 0 auto!important}
 body.phone #nmode.ncolor>button{flex:0 0 32px!important;min-width:32px!important;padding:6px 2px!important}
 /* Klassiek/Kleur wordt buiten het speelveld gekozen; hier staan alleen invoerstanden. */
 /* ===== Gepuzzellig visuele verfijning ===== */
-body.nieuw{--tone-home:7%;--tone-puz:11%;--page-tone:var(--bg);--page-pattern:none;background-color:var(--page-tone);background-image:none;isolation:isolate;transition:background-color .24s ease}
+body.nieuw{--tone-puz:11%;--page-tone:var(--bg);--page-pattern:none;background-color:var(--page-tone);background-image:none;isolation:isolate;transition:background-color .24s ease}
 /* Een echte vaste laag blijft ook in iOS staan wanneer de inhoud scrollt. */
 body.nieuw::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--page-pattern);background-repeat:repeat}
 body.nieuw:not(.home)[data-t=star]{--page-tone:color-mix(in srgb,#c97a00 var(--tone-puz),var(--bg))}
@@ -810,7 +810,10 @@ body.phone .shero .schips span{font-size:10px;padding:3px 6px}
 @media(max-width:520px){.smetrics{grid-template-columns:1fr}}
 /* ===== Persoonlijke en groepsstijlen =====
    Bestaande skins blijven presets: shared=Puzzellig, peter=Treinen, aart=Getallen. */
-:is(body.home,.stylepreview)[class*="skin-"]{--pc:var(--home-accent,#2f6fed);--page-tone:color-mix(in srgb,var(--home-accent,#2f6fed) var(--tone-home),var(--bg))}
+/* Warme basis (Peter 14 december): de persoonlijke kleur kleurt de achtergrond niet meer mee, alleen de accenten
+   (navigatie, knoppen, avatar). Het patroon ligt alleen in de marges en vervaagt achter de inhoud. */
+:is(body.home,.stylepreview)[class*="skin-"]{--pc:var(--home-accent,#2f6fed);--page-tone:var(--bg)}
+body.nieuw.home::before{-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 640px),transparent calc(50% - 500px),transparent calc(50% + 500px),#000 calc(50% + 640px));mask-image:linear-gradient(90deg,#000 calc(50% - 640px),transparent calc(50% - 500px),transparent calc(50% + 500px),#000 calc(50% + 640px))}
 
 :is(body.home,.stylepreview).skin-minimal{--page-pattern:none}
 .stylecolors{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.stylecolors button{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;background:var(--sw);border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);font-size:0}.stylecolors button.on{box-shadow:0 0 0 3px var(--fg)}.stylecolors button::after{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:50%;background:rgba(255,255,255,.75);opacity:0}.stylecolors button.on::after{opacity:1}
@@ -1180,11 +1183,11 @@ body.nieuw.home .pdonut::after{background:var(--surface-card)}
 /* Puzzelachtergronden zijn functionele sfeer en daarom nog rustiger dan Home-thema's. */
 body.nieuw:not(.home)::before{opacity:.58}
 @media(prefers-color-scheme:dark){
- :root:not([data-theme=light]) body.nieuw{--tone-home:14%;--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
+ :root:not([data-theme=light]) body.nieuw{--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
  :root:not([data-theme=light]) body.nieuw::before{opacity:.62}
  :root:not([data-theme=light]) body.nieuw:not(.home)::before{opacity:.48}
 }
-:root[data-theme=dark] body.nieuw{--tone-home:14%;--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
+:root[data-theme=dark] body.nieuw{--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
 :root[data-theme=dark] body.nieuw::before{opacity:.62}
 :root[data-theme=dark] body.nieuw:not(.home)::before{opacity:.48}
 /* Groepsoverzicht: drie informatiedelen mogen nooit buiten hun kaart drukken. */
@@ -1239,10 +1242,10 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 #reset{color:var(--fg)!important}
 #reset.arm{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 45%,var(--line))!important}
 /* Licht thema: warmer papier, duidelijkere lagen en iets meer Gepuzzellig-karakter. */
-:root[data-theme=light]{--bg:#f6f7f8;--card:#ffffff;--line:#d9dde3;--sh:rgba(31,36,48,.08)}
+:root[data-theme=light]{--bg:#f7f3ec;--card:#fffdf9;--line:#e2d9ca;--sh:rgba(70,50,20,.08)}
 :root[data-theme=light] body.home.nieuw::before{opacity:1;filter:saturate(1.08) contrast(1.04)}
 @media(prefers-color-scheme:light){
- :root:not([data-theme=dark]){--bg:#f6f7f8;--card:#ffffff;--line:#d9dde3;--sh:rgba(31,36,48,.08)}
+ :root:not([data-theme=dark]){--bg:#f7f3ec;--card:#fffdf9;--line:#e2d9ca;--sh:rgba(70,50,20,.08)}
  :root:not([data-theme=dark]) body.home.nieuw::before{opacity:1;filter:saturate(1.08) contrast(1.04)}
 }
 /* Pre-live scrollstabiliteit: voorkom horizontale sprong tussen korte en lange Puzzelen-tabs. */
