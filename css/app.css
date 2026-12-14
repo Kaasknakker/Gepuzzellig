@@ -1409,12 +1409,20 @@ body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}
 /* ===== Herontwerp stap 2 (Peter 14 december): Puzzel van de dag als eigen kaart in de kleur van die puzzel ===== */
 .pvd{display:flex;align-items:center;gap:24px;padding:22px 24px;border-radius:22px;background:color-mix(in srgb,var(--tc) 13%,var(--surface-card,var(--card)));border:1px solid color-mix(in srgb,var(--tc) 30%,var(--surface-card,var(--card)))}
 .pvdart{width:150px;height:150px;flex:none;filter:drop-shadow(0 3px 6px var(--sh))}
-.pvdart .pb{fill:var(--surface-card,var(--card));stroke:color-mix(in srgb,var(--tc) 40%,var(--line));stroke-width:2}
-.pvdart .pg{fill:none;stroke:color-mix(in srgb,var(--tc) 20%,var(--line))}
-.pvdart .pf{fill:color-mix(in srgb,var(--tc) 13%,var(--surface-card,var(--card)))}
-.pvdart .pr{stroke:color-mix(in srgb,var(--tc) 75%,var(--fg));stroke-width:2.4;stroke-linecap:round}
-.pvdart path.pr:not(.pf){fill:none}
+.pvdart .pb{fill:var(--surface-card,var(--card))}
+.pvdart .pe{fill:none;stroke:color-mix(in srgb,var(--tc) 45%,var(--line));stroke-width:2}
+.pvdart .pb:not(rect){stroke:color-mix(in srgb,var(--tc) 45%,var(--line));stroke-width:1.6}
+.pvdart .pg{fill:none;stroke:color-mix(in srgb,var(--tc) 22%,var(--line));stroke-width:1}
+.pvdart .pf,.pvdart .pt1{fill:color-mix(in srgb,var(--tc) 10%,var(--surface-card,var(--card)))}
+.pvdart .pt2{fill:color-mix(in srgb,var(--tc) 22%,var(--surface-card,var(--card)))}
+.pvdart .pt3{fill:color-mix(in srgb,var(--tc) 4%,var(--surface-card,var(--card)))}
+.pvdart .pr,.pvdart .pw{fill:none;stroke:color-mix(in srgb,var(--tc) 80%,var(--fg));stroke-width:3;stroke-linecap:round}
+.pvdart .pdot{fill:var(--tc)}
+.pvdart .pring{fill:none;stroke:var(--tc);stroke-width:2.4}
+.pvdart .phx{fill:var(--tc);stroke:color-mix(in srgb,var(--tc) 70%,var(--fg));stroke-width:1.6}
+.pvdart .pfu{fill:color-mix(in srgb,var(--tc) 55%,var(--surface-card,var(--card)))}
 .pvdart text{fill:color-mix(in srgb,var(--tc) 70%,var(--fg));font-weight:800;text-anchor:middle;dominant-baseline:central}
+.pvdart .pn{fill:color-mix(in srgb,var(--tc) 60%,var(--fg))}
 .pvdtxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .pvdlbl{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 65%,var(--fg))}
 .pvdnm{font-size:34px;line-height:1.15;font-weight:900}

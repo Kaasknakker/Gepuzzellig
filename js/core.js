@@ -1812,16 +1812,32 @@ const TGLYPH={bin:"01",star:"★",nono:"▦",hex:"⬢",plus:"+",mur:"?"};
 const FREE_NAME=(t,nv)=>t==="nono"&&nv==="color"?"Kleurnonogram":TYPES[t]||t;
 /* Vaste tekening per puzzelsoort voor de kaart Puzzel van de dag (herontwerp stap 2). Een leeg bord in de puzzelkleur, geen oplossing.
    Kleuren via CSS (.pvdart), zodat licht en donker vanzelf kloppen. */
-const pvdArt=t=>{const grid=(n,x0=1,w=110)=>{const s=w/n;let d="";for(let i=1;i<n;i++){const v=(x0+i*s).toFixed(1);d+=`M${v} ${x0}V${x0+w}M${x0} ${v}H${x0+w}`}return`<path class="pg" d="${d}"/>`},txt=(x,y,v,f=13)=>`<text x="${x}" y="${y}" font-size="${f}">${v}</text>`,box='<rect class="pb" x="1" y="1" width="110" height="110" rx="10"/>';
+const pvdArt=t=>{const B=(x,y,w,h,c="pb",r=0)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`,
+ lines=(n,x0,y0,w,h)=>{let d="";for(let i=1;i<n;i++){const x=(x0+i*w/n).toFixed(1),y=(y0+i*h/n).toFixed(1);d+=`M${x} ${y0}V${y0+h}M${x0} ${y}H${x0+w}`}return`<path class="pg" d="${d}"/>`},
+ T=(x,y,v,f=12,c="")=>`<text${c?` class="${c}"`:""} x="${x}" y="${y}" font-size="${f}">${v}</text>`,frame=inner=>`<clipPath id="pvdc-${t}"><rect x="4" y="4" width="104" height="104" rx="12"/></clipPath>`+B(4,4,104,104,"pb",12)+`<g clip-path="url(#pvdc-${t})">${inner}</g>`+B(4,4,104,104,"pe",12);
  const art={
-  star:box+'<path class="pf" d="M1 1h36.7v36.7H1zM56 37.7h55v36.6H56zM37.7 74.3h36.6V111H37.7z"/>'+grid(6)+'<path class="pr" d="M37.7 1v36.7H1M56 37.7v36.6H111M74.3 1v36.7M37.7 74.3V111M74.3 74.3V111"/>',
-  bin:box+grid(6)+[[1,0,"1"],[4,0,"0"],[2,1,"0"],[5,2,"1"],[0,3,"0"],[3,3,"1"],[1,5,"1"],[4,4,"0"]].map(([c,r,v])=>txt(10.2+c*18.3,10.2+r*18.3,v)).join(""),
-  nono:box+'<path class="pf" d="M1 1h36.7v36.7H1z"/>'+grid(6)+'<path class="pr" d="M37.7 1V111M1 37.7H111"/>'+["2","4","1","3"].map((v,i)=>txt(47+i*18.3,19.3,v)).join("")+["3","1","4","2"].map((v,i)=>txt(19.3,47+i*18.3,v)).join(""),
-  plus:box+grid(4)+[[0,0,"3"],[1,0,"7"],[2,0,"2"],[0,1,"5"],[1,1,"1"],[2,1,"8"],[0,2,"4"],[1,2,"6"],[2,2,"9"]].map(([c,r,v])=>txt(14.75+c*27.5,14.75+r*27.5,v,14)).join("")+'<path class="pf" d="M83.5 1H111V111H1V83.5h82.5z"/><path class="pr" d="M83.5 1V111M1 83.5H111"/>'+["10","14","11"].map((v,i)=>txt(97.25,14.75+i*27.5,v,12)).join("")+["12","14","19"].map((v,i)=>txt(14.75+i*27.5,97.25,v,12)).join(""),
-  hex:[[34,20],[56,20],[78,20],[23,39],[45,39],[67,39],[89,39],[34,58],[56,58],[78,58],[23,77],[45,77],[67,77],[89,77],[34,96],[56,96],[78,96]].map(([x,y],i)=>`<path class="${i%5===2?"pf pr":"pb"}" d="M${x} ${y-11.2}l9.7 5.6v11.2L${x} ${y+11.2}l-9.7-5.6v-11.2z"/>`+(i%7===3?txt(x,y,String(i%3+1),12):"")).join(""),
-  mur:box+'<path class="pf" d="M56 1h55v36.7H56zM1 74.3h36.7V111H1z"/>'+grid(6)+'<path class="pr" d="M56 1v55H111M37.7 56v55M1 56h55M74.3 56v55"/>'+txt(28.5,28.5,"?",14)+txt(83.5,83.5,"?",14)
+  /* Star Battle: 5×5, vijf gebieden in twee tinten met dikke grenzen. */
+  star:(()=>{const s=104/5,o=4,R=["aabbb","aabcb","ddccc","deecc","deeee"],tint={a:1,b:2,c:1,d:2,e:3};let f="",d="";
+   for(let r=0;r<5;r++)for(let c=0;c<5;c++){f+=B(o+c*s,o+r*s,s,s,"pt"+tint[R[r][c]]);if(c<4&&R[r][c]!==R[r][c+1])d+=`M${o+(c+1)*s} ${o+r*s}v${s}`;if(r<4&&R[r][c]!==R[r+1][c])d+=`M${o+c*s} ${o+(r+1)*s}h${s}`}
+   return f+lines(5,o,o,104,104)+`<path class="pr" d="${d}"/>`})(),
+  /* Binair: 6×6 met een paar gegeven bolletjes, vol en open. */
+  bin:(()=>{const s=104/6,o=4,G=[[0,1,1],[0,4,0],[1,2,0],[2,0,1],[2,5,1],[3,3,0],[4,1,0],[4,4,1],[5,2,1],[5,5,0]];
+   return lines(6,o,o,104,104)+G.map(([r,c,v])=>`<circle class="${v?"pdot":"pring"}" cx="${(o+c*s+s/2).toFixed(1)}" cy="${(o+r*s+s/2).toFixed(1)}" r="5.2"/>`).join("")})(),
+  /* Nonogram: een getinte rand met de aanwijzingen, daarbinnen een leeg 5×5-veld. */
+  nono:(()=>{const o=34,s=74/5,top=[["1","1"],["","3"],["","5"],["2","1"],["","2"]],left=[["2","1"],["","3"],["","5"],["1","1"],["","2"]];
+   return B(4,4,104,30,"pf")+B(4,34,30,74,"pf")+lines(5,o,o,74,74)+top.map((v,i)=>T(o+i*s+s/2,13,v[0],10,"pn")+T(o+i*s+s/2,25,v[1],10,"pn")).join("")+left.map((v,i)=>T(13,o+i*s+s/2,v[0],10,"pn")+T(25,o+i*s+s/2,v[1],10,"pn")).join("")+`<path class="pr" d="M34 4V108M4 34H108"/>`})(),
+  /* Pluszle: 4×4 getallen, met de doelsommen in rondjes langs rechts en onder. */
+  plus:(()=>{const s=19,o=10,N=[[3,8,1,6],[7,2,9,4],[5,6,3,8],[2,9,4,1]],rs=[9,13,11,6],cs=[10,8,12,5];
+   return lines(4,o,o,76,76)+B(o,o,76,76,"pe",4)+N.map((r,i)=>r.map((v,j)=>T(o+j*s+s/2,o+i*s+s/2,v,11)).join("")).join("")+rs.map((v,i)=>`<circle class="pf pe" cx="98" cy="${o+i*s+s/2}" r="8"/>`+T(98,o+i*s+s/2,v,9,"pn")).join("")+cs.map((v,j)=>`<circle class="pf pe" cx="${o+j*s+s/2}" cy="98" r="8"/>`+T(o+j*s+s/2,98,v,9,"pn")).join("")})(),
+  /* Hexcells: een honingraat van platte zeshoeken; een paar open met een getal, de rest nog dicht. */
+  hex:(()=>{const r=12,h=r*Math.sqrt(3),n=[3,4,5,4,3],open={"0,1":"1","1,2":"2","2,0":"0","2,2":"3","3,1":"2","4,2":"1"};let out="";
+   n.forEach((k,c)=>{const x=56+(c-2)*1.5*r;for(let i=0;i<k;i++){const y=56+(i-(k-1)/2)*h,v=open[c+","+i],p=[0,60,120,180,240,300].map(g=>{const q=g*Math.PI/180;return(x+r*.9*Math.cos(q)).toFixed(1)+" "+(y+r*.9*Math.sin(q)).toFixed(1)}).join("L");out+=`<path class="${v!=null?"pb":"phx"}" d="M${p}Z"/>`+(v!=null?T(x,y,v,11):"")}});return out})(),
+  /* Murdoku: een plattegrond met kamers, muren met deuropeningen en een paar meubels. */
+  mur:(()=>{const s=104/6,o=4;return B(4,4,52,52,"pt1")+B(56,4,52,34.7,"pt2")+B(4,56,34.7,52,"pt2")+B(38.7,56,69.3,52,"pt3")+lines(6,o,o,104,104)
+   +`<path class="pw" d="M56 4v20.8M56 38.6v17.4M4 56h20.8M38.7 56h17.3M56 38.7h17.4M90.7 38.7H108M38.7 56v17.4M38.7 90.6V108"/>`
+   +B(13,13,16,10,"pfu",2)+`<circle class="pfu" cx="${4+5.5*s}" cy="${4+.5*s}" r="5"/>`+B(4+3*s+4,4+5*s+4,s*2-8,s-8,"pfu",2)+`<circle class="pfu" cx="${4+.5*s}" cy="${4+4.5*s}" r="5"/>`})()
  };
- return`<svg class="pvdart" viewBox="0 0 112 112" role="img" aria-label="Tekening van een ${TYPES[t]||"puzzel"}-bord">${art[t]||box+grid(6)}</svg>`};
+ return`<svg class="pvdart" viewBox="0 0 112 112" role="img" aria-label="Tekening van een ${TYPES[t]||"puzzel"}-bord">${art[t]?(t==="hex"?art[t]:frame(art[t])):frame(lines(6,4,4,104,104))}</svg>`};
 const tIcon=(t,big,nv)=>{const bg=t==="nono"&&nv==="color"?"linear-gradient(135deg,#e84d5b 0 25%,#f2c94c 25% 50%,#27ae60 50% 75%,#2f80ed 75% 100%)":TCOL[t]||"#888";return `<span class="ticon${big?" big":""}" style="background:${bg}">${TGLYPH[t]||"•"}</span>`};
 function nieuwLayout(){const B=document.body;B.classList.add("nieuw");
  /* Terug naar Vandaag */
