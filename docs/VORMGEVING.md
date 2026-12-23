@@ -1,6 +1,6 @@
 # Vormgeving van Gepuzzellig
 
-Status: voorstel van 23 december 2026, wacht op akkoord van Peter.
+Status: vastgesteld door Peter op 23 december 2026.
 Plaatjes: [ontwerpbord, pagina Vaste regels](https://claude.ai/artifact/6VYtV2cHr9hJ2w3dbeH9dy#page-regels).
 
 Dit is de enige bron voor kleuren, letters, maten en bouwstenen. Spreekt een ouder document of ontwerp iets anders af
@@ -85,6 +85,7 @@ De iPhone-maten tellen niet als extra groottes. Cijfers in puzzelborden vallen b
 | Pluszle | `#2b7bd6` | `#2b76cb` | `#e1ebf4` | `#2b69b0` | `#263341` | `#649fe1` |
 | Murdoku | `#b5483a` | `#b5483a` | `#f5e4de` | `#ab4638` | `#402923` | `#cd847b` |
 
+- De app rekent deze tinten uit met `V.kleur(...)`; in de code staat per mens, groep en puzzel alleen de kleur zelf.
 - **Kleur** is voor avatars, puzzeliconen, ringen en vinkjes. **Knop** is dezelfde kleur, zo nodig donkerder, zodat witte tekst leesbaar is. **Vlak** is de zachte achtergrond, **tekst** staat daarop.
 - Vlakken: 14% kleur op de kaart in licht, 19% in donker. Hun rand: 32% en 38%.
 - Gemeten: gewone tekst, zachte tekst en knoptekst halen overal minstens 4,5 : 1. De letter in een avatar haalt 3 : 1 (oranje wordt daarvoor `#d27e01`); de naam staat er altijd bij of in het label voor schermlezers.
@@ -126,8 +127,8 @@ Kort, vriendelijk en in gewone woorden. Volg de woordenlijst in `BESLUITEN.md`. 
 
 ## Zo bouw je
 
-1. **Per scherm, één PR.** Volgorde: Groepen, Profiel, Home, Puzzelen, daarna de rand om de puzzelschermen.
-2. **Nieuw naast oud.** De bouwstenen krijgen een eigen, klein stylesheet met eigen namen. Een omgezet scherm gebruikt alleen die, en zijn oude CSS en HTML gaan in dezelfde PR weg.
+1. **Per scherm, één PR.** Volgorde: Groepen (klaar, met Alle cijfers, Alle dagen, de pagina van een puzzelaar en Jouw statistieken), Profiel, Home, Puzzelen, daarna de rand om de puzzelschermen.
+2. **Nieuw naast oud.** De bouwstenen staan in `css/vorm.css` (alle namen beginnen met `v-`) en worden getekend door `V` in `js/groep.js`. Een omgezet scherm gebruikt alleen die, en zijn oude CSS en HTML gaan in dezelfde PR weg.
 3. **Blijf af van** generatoren, hints, Firebase, historie, momenten en de borden zelf.
 4. **Klaar als:** geen `!important` op dit scherm, het codebudget daalt, `check-app` is groen, en je hebt het echte scherm bekeken op iPad en iPhone, in licht en donker, met grote tekst, met 2 en 8 groepsleden, een lege dag en lange namen.
 5. **Laat het nakijken** door iemand die het niet heeft gemaakt.

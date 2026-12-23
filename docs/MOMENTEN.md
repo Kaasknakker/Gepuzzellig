@@ -22,14 +22,18 @@
   - De motor krijgt precies dezelfde rijen als de statistiekenpagina (`statsRows`). Daarin is een dagpuzzel die je zowel op het grote scherm als op de telefoon maakte al samengevoegd, en de resultaten gelden voor de gekozen groep. Het totaal in het verhaal is daardoor gelijk aan "alles" op de statistiekenpagina.
   - Zolang er geen nieuwe resultaten zijn, krijgt de motor dezelfde lijst (`PVROWS`) en rekent hij niet opnieuw.
 
-- **Groep · Vandaag**: "Vandaag in de groep" bovenaan (`today()`), met dezelfde rijen als de groepsstatistieken. `momentPeople` in core.js geeft de leden mee:
+De groepspagina staat in `js/groep.js`; `motor(D)` is daar de ene, gedeelde aanroep voor de groep.
+
+- **Groep · hoofdvlak "Vandaag"**: de dagmomenten van `today()`. De zin zelf ("Aart, Kees en jij puzzelden al") maakt `hoofd(D)` uit `today().who`. `momentPeople` in core.js geeft de leden mee:
   - alleen jijzelf hebt `full`;
   - van anderen is `since` de dag vanaf wanneer jullie allebei lid waren, en `joined` hun eigen startdag in de groep.
   - Wat al getoond is, wordt bewaard zodat er variatie in de momenten zit.
 
-- **Terugkijken**: het verhaal van deze week en hooguit twee weekmomenten (`week(0)`), plus uit de oude doos (`oud`). `gMom` in core.js is de gedeelde aanroep voor de groep; Vandaag gebruikt dezelfde.
+- **Groep · Mooie momenten** (hooguit vier): de weekmomenten van `week(0)`, het nieuwste moment van een puzzelaar (`person(uid)`, zonder trend), uit de oude doos (`oud`) en `together()`.
 
-- **Puzzelaars**: per persoon `person(uid)` (karakterzin en nieuwste moment) en het blok Samen (`together()`).
+- **Groep · De puzzelaars**: de karakterzin van `person(uid)`. De trend staat op de pagina van die puzzelaar.
+
+- **Alle dagen**: het weekverhaal (`week(offset).lines`), en bij eerdere weken ook de weekmomenten van die week. Bij deze week staan die al op de groepspagina.
 
 - **Home · groepskaart**: `home()` per groep, met `PD_MOMENTS.build` in plaats van `get`. Home rekent met de groepsactiviteit die het al heeft (een paar dagen); `get` heeft één geheugenplek en die blijft zo voor de groepspagina.
 
@@ -60,11 +64,11 @@ PD_MOMENTS.get({
 
 | Aanroep | Voor | Inhoud |
 | --- | --- | --- |
-| `today()` | Vandaag | `line` (wie er was) en 0–2 dagmomenten. De tweede alleen als het om iets anders gaat. |
+| `today()` | Groep, hoofdvlak | `line` (wie er was) en 0–2 dagmomenten. De tweede alleen als het om iets anders gaat. |
 | `home()` | Home | `line`, plus een groepsmijlpaal alleen op de dag zelf. |
-| `week(offset)` | Terugkijken | `lines` (weekverhaal), 0–2 weekmomenten (niet van vandaag), `oud` (uit de oude doos of `null`), `days`. |
-| `together()` | Puzzelaars, blok Samen | "X en Y maakten al ruim N keer dezelfde puzzel" (een ondergrens, vanaf 10 keer) en "Samen dekken jullie de dag: …" (alleen bij 2 tot 4 mensen met verschillende dagdelen). |
-| `person(uid)` | Puzzelaars | `character` (vast per kalendermaand; "Is net begonnen…" de eerste maand of de eerste 20 puzzels) en het nieuwste `moment`. |
+| `week(offset)` | Groep en Alle dagen | `lines` (weekverhaal), 0–2 weekmomenten (niet van vandaag), `oud` (uit de oude doos of `null`), `days`. |
+| `together()` | Groep, Mooie momenten | "X en Y maakten al ruim N keer dezelfde puzzel" (een ondergrens, vanaf 10 keer) en "Samen dekken jullie de dag: …" (alleen bij 2 tot 4 mensen met verschillende dagdelen). |
+| `person(uid)` | Groep en de pagina van een puzzelaar | `character` (vast per kalendermaand; "Is net begonnen…" de eerste maand of de eerste 20 puzzels) en het nieuwste `moment`. |
 | `year(jaar, {groupName})` | Jaaroverzicht | Dia's `{kind, kop, groot, tekst, base?, hist?, uids?}`: intro, dagen, favoriet, een mooi moment, iets nieuws, ritme, samen ("op dezelfde dag"; "minstens" als het zicht pas na 1 januari begon). `null` bij minder dan tien speeldagen. Geen snelste tijden of reeksen. |
 | `mine()` | Persoonlijke pagina | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
 | `when(dag)` | overal | vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. |
@@ -78,7 +82,7 @@ Elk moment ziet er zo uit: `{kind, key, icon, text, day}`. `icon` is een naam (m
 3. Nooit mensen vergelijken.
 4. Nooit afwezigheid benoemen.
    - "Is er weer bij" komt pas na 7 dagen weg, en pas na meer dan twee keer de gewone afstand tussen iemands speeldagen. Een weekendpuzzelaar is op zaterdag dus niet "weer terug".
-5. Elk moment heeft één plek. Wat vandaag gebeurt, staat op Vandaag. Pas morgen komt het op Terugkijken en bij Puzzelaars.
+5. Elk moment heeft één plek. Wat vandaag gebeurt, staat in het hoofdvlak "Vandaag". Pas morgen komt het bij Mooie momenten.
 6. Niets bijzonders is niets tonen.
 7. Momenten verlopen.
 8. Een moment over dezelfde persoon of hetzelfde tweetal komt hooguit eens per week. Soorten momenten die de laatste 3 dagen al te zien waren, komen achteraan.

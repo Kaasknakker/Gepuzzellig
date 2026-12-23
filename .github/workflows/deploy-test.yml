@@ -46,6 +46,7 @@ jobs:
         run: |
           node --check js/puzzle-registry.js
           node --check js/core.js
+          node --check js/groep.js
           node --check js/firebase.js
       - name: App controleren
         run: node .github/scripts/check-app.mjs
