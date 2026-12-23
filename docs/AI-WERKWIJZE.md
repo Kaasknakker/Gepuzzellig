@@ -114,6 +114,7 @@ Hanteer daarbij aanvullend deze vaste regels:
 - **Ontwerp structureel responsive.** Een smalle iPhone en grotere tekst zijn volwaardige uitgangspunten, geen uitzonderingen achteraf. Dezelfde informatiehiërarchie mag op verschillende schermformaten een andere fysieke indeling krijgen.
 - **Maak primaire acties zelfstandig begrijpelijk.** Voeg geen informatie of bediening toe alleen omdat de onderliggende architectuur die beschikbaar maakt.
 - **Bewaar schaalbaarheid van puzzelmetadata.** Beoordeel bij nieuwe puzzelsoorten en puzzel-UX de samenhang met registry, favorieten, categorieën, dagpuzzels, vrij puzzelen en toekomstige lokalisatie.
+- **Volg `docs/VORMGEVING.md` bij alles wat zichtbaar is.** Kleuren, letters, maten en bouwstenen komen alleen daaruit. Ontbreekt er iets, vraag dat dan eerst aan Peter.
 - **Geen emoji in de app (besluit Peter, 12 december 2026).** Emoji zien er goedkoop uit en lijken typisch AI-werk. Ze komen ook niet in teksten uit de momentenmotor, meldingen, knoppen, e-mails of de beheerpagina. Gebruik eigen lijniconen in de stijl van de instellingen (`uiicon`, zoals `MICON` in core.js) of de puzzeliconen, of gewoon tekst. Teksttekens zoals ✓, ⬢ en · zijn geen emoji en mogen blijven.
 
 Kort uitgangspunt: **de app mag krachtiger worden zonder ingewikkelder te voelen.**
