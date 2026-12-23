@@ -40,6 +40,7 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 23 dec | B13 | Puzzelen: **Verras me** bovenaan start meteen, een puzzel **klapt open** met verdergaan of een niveau, eerdere dagpuzzels en een schakelaar **Op Home** (vervangt het sterretje). Favorieten heten **Jouw puzzels**. Een open vrije puzzel verdwijnt pas na Nieuwe puzzel én een niveau. | Zelfde paneel als op Home; er is geen apart ontwerpbord van dit scherm. |
 | 23 dec | B13 | Home: klare dagpuzzels **klappen open** met de uitslagen van iedereen, onder de tegel (iPad) of de rij (iPhone), één tegelijk. **Vandaag samen** is een lijst met wie er was en wat die maakte, op elk niveau en elk apparaat. Verder waar je was toont hooguit drie puzzels, met Opruimen. | Peter koos het paneel en de nieuwe opbouw op het ontwerpbord. |
 | 23 dec | B13 | Profiel: **instellingen op een eigen pagina** in plaats van onderaan. Profiel zelf toont je puzzels, momenten, met wie je puzzelt en de kalender, met Alle cijfers en Alle dagen een tik verder. | Peter koos de nieuwe opbouw op het ontwerpbord. |
 | 23 dec | B5, B13 | Groepspagina **zonder tabs**: één overzicht (vandaag, vandaag gemaakt, mooie momenten, de puzzelaars, samen tot nu toe, kalender), met **Alle cijfers** en **Alle dagen** een tik verder. Vervangt Vandaag · Terugkijken · Puzzelaars. | Peter koos de nieuwe opbouw op het ontwerpbord; vormgeving volgens `VORMGEVING.md`. |

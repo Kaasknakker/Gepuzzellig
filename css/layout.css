@@ -1,15 +1,12 @@
 /* Definitieve indeling, gedeeld met de proefpagina. */
-body.layout-modern.home #home .hwrap:not(.sco){padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
 body.home #home{touch-action:pan-y}
 body.layout-modern.phone #mclues{touch-action:pan-y!important;overscroll-behavior:contain;font-size:15px;padding:8px 10px}
 body.layout-modern:not(.phone) #mclues{overflow:auto}
 /* iPhone: onderaan ruimte voor de navigatiebalk, anders valt de laatste regel (bijv. Uitloggen) eronder. */
-body.layout-modern.phone #home .hwrap,body.layout-modern.phone.home #home .hwrap:not(.sco){padding:12px 10px calc(var(--navh,0px) + 24px)!important}
 body.layout-modern.phone #home .hsection{margin-top:12px}
 /* Ook de buitenrand van het bord blijft los van de bovenste knoppen. */
 body.layout-modern.phone:not(.home):not(.newpick) #stage{margin-top:12px}
 body.layout-modern.phone #playbox{transform:translateY(var(--phone-y,0px)) scale(var(--phone-s,1))!important;transform-origin:50% 0}
-body.layout-modern.phone .sco .stop{flex-wrap:wrap}
 #layoutShade{position:fixed;inset:0;width:100%;height:100%;z-index:37;pointer-events:none}
 #layoutShade[hidden]{display:none}
 body.layout-modern #hint.layout-hint{position:fixed!important;transform:none!important;left:var(--card-left)!important;top:var(--card-top)!important;right:auto!important;bottom:auto!important;width:var(--card-width)!important;height:var(--card-height)!important;max-height:none!important;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;z-index:40;display:flex!important;flex-direction:column;box-shadow:0 8px 30px #0003;background:var(--card);overflow:hidden;font-size:15px;animation:none!important}

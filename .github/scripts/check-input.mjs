@@ -217,7 +217,7 @@ const home=vm.createContext({progressDeletedAt:()=>0,rememberProgressDeletion:()
  UX:{saves:new Map(),storage:(k,v)=>{status={...status,...v}},paintStorage(){}},
  $:id=>elements[id]??={value:'test',hidden:false,classList:{remove(){}}},
  document:{body:{classList:{add:x=>flags.add(x),remove:x=>flags.delete(x),contains:x=>flags.has(x)}}},
- clearOnline(){},pingOnline(){},clearHint(){},toggleSide(){},tapMode(){},renderHome(){rendered=true},HOME:{dicht(){}},pageIn(){},soft(r){r()},cloudClearProgress(){},
+ clearOnline(){},pingOnline(){},clearHint(){},toggleSide(){},tapMode(){},renderHome(){rendered=true},HOME:{dicht(){}},PUZZELEN:{dicht(){}},pageIn(){},soft(r){r()},cloudClearProgress(){},
  window:{scrollTo(){},PD_DB:{saveProgress:o=>{noNestedArrays(o.entry);captured=o.entry;if(failSave)throw new Error('save failed');return Promise.resolve()}}}
 });
 for(const [a,b]of [

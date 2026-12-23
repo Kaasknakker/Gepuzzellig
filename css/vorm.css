@@ -19,7 +19,7 @@
 /* Letters: groot, titel, kop, naam, tekst, klein */
 .v-groot{font-size:34px;line-height:40px;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
 #home .v-titel{font-size:28px;line-height:34px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
-#home .v-kop{font-size:20px;line-height:26px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
+#home .v-kop,#npm .v-kop{font-size:20px;line-height:26px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
 .v-naam,.v-zin{font-size:17px;line-height:22px;overflow-wrap:anywhere}
 .v-naam{font-weight:800;-webkit-hyphens:auto;hyphens:auto}.v-zin{font-weight:600}
 .v-tekst{font-weight:600}.v-zacht,.v-klein{color:var(--v-zacht);font-weight:600}
@@ -101,6 +101,24 @@
 .v-ring{flex:none;width:32px;height:32px;fill:none;stroke-width:5}
 .v-ring circle{stroke:var(--v-lijn)}
 .v-ring circle+circle{stroke:var(--k);stroke-linecap:round}
+
+/* Puzzelen: het keuzepaneel van een puzzel, en Nieuwe puzzel in het puzzelscherm */
+.v-ruim .v-dagtegel{align-content:start}
+.v-kies{display:flex;flex-direction:column;gap:16px}
+.v-dag .v-kies{padding:16px}
+.v-kies .v-keuze{align-self:flex-start}
+.v-kies>.v-link{align-self:flex-start}
+.v-kies .v-schakel{padding-top:16px;border-top:1px solid var(--v-lijn)}
+.v-keuzes{gap:12px;align-items:flex-start}
+.v-keuzes .v-rij{min-height:44px}
+.v-niveaus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.v-pagina .v-niveaus button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:12px 8px;background:var(--k-vlak);text-align:center}
+.v-maand{display:flex;flex-direction:column;gap:12px;width:100%;max-width:560px}
+.v-kaart .v-rondknop{border-color:var(--v-lijn)}
+#npm .v-pagina{max-width:608px}
+#npm .v-kop{margin:0}
+body.tablet #npmx{display:none}
+#puzzlefavstatus:empty{position:absolute}
 
 /* Home */
 .v-home{--p-tekst:var(--k-tekst)}
@@ -184,7 +202,7 @@
 .v-pagina .v-keuze button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:800;text-align:center}
 .v-pagina .v-keuze [aria-pressed=true]{background:var(--card);color:var(--k-tekst)}
 
-.v-kaart .v-keuze{background:var(--v-vlak)}
+.v-kaart .v-keuze,.v-uitin .v-keuze{background:var(--v-vlak)}
 
 /* Instellingen: schakelaar, invoerveld, groepscode */
 .v-schakel{cursor:pointer}
@@ -239,6 +257,10 @@
  .v-tegels{grid-template-columns:repeat(2,minmax(0,1fr))}
  .v-hoofdrij{display:contents}.v-hoofdrij>button{order:1}
  .v-wikkel .v-keuze{flex-basis:100%}
+ .v-niveaus{grid-template-columns:minmax(0,1fr);gap:8px}
+ .v-pagina .v-niveaus button{flex-direction:row;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px}
+ .v-kies .v-keuze{align-self:stretch}
+ .v-hoofd .v-knoppen{flex-direction:row-reverse;justify-content:flex-end}
  .v-homevlak,.v-homevlak>.v-kol{display:contents}
  .v-hsamen{order:1}.v-hverder{order:2}.v-hraadsel{order:3}
  .v-homekop{flex-wrap:wrap;gap:12px}.v-homekop>div{flex-basis:100%;order:1}

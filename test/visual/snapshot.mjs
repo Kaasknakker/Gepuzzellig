@@ -58,8 +58,12 @@ const SCREENS = {
   "profiel-dagen": { pages: 2, go: profiel(p => tik(p, "[data-pv=dagen]", 1200)) },
   "profiel-instellingen": { pages: 2, devices: BREED, go: profiel(p => tik(p, "[data-pv=instellingen]", 1200)) },
   // Vrij puzzelen
-  "vrij-niveau": { pages: 1, go: async p => { await nav("puzzles")(p); await tik(p, '[data-free-t="star"]', 1000); } },
-  "vrij-kalender": { pages: 2, go: async p => { await nav("puzzles")(p); await tik(p, '[data-free-t="star"]', 1000); await tikTekst(p, /Vorige dagelijkse puzzels/, 1200); } },
+  "vrij-niveau": { pages: 1, go: async p => { await nav("puzzles")(p); await tik(p, '[data-klap="star"], [data-free-t="star"]', 1000); } },
+  "vrij-kalender": { pages: 2, go: async p => { await nav("puzzles")(p); await tik(p, '[data-klap="star"], [data-free-t="star"]', 1000); await tik(p, '[data-eerder="star"], .nparchive', 1200); } },
+  "vrij-nieuw": { pages: 1, go: async p => { await p.evaluate(() => showNewFree("star")); await p.waitForTimeout(900); } },
+  // Vensters
+  ...Object.fromEntries(Object.entries({ willekeurig: 'UX.randomSettings("")', puzzelvoorkeuren: 'settingsGo("prefs")', kleur: 'styleSheet("profile")', account: "accountSheet()", groepen: "groupSheet()", uitnodigen: "inviteSheet()", personen: 'castSheet({murNames:["An","Bo"],memberNames:["An"]})' })
+    .map(([n, js]) => ["venster-" + n, { pages: 1, themes: ["light"], go: async p => { await p.evaluate(js); await p.waitForTimeout(900); } }])),
   // Puzzelschermen: hier hoort bij het vernieuwen van overzichten niets te veranderen
   ...Object.fromEntries(DAY.map(t => [`dag-${t}`, { pages: 1, devices: BREED, go: start(t) }])),
   ...Object.fromEntries(DAY.filter(t => t !== "plus" && t !== "hex").flatMap(t => [1, 3].map(n => [`hint-${t}-${n}`, { pages: 1, themes: ["light"], go: start(t, async p => {
