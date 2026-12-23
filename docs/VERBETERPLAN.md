@@ -99,10 +99,10 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | V2 | Jargon “puzzleKey” uit het groepsoverzicht | tekst | – | samengevoegd 27 okt, test Peter | #22 |
 | V3 | Werkregels in `AI-WERKWIJZE.md`, overdracht livegang | documenten | – | klaar (27 okt) | #23 |
 | G1 | Oude branches controleren en opruimen | GitHub | – | open | |
-| G2 | Screenshots van het vangnet uit de hoofdgeschiedenis (eigen branch) | GitHub | – | open | |
+| G2 | Screenshots van het vangnet uit de hoofdgeschiedenis (eigen branch) | GitHub | – | vervallen: er zijn geen vastgelegde screenshots meer (zie F1) | |
 | S0 | Twee weken stabiliseren en verzamelen | proces | livegang | open | |
 | F0 | CSS-ratchet in Check Gepuzzellig: `!important`, herhaalde selectors, lettergroottes en kleuren kunnen alleen omlaag (eerste stap na de livegang, samen met #24) | techniek | livegang | gebouwd, live in v257, praktijkcontrole open | #28 |
-| F1 | Vangnet samenvoegen (PR #21, na G2) | techniek | S0, G2 | open | #21 |
+| F1 | Vangnet: schermvergelijking met `develop` (`test/visual/`), zonder vastgelegde screenshots; vervangt PR #21 | techniek | S0 | PR open | |
 | F2 | Seed-script: typeformaat dagresultaten | techniek | F1 | open | |
 | F3 | Vóór de livegang: Klaar-icoon, hint-lampje iPhone, “Reeks: 1 dag”, terugknop hint “← Stap 2”, groepsteksten (v229) | zichtbaar | – | samengevoegd 27 okt, test Peter | #22 |
 | B1–B7 | Productbesluiten — zie `docs/BESLUITEN.md` | besluit (Peter) | – | klaar (27 okt) | |

@@ -57,66 +57,14 @@ Regels:
 - Verandert de woordenlijst in `BESLUITEN.md`, werk dan ook `.github/woordenlijst.json` bij.
 - In iedere PR die CSS, JS of teksten raakt: de tabel van `node .github/scripts/check-code-budget.mjs --report` (voor en na) in de beschrijving.
 
-## 3. Fase 0 — Het vangnet: visuele controle
+## 3. Fase 0 — Het vangnet: schermvergelijking
 
-Bestanden in `test/visual/`:
+Staat sinds 23 december 2026 op `develop`, in een lichtere vorm dan het oorspronkelijke voorstel (PR #21): de screenshots
+worden elke keer van `develop` én van de wijziging gemaakt, zodat er geen plaatjes in de repository staan. Gebruik,
+afspraken en testdata staan in `test/visual/README.md`.
 
-| Bestand | Doel |
-| --- | --- |
-| `config.mjs` | Vaste klok (`FIXED_TIME`), apparaten en thema's |
-| `make-fixture.mjs` | Maakt `fixture.json` uit het bestaande `scripts/seed-test-groups.mjs`, zonder Firebase aan te roepen |
-| `fake-firebase.js` | Nagebootste Firebase in de browser (Firestore, Auth, Functions), alleen in het geheugen |
-| `snapshot.mjs` | Opent de echte app, maakt screenshots en vergelijkt ze met de baseline |
-| `admin-shim/` | Laat het seed-script lokaal draaien zonder `firebase-admin` |
-
-Wat het doet:
-
-- draait de **echte** `index.html`, CSS en JavaScript van de repository;
-- vervangt alleen de Firebase-modules door `fake-firebase.js` en blokkeert al het overige internetverkeer;
-- logt in als het testprofiel “Peter” met de groepen *Testduo* (2 leden) en *Testgroep 6* (6 leden), inclusief resultaten, dagplannen en online-status;
-- past de testdata op drie punten aan (in `make-fixture.mjs`, het seed-script zelf blijft ongewijzigd): dagresultaten krijgen het typeformaat van de app (zie hieronder), Peter heeft de Pluszle van vandaag opgelost, en Peters Binair van vandaag is weggehaald zodat Binair speelbaar blijft;
-- zet de klok vast op maandag 26 oktober 2026 15:00 (Amsterdam), en maakt `Math.random` voorspelbaar, zodat dagpuzzels en datums elke keer gelijk zijn;
-- zet animaties en overgangen uit;
-- maakt screenshots op vier formaten — iPad liggend (1180×820), iPad staand (820×1180), iPhone (390×844) en kleine iPhone (320×667) — in licht en donker: **406 screenshots** van 46 schermen. Onder meer Home (ook met Verder puzzelen en daginfo), Puzzelen, Groepen, Profiel en groepsbeheer, beide groepsoverzichten (overzicht, week, persoon, jezelf), niveaukeuze, kalender met eerdere dagpuzzels, alle zes dagpuzzels, alle hintstappen, potlood en notities, controleren met fout, Murdoku met geplaatste personen, puzzelmenu, uitleg en bediening, een opgeloste dagpuzzel en de “Klaar!”-kaart (een makkelijke Pluszle wordt daarvoor via de volledige hint opgelost). Zware schermen (hints, menu's, opgelost) alleen op iPad liggend en iPhone. Lange pagina's worden per schermhoogte vastgelegd.
-
-Gebruik vanuit de repositoryroot:
-
-```sh
-node test/visual/make-fixture.mjs              # eenmalig, of na wijziging van het seed-script
-node test/visual/snapshot.mjs --update         # baseline vastleggen (alleen bij bewuste wijziging)
-node test/visual/snapshot.mjs                  # vergelijken; exit 1 bij verschil
-node test/visual/snapshot.mjs --device=iphone --only=home,groep   # snel deel controleren
-```
-
-Uitkomst: `test/visual/out/` (nieuw), `test/visual/baseline/` (vastgelegd), `test/visual/diff/` (rood = verschil), `test/visual/rapport.json` en `test/visual/dekking.json`.
-
-**Dekking.** Een screenshot bewaakt alleen wat in beeld komt. `dekking.json` somt alle CSS-regels op die op géén enkel vastgelegd scherm een element raken. Die regels worden door de controle **niet** bewaakt. Voorbeeld: alle regels voor `.uxpeople` (5 regels in `ux.css`) raken niets, omdat geen enkel script dat element nog aanmaakt.
-
-**Tolerantie.** Per kleurkanaal 4 (op 0–255) en maximaal 10 losse afwijkende pixels per screenshot. Gemeten: zonder codewijziging tekent Chromium hooguit enkele losse pixels 1–15 waarden anders (schaduwen, afgeronde randen). Ter controle: 1 px extra `padding-top` op `.dayitem` gaf 24.000–60.000 afwijkende pixels, en alleen op de schermen met dagregels.
-
-Belangrijk:
-
-- **De baseline moet worden gemaakt in dezelfde omgeving als waarin wordt vergeleken.** Lettertypen verschillen per machine. Daarom maakt de GitHub-workflow `Visuele controle` (`.github/workflows/visual-check.yml`) de baseline zelf: staat er nog geen `test/visual/baseline/` in de branch, dan legt de workflow die vast en commit hem één keer in die branch (nooit op `main`). Bewust bijwerken na een goedgekeurde visuele wijziging: verwijder precies de betrokken bestanden uit `baseline/` in dezelfde commit; de workflow legt ze opnieuw vast en commit ze. Echte verschillen worden nooit automatisch overgenomen. De uitkomst staat als melding (annotation) bij de run.
-- Commit `out/`, `diff/` en `rapport.json` niet.
-- Wijzig `fixture.json`, `FIXED_TIME` en `scripts/seed-test-groups.mjs` niet tijdens het opruimen; dan verandert iedere screenshot.
-- Dit is Chromium, geen Safari. De controle bewijst dat de opmaak gelijk blijft, niet dat alles op een echte iPad werkt. Daarom blijft regel 8 gelden.
-- Draai niet meerdere `snapshot.mjs`-processen tegelijk; ze delen de mappen `out/` en `diff/`.
-
-**Klaar wanneer:** twee opeenvolgende runs zonder codewijziging zijn volledig gelijk, in GitHub Actions.
-
-Getest op `develop` v228. Lokaal (Chromium 1.63): twee runs zonder wijziging 406/406 gelijk. In GitHub Actions maakte de eerste run 408 screenshots zonder fouten (iets meer dan lokaal doordat lettertypen anders lopen) en committe de baseline; zie PR #21 voor de vergelijkingsrun. Een run duurt in GitHub ±20 minuten, waarvan ±12 voor het installeren van Playwright; dat kan later sneller met het officiële Playwright-image (daarna eenmalig opnieuw een baseline maken).
-
-### Fase 0b — Dekking
-
-Stand na Fase 0: **1385 van 1924 CSS-regels geraakt (72%)**. Van de 539 niet-geraakte regels zijn er 39 hover/focus-regels (niet met een screenshot vast te leggen) en 166 met een klasse die nergens in JS/HTML voorkomt (vermoedelijk dood, zie 4a). Van wat wél te fotograferen valt is de dekking **81%**.
-
-Nog niet bewaakt, onder meer: rekenraadsel-onderdelen op Home (alleen in de groep Rekensukkels), live-activiteitsbalk, archief, Hexcells-varianten, de onderbalk-indeling (`layout-bottom`) en hintdock/hintside. Gebruik `dekking.json` per onderdeel: voor ieder onderdeel dat je in Fase 1 opruimt moeten de regels van dat onderdeel geraakt worden; voeg zo nodig eerst een scherm toe.
-
-### Bevindingen tijdens het bouwen van het vangnet
-
-- **Seed-script en app gebruiken een ander typeformaat.** `scripts/seed-test-groups.mjs` schrijft dagresultaten als `bin.normal`; de app schrijft `bin` (Normaal), `bin.1` (Makkelijk), `bin.3` (Moeilijk) — zie `sfx` in `core.js` en `dailyLevels` in de registry. Daardoor telde de testomgeving testresultaten anders dan echte resultaten (bijvoorbeeld “0/6 gekozen · 0%” in het groepsoverzicht). `make-fixture.mjs` corrigeert dit; het seed-script zelf moet nog worden aangepast.
-- **Icoon op de “Klaar!”-kaart is veel te groot.** Het foutloos-icoon (`.stat-icon`) krijgt alleen een maat binnen `.sco` en `.personview`. Op de opgelost-kaart heeft het geen maat en vult het de halve kaart (iPad en iPhone, licht en donker). Oplossing in Fase 3: één basisregel `.stat-icon{width:1em;height:1em}`.
-- **Hintstap 3:** de knop “Denk eens verder” staat in een smal vak en breekt over drie regels.
+`dekking.json` somt de CSS-regels op die op geen enkel vastgelegd scherm iets raken. Die worden dus **niet** bewaakt;
+voeg zo nodig eerst een scherm toe voordat je dat onderdeel opruimt.
 
 ## 4. Fase 1 — Dode regels weg en dubbele regels samenvoegen (0 pixels verschil)
 
