@@ -64,7 +64,7 @@ function smoothDetails(){
  return setOpen
 }
 /* Eigen lijniconen in plaats van emoji (besluit 12 december 2026: geen emoji in de app), in de stijl van de instellingen.
-   Eén set voor de hele app: momenten (micon, met rondje in de kleur van de persoon) en kleine iconen in tekst (uic). */
+   Eén set voor de hele app: momenten op de overzichten (V.moment in js/groep.js) en kleine iconen in tekst (uic). */
 const MICON={mijlpaal:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',eerste:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',oud:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',samen:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',welkom:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/>',vroeg:'<path d="M12 3v5M5.6 9.6l1.4 1.4M18.4 9.6 17 11M2 18h20M7 18a5 5 0 0 1 10 0"/>',laat:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',ster:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',slachtoffer:'<path d="M5 11a7 7 0 1 1 14 0c0 2.2-1 3.7-2 4.6V19H7v-3.4C6 14.7 5 13.2 5 11z"/><circle cx="9.5" cy="11" r="1.5"/><circle cx="14.5" cy="11" r="1.5"/><path d="M10.5 19v-2M13.5 19v-2"/>'};
 const uic=k=>`<svg class="uiicon uiinl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MICON[k]}</svg>`;
 const setDetailsOpen=smoothDetails();
@@ -1889,7 +1889,7 @@ function menuPageTop(scroller){const reset=()=>{const el=scroller||$("#home");if
 window.PD_MENU_PAGE_TOP=menuPageTop;
 /* Vaste navigatiebalk (S8, B13): één balk voor Home, Puzzelen, Groepen en Profiel, op elk hoofdscherm op dezelfde plek.
    iPhone onderaan, groot scherm bovenaan; weg tijdens het puzzelen. */
-function navActive(){if(!document.body.classList.contains("home"))return"";return HVIEW==="groupset"?"groups":HVIEW==="puzzles"?"puzzles":HVIEW==="score"?(SCOREWHO===uid&&SCOREORIGIN==="profile"?"profile":"groups"):HVIEW===""?"home":""}
+function navActive(){if(!document.body.classList.contains("home"))return"";return HVIEW==="groupset"?"groups":HVIEW==="puzzles"?"puzzles":HVIEW==="score"?(SCOREORIGIN==="maatje"||SCOREWHO===uid&&SCOREORIGIN==="profile"?"profile":"groups"):HVIEW===""?"home":""}
 /* Herontwerp (Peter 14 december): weergave als rond icoon rechts in de balk (iPad), met een klein menu. De instelling zelf staat in Profiel; dit is een snelkoppeling. */
 function toggleNavTheme(btn){let pop=$("#navThemePop");if(!pop){pop=document.createElement("div");pop.id="navThemePop";pop.className="navthemepop";pop.hidden=true;pop.setAttribute("role","region");pop.setAttribute("aria-label","Weergave");const t=document.createElement("b");t.textContent="Weergave";pop.append(t,makeThemeSeg());document.body.append(pop);updTheme(false)}
  const open=pop.hidden;pop.hidden=!open;btn.setAttribute("aria-expanded",String(open));
@@ -1993,7 +1993,7 @@ function withFreshProgress(fn){if(PHONE||navigator.onLine===false||!window.PD_DB
   fresh=ready.then(()=>cloudProgOk()?pullCloudProgress(true):0),limit=new Promise(r=>setTimeout(()=>{if(uid==="x")pdWaited=true;r()},2500));
  return Promise.race([fresh,limit]).then(fn,fn)}
 function openType(t){return withFreshProgress(()=>{const m=latestProgressForType(t);if(m)return resumeProgress(m.k);return myDone(dstr(),t)?(HOMEREADY?showNewFree(t,false):load(t,true,true)):load(t,false)})}
-/* PVSUB: "stats" = de statistiekenpagina achter "Jouw statistieken" op je profiel. GSUB: "cijfers" of "dagen" = Alle cijfers en Alle dagen achter de groepspagina;
+/* PVSUB: "cijfers", "dagen" of "instellingen" = de pagina achter je profiel (js/profiel.js). GSUB: "cijfers" of "dagen" = Alle cijfers en Alle dagen achter de groepspagina;
    GWK = de week in Alle dagen (0 is deze week), GFOCUS = de dag waar Alle dagen naartoe springt. */
 let PVSUB="",GSUB="";
 let SCOREORIGIN="home",GWK=0,GFOCUS=null,HVIEW="",FREE_NV="classic",SCOREWHO="all",ADMIN_READONLY=false;
@@ -2049,27 +2049,7 @@ const isRekensukkels=()=>($("#group").value||"").trim().toLowerCase()==="peter-a
 /* Profiel = je persoonlijke pagina (S41b, B13): onderaan de instellingen. Een regel opent het bestaande instellingenscherm op de juiste plek. */
 function showMe(){PVSUB="";SCOREORIGIN="profile";HVIEW="score";SCOREWHO=uid;soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
 const ACCENT_NL={blue:"blauw",purple:"paars",teal:"zeegroen",green:"groen",orange:"oranje",pink:"roze",red:"rood"},STYLE_NL={shared:"Puzzellig",peter:"Treinen",aart:"Getallen",stars:"Sterren",nature:"Natuur",retro:"Retro",animals:"Dieren",sea:"Zee",travel:"Reizen",music:"Muziek",party:"Feest",coffee:"Koffie & taart",season:"Seizoen",minimal:"Rustig"};
-function settingsCard(){const mode=document.documentElement.dataset.theme||"system",acc=window.PD_AUTH?.account?.(),
- ic=d=>`<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
- row=(k,d,label,val)=>`<button class="setrow" data-set="${k}">${ic(d)}<b>${label}</b><span class="mut">${val||""}</span><span class="setgo" aria-hidden="true">›</span></button>`,
- tb=(m,l)=>`<button data-theme-mode="${m}" class="${mode===m?"on":""}" aria-pressed="${mode===m}">${l}</button>`;
- return`<div class="hcard ptcard setcard">`+
-  `<div class="setrow setname" data-set-name>${ic('<circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 20c.5-4.1 2.7-6 6.5-6s6 1.9 6.5 6"/>')}<b>Naam</b><button class="setlink" type="button" data-set="name">${UX.esc(playerName(uid))} <span aria-hidden="true">›</span></button></div>`+
-  row("style",'<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="13.5" r="1"/>',"Mijn stijl",[STYLE_NL[PROFILE_STYLE.theme],ACCENT_NL[PROFILE_STYLE.accent]].filter(Boolean).join(" · "))+
-  `<div class="setrow setmode">${ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')}<b>Licht of donker</b><span class="htheme" role="group" aria-label="Weergave">${tb("system","Systeem")}${tb("light","Licht")}${tb("dark","Donker")}</span></div>`+
-  `<label class="setrow setswitch">${ic('<circle cx="12" cy="12" r="3"/><path d="M4 12s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z"/>')}<span class="settxt"><b>Online zichtbaar</b><small class="mut">anderen in je groep zien wanneer je puzzelt</small></span><input type="checkbox" role="switch" class="uxswitch" data-set-online${showOnlineOn()?" checked":""}></label>`+
-  row("prefs",'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',"Puzzelvoorkeuren","dagniveau")+
-  row("account",'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',"Account",acc?(acc.anonymous?"niet gekoppeld":"Google gekoppeld"):"")+
-  `<button class="setrow setout" data-set="out">${ic('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/>')}<b>Uitloggen</b></button></div>`}
-/* S41h: instellingen op de plek zelf. Naam in de regel; Mijn stijl en Account als paneel. */
-function inlineEdit(r,o){if(!r)return;r.classList.add("setedit");
- r.innerHTML=`${r.querySelector("svg")?.outerHTML||""}<b>${o.label}</b><form class="setform"><input maxlength="${o.max}" aria-label="${o.label}"><button class="hbig" type="submit">Bewaar</button></form><small class="mut" role="status">${o.hint}</small>`;
- const inp=r.querySelector("input"),msg=r.querySelector("small");inp.value=o.value;inp.focus();inp.select();
- inp.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();renderHome()}};
- r.querySelector("form").onsubmit=e=>{e.preventDefault();const b=r.querySelector("button");b.disabled=true;msg.textContent="Opslaan…";
-  Promise.resolve().then(()=>{if(!o.save)throw new Error("Opslaan kan nu niet, je bent offline of niet ingelogd.");return o.save(inp.value)}).then(t=>{msg.textContent=t||"Opgeslagen ✓";o.done?.(inp.value.trim());setTimeout(renderHome,700)}).catch(err=>{msg.textContent=err?.message||"Opslaan lukt niet.";b.disabled=false})}}
-function nameEdit(h){inlineEdit(h.querySelector("[data-set-name]"),{label:"Naam",max:30,value:playerName(uid),hint:"Deze naam zien de anderen in je groepen.",save:window.PD_AUTH?.saveName,done:v=>{const n=$("#name");if(n)n.value=v}})}
-function styleSheet(kind){const group=kind==="group",base=group?GROUP_STYLE:PROFILE_STYLE,cur={theme:base.theme,accent:base.accent},save=group?window.PD_GROUP?.saveStyle:window.PD_AUTH?.saveStyle;UX.dialog(group?"Groepsstijl":"Mijn stijl",card=>{
+function styleSheet(kind){const group=kind==="group",base=group?GROUP_STYLE:PROFILE_STYLE,cur={theme:base.theme,accent:base.accent},save=group?window.PD_GROUP?.saveStyle:window.PD_AUTH?.saveStyle;UX.dialog(group?"Kleur en achtergrond van de groep":"Kleur en achtergrond",card=>{
  const prev=document.createElement("div");prev.innerHTML=`<small class="stylepreviewlabel">Voorbeeld</small><div class="stylepreviewcard"><span class="stylepreviewtitle">${group?"Groepsstijl":"Jouw stijl"}</span><span class="stylepreviewaction">${group?"Groepsoverzicht":"Verder puzzelen"} →</span></div>`;card.append(prev);
  UX.text(card,"Kleur","h3");const cols=document.createElement("div");cols.className="stylecolors";cols.setAttribute("role","group");cols.setAttribute("aria-label","Kleur");
  Object.entries(STYLE_ACCENTS).forEach(([k,c])=>{const b=document.createElement("button");b.type="button";b.dataset.color=k;b.title=ACCENT_NL[k]||k;b.setAttribute("aria-label",b.title);b.style.setProperty("--sw",c);b.onclick=()=>{cur.accent=k;pick()};cols.append(b)});card.append(cols);
@@ -2090,41 +2070,14 @@ function settingsGo(k){
   favoriteTypes().filter(t=>TYPES[t]).forEach(t=>{const row=document.createElement("div"),d=validDailyDifficulty(PLAYER_PREFS.dailyDifficulty?.[t]);row.className="prefrow";row.innerHTML=`${tIcon(t,false)}<b>${TYPES[t]}</b><span class="htheme" role="group" aria-label="Dagniveau ${TYPES[t]}">${[["easy","Makkelijk"],["normal","Normaal"],["hard","Moeilijk"]].map(([v,l])=>`<button type="button" data-daily-diff="${v}" class="${v===d?"on":""}" aria-pressed="${v===d}">${l}</button>`).join("")}</span>`;
    row.querySelectorAll("[data-daily-diff]").forEach(b=>b.onclick=()=>{const v=b.dataset.dailyDiff;PLAYER_PREFS.dailyDifficulty=Object.assign({},PLAYER_PREFS.dailyDifficulty,{[t]:v});row.querySelectorAll("[data-daily-diff]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))});st.textContent="";window.dispatchEvent(new CustomEvent("pdupdatedailydifficulty",{detail:{type:t,difficulty:v}}))});list.append(row)});
   UX.text(card,"Je favorieten kies je bij Puzzelen met het sterretje.").className="mut prefnote";card.append(st)});return}
-  if(k==="name"){nameEdit($("#home"));return}
  if(k==="style"){styleSheet("profile");return}
  if(k==="account"){accountSheet();return}
  if(k==="out"){window.PD_AUTH?.signOut?.();return}}
 /* Groepsbeheer op de groepspagina (S41c, B13): de groepsnaam opent het wisselen, het tandwiel (alleen groepsbeheerders) de instellingen. */
 function groupManager(){const g=($("#group").value||"").trim().toLowerCase();return GROUP_MEMBERSHIPS.some(m=>m&&String(m.groupId||"").toLowerCase()===g&&m.status==="approved"&&m.role==="admin")}
 function openGroupSettings(){HVIEW="groupset";soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
-/* S41h deel 3: Groepsinstellingen als pagina in de nieuwe stijl (alleen beheerders); groep kiezen, deelnemen en nieuwe groep als paneel voor iedereen. */
-function renderGroupSettings(h){const G=window.PD_GROUP?.info?.()||{gid:$("#group").value,name:GROUP_NAME,manager:groupManager(),code:"",murNames:[],members:groupPlayers().map(p=>({playerId:uidOf(p),name:playerName(p),admin:false}))};setHomeSkin(GROUP_STYLE);
- const ic=d=>`<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,
-  row=(k,d,label,val)=>`<button class="setrow" data-gs="${k}">${ic(d)}<b>${label}</b><span class="mut">${val||""}</span><span class="setgo" aria-hidden="true">›</span></button>`,
-  av=m=>`<span class="gsav" style="--c:${STYLE_ACCENTS[styleForPlayer(m.playerId).accent]||"var(--pc)"}">${UX.esc((m.name||"?")[0].toUpperCase())}</span>`,
-  members=G.members.slice().sort((a,b)=>(b.playerId===uid)-(a.playerId===uid)||a.name.localeCompare(b.name));
- h.innerHTML=`<div class="hwrap gset"><button class="gsback" id="gsBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${UX.esc(G.name||GROUP_NAME)}</button><h1 class="htitle">Groepsinstellingen</h1><p class="mut hsub">${G.manager?"Alleen beheerders zien dit scherm.":"Alleen een beheerder kan de groep aanpassen."}</p>
- ${G.manager?`<section class="hsec"><div class="hsechd"><h3>Groep</h3></div><div class="hcard ptcard setcard">`+
-  `<div class="setrow setname" data-gs-name>${ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>')}<b>Groepsnaam</b><button class="setlink" type="button" data-gs="name">${UX.esc(G.name||GROUP_NAME)} <span aria-hidden="true">›</span></button></div>`+
-  row("style",'<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="13.5" r="1"/>',"Groepsstijl",[STYLE_NL[GROUP_STYLE.theme],ACCENT_NL[GROUP_STYLE.accent]].filter(Boolean).join(" · "))+
-  row("cast",'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',"Murdoku-personages",G.murNames.length?G.murNames.length+" namen":"")+`</div></section>`:""}
- <section class="hsec"><div class="hsechd"><h3>Leden</h3><span class="mut">${members.length} ${members.length===1?"puzzelaar":"puzzelaars"}</span></div><div class="hcard ptcard setcard gsmembers">${members.map(m=>`<div class="setrow gsmember">${av(m)}<b>${UX.esc(m.name)}${m.playerId===uid?' <i class="mut">(jij)</i>':""}</b><span class="mut">${m.admin?"beheerder":"lid"}</span></div>`).join("")}<div id="gspending"></div></div>
- ${G.manager?`<button class="hbig gsinvite" type="button" data-gs="invite">+ Iemand uitnodigen</button><p class="mut hnote">Met een uitnodiging schuift iemand meteen aan, zonder aparte goedkeuring. De link is een week geldig.</p>`:""}</section>
- ${G.code?`<section class="hsec"><div class="hsechd"><h3>Groepscode</h3></div><div class="hlist hli gscode"><code>${UX.esc(G.code)}</code><button class="hbig soft" type="button" data-gs="copy">Kopieer</button></div><p class="mut hnote">Deel deze code met iemand die bij jullie groep hoort.</p></section>`:""}
- <section class="hsec"><div class="hsechd"><h3>Andere groepen</h3></div><div class="hcard ptcard setcard">${row("switch",'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',"Wisselen van groep","")}${row("new",'<path d="M12 5v14M5 12h14"/>',"Nieuwe groep maken","")}</div></section>
- <p id="gsmsg" class="mut hnote" role="status"></p></div>`;
- const msg=h.querySelector("#gsmsg");
- h.querySelector("#gsBack").onclick=()=>showScore("all");
- h.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{const k=b.dataset.gs;
-  if(k==="name")inlineEdit(h.querySelector("[data-gs-name]"),{label:"Groepsnaam",max:40,value:G.name||GROUP_NAME,hint:"Deze naam zien alle leden.",save:window.PD_GROUP?.saveName});
-  else if(k==="style")styleSheet("group");else if(k==="cast")castSheet(G);else if(k==="invite")inviteSheet();
-  else if(k==="copy"){const c=G.code;Promise.resolve().then(()=>navigator.clipboard.writeText(c)).then(()=>msg.textContent="Code gekopieerd ✓").catch(()=>msg.textContent="Code: "+c)}
-  else if(k==="switch")groupSheet();else if(k==="new")groupSheet("new")});
- if(G.manager&&window.PD_GROUP?.pending)window.PD_GROUP.pending().then(list=>{const box=h.querySelector("#gspending");if(!box||!list.length)return;box.innerHTML=list.map(x=>`<div class="setrow gsmember">${av({playerId:x.playerId,name:x.name})}<b>${UX.esc(x.name)}</b><button class="hbig" type="button" data-approve="${UX.esc(x.playerId)}">Goedkeuren</button></div>`).join("");
-  box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{b.disabled=true;window.PD_GROUP.approve(b.dataset.approve).then(t=>{msg.textContent=t;renderHome()}).catch(e=>{msg.textContent=e?.message||"Goedkeuren lukt niet.";b.disabled=false})})});
- UX.home();fitHomePage()}
-function castSheet(G){UX.dialog("Murdoku-personages",card=>{UX.text(card,"Eén naam per regel. Gebruik familie, vrienden of verzonnen namen. Extra namen worden neutraal aangevuld.").className="mut";
- const ta=document.createElement("textarea");ta.className="uxarea";ta.rows=8;ta.maxLength=500;ta.spellcheck=false;ta.setAttribute("aria-label","Murdoku-personages");ta.value=(G.murNames||[]).join("\n");card.append(ta);
+function castSheet(G){UX.dialog("Personen in Murdoku",card=>{UX.text(card,"Eén naam per regel. Gebruik familie, vrienden of verzonnen namen. Extra namen worden neutraal aangevuld.").className="mut";
+ const ta=document.createElement("textarea");ta.className="uxarea";ta.rows=8;ta.maxLength=500;ta.spellcheck=false;ta.setAttribute("aria-label","Personen in Murdoku");ta.value=(G.murNames||[]).join("\n");card.append(ta);
  const st=UX.text(card,"");st.setAttribute("role","status");
  const save=document.createElement("button");save.type="button";save.className="uxmain";save.textContent="Opslaan";save.onclick=()=>{save.disabled=true;st.textContent="Opslaan…";Promise.resolve().then(()=>window.PD_GROUP.saveCast(ta.value)).then(t=>{st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."}).finally(()=>save.disabled=false)};
  const use=document.createElement("button");use.type="button";use.className="uxsoft";use.textContent="Gebruik groepsleden";use.onclick=()=>{const n=G.memberNames||[];ta.value=n.join("\n");st.textContent=n.length?"Groepsleden ingevuld. Voeg eventueel nog namen toe.":"Nog geen groepsleden gevonden."};
@@ -2149,10 +2102,6 @@ function groupSheet(focus){UX.dialog("Groep kiezen",card=>{const list=document.c
  const nw=field("Nieuwe groep maken","Naam van de groep","Naam van de groep",40,"Maken",v=>window.PD_GROUP.create(v));
  card.append(st);if(focus==="new")setTimeout(()=>nw.focus(),60)})}
 function showScore(who="all"){SCOREORIGIN="home";GSUB="";HVIEW="score";SCOREWHO=who||"all";soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()});pingOnline(true)}
-/* Persoonlijke pagina (ontwerp 12 december): jouw puzzelverhaal, mooie momenten, de kalender ingeklapt, hooguit één uitnodiging
-   en "Jouw statistieken" als ingang naar de bestaande cijferpagina. Alle zinnen komen uit de momentenmotor (js/moments.js),
-   met precies dezelfde rijen als de statistiekenpagina, dus de getallen zijn gelijk. Leest niets extra uit Firestore. */
-const micon=k=>`<span class="pvico" aria-hidden="true"><svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MICON[k]||MICON.mijlpaal}</svg></span>`;
 /* Zelfde resultaten als de vorige keer: dezelfde lijst doorgeven, dan rekent de momentenmotor niet opnieuw (per scherm een sleutel). */
 const MROWS={};
 function momentRows(k,list,q){const sig=list.length+"|"+list.reduce((m,r)=>Math.max(m,+r.completedAt||0),0)+"|"+Object.keys(XS).length,c=MROWS[k];if(c&&c.sig===sig)return c.rows;const rows=list.map(q);MROWS[k]={sig,rows};return rows}
@@ -2162,7 +2111,6 @@ const ymdLocal=ms=>{const d=new Date(ms);return d.getFullYear()+"-"+String(d.get
 function momentPeople(st){const jd=u=>{const m=memberByUid(u);return m&&m.joinedAt?ymdLocal(m.joinedAt):null},mine=jd(uid);
  return st.map(x=>{if(x.u===uid)return{uid,name:x.nm,full:true};const j=jd(x.u),since=[mine,j].filter(Boolean).sort().pop()||null;return{uid:x.u,name:x.nm,full:false,since,joined:j}})}
 /* Jaaroverzicht: dia's in de kleur van de persoon en van de puzzelsoort. Rechts tikken (of →) verder, links (of ←) terug, Esc of × sluit. */
-let PVJAAR=null;
 function openJaar(J,st){if(!J)return;const ov=document.createElement("div");ov.className="jaar";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Jaaroverzicht "+J.year);let i=0;
  const kl=b=>b&&TCOL[b]?TCOL[b]:"var(--pc)",bg=s=>`linear-gradient(160deg,${kl(s.base)},color-mix(in srgb,${kl(s.base)} 55%,#000))`;
  const av=u=>{const x=st.find(v=>v.u===u),n=x?x.nm:"";return`<span class="gbav" style="--c:${STYLE_ACCENTS[styleForPlayer(u).accent]||"var(--pc)"}">${UX.esc(n).slice(0,1).toUpperCase()}</span>`};
@@ -2173,42 +2121,7 @@ function openJaar(J,st){if(!J)return;const ov=document.createElement("div");ov.c
  const key=e=>{const k={Escape:0,ArrowRight:1,ArrowLeft:-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopImmediatePropagation();if(k)go(k);else close()};
  ov.onclick=e=>{if(e.clientX<window.innerWidth/3)go(-1);else if(i===J.slides.length-1)close();else go(1)};
  window.addEventListener("keydown",key,true);document.body.append(ov);draw();ov.querySelector(".jaardicht").focus()}
-function mePageHtml(o){const{nm,all,x,q,statSecs,today,mon0,noBack,chev,st}=o,seen=PD_MOMENTS.loadSeen();
- /* Zelfde resultaten als de vorige keer: dezelfde lijst doorgeven, dan rekent de momentenmotor niet opnieuw. */
- const mine=momentRows("me",all.filter(r=>r.uid===uid),q);
- const M=PD_MOMENTS.get({rows:mine,people:[{uid,name:nm,full:true}],me:uid,today,names:TYPES,bases:Object.keys(TYPES),seen}),me=M.mine();
- if(me.invite&&seen["uitnodiging:"+me.invite]!==today)PD_MOMENTS.saveSeen(PD_MOMENTS.remember(seen,[{key:"uitnodiging:"+me.invite,kind:"uitnodiging"}],today));
- const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."),d=mine.filter(r=>!isFree(r)),kh=d.filter(r=>HINTT.includes(baseT(r))&&r.hints!=null),km=d.filter(r=>r.mist!=null),pct=(a,b)=>Math.round(100*a/b)+"%",secs=mine.reduce((n,r)=>n+statSecs(r),0),hrs=Math.floor(secs/3600),best=x?x.best:0;
- const cards=[[num(mine.length),mine.length===1?"puzzel opgelost":"puzzels opgelost"],[hrs?hrs+" uur":Math.round(secs/60)+" min","gepuzzeld"],kh.length?[pct(kh.filter(r=>r.hints===0).length,kh.length),"zonder hint"]:[km.length?pct(km.filter(r=>r.mist===0).length,km.length):"–","foutloos"],[best+" "+(best===1?"dag":"dagen"),"langste reeks"]];
- const days=new Set(mine.map(r=>r.date)),start=addDays(mon0,-15*7),cells=[];for(let i=0;i<16*7;i++){const dd=addDays(start,i);cells.push(`<i class="${dd>today?"fut":days.has(dd)?"on":""}${dd===today?" td":""}"></i>`)}
- const MND=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
- /* Jaaroverzicht van 1 december tot en met 15 januari; zelfde motoraanroep als de groepspagina, dus gedeeld geheugen. */
- const jm=+today.slice(5,7),jdg=+today.slice(8,10),jy=jm===12?+today.slice(0,4):jm===1&&jdg<=15?+today.slice(0,4)-1:null;PVJAAR=null;
- if(jy&&st){const gk=($("#group").value||"").trim().toLowerCase(),J=PD_MOMENTS.get({rows:momentRows("g:"+gk,all.filter(r=>st.some(v=>v.u===r.uid)),q),people:momentPeople(st),me:uid,today,names:TYPES,seen}).year(jy,{groupName:GROUP_NAME});if(J)PVJAAR={J,st}}
- const jaar=PVJAAR?`<button class="pvjaar" id="pvJaar" type="button">${uic("eerste")}<span><b>${UX.esc(nm)}, jouw ${jy} in Gepuzzellig</b><small>Het jaaroverzicht staat klaar</small></span><span aria-hidden="true">›</span></button>`:"";
- const kal=mine.length?`<section class="hsec"><div class="hcard ptcard pvlist"><div class="pvitem"><button class="pvrow" type="button" aria-expanded="false">${micon("kalender")}<span class="daytxt"><b>Jouw puzzelkalender</b><span class="mut">Op welke dagen je puzzelde</span></span><span></span>${chev}</button><div class="pvopen" hidden><div class="pvcalw"><div class="pvcal">${cells.join("")}</div><div class="pvcalft"><span>${MND[+start.slice(5,7)-1]}</span><span>vandaag</span></div></div></div></div></div></section>`:"";
- const moms=me.moments.length?`<section class="hsec"><div class="hsechd"><h3>Mooie momenten</h3></div><div class="hcard ptcard glist">${me.moments.map(m=>`<div class="ptrec pvmom">${micon(m.icon)}<span class="ptdn">${m.text}<small>${M.when(m.day)}${m.secs?" · "+fmt(m.secs):""}</small></span></div>`).join("")}</div></section>`:"";
- const inv=me.invite?`<div class="hcard pvinv">${tIcon(me.invite)}<span class="pvinvt">Nog eens zin in ${TYPES[me.invite]}?</span><button class="hbig" type="button" data-pv-play="${me.invite}">Speel</button><button class="pvnee" type="button" data-pv-nee="${me.invite}" aria-label="Nee, dank je">Nee, dank je</button></div>`:"";
- return`<div class="hwrap sco pv pvme">${noBack?"":`<button class="gsback" id="sBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>${SCOREORIGIN==="group"?"Groepen":"Home"}</button>`}
-  <div class="pvhead"><h1 class="htitle">${UX.esc(nm)}</h1><span class="mut">${UX.esc(GROUP_NAME||"Solo")}</span></div>
-  ${jaar}<section class="pvhero pvstory"><span class="pvkop">Jouw puzzelverhaal</span>${me.story.map(l=>`<p>${l.replace(/<(\/?)b>/g,"<$1strong>")}</p>`).join("")}</section>
-  ${moms}${kal}${inv}
-  <button class="hcard pvstat" id="pvStats" type="button"><span class="pvsthd"><b>Jouw statistieken</b><span aria-hidden="true">›</span></span><span class="mut">Alle cijfers en puzzelresultaten</span>${mine.length?`<span class="pvstats">${cards.map(([v,l])=>`<span><b>${v}</b><small>${l}</small></span>`).join("")}</span>`:""}<span class="pvlink">Per puzzelsoort · per periode · alle resultaten ›</span></button>
-  <section class="hsec"><div class="hsechd"><h3>Instellingen</h3></div>${settingsCard()}</section></div>`}
-/* Groepen (groepspagina, Alle cijfers, Alle dagen, een puzzelaar) en Jouw statistieken staan in js/groep.js; hier alleen nog je eigen profiel. */
-function renderScore(h){if(SCOREWHO!==uid||ADMIN_READONLY||PVSUB==="stats")return GROEP.render(h);
- const D=GROEP.gegevens(),ga=()=>soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()}),x=D.st.find(v=>v.u===uid),statSecs=r=>{const n=+r.secs||0;return n>0&&n<=MAX_REASONABLE_SECS?n:0},
-  chev='<svg class="pvchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
- setHomeSkin(PROFILE_STYLE);
- h.innerHTML=mePageHtml({nm:x?x.nm:playerNameUid(uid),all:D.all,x,q:D.q,statSecs,today:D.today,mon0:D.maandag,noBack:SCOREORIGIN==="profile",chev,st:D.st});
- h.querySelectorAll(".setcard [data-set]").forEach(b=>b.onclick=()=>settingsGo(b.dataset.set));h.querySelectorAll(".setcard [data-set-online]").forEach(c=>c.onchange=()=>{lsSet("pdshowonline",c.checked?"1":"0");if(c.checked)pingOnline(true);else clearOnline(true)});h.querySelectorAll(".setcard [data-theme-mode]").forEach(b=>b.onclick=()=>{setThemeMode(b.dataset.themeMode);renderHome()});
- {const sb=$("#sBack");if(sb)sb.onclick=()=>{if(SCOREORIGIN==="group"){SCOREWHO="all";ga();return}SCOREORIGIN="home";showHome()}}
- h.querySelectorAll(".pvrow").forEach(b=>b.onclick=()=>{const open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!open));slidePanel(b.nextElementSibling,!open,fitHomePage)});
- {const st=$("#pvStats");if(st)st.onclick=()=>{PVSUB="stats";ga()}}
- {const jb=$("#pvJaar");if(jb)jb.onclick=()=>PVJAAR&&openJaar(PVJAAR.J,PVJAAR.st)}
- h.querySelectorAll("[data-pv-play]").forEach(b=>b.onclick=()=>openType(b.dataset.pvPlay));
- h.querySelectorAll("[data-pv-nee]").forEach(b=>b.onclick=()=>{PD_MOMENTS.saveSeen(PD_MOMENTS.decline(PD_MOMENTS.loadSeen(),b.dataset.pvNee,dstr()));const c=b.closest(".pvinv");if(c)slidePanel(c,false,()=>c.remove())});UX.home();updatePeerLive();fitHomePage()}
-function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return renderScore(h);if(HVIEW==="groupset")return renderGroupSettings(h);setHomeSkin(PROFILE_STYLE);Object.keys(TYPES).forEach(latestFreeProgress);const td=dstr(),ft=featOf(td),now=new Date(),hr=now.getHours();
+function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return SCOREWHO===uid&&!ADMIN_READONLY?PROFIEL.render(h):GROEP.render(h);if(HVIEW==="groupset")return PROFIEL.groepsinstellingen(h);setHomeSkin(PROFILE_STYLE);Object.keys(TYPES).forEach(latestFreeProgress);const td=dstr(),ft=featOf(td),now=new Date(),hr=now.getHours();
  const groet=hr<6?"Goedenacht":hr<12?"Goedemorgen":hr<18?"Goedemiddag":"Goedenavond",me=($("#name").value||"").trim()||"puzzelaar";
  const datum=now.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"}),g=($("#group").value||"").trim().toLowerCase(),others=groupPlayers().filter(p=>uidOf(p)!==uid),types=favoriteTypes().filter(t=>TYPES[t]),dl=[...new Set([ft,...types])],allTypes=Object.keys(TYPES),raadselsOK=g==="peter-aart-jk4hv92t"||String(GROUP_NAME||"").trim().toLowerCase()==="rekensukkels";
  const pa=progAll(),busyMeta=t=>progressList({practice:false,type:t,date:td},pa)[0]||null;
@@ -2245,7 +2158,7 @@ function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="scor
   <div id="puzzlefavstatus" class="puzzlefavstatus" role="status" aria-live="polite"></div>
   <section class="hsec"><div class="hsechd"><h3>Jouw favorieten</h3><span class="mut">staan ook op Home</span></div><div class="hlist">${favs.map(catRow).join("")}</div></section>
   ${rest.length?`<section class="hsec"><div class="hsechd"><h3>Meer puzzels</h3></div><div class="hlist">${rest.map(catRow).join("")}</div></section>`:""}
-  <p class="mut hnote">Bij Start kies je het niveau. Je dagniveau per puzzel stel je in bij Profiel › Puzzelvoorkeuren.</p></div>`;
+  <p class="mut hnote">Bij Start kies je het niveau. Je dagniveau per puzzel stel je in bij Profiel › Instellingen.</p></div>`;
   h.querySelectorAll("[data-free-t]").forEach(b=>b.onclick=()=>withFreshProgress(()=>showNewFree(b.dataset.freeT,false,false,b.dataset.freeT==="nono"?FREE_NV:null)));
   h.querySelectorAll(".catnv [data-nv]").forEach(b=>b.onclick=()=>{FREE_NV=b.dataset.nv;b.parentElement.querySelectorAll("[data-nv]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))})});
   h.querySelectorAll("[data-favorite-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.favoriteT,on=b.getAttribute("aria-checked")!=="true";b.disabled=true;window.dispatchEvent(new CustomEvent("pdupdatefavorite",{detail:{type:t,on}}))});

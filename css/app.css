@@ -126,7 +126,7 @@ button{border-radius:12px;font-weight:600;box-shadow:0 3px 0 var(--line);transit
 /* Indrukken snel (0,07 s), loslaten rustig (0,24 s): de knop zakt een klein stukje en wordt iets kleiner, zoals een echte knop. */
 button.pressed{transform:translateY(1px) scale(.98);transition-duration:.07s,.16s,.16s,.16s}
 /* Rijen en kaarten (uitklappers, personen, groepskaart) deuken niet in: alleen een zachte kleur zolang je vinger erop staat. */
-.pvrow.pressed,.ptrec.pressed,.pvstat.pressed{transform:none;background:color-mix(in srgb,var(--line) 28%,var(--card))}
+.pvrow.pressed{transform:none;background:color-mix(in srgb,var(--line) 28%,var(--card))}
 button:disabled{box-shadow:none}
 button.on{background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 55%,#000)}
 
@@ -512,9 +512,6 @@ body.nieuw.home main,body.nieuw.home #pbot,body.nieuw.home #topbar,body.nieuw.ho
 #home .hwrap{max-width:900px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left)) 40px;display:flex;flex-direction:column;gap:14px}
 #home h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}.htheme{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--line) 24%,var(--card));flex:none}.htheme button{border:0;box-shadow:none;background:transparent;color:var(--mut);border-radius:10px;padding:7px 9px;font:800 12px inherit;font-family:inherit;min-height:0}.htheme button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 4px var(--sh)}.htheme button:hover{transform:none}@media(max-width:560px){.htheme button{padding:7px 8px}}
 #home h3{margin:8px 0 0;font-size:17px}
-.hcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 6px 18px var(--sh);min-width:0}
-.hcard.streak{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.hcard.streak .big{font-size:32px;font-weight:900}
-.hcard.who .hh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:7px}.hcard.who .hh b{font-size:17px;white-space:nowrap}
 .pdonut{--p:0;--ring:var(--pc);position:relative;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--ring) calc(var(--p)*1%),color-mix(in srgb,var(--line) 55%,transparent) 0);flex:none}
 .pdonut::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--card)}.pdonut b{position:relative;z-index:1;font-size:8px;line-height:1;color:var(--fg);font-weight:900}
 .hpill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#c2255c 14%,var(--card));color:#c2255c;vertical-align:2px}
@@ -596,7 +593,7 @@ body.tablet #hint.side button:not(.hx){width:100%;padding:12px;margin-top:10px}
 /* Telefoon */
 body.phone.nieuw #tbHome{padding:4px 10px;font-size:18px;border-radius:999px;box-shadow:none}
 /* Subtiele micro-animaties + iOS: geen grijze tap-highlight die bij navigatie blijft hangen. */
-html,body,button,a,input,label,select,summary,[role="button"],.hcard{-webkit-tap-highlight-color:transparent}
+html,body,button,a,input,label,select,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
 button,a{-webkit-touch-callout:none}
 body.tablet #stage{transition:none}
 body.tablet #playbox{transition:none;will-change:auto}
@@ -689,8 +686,7 @@ html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-beh
 }
 
 @media(min-width:901px){
- #home .hwrap.sco{max-width:1240px;padding-top:18px;padding-bottom:40px;gap:16px}
- .sco .hcard{padding:18px 20px;border-radius:20px}.strk{height:10px}
+ #home .hwrap.sco{max-width:1240px;padding-top:18px;padding-bottom:40px;gap:16px}.strk{height:10px}
 }
 /* Compactere Home op tablet/desktop: dezelfde informatie, minder lege hoogte. */
 @media(min-width:761px){
@@ -705,7 +701,6 @@ html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-beh
 body.phone.home #home .hwrap{padding:9px 10px 24px;gap:9px}
 body.phone.home #home h2{font-size:21px}
 body.phone .sco{gap:8px!important}
-body.phone .sco .hcard{padding:10px 11px;border-radius:15px}
 body.phone .soverheroes{display:grid;grid-template-columns:1fr;gap:7px}
 /* ===== Persoonlijke en groepsstijlen =====
    Bestaande skins blijven presets: shared=Puzzellig, peter=Treinen, aart=Getallen. */
@@ -1019,12 +1014,8 @@ body[data-t=mur][data-input-mode=fill] #inputmode button.on{background:var(--mod
 details.hcontgroup{display:block;border:0;background:transparent;align-self:start}details.hcontgroup>summary{list-style:none;width:100%;cursor:pointer;position:relative;z-index:1;background:color-mix(in srgb,var(--tc,var(--pc)) 6%,var(--card));border-color:color-mix(in srgb,var(--tc,var(--pc)) 25%,var(--line))}details.hcontgroup>summary::-webkit-details-marker{display:none}.hresumeaction{flex:none;padding:5px 9px;border-radius:9px;background:color-mix(in srgb,var(--pc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 22%,var(--line));color:var(--fg);font-size:10px;font-weight:850;line-height:1.2}.hgroupaction{background:color-mix(in srgb,var(--tc,var(--pc)) 11%,var(--card));border-color:color-mix(in srgb,var(--tc,var(--pc)) 28%,var(--line))}.hgroupaction .hclose{display:none}details.hcontgroup[open] .hgroupaction .hchoose{display:none}details.hcontgroup[open] .hgroupaction .hclose{display:inline}.hcontgroupitems{display:grid;gap:5px;margin:-7px 0 2px;padding:15px 8px 8px;border:1px solid color-mix(in srgb,var(--tc,var(--pc)) 18%,var(--line));border-top:0;border-radius:0 0 16px 16px;background:color-mix(in srgb,var(--card) 72%,transparent);box-shadow:0 7px 16px rgba(0,0,0,.06)}.hcontgroupitems .hcontrow{margin:0}.hcontgroupitems .hcont{min-height:50px;padding:7px 10px;background:color-mix(in srgb,var(--card) 94%,var(--bg));border-color:color-mix(in srgb,var(--line) 70%,transparent);border-radius:11px;box-shadow:none}.hcontgroupitems .hdelete{box-shadow:none;background:color-mix(in srgb,var(--card) 94%,var(--bg));border-radius:11px}.hcontgroups{align-items:start}
 /* Uitklappers worden in core.js geanimeerd, omdat native details-autohoogte op iPad niet betrouwbaar animeert. */
 
-/* Compacte multi-groepenweergave op Home. */.ptcard{padding:16px 20px}.ptrec{all:unset;box-sizing:border-box;cursor:pointer}.ptrec:focus-visible{outline:2px solid var(--pc);outline-offset:2px}.ptdn{flex:1;min-width:0}.rqok{color:var(--ok);font-weight:800;white-space:nowrap}.ptrec{display:flex;width:100%;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:14px}.ptrec .ticon{width:26px;height:26px;font-size:12px;box-shadow:none}.ptrec small{display:block;font-size:12px}.ptrec time{font-size:12px;font-variant-numeric:tabular-nums}.mhelpleg{list-style:none;margin:0 0 10px -1.2em;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,transparent);line-height:1.9}.hexdot{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;stroke-width:1.6;stroke-linejoin:round}.hexdot.b{fill:#2f86bc;stroke:#fff}.hexdot.z{fill:#35363b;stroke:#fff}@media(max-width:640px){.ptcard{padding:14px 16px}}
+/* Compacte multi-groepenweergave op Home. */.rqok{color:var(--ok);font-weight:800;white-space:nowrap}.mhelpleg{list-style:none;margin:0 0 10px -1.2em;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,transparent);line-height:1.9}.hexdot{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;stroke-width:1.6;stroke-linejoin:round}.hexdot.b{fill:#2f86bc;stroke:#fff}.hexdot.z{fill:#35363b;stroke:#fff}
 /* ===== Designronde 2026-10-25: rustige hiërarchie, minder dashboard/AI-look ===== */
-/* De bestaande Gepuzzellig-stijl blijft leidend. Deze laag maakt informatiehiërarchie
-   explicieter en voorkomt dat kaarten, pills en decoratieve iconen met elkaar concurreren. */
-
-.hcard{box-shadow:0 5px 16px color-mix(in srgb,var(--sh) 72%,transparent)}
 /* Verder puzzelen: gesloten kaarten blijven keuzes, geen mini-dashboards. */
 .hcontgroups{gap:9px}
 details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
@@ -1049,8 +1040,6 @@ details.hcontgroup>summary,.hcontsingle .hcont{box-shadow:none}
 /* Thema-afstemming: patroon als textuur, kaarten als onderdeel van dezelfde achtergrond. */
 body.nieuw{--surface-card:var(--card);--surface-soft:color-mix(in srgb,var(--card) 92%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 82%,transparent);--surface-shadow:color-mix(in srgb,var(--sh) 70%,transparent)}
 body.nieuw::before{opacity:.78}
-body.nieuw.home .hcard{background:var(--surface-card);border-color:var(--surface-line)}
-body.nieuw.home .hcard{box-shadow:0 4px 14px var(--surface-shadow)}
 body.nieuw.home .hcontgroup{border-color:color-mix(in srgb,var(--line) 62%,transparent)}
 body.nieuw.home .hcontgroup:hover{background:color-mix(in srgb,var(--pc) 4%,var(--surface-card))}
 body.nieuw.home .pdonut::after{background:var(--surface-card)}
@@ -1214,13 +1203,6 @@ body.phone .appnav{bottom:0;padding:4px 8px calc(env(safe-area-inset-bottom) + 4
 body.phone .appnav button{flex-direction:column;gap:2px;min-height:50px;font-size:12px}
 body.hasnav:not(.phone){padding-top:var(--navh)}
 body.phone.hasnav #home .hwrap{padding-bottom:calc(var(--navh) + 16px)}
-/* Profiel = persoonlijke pagina (S41b): instellingen als rustige lijst onderaan. */
-.setcard{padding:8px 0}
-.setrow{display:grid;grid-template-columns:22px auto minmax(0,1fr) 14px;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 20px;border:0;border-top:1px solid var(--surface-line,var(--line));border-radius:0;background:transparent;box-shadow:none;color:var(--fg);font:inherit;text-align:left}
-.setrow b{font-weight:700;white-space:nowrap}.setrow .mut{min-width:0;overflow:hidden;font-size:14px;text-align:right;text-overflow:ellipsis;white-space:nowrap}.setgo{color:var(--mut)}
-.setrow.setmode{grid-template-columns:22px auto minmax(0,1fr)}.setrow.setmode .htheme{justify-self:end}
-body.phone .setrow.setmode{grid-template-columns:22px minmax(0,1fr);row-gap:8px}body.phone .setrow.setmode .htheme{grid-column:2;justify-self:start}
-.setrow.setout,.setrow.setout .uiicon{color:var(--bad)}
 /* ===== S41e Home (B13): rustige kop, vaste kolommen, lijsten in je eigen kleur ===== */
 .hhd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .hlogo{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;font-size:16px;font-weight:900}
@@ -1363,17 +1345,9 @@ body.phone .pvdbtn{min-height:46px;padding:0 30px;font-size:17px}
 .prefrow .ticon{width:26px;height:26px;border-radius:7px;font-size:13px;box-shadow:none}
 @media(max-width:400px){.prefrow{grid-template-columns:26px minmax(0,1fr)}.prefrow .htheme{grid-column:2}}
 /* S41h deel 2: instellingen op de plek zelf. */
-.setrow.setname{grid-template-columns:22px auto minmax(0,1fr)}
-.setlink{justify-self:end;min-width:0;max-width:100%;overflow:hidden;padding:4px 0;border:0;background:transparent;box-shadow:none;color:var(--mut);font-size:14px;font-weight:400;text-overflow:ellipsis;white-space:nowrap}
-.setrow.setedit{grid-template-columns:22px minmax(0,1fr);row-gap:8px;background:color-mix(in srgb,var(--pc) 8%,var(--card))}
 .setform{display:flex;grid-column:2;gap:8px}
 .setform input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--pc-btn,var(--pc));border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px}
 .setform .hbig{flex:none;min-height:44px}
-.setedit small{grid-column:2;font-size:12px}
-.setrow.setedit .mut,.setrow .settxt .mut{overflow:visible;text-align:left;white-space:normal}
-.setrow.setswitch{grid-template-columns:22px minmax(0,1fr) auto;cursor:pointer}
-.settxt{display:flex;flex-direction:column;min-width:0}
-.settxt small{font-size:12px}
 .stylechips{display:flex;flex-wrap:wrap;gap:8px}
 .stylechips button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,var(--card));box-shadow:none;color:var(--fg);font-size:14px;font-weight:700}
 .stylechips button.on{background:var(--pc-btn,var(--pc));color:var(--on-pc,#fff)}
@@ -1386,15 +1360,6 @@ body.phone .pvdbtn{min-height:46px;padding:0 30px;font-size:17px}
 .uxadmin a{color:var(--pc-btn,var(--pc));font-weight:800;text-decoration:none}
 /* S41h deel 3: Groepsinstellingen als pagina, groep kiezen als paneel. */
 /* Terugknop linksboven (Peter 13 december: moet herkenbaar zijn als knop): afgerond vlak met rand, chevron in de knopkleur. */
-.gsback{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:0;padding:7px 14px 7px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:none;color:var(--fg);font-size:15px;font-weight:800}
-.gsback svg{width:18px;height:18px;flex:none;color:var(--pc-btn,var(--pc))}
-.gset .setcard{padding:0;overflow:hidden}
-.gset .setcard>.setrow:first-child{border-top:0}
-.setrow.gsmember{grid-template-columns:32px minmax(0,1fr) auto}
-.gsmember b i{font-style:normal;font-weight:600}
-.gsav{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:900}
-.gsmember .hbig{flex:none;min-height:36px;padding:0 14px;font-size:14px}
-.gsinvite{flex:none;width:100%}
 .gscode{justify-content:space-between}
 .gscode code{font-size:22px;font-weight:900;letter-spacing:.12em}
 .gscode .hbig{flex:none;min-height:40px}
@@ -1413,19 +1378,8 @@ body.phone .pvdbtn{min-height:46px;padding:0 30px;font-size:17px}
 .uxform{margin-top:2px}
 .uxform input{font-size:16px}
 /* S41i: persoonlijke pagina volgens het ontwerp. */
-.pvhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.pvhead .mut{font-size:14px}
-.pvhero,.hsurprise{border:1px solid color-mix(in srgb,var(--pc) 30%,var(--card));background:color-mix(in srgb,var(--pc) 20%,var(--card))}
-.pvhero{padding:18px;border-radius:20px;color:color-mix(in srgb,var(--pc) 60%,var(--fg))}
-.pvhero b{color:var(--fg);font-size:32px;font-weight:900;line-height:1.05}
+.hsurprise{border:1px solid color-mix(in srgb,var(--pc) 30%,var(--card));background:color-mix(in srgb,var(--pc) 20%,var(--card))}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pvstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.pvstats span{display:flex;flex-direction:column;min-width:0}
-.pvstats b{font-size:28px}
-.pvstats small{font-size:13px;font-weight:800}
-.sco .hcard.pvlist,.sco .hcard.glist{padding:0;overflow:hidden}
-.glist>.ptrec:first-child{border-top:0}
-.pvitem+.pvitem{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .pvrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto 18px;align-items:center;column-gap:12px;width:100%;padding:12px 14px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--fg);text-align:left}
 .pvrow .ticon{width:30px;height:30px;border-radius:8px;font-size:15px;box-shadow:none}
 .pvrow .daytxt .mut{font-size:13px}
@@ -1433,41 +1387,10 @@ body.phone .pvdbtn{min-height:46px;padding:0 30px;font-size:17px}
 .pvbad{color:var(--bad);font-weight:800}
 .pvhint{display:inline-flex;align-items:center;gap:2px;color:#9a6a00;font-weight:800}
 .pvic{width:14px;height:14px}
-.pvchev{width:18px;height:18px;color:var(--mut);transition:transform .34s cubic-bezier(.22,1,.36,1),color .24s}
-.pvrow[aria-expanded="true"] .pvchev{color:var(--pc-btn,var(--pc));transform:rotate(180deg)}
-.pvopen{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;column-gap:18px;margin:0 14px 12px 56px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
-.pvopen[hidden]{display:none}
-.pvopen>*{min-height:32px;display:flex;align-items:center}
-.pvopen>b{justify-content:flex-end;font-variant-numeric:tabular-nums}
 .pvm{gap:8px;font-size:13px}
 /* Persoonlijke pagina (ontwerp 12 december): verhaal, mooie momenten, kalender, uitnodiging, ingang naar de statistieken. */
-.pvme{display:flex;flex-direction:column;gap:14px}
-.pvstory p{margin:10px 0 0;color:var(--fg);font-size:18px;font-weight:700;line-height:1.3}
-.pvkop{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
-.pvmom{display:flex;align-items:center;gap:12px}
-.pvico{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--pc) 15%,var(--card));color:var(--pc-btn,var(--pc))}
-.pvrow .pvico{width:30px;height:30px}
-.pvopen>.pvcalw{grid-column:1/-1;flex-direction:column;align-items:stretch;gap:6px;padding:8px 0}
-.pvcal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
-.pvcal i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--line) 45%,var(--card))}
-.pvcal i.on{background:var(--pc)}
-.pvcal i.fut{visibility:hidden}
-.pvcal i.td{box-shadow:inset 0 0 0 2px var(--fg)}
-.pvcalft{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
-.pvinv{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px}
-.pvinvt{flex:1;font-size:15px}
-.pvinv .hbig{flex:none;width:auto;padding:10px 18px}
-.pvnee{flex-basis:100%;padding:0;border:0;background:none;box-shadow:none;color:var(--mut);font-size:13px;text-align:left}
-.pvstat{display:flex;flex-direction:column;gap:2px;width:100%;padding:16px 18px;border:1px solid var(--line);background:var(--card);box-shadow:none;color:var(--fg);text-align:left}
-.pvsthd{display:flex;align-items:center;justify-content:space-between;font-size:20px}
-.pvstat .pvstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pvlink{margin-top:14px;color:var(--pc-btn,var(--pc));font-size:15px;font-weight:800}
 /* Jaaroverzicht: banner op de persoonlijke pagina (december tot half januari) en de dia's. */
-.pvjaar{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:18px;background:linear-gradient(120deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#000));box-shadow:none;color:#fff;text-align:left}
-.pvjaar>span{flex:1;display:flex;flex-direction:column;gap:2px}
-.pvjaar b{font-size:16px}
-.pvjaar small{font-size:13px;opacity:.85}
-.pvjaar>.uiinl{font-size:26px}
 .jaar{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 22px);color:#fff;cursor:pointer}
 .jaarbar{display:flex;gap:4px}
 .jaarbar i{flex:1;height:3px;border-radius:2px;background:#fff;opacity:.3}
@@ -1480,16 +1403,12 @@ body.phone .pvdbtn{min-height:46px;padding:0 30px;font-size:17px}
 .jaarhist{display:flex;align-items:flex-end;gap:3px;height:70px}
 .jaarhist i{flex:1;min-height:2px;border-radius:2px;background:#fff;opacity:.85}
 .jaar .gbavs .gbav{width:48px;height:48px;background:var(--c);border-color:#fff;color:#fff;font-size:20px}
-@media(max-width:640px){.pvopen{margin-left:14px}.pvstats b{font-size:24px}}
 /* Lijsten op de profielpagina en avatars in het jaaroverzicht. */
-.glist .ticon{width:26px;height:26px;font-size:13px;border-radius:7px;box-shadow:none}
 .gbavs{display:flex;flex-wrap:wrap;gap:6px}
 .gbav{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0;border:2px solid var(--c);border-radius:50%;background:var(--card);box-shadow:none;color:var(--c);font-size:14px;font-weight:900;min-height:0}
 .gbav.done{background:var(--c);color:#fff}
 .gbav.done::after{content:"✓";position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;line-height:1}
 .gbav.busy{border-style:dashed}
-.glist .ptrec{padding:10px 16px}
-.glist .ptdn small{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ddpeople .pvm{gap:8px}
 /* S41k: dagpuzzel op Home klapt open zoals de rest van de app: zacht vlak, vaste kolommen. */
 .ddpeople{display:grid;grid-template-columns:minmax(0,auto) auto 1fr;align-items:center;gap:6px 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}

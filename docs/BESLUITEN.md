@@ -40,6 +40,7 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 23 dec | B13 | Profiel: **instellingen op een eigen pagina** in plaats van onderaan. Profiel zelf toont je puzzels, momenten, met wie je puzzelt en de kalender, met Alle cijfers en Alle dagen een tik verder. | Peter koos de nieuwe opbouw op het ontwerpbord. |
 | 23 dec | B5, B13 | Groepspagina **zonder tabs**: één overzicht (vandaag, vandaag gemaakt, mooie momenten, de puzzelaars, samen tot nu toe, kalender), met **Alle cijfers** en **Alle dagen** een tik verder. Vervangt Vandaag · Terugkijken · Puzzelaars. | Peter koos de nieuwe opbouw op het ontwerpbord; vormgeving volgens `VORMGEVING.md`. |
 | 10 dec | B13 | Eigen thema per persoon en groep, navigatiebalk iPhone onderaan/iPad bovenaan op vaste plek, profiel als persoonlijke pagina, groepsbeheer op de groepspagina, nieuwe groepsbanner; Home blijft in opbouw gelijk. | Peter: de app moet overzichtelijker en meer "je eigen" voelen; de balk verspringt nu en verdwijnt bij Groepen en Profiel. |
 | 10 dec | Murdoku | **Óp een voorwerp zitten is niet ernaast.** Vanaf de dagpuzzel van 11 december (versie m7) telt de andere helft van een bank of bed niet als buur. Oudere borden en begonnen voortgang houden de oude regel. | Peter: "Als je op een bank zit, zit je er niet naast." De oude regel stond nergens en maakte hints onnavolgbaar. |

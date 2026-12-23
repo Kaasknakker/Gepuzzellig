@@ -127,7 +127,7 @@ Kort, vriendelijk en in gewone woorden. Volg de woordenlijst in `BESLUITEN.md`. 
 
 ## Zo bouw je
 
-1. **Per scherm, één PR.** Volgorde: Groepen (klaar, met Alle cijfers, Alle dagen, de pagina van een puzzelaar en Jouw statistieken), Profiel, Home, Puzzelen, daarna de rand om de puzzelschermen.
+1. **Per scherm, één PR.** Volgorde: Groepen (klaar), Profiel (klaar, met de instellingen van jezelf en de groep), Home, Puzzelen, daarna de rand om de puzzelschermen.
 2. **Nieuw naast oud.** De bouwstenen staan in `css/vorm.css` (alle namen beginnen met `v-`) en worden getekend door `V` in `js/groep.js`. Een omgezet scherm gebruikt alleen die, en zijn oude CSS en HTML gaan in dezelfde PR weg.
 3. **Blijf af van** generatoren, hints, Firebase, historie, momenten en de borden zelf.
 4. **Klaar als:** geen `!important` op dit scherm, het codebudget daalt, `check-app` is groen, en je hebt het echte scherm bekeken op iPad en iPhone, in licht en donker, met grote tekst, met 2 en 8 groepsleden, een lege dag en lange namen.
