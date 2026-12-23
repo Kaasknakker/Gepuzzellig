@@ -49,6 +49,7 @@ jobs:
           node --check js/groep.js
           node --check js/profiel.js
           node --check js/home.js
+          node --check js/puzzelen.js
           node --check js/firebase.js
       - name: App controleren
         run: node .github/scripts/check-app.mjs

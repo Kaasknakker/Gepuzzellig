@@ -203,4 +203,4 @@ const GROEP=(()=>{"use strict";
   alle("[data-maatje]",b=>heen(()=>{SCOREORIGIN="maatje";SCOREWHO=b.dataset.maatje}));
   if(GFOCUS||DOEL){const doel=h.querySelector(DOEL||`[data-gday="${GFOCUS}"]`);GFOCUS=null;DOEL="";if(doel)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollHomeTo(doel)))}
   UX.home();updatePeerLive();fitHomePage()}
- return{render,gegevens,alleenIk,motor,puzzelaar,alleDagen,kalender,perSoort,subkop,pagina,goedePeriode,koppel,naar,heen,maandnaam,wanneer,hoofdletter,zonderPunt,opsomming,niveau,resultaat}})();
+ return{render,gegevens,alleenIk,motor,puzzelaar,alleDagen,kalender,perSoort,subkop,pagina,goedePeriode,koppel,naar,heen,maandnaam,wanneer,hoofdletter,zonderPunt,opsomming,niveau,resultaat,datum,weekkop}})();

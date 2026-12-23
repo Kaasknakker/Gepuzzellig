@@ -1666,7 +1666,7 @@ function setMe(p,displayName){uid=uidOf(p);const nm=(displayName||playerName(p)|
 addEventListener("pdprofile",e=>{if(ADMIN_READONLY)return;const d=e.detail||{},pr=d.profile||{};PLAYER_PREFS=pr.preferences&&typeof pr.preferences==="object"?pr.preferences:{favoritePuzzleTypes:[],dailyDifficulty:{}};if(d.dailyPlan&&d.dailyPlan.date)DAILY_PLANS[d.dailyPlan.date]=d.dailyPlan;PROFILE_NAMES={};GROUP_MEMBERS=d.members||[];GROUP_MEMBERSHIPS=Array.isArray(d.memberships)?d.memberships:[];GROUP_INFO=d.group||{};(d.members||[]).forEach(x=>{if(x&&x.playerId&&x.displayName)PROFILE_NAMES[x.playerId]=x.displayName});if(pr.playerId&&pr.displayName)PROFILE_NAMES[pr.playerId]=pr.displayName;GROUP_NAME=d.groupName||SET.groupName||"Puzzelsukkels";{const fb=legacyPlayerStyle(pr.playerId);PROFILE_STYLE=cleanStyle(pr,fb.theme,fb.accent);GROUP_STYLE=cleanStyle(d.group||{},"shared","orange")}if($("#group").value!==String(pr.groupId||"")){try{clearOnline(true)}catch(e){}$("#group").value=String(pr.groupId||"");STAT=[];resync.done=false}if(pr.playerId){window.PD_PROFILE_LINKED=true;setMe(pr.playerId,pr.displayName);if(window.PD_DB)startBoard();if(document.body.classList.contains("home")&&typeof renderHome==="function"&&HVIEW!=="puzzles")renderHome()}});
 addEventListener("pdhomegroups",e=>{HOME_GROUPS=Array.isArray(e.detail&&e.detail.groups)?e.detail.groups:[];if(document.body.classList.contains("home")&&HVIEW==="")try{renderHome()}catch(_){}});
 addEventListener("pdfavoritesaved",()=>{if(document.body.classList.contains("home")&&HVIEW==="puzzles")renderHome()});
-addEventListener("pdfavoriteerror",e=>{if(!document.body.classList.contains("home")||HVIEW!=="puzzles")return;renderHome();const s=$("#puzzlefavstatus");if(s)s.textContent=e.detail?.message||"Favoriet wijzigen lukt nu niet."});addEventListener("pddailydifficultyerror",e=>{const s=$("#prefstatus");if(s)s.textContent=e.detail?.message||"Dagmoeilijkheid opslaan lukt niet."});
+addEventListener("pdfavoriteerror",e=>{if(!document.body.classList.contains("home")||HVIEW!=="puzzles")return;renderHome();const s=$("#puzzlefavstatus");if(s)s.textContent=e.detail?.message||"Wijzigen lukt nu niet. Probeer het later nog eens."});addEventListener("pddailydifficultyerror",e=>{const s=$("#prefstatus");if(s)s.textContent=e.detail?.message||"Dagmoeilijkheid opslaan lukt niet."});
 addEventListener("pdgroupready",()=>showScore("all"));
 addEventListener("pdgroupchanged",()=>{if(document.body.classList.contains("home")&&HVIEW==="groupset")renderHome()});
 addEventListener("pdgroupplans",e=>{const d=e.detail||{};GROUP_PLANS=Array.isArray(d.plans)?d.plans:[];try{board(lastRows)}catch(_){}});
@@ -1899,10 +1899,10 @@ function toggleNavTheme(btn){let pop=$("#navThemePop");if(!pop){pop=document.cre
 function syncNav(){const n=$("#appnav");if(!n)return;const a=navActive();n.hidden=!a;document.body.classList.toggle("hasnav",!!a);n.querySelectorAll("[data-nav]").forEach(b=>{const on=b.dataset.nav===a;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(a)document.documentElement.style.setProperty("--navh",n.offsetHeight+"px")}
 function navGo(n){$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){showMe();return}
  if(n==="groups"){showScore("all");return}
- soft(()=>{HVIEW=n==="puzzles"?"puzzles":"";renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
+ PUZZELEN.dicht();soft(()=>{HVIEW=n==="puzzles"?"puzzles":"";renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
 {const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const lg=n.querySelector("[data-nav-logo]");if(lg)lg.onclick=()=>navGo("home");const tb=n.querySelector("[data-nav-theme]");if(tb)tb.onclick=e=>{e.stopPropagation();toggleNavTheme(tb)};const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",syncNav)}}
 function showHome(){if(HOMEREADY&&!document.body.classList.contains("home")){soft(showHomeNow);return}showHomeNow()}
-function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();clearHint();const m=$("#more");if(m)m.classList.remove("open");toggleSide(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
+function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();PUZZELEN.dicht();clearHint();const m=$("#more");if(m)m.classList.remove("open");toggleSide(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
 const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),phone)};
 const dayTypeDevice=(t,ds,phone)=>{const l=dayLvDevice(t,ds,phone);return t+sfx(l||dagLv(t,ds))};
 function myDone(td,t){if(!dagVast(td)){const re=new RegExp("^"+td+t+"(\\.\\d)?$");return Object.keys(store).find(k=>re.test(k))||""}const ty=dayTypeDevice(t,td,PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
@@ -1939,36 +1939,9 @@ function showNewFree(t,random,fromCurrent,nvForced){if(!TYPES[t])return;if($("#c
  clearHomeSkinAccent();const origin=currentSessionMeta();
  pauseAndPersistActive(true)
  clearOnline();document.body.classList.remove("home");document.body.classList.add("newpick");toggleSide(false);
- const m=$("#npm"),lvBox=$("#nplv"),sub=$("#npsub");let nv=t==="nono"?(nvForced||(random?(Math.random()<.5?"classic":"color"):(origin&&origin.type==="nono"&&origin.nv?origin.nv:nonoVariant))):"classic";
- const titleName=()=>FREE_NAME(t,nv);document.body.dataset.t=t;document.documentElement.style.setProperty("--tc",TCOL[t]||"var(--pc)");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));const ti=$("#tbTitle");if(ti)ti.innerHTML=tIcon(t,false,t==="nono"?nv:"")+`<div><b>${titleName()}</b><small>Vrij puzzelen · Nieuwe puzzel</small></div>`;m.hidden=false;pageIn(m.querySelector(".npcard"));window.scrollTo(0,0);
- const meta=old=>[old&&LVN[old.type]?LVL[old.lvl]:"",old&&old.e.pc!=null?old.e.pc+"% ingevuld":""].filter(Boolean).join(" · ");
- const archiveScreen=()=>{
-  $("#npmt").textContent="Vorige dagelijkse puzzels";sub.textContent=titleName()+" · kies een dag.";lvBox.innerHTML="";
-  let view=new Date();view.setDate(1);const today=dstr(),first=DAGVANAF;
-  const renderCal=()=>{lvBox.innerHTML="";const y=view.getFullYear(),mo=view.getMonth(),ym=y+"-"+String(mo+1).padStart(2,"0"),head=document.createElement("div");head.className="npcalhead";
-   const prev=document.createElement("button"),next=document.createElement("button"),ttl=document.createElement("b");prev.textContent="‹";next.textContent="›";ttl.textContent=view.toLocaleDateString("nl-NL",{month:"long",year:"numeric"});head.append(prev,ttl,next);lvBox.append(head);
-   const cal=document.createElement("div");cal.className="npcal";["ma","di","wo","do","vr","za","zo"].forEach(x=>{const h=document.createElement("span");h.className="npcaldow";h.textContent=x;cal.append(h)});
-   const offset=(new Date(y,mo,1).getDay()+6)%7;for(let z=0;z<offset;z++){const e=document.createElement("span");e.className="npcalempty";cal.append(e)}
-   const days=new Date(y,mo+1,0).getDate();for(let d=1;d<=days;d++){const ds=ym+"-"+String(d).padStart(2,"0"),b=document.createElement("button");b.textContent=d;b.className="npcalday";
-    const valid=ds>=first&&ds<today;if(!valid){b.disabled=true}else{const done=!!myDone(ds,t),prog=progressList({practice:false,type:t,date:ds})[0];b.classList.toggle("done",done);b.classList.toggle("progress",!done&&!!prog);b.title=done?"Afgerond":prog?"Nog bezig":"Nog niet gespeeld";b.onclick=()=>load(t,false,false,ds)}
-    cal.append(b)}lvBox.append(cal);
-   const legend=document.createElement("div");legend.className="npcallegend";legend.innerHTML='<span><i class="done"></i> Afgerond</span><span><i class="progress"></i> Bezig</span><span><i></i> Nog niet gespeeld</span>';lvBox.append(legend);
-   const minMonth=first.slice(0,7);prev.disabled=ym<=minMonth;next.disabled=ym>=today.slice(0,7);prev.onclick=()=>{view=new Date(y,mo-1,1);renderCal()};next.onclick=()=>{view=new Date(y,mo+1,1);renderCal()}
-  };renderCal()
- };
- const levelScreen=()=>{$("#npmt").textContent="Nieuwe "+titleName();sub.textContent=LVN[t]?"Kies de moeilijkheid.":"Klaar voor een nieuwe puzzel?";lvBox.innerHTML="";const old=latestFreeProgress(t,t==="nono"?nv:undefined),levels=LVN[t]||[2];levels.forEach(l=>{const b=document.createElement("button");b.className="nplvb";const desc=t==="nono"&&nv==="color"?(LVS[t][l]||"")+" · "+nonoColorCount(l)+" kleuren":LVS[t]&&LVS[t][l]?LVS[t][l]:"";b.innerHTML="<b>"+(LVN[t]?LVL[l]:"Starten")+"</b><small>"+desc+"</small><span>›</span>";b.onclick=()=>startChosenFree(t,l,nv,random,!!old);lvBox.append(b)});
-  const sep=document.createElement("div");sep.className="nparchsep";sep.textContent="Of kies een eerdere dag";lvBox.append(sep);const arch=document.createElement("button");arch.className="nplvb nparchive";arch.innerHTML="<b>Vorige dagelijkse puzzels</b><small>Bekijk de kalender</small><span>›</span>";arch.onclick=archiveScreen;lvBox.append(arch)};
- const existing=old=>{$("#npmt").textContent=titleName();sub.textContent=old.practice?"Je hebt nog een onafgemaakte vrije puzzel.":"Je hebt nog een onafgemaakte "+dnl(old.date)+"-dagpuzzel.";lvBox.innerHTML='<div class="npwarn"><b>Wat wil je doen?</b><p>'+meta(old)+'</p><div class="npactions"><button id="npcontinue">Verder puzzelen</button><button id="npreplace" class="secondary">Nieuwe puzzel</button></div></div>';$("#npcontinue").onclick=()=>resumeProgress(old.k);$("#npreplace").onclick=levelScreen};
- const old=latestFreeProgress(t,t==="nono"?nv:undefined);
- if(fromCurrent&&old){
-  $("#npmt").textContent="Nieuwe "+titleName()+" starten?";
-  sub.textContent="Je onafgemaakte vrije puzzel wordt vervangen zodra je een nieuwe moeilijkheid kiest.";
-  lvBox.innerHTML='<div class="npwarn"><p>'+meta(old)+'</p><div class="npactions"><button id="npnew">Kies moeilijkheid</button><button id="npcancel" class="secondary">Annuleren</button></div></div>';
-  $("#npnew").onclick=levelScreen;
-  $("#npcancel").onclick=()=>origin?load(origin.type,origin.practice,false,origin.date):showHome();
- }else if(old)existing(old);else levelScreen()}
-
-$("#npmx").onclick=showHome;
+ const m=$("#npm"),nv=t==="nono"?(nvForced||(random?(Math.random()<.5?"classic":"color"):(origin&&origin.type==="nono"&&origin.nv?origin.nv:nonoVariant))):"classic";
+ const titleName=()=>FREE_NAME(t,nv);document.body.dataset.t=t;document.documentElement.style.setProperty("--tc",TCOL[t]||"var(--pc)");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));const ti=$("#tbTitle");if(ti)ti.innerHTML=tIcon(t,false,t==="nono"?nv:"")+`<div><b>${titleName()}</b><small>Vrij puzzelen · Nieuwe puzzel</small></div>`;m.hidden=false;pageIn(m);window.scrollTo(0,0);
+ PUZZELEN.nieuw(m,{t,nv,random,vanuit:fromCurrent,terug:()=>origin?load(origin.type,origin.practice,false,origin.date):showHome()})}
 
 /* Puzzelsoort openen: hervat eerst de meest recente onafgemaakte sessie van dit type. Een bewust nieuwe vrije puzzel loopt via showNewFree(). */
 function latestProgressForType(t){const f=latestFreeProgress(t),d=progressList({practice:false,type:t})[0]||null;return !d?f:!f?d:(f.e.at||0)>(d.e.at||0)?f:d}
@@ -2027,7 +2000,7 @@ function slidePanel(el,open,after){if(!el)return;el.getAnimations?.().forEach(a=
  if(open)el.hidden=false;const cs=getComputedStyle(el),full={height:el.offsetHeight+"px",opacity:1,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,marginBottom:cs.marginBottom},none={height:"0px",opacity:0,paddingTop:"0px",paddingBottom:"0px",marginBottom:"0px"};
  el.style.overflow="hidden";el.style.boxSizing="border-box";const a=el.animate(open?[none,{opacity:0,offset:.25},full]:[full,{opacity:0,offset:.55},none],{duration:open?340:240,easing:open?EASE:EASE_DICHT});
  a.onfinish=()=>{if(!open)el.hidden=true;el.style.overflow=el.style.boxSizing="";after?.()};a.oncancel=()=>{el.style.overflow=el.style.boxSizing=""}}
-function fitHomePage(){document.documentElement.classList.remove("pagefit");document.body.classList.remove("pagefit");requestAnimationFrame(()=>{if(!document.body.classList.contains("home")||HVIEW==="score"||innerWidth<761)return;const h=$("#home"),wrap=h?.querySelector('.hwrap:not(.sco)'),last=wrap?.lastElementChild,bottom=last?.getBoundingClientRect().bottom||Infinity,padding=wrap?parseFloat(getComputedStyle(wrap).paddingBottom)||0:0;if(h&&h.scrollHeight<=innerHeight+2&&bottom+Math.max(32,padding)<=innerHeight){document.documentElement.classList.add("pagefit");document.body.classList.add("pagefit")}})}
+function fitHomePage(){document.documentElement.classList.remove("pagefit");document.body.classList.remove("pagefit");requestAnimationFrame(()=>{if(!document.body.classList.contains("home")||HVIEW==="score"||innerWidth<761)return;const h=$("#home"),wrap=h?.querySelector('.v-pagina'),last=wrap?.lastElementChild,bottom=last?.getBoundingClientRect().bottom||Infinity,padding=wrap?parseFloat(getComputedStyle(wrap).paddingBottom)||0:0;if(h&&h.scrollHeight<=innerHeight+2&&bottom+Math.max(32,padding)<=innerHeight){document.documentElement.classList.add("pagefit");document.body.classList.add("pagefit")}})}
 /* Home blijft een scrollpagina; een knijpgebaar vergroot de indeling niet. */
 for(const type of ["gesturestart","gesturechange","touchstart","touchmove"])document.addEventListener(type,e=>{if(!document.body.classList.contains("home")||e.target.closest?.('.authcover,.uxcover'))return;if(type.startsWith('gesture')||(e.touches&&e.touches.length>1))e.preventDefault()},{passive:false});
 /* Alleen voor de groep Rekensukkels (Peter en Aart): het verhaal achter de app. */
@@ -2052,10 +2025,10 @@ function accountSheet(){const a=window.PD_AUTH?.account?.();UX.dialog("Account",
  if(a&&a.anonymous){const b=document.createElement("button");b.type="button";b.className="uxmain";b.textContent="Google-account koppelen";b.onclick=async()=>{b.disabled=true;msg.textContent="Google-account koppelen…";try{await window.PD_AUTH.linkGoogle();msg.textContent="Google-account gekoppeld ✓";setTimeout(()=>{$("#uxDialog").hidden=true;renderHome()},700)}catch(e){msg.textContent=e?.code==="gepuzzellig/account-conflict"?e.message:"Koppelen lukt niet: "+(e?.code||"onbekende fout");b.disabled=false}};card.append(b)}
  if(a&&a.admin){const l=document.createElement("p");l.className="uxadmin";l.innerHTML='<a href="admin.html">Beheer Gepuzzellig</a> <span class="mut">· alleen voor beheerders van de app</span>';card.append(l)}})}
 function settingsGo(k){
- if(k==="prefs"){UX.dialog("Puzzelvoorkeuren",card=>{UX.text(card,"Kies per favoriete puzzel het niveau van je dagpuzzel. Een wijziging geldt vanaf morgen; de dagpuzzel van vandaag blijft hetzelfde.");const st=document.createElement("p");st.id="prefstatus";st.className="mut";st.setAttribute("role","status");const list=document.createElement("div");list.className="uxlist";card.append(list);
+ if(k==="prefs"){UX.dialog("Puzzelvoorkeuren",card=>{UX.text(card,"Kies per puzzel het niveau van je dagpuzzel. Een wijziging geldt vanaf morgen; de dagpuzzel van vandaag blijft hetzelfde.");const st=document.createElement("p");st.id="prefstatus";st.className="mut";st.setAttribute("role","status");const list=document.createElement("div");list.className="uxlist";card.append(list);
   favoriteTypes().filter(t=>TYPES[t]).forEach(t=>{const row=document.createElement("div"),d=validDailyDifficulty(PLAYER_PREFS.dailyDifficulty?.[t]);row.className="prefrow";row.innerHTML=`${tIcon(t,false)}<b>${TYPES[t]}</b><span class="htheme" role="group" aria-label="Dagniveau ${TYPES[t]}">${[["easy","Makkelijk"],["normal","Normaal"],["hard","Moeilijk"]].map(([v,l])=>`<button type="button" data-daily-diff="${v}" class="${v===d?"on":""}" aria-pressed="${v===d}">${l}</button>`).join("")}</span>`;
    row.querySelectorAll("[data-daily-diff]").forEach(b=>b.onclick=()=>{const v=b.dataset.dailyDiff;PLAYER_PREFS.dailyDifficulty=Object.assign({},PLAYER_PREFS.dailyDifficulty,{[t]:v});row.querySelectorAll("[data-daily-diff]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))});st.textContent="";window.dispatchEvent(new CustomEvent("pdupdatedailydifficulty",{detail:{type:t,difficulty:v}}))});list.append(row)});
-  UX.text(card,"Je favorieten kies je bij Puzzelen met het sterretje.").className="mut prefnote";card.append(st)});return}
+  UX.text(card,"Welke puzzels op Home staan, kies je bij Puzzelen.").className="mut prefnote";card.append(st)});return}
  if(k==="style"){styleSheet("profile");return}
  if(k==="account"){accountSheet();return}
  if(k==="out"){window.PD_AUTH?.signOut?.();return}}
@@ -2107,25 +2080,9 @@ function openJaar(J,st){if(!J)return;const ov=document.createElement("div");ov.c
  const key=e=>{const k={Escape:0,ArrowRight:1,ArrowLeft:-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopImmediatePropagation();if(k)go(k);else close()};
  ov.onclick=e=>{if(e.clientX<window.innerWidth/3)go(-1);else if(i===J.slides.length-1)close();else go(1)};
  window.addEventListener("keydown",key,true);document.body.append(ov);draw();ov.querySelector(".jaardicht").focus()}
-/* Welk hoofdscherm er staat: Home (js/home.js), Groepen (js/groep.js), Profiel (js/profiel.js) of Puzzelen (hieronder). */
+/* Welk hoofdscherm er staat: Home (js/home.js), Groepen (js/groep.js), Profiel (js/profiel.js) of Puzzelen (js/puzzelen.js). */
 function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return SCOREWHO===uid&&!ADMIN_READONLY?PROFIEL.render(h):GROEP.render(h);if(HVIEW==="groupset")return PROFIEL.groepsinstellingen(h);
- Object.keys(TYPES).forEach(latestFreeProgress);if(HVIEW==="puzzles")renderPuzzles(h);else HOME.render(h)}
-function renderPuzzles(h){setHomeSkin(PROFILE_STYLE);const allTypes=Object.keys(TYPES);
- const pageHead=(title,sub,side="")=>`<div class="hintro"><div class="hhd"><div class="hhdtxt"><h1 class="htitle">${title}</h1><p class="mut hsub">${sub}</p></div>${side}</div></div>`;
- const catRow=t=>{const p=PUZZLE_REGISTRY[t],fav=favoriteTypes().includes(t),nv=t==="nono"?`<span class="htheme catnv" role="group" aria-label="Variant">${[["classic","Klassiek"],["color","Kleur"]].map(([v,l])=>`<button type="button" data-nv="${v}" class="${FREE_NV===v?"on":""}" aria-pressed="${FREE_NV===v}">${l}</button>`).join("")}</span>`:"";
-  return`<div class="catrow">${tIcon(t,false)}<div class="daytxt"><b>${p.name}</b><span class="mut">${p.description||"Kies een niveau en start een nieuwe puzzel."}</span>${nv}</div><button class="catfav" type="button" role="switch" aria-checked="${fav}" data-favorite-t="${t}" aria-label="${fav?p.name+" van Home halen":p.name+" op Home zetten"}" title="${fav?"Favoriet · staat op Home":"Zet op Home"}"><svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button class="daybtn start catgo" type="button" data-free-t="${t}">Start</button></div>`};
-  const favs=favoriteTypes().filter(t=>TYPES[t]),rest=allTypes.filter(t=>!favs.includes(t));
-  h.innerHTML=`<div class="hwrap hpuzzlesview">${pageHead("Puzzelen","Waar heb je zin in?")}
-  <section class="hlist hli hsurprise"><span class="daytxt"><b>Verras me</b><span>Kies soorten en niveaus en krijg een willekeurige puzzel.</span></span><button id="hFree" class="hbig">Willekeurig</button></section>
-  <div id="puzzlefavstatus" class="puzzlefavstatus" role="status" aria-live="polite"></div>
-  <section class="hsec"><div class="hsechd"><h3>Jouw favorieten</h3><span class="mut">staan ook op Home</span></div><div class="hlist">${favs.map(catRow).join("")}</div></section>
-  ${rest.length?`<section class="hsec"><div class="hsechd"><h3>Meer puzzels</h3></div><div class="hlist">${rest.map(catRow).join("")}</div></section>`:""}
-  <p class="mut hnote">Bij Start kies je het niveau. Je dagniveau per puzzel stel je in bij Profiel › Instellingen.</p></div>`;
-  h.querySelectorAll("[data-free-t]").forEach(b=>b.onclick=()=>withFreshProgress(()=>showNewFree(b.dataset.freeT,false,false,b.dataset.freeT==="nono"?FREE_NV:null)));
-  h.querySelectorAll(".catnv [data-nv]").forEach(b=>b.onclick=()=>{FREE_NV=b.dataset.nv;b.parentElement.querySelectorAll("[data-nv]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))})});
-  h.querySelectorAll("[data-favorite-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.favoriteT,on=b.getAttribute("aria-checked")!=="true";b.disabled=true;window.dispatchEvent(new CustomEvent("pdupdatefavorite",{detail:{type:t,on}}))});
-  const rf=$("#hFree");if(rf)rf.onclick=()=>UX.randomSettings("");
-  UX.home();updatePeerLive();fitHomePage()}
+ Object.keys(TYPES).forEach(latestFreeProgress);if(HVIEW==="puzzles")PUZZELEN.render(h);else HOME.render(h)}
 if(NIEUW)nieuwLayout();
 {const back=$("#tbHome");if(back){const label=document.createElement("span");label.textContent="Home";back.append(label);back.setAttribute("aria-label","Terug naar Home")}}
 document.addEventListener("pointerdown",e=>{const pop=$("#peerLivePop");if(pop&&!pop.hidden&&!e.target.closest("#peerLive,#peerLivePop,[data-live-badge]")){pop.hidden=true;document.querySelectorAll("#peerLive,[data-live-badge]").forEach(b=>b.setAttribute("aria-expanded","false"))}},true);
