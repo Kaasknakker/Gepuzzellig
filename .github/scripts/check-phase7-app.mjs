@@ -11,5 +11,5 @@ if(!core.includes('HVIEW==="puzzles"')) fail('zelfstandige Puzzelen-view ontbree
 if(!core.includes('HVIEW=n==="puzzles"?"puzzles":"";renderHome()')) fail('Puzzelen-navigatie opent Puzzelen niet');
 /* S8: één vaste balk voor alle hoofdschermen, niet meer per scherm opnieuw getekend. */
 if((html.match(/id="appnav"/g)||[]).length!==1||/hmainnav|data-home-nav/.test(core+fs.readFileSync('css/app.css','utf8'))) fail('Vaste navigatiebalk ontbreekt of de oude balk staat er nog');
-if(!core.includes('HVIEW="puzzles";renderHome()')) fail('Zelf kiezen op Home opent Puzzelen niet');
+if(!fs.readFileSync('js/home.js','utf8').includes('alle("[data-vrij]",()=>navGo("puzzles"))')) fail('Vrij puzzelen op Home opent Puzzelen niet');
 if(core.includes('setHomeDestination=')) fail('oude verborgen Home/Puzzelen-wissel is nog aanwezig');

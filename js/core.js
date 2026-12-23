@@ -1580,7 +1580,8 @@ function updatePeerLive(){
   /* Zelfde online-knop op Home, de groepspagina en in de puzzel. */
   if(head&&!h.querySelector("[data-live-badge]")){const badge=document.createElement("button");badge.type="button";badge.className="peerlive hlivebadge";badge.dataset.liveBadge="";badge.innerHTML="<i></i><span></span>";head.after(badge)}
  }
- /* Herontwerp stap 4: de live-regel onder Vandaag samen op Home. */
+ /* Wie er nu is: Vandaag samen op Home, en de live-regel op de groepspagina. */
+ HOME.ververs();
  const ll=document.querySelector("[data-live-line]");if(ll){const bz=peers.filter(o=>o.st.onlineView!=="home"),q=bz.length?bz:peers,nm=q.map(o=>playerName(o.p)),t=q.length===1&&bz.length&&TYPES[q[0].st.onlineType],samen=bz.length>1&&bz.every(o=>o.st.onlineType===bz[0].st.onlineType)&&TYPES[bz[0].st.onlineType];ll.hidden=!q.length;ll.querySelector("span").textContent=!q.length?"":q.length===1?nm[0]+(bz.length?" is nu bezig"+(t?" met "+t:""):" is nu online"):nm.slice(0,-1).join(", ")+" en "+nm[nm.length-1]+(!bz.length?" zijn nu online":samen?" zijn nu bezig met "+samen:" zijn nu aan het puzzelen")}
  document.querySelectorAll("#peerLive,[data-live-badge]").forEach(el=>{
   el.hidden=!peers.length;if(!peers.length)el.setAttribute("aria-expanded","false");const sp=el.querySelector("span"),homeSingle=peers.length===1&&el.hasAttribute("data-live-badge");
@@ -1901,7 +1902,7 @@ function navGo(n){$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){sh
  soft(()=>{HVIEW=n==="puzzles"?"puzzles":"";renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
 {const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const lg=n.querySelector("[data-nav-logo]");if(lg)lg.onclick=()=>navGo("home");const tb=n.querySelector("[data-nav-theme]");if(tb)tb.onclick=e=>{e.stopPropagation();toggleNavTheme(tb)};const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",syncNav)}}
 function showHome(){if(HOMEREADY&&!document.body.classList.contains("home")){soft(showHomeNow);return}showHomeNow()}
-function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";clearHint();const m=$("#more");if(m)m.classList.remove("open");toggleSide(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
+function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();clearHint();const m=$("#more");if(m)m.classList.remove("open");toggleSide(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
 const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),phone)};
 const dayTypeDevice=(t,ds,phone)=>{const l=dayLvDevice(t,ds,phone);return t+sfx(l||dagLv(t,ds))};
 function myDone(td,t){if(!dagVast(td)){const re=new RegExp("^"+td+t+"(\\.\\d)?$");return Object.keys(store).find(k=>re.test(k))||""}const ty=dayTypeDevice(t,td,PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
@@ -1924,25 +1925,10 @@ function discardProgress(k){
   remove.onclick=()=>{
    if(S&&S.p&&progKey(S.type,S.practice,S.date,S.sf)===k){pausePlay();S.discarded=true}
    progDel(k);UX.saves.delete(k);close();renderHome();
-   requestAnimationFrame(()=>document.querySelector(".hcont[data-pk],#hFree")?.focus());
+   requestAnimationFrame(()=>document.querySelector("#home [data-weg],#home [data-pk],#home [data-begin]")?.focus());
   };
   card.append(remove);
  });
-}
-function showProgressGroup(t){
- const items=progressList({type:t});
- if(!items.length)return;
- UX.dialog((TYPES[t]||t)+" · Verder puzzelen",(card,close)=>{
-  const free=items.filter(m=>m.practice).length,days=items.length-free;
-  UX.text(card,[free?free+" vrije "+(free===1?"puzzel":"puzzels"):"",days?days+" "+(days===1?"dagpuzzel":"dagpuzzels"):""].filter(Boolean).join(" · "));
-  const list=document.createElement("div");list.className="progresspick";
-  items.forEach(m=>{const row=document.createElement("div");row.className="progresspickrow";const go=document.createElement("button");go.className="progresspickgo";
-   const nv=m.type==="nono"?nonoMetaVariant(m):"",name=m.practice?"Vrij puzzelen":m.date===dstr()?"Dagpuzzel · Vandaag":"Dagpuzzel · "+dnl(m.date),detail=[LVN[m.type]?LVL[m.lvl]:"",m.e.pc!=null?m.e.pc+"% ingevuld":""].filter(Boolean).join(" · ");
-   go.innerHTML=tIcon(m.type,false,m.practice?nv:"")+'<span><b>'+name+'</b><small>'+detail+'</small></span><span class="hgo2">›</span>';go.onclick=()=>{close();resumeProgress(m.k)};
-   const del=document.createElement("button");del.className="hdelete";del.title="Wis deze voortgang";del.setAttribute("aria-label","Wis "+name);del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>';del.onclick=()=>{close();discardProgress(m.k)};
-   row.append(go,del);list.append(row)
-  });card.append(list)
- })
 }
 function resumeProgress(k){const e=progAll()[k],m=progressMeta(k,e);if(!m)return;if(!m.practice){load(m.type,false,false,m.date,false,m.k);return}clearFreeProgressType(m.type,k,m.type==="nono"?nonoMetaVariant(m):null);RANDOM=false;setFreePreferences(m.type,m.lvl,nonoMetaVariant(m));load(m.type,true,false)}
 function startChosenFree(t,l,nv,random,replace){pauseAndPersistActive(true);if(replace)clearFreeProgressType(t,null,t==="nono"?nv:null);setFreePreferences(t,l,nv);RANDOM=!!random;$("#npm").hidden=true;document.body.classList.remove("newpick");load(t,true,true,undefined,true)}
@@ -2121,37 +2107,13 @@ function openJaar(J,st){if(!J)return;const ov=document.createElement("div");ov.c
  const key=e=>{const k={Escape:0,ArrowRight:1,ArrowLeft:-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopImmediatePropagation();if(k)go(k);else close()};
  ov.onclick=e=>{if(e.clientX<window.innerWidth/3)go(-1);else if(i===J.slides.length-1)close();else go(1)};
  window.addEventListener("keydown",key,true);document.body.append(ov);draw();ov.querySelector(".jaardicht").focus()}
-function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return SCOREWHO===uid&&!ADMIN_READONLY?PROFIEL.render(h):GROEP.render(h);if(HVIEW==="groupset")return PROFIEL.groepsinstellingen(h);setHomeSkin(PROFILE_STYLE);Object.keys(TYPES).forEach(latestFreeProgress);const td=dstr(),ft=featOf(td),now=new Date(),hr=now.getHours();
- const groet=hr<6?"Goedenacht":hr<12?"Goedemorgen":hr<18?"Goedemiddag":"Goedenavond",me=($("#name").value||"").trim()||"puzzelaar";
- const datum=now.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"}),g=($("#group").value||"").trim().toLowerCase(),others=groupPlayers().filter(p=>uidOf(p)!==uid),types=favoriteTypes().filter(t=>TYPES[t]),dl=[...new Set([ft,...types])],allTypes=Object.keys(TYPES),raadselsOK=g==="peter-aart-jk4hv92t"||String(GROUP_NAME||"").trim().toLowerCase()==="rekensukkels";
- const pa=progAll(),busyMeta=t=>progressList({practice:false,type:t,date:td},pa)[0]||null;
- const progRing=(p,t)=>p==null?"":`<span class="pdonut" aria-label="${p}% ingevuld" title="${p}% ingevuld; dit zegt niet of de vakjes correct zijn" style="--p:${p};--ring:${TCOL[t]||"var(--pc)"}"><b>${p}%</b></span>`;
- const active=progressList({},pa),dayActive=active.filter(m=>!m.practice),freeActive=active.filter(m=>m.practice),olderDay=dayActive.filter(m=>m.date!==td),activeGroups=allTypes.map(t=>({t,items:active.filter(m=>m.type===t)})).filter(x=>x.items.length),homeRaw=allRows(true);
- const resumeCard=m=>{const nv=m.type==="nono"?(m.color?"color":"classic"):"",name=m.practice?FREE_NAME(m.type,nv):(TYPES[m.type]||m.type),badge=!m.practice&&nv?`<span class="nvbadge ${nv}">${nv==="color"?"Kleur":"Klassiek"}</span>`:"",sub=[m.practice?"Vrij puzzelen":m.date===td?"Vandaag":dnl(m.date),LVN[m.type]?LVL[m.lvl]:""].filter(Boolean).join(" · ");return`<div class="hcontrow"><button class="hcont${nv?" nono-"+nv:""}" data-pk="${m.k}" title="Ga verder met ${name}">${tIcon(m.type,false,m.practice?nv:"")}<span class="ctxt"><b>${name}${badge}</b><small>${sub}</small></span>${progRing(m.e.pc==null?0:m.e.pc,m.type)}<span class="hgo2">›</span></button><button class="hdelete" data-delete-pk="${m.k}" title="Wis voortgang van ${name}" aria-label="Wis voortgang van ${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>`};
- const resumeGroupCard=x=>{const recent=x.items[0],n=x.items.length,free=x.items.filter(m=>m.practice).length,days=n-free,parts=[free?free+" vrij":"",days?days+" dag"+(days===1?"puzzel":"puzzels"):""].filter(Boolean).join(" · "),pc=recent.e.pc==null?0:recent.e.pc;if(n===1){const nv=recent.type==="nono"?nonoMetaVariant(recent):"",when=recent.practice?"Vrij puzzelen":recent.date===td?"Dagpuzzel · Vandaag":"Dagpuzzel · "+dnl(recent.date),detail=[when,LVN[recent.type]?LVL[recent.lvl]:""].filter(Boolean).join(" · ");return '<div class="hcontrow hcontsingle"><button class="hcont'+(nv?" nono-"+nv:"")+'" data-pk="'+recent.k+'" title="Ga verder met '+(TYPES[x.t]||x.t)+'">'+tIcon(x.t,false,recent.practice?nv:"")+'<span class="ctxt"><b>'+(TYPES[x.t]||x.t)+'</b><small>'+detail+'</small><small>'+pc+'% ingevuld</small></span>'+progRing(pc,x.t)+'<span class="hresumeaction">Verder</span></button><button class="hdelete" data-delete-pk="'+recent.k+'" title="Wis voortgang" aria-label="Wis voortgang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>'}return '<details class="hcontgroup" data-progress-group="'+x.t+'"><summary class="hcont" title="Kies uit '+n+' openstaande '+(TYPES[x.t]||x.t)+'-puzzels">'+tIcon(x.t,false)+'<span class="ctxt"><b>'+(TYPES[x.t]||x.t)+'</b><small>'+n+' puzzels bezig · '+parts+'</small><small>Meest recent · '+pc+'%</small></span>'+progRing(pc,x.t)+'<span class="hresumeaction hgroupaction"><span class="hchoose">Kies '+n+'</span><span class="hclose">Sluit</span></span></summary><div class="hcontgroupitems">'+x.items.map(resumeCard).join("")+'</div></details>'};
- const otherLabel=PHONE?"Groot scherm":"Telefoon";
- const dayExact=(name,t,phone)=>{const u=uidOf(name),ty=dayTypeDevice(t,td,phone),sync=homeRaw.find(x=>!isFree(x)&&x.uid===u&&x.date===td&&x.type===ty);if(u!==uid)return sync||null;const loc=store[td+ty]?myRow(td,ty):null;return loc?Object.assign({},sync||{},loc):sync||null};
- const dayResultFor=(name,t)=>dayExact(name,t,PHONE),dayOtherResultFor=(name,t)=>dagVast(td)?dayExact(name,t,!PHONE):null;
- /* Uitklap en regelstatus tonen alle groepen waar je in zit (zelfde data als de groepskaarten op Home; geen extra reads). */
- const HG=()=>HOME_GROUPS.length?HOME_GROUPS:(Array.isArray(window.PD_HOME_GROUPS)?window.PD_HOME_GROUPS:[]);
- const peerRes=(pid,t,phone)=>{const ty=dayTypeDevice(t,td,phone),sync=homeRaw.find(x=>!isFree(x)&&x.uid===pid&&x.date===td&&x.type===ty);if(sync)return sync;for(const g of HG()){const a=(g.activity||[]).find(a=>a.playerId===pid&&a.puzzleDate===td&&a.resultType===ty);if(a)return a}return null},peerOther=(pid,t)=>dagVast(td)?peerRes(pid,t,!PHONE):null;
- const peerGroups=()=>{const gs=HG().map(g=>({name:g.groupName||g.groupId,people:(g.members||[]).filter(m=>m.playerId&&m.playerId!==uid).map(m=>({pid:m.playerId,nm:playerNameUid(m.playerId,m.displayName)}))})).filter(g=>g.people.length);return gs.length?gs:[{name:"",people:others.map(p=>({pid:uidOf(p),nm:playerName(p)}))}].filter(g=>g.people.length)};
- /* Wie deed deze dagpuzzel vandaag? Iedereen één keer, ook als je samen in meerdere groepen zit. */
- const peersOn=t=>{const seen=new Set(),done=[],busy=[];let n=0;peerGroups().forEach(g=>g.people.forEach(p=>{if(seen.has(p.pid))return;seen.add(p.pid);n++;const r=peerRes(p.pid,t,PHONE);if(r)done.push({...p,r});else if(busyOf(p.pid,td,dayTypeDevice(t,td,PHONE)))busy.push({...p,busy:true})}));done.sort((a,b)=>(a.r.completedAt||0)-(b.r.completedAt||0));return{done,busy,n}};
- const pnm=x=>UX.esc(x.nm),pav=x=>`<span class="pvdav" style="--c:${STYLE_ACCENTS[styleForPlayer(x.pid).accent]||"var(--pc)"}">${pnm(x).slice(0,1).toUpperCase()}</span>`;
- /* Herontwerp stap 3 (Peter 14 december): de andere dagpuzzels als tegels (iPad) en rijen (iPhone), dezelfde opmaak.
-    Klaar kleurt zacht in met een vinkje in de puzzelkleur, bezig toont een ringetje, nog te doen een pijltje.
-    Erbij staat wie hem ook deed; hun tijd pas als je zelf klaar bent. */
- const doneToday=t=>myDone(td,t),dayTile=t=>{const k=doneToday(t),m=busyMeta(t),pc=m&&m.e.pc!=null?m.e.pc:0,r=k?ownDayResult(td,t):null,o=dayOtherResultFor(uid,t),sub=t==="nono"?(nonoDayVariant(td)==="color"?"Kleur":"Klassiek"):"",P=peersOn(t);
-  const st=k?"klaar":m?"bezig":"open",tijd=fmt(Math.round(r&&r.secs||0)),status=k?(r&&r.mist===0&&!r.hints?"Foutloos in ":"Klaar in ")+tijd:m?"Bezig · "+pc+"%":o?otherLabel+" ✓":"Nog te doen";
-  const mark=k?`<span class="dtmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>`:m?`<span class="pdonut dtmark" style="--p:${pc};--ring:var(--tc)" aria-hidden="true"></span>`:`<span class="dtmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>`;
-  const faces=P.done.length?P.done:P.busy,samen=P.done.length?(P.done.length>1?"ook klaar":k?pnm(P.done[0])+" "+fmt(Math.round(P.done[0].r.secs||0)):pnm(P.done[0])+" is klaar"):P.busy.length?(P.busy.length>1?"ook bezig":pnm(P.busy[0])+" is bezig"):P.n?"nog niemand":"";
-  return`<button class="dtile ${st}" type="button" data-day-t="${t}" style="--tc:${TCOL[t]}" aria-label="${TYPES[t]}: ${status}${samen?", "+samen:""}">${tIcon(t,false)}${mark}<span class="dttxt"><b>${TYPES[t]}${sub?` <small>${sub}</small>`:""}</b><span>${status}</span></span><span class="dtwho"><span class="pvdavs">${faces.slice(0,3).map(pav).join("")}</span><span>${samen}</span></span></button>`};
- /* Herontwerp (Peter 14 december): het logo staat op de iPad in de navigatiebalk en op de iPhone alleen bovenaan Home (logo=true). Rechts van de titel staat hooguit één klein label (de reeks op Home). */
- const pageHead=(title,sub,side="",logo=false)=>`<div class="hintro">${logo?`<span class="hlogo"><span class="logo brandmark" aria-hidden="true"><i class="brand-star">★</i><i></i><i class="brand-cross">×</i><i class="brand-dot"></i></span>Gepuzzellig</span>`:""}<div class="hhd"><div class="hhdtxt"><h1 class="htitle">${title}</h1><p class="mut hsub">${sub}</p></div>${side}</div></div>`;
+/* Welk hoofdscherm er staat: Home (js/home.js), Groepen (js/groep.js), Profiel (js/profiel.js) of Puzzelen (hieronder). */
+function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return SCOREWHO===uid&&!ADMIN_READONLY?PROFIEL.render(h):GROEP.render(h);if(HVIEW==="groupset")return PROFIEL.groepsinstellingen(h);
+ Object.keys(TYPES).forEach(latestFreeProgress);if(HVIEW==="puzzles")renderPuzzles(h);else HOME.render(h)}
+function renderPuzzles(h){setHomeSkin(PROFILE_STYLE);const allTypes=Object.keys(TYPES);
+ const pageHead=(title,sub,side="")=>`<div class="hintro"><div class="hhd"><div class="hhdtxt"><h1 class="htitle">${title}</h1><p class="mut hsub">${sub}</p></div>${side}</div></div>`;
  const catRow=t=>{const p=PUZZLE_REGISTRY[t],fav=favoriteTypes().includes(t),nv=t==="nono"?`<span class="htheme catnv" role="group" aria-label="Variant">${[["classic","Klassiek"],["color","Kleur"]].map(([v,l])=>`<button type="button" data-nv="${v}" class="${FREE_NV===v?"on":""}" aria-pressed="${FREE_NV===v}">${l}</button>`).join("")}</span>`:"";
   return`<div class="catrow">${tIcon(t,false)}<div class="daytxt"><b>${p.name}</b><span class="mut">${p.description||"Kies een niveau en start een nieuwe puzzel."}</span>${nv}</div><button class="catfav" type="button" role="switch" aria-checked="${fav}" data-favorite-t="${t}" aria-label="${fav?p.name+" van Home halen":p.name+" op Home zetten"}" title="${fav?"Favoriet · staat op Home":"Zet op Home"}"><svg viewBox="0 0 24 24" fill="${fav?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button><button class="daybtn start catgo" type="button" data-free-t="${t}">Start</button></div>`};
- if(HVIEW==="puzzles"){
   const favs=favoriteTypes().filter(t=>TYPES[t]),rest=allTypes.filter(t=>!favs.includes(t));
   h.innerHTML=`<div class="hwrap hpuzzlesview">${pageHead("Puzzelen","Waar heb je zin in?")}
   <section class="hlist hli hsurprise"><span class="daytxt"><b>Verras me</b><span>Kies soorten en niveaus en krijg een willekeurige puzzel.</span></span><button id="hFree" class="hbig">Willekeurig</button></section>
@@ -2163,50 +2125,7 @@ function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="scor
   h.querySelectorAll(".catnv [data-nv]").forEach(b=>b.onclick=()=>{FREE_NV=b.dataset.nv;b.parentElement.querySelectorAll("[data-nv]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))})});
   h.querySelectorAll("[data-favorite-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.favoriteT,on=b.getAttribute("aria-checked")!=="true";b.disabled=true;window.dispatchEvent(new CustomEvent("pdupdatefavorite",{detail:{type:t,on}}))});
   const rf=$("#hFree");if(rf)rf.onclick=()=>UX.randomSettings("");
-  UX.home();updatePeerLive();fitHomePage();return
- }
- const homeRows=statsRows(homeRaw);
- const approvedGroups=GROUP_MEMBERSHIPS.filter(m=>m&&m.status==="approved");
- const meDone=t=>[false,true].some(ph=>{const ty=dayTypeDevice(t,td,ph);return homeRaw.some(x=>!isFree(x)&&x.uid===uid&&x.date===td&&x.type===ty)||!!(store[td+ty]&&myRow(td,ty))});
- const names=a=>a.length>1?a.slice(0,-1).join(", ")+" en "+a[a.length-1]:a[0];
- /* Herontwerp stap 2 (Peter 14 december): de Puzzel van de dag als eigen kaart in de kleur van die puzzel, met de enige gevulde knop van Home.
-    Wie hem al deed staat erbij; hun tijd pas als je zelf klaar bent. Voorlopig een vaste tekening per puzzelsoort (pvdArt), het echte lege bord van vandaag na de release. */
- const openDay=t=>withFreshProgress(()=>{const m=progressList({practice:false,type:t,date:td})[0];if(m)resumeProgress(m.k);else if(myDone(td,t))load(t,false,false,td);else load(t,false)});
- const pvdCard=t=>{const k=doneToday(t),m=busyMeta(t),pc=m&&m.e.pc!=null?m.e.pc:0,r=k?ownDayResult(td,t):null,o=dayOtherResultFor(uid,t),nv=t==="nono"?(nonoDayVariant(td)==="color"?"Kleur":"Klassiek"):"",lv=LVN[t]&&LVN[t].length?LVL[dagLv(t,td)]:"";
-  const{done,busy}=peersOn(t),shown=done.length?done:busy,nm=pnm;
-  const who=done.length?(k?done.map(x=>nm(x)+" "+fmt(Math.round(x.r.secs||0))).join(" · "):names(done.map(nm))+(done.length===1?" is":" zijn")+" al klaar"):busy.length?names(busy.map(nm))+(busy.length===1?" is":" zijn")+" nu bezig":"";
-  const state=k?`<span class="okc">Klaar in ${fmt(Math.round(r&&r.secs||0))}</span>${quickBadges(r,t)}`:m?`${progRing(pc,t)}<b>${pc}% ingevuld</b>`:"";
-  return`<section class="pvd" style="--tc:${TCOL[t]}" data-home-section>${pvdArt(t)}<div class="pvdtxt"><small class="pvdlbl">Puzzel van de dag</small><b class="pvdnm">${TYPES[t]}</b><span class="pvdsub">${["Voor iedereen dezelfde",lv,nv].filter(Boolean).join(" · ")}</span>${state||o?`<span class="daystate">${state}${o?`<small class="mut">${otherLabel} ✓</small>`:""}</span>`:""}<span class="pvdact"><button class="pvdbtn${k?" soft":""}" type="button" data-play-feat="${t}">${k?"Bekijk":m?"Verder":"Start"}</button>${who?`<span class="pvdwho"><span class="pvdavs">${shown.slice(0,4).map(pav).join("")}</span><span>${who}</span></span>`:""}</span></div></section>`};
- const visibleHomeGroups=HOME_GROUPS.length?HOME_GROUPS:(Array.isArray(window.PD_HOME_GROUPS)?window.PD_HOME_GROUPS:[]);
- /* Herontwerp stap 4 (Peter 14 december): Vandaag samen, naast de Puzzel van de dag (iPad) of eronder (iPhone). Vervangt de groepskaart onderaan Home.
-    Iedereen één keer. De ring in de eigen kleur toont activiteit, geen score: vol als iemand vandaag puzzelde of nu bezig is, anders leeg. Daaronder activiteit in woorden
-    (jij, nu bezig, om 9:40, nog niet), geen aantallen. De live-regel vult updatePeerLive, zodat hij elke 15 seconden bijblijft. */
- const hm=x=>{const d=new Date(x);return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
- const samenCard=()=>{const seen=new Set([uid]),ppl=[{pid:uid,nm:me,ik:true}];peerGroups().forEach(g=>g.people.forEach(p=>{if(!seen.has(p.pid)){seen.add(p.pid);ppl.push(p)}}));
-  const one=p=>{const res=dl.map(t=>p.ik?(doneToday(t)?ownDayResult(td,t)||{}:null):peerRes(p.pid,t,PHONE)).filter(Boolean),last=Math.max(0,...res.map(r=>r.completedAt||r.at||0)),live=!p.ik&&liveOf(p.pid),f=res.length||live;
-   const stand=p.ik?"jij":live?(live.onlineView==="home"?"online":"nu bezig"):last?"om "+hm(last):res.length?"vandaag":"nog niet";
-   return`<span class="hsp${live?" live":""}" style="--c:${STYLE_ACCENTS[styleForPlayer(p.pid).accent]||"var(--pc)"}"><span class="hsring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/>${f?'<circle class="hsarc" cx="32" cy="32" r="29"/>':""}</svg><i>${UX.esc(p.nm).slice(0,1).toUpperCase()}</i></span><b>${UX.esc(p.nm)}</b><small>${stand}</small></span>`};
-  const g=visibleHomeGroups[0];
-  return`<section class="hsamen" data-home-section><div class="hsamenhd"><h3>Vandaag samen</h3>${g?`<button class="pvlink" type="button" data-open-home-group="${g.groupId}">Groep ›</button>`:""}</div>${ppl.length>1?`<div class="hspl">${ppl.slice(0,8).map(one).join("")}</div><p class="hslive" data-live-line hidden><i></i><span></span></p>`:`<p class="mut">${approvedGroups.length?"Groepen laden…":"Je speelt nu solo."}</p>`}</section>`};
-
- const strk=streakOf(homeRows.filter(r=>!isFree(r)),uid);
- h.innerHTML=`<div class="hwrap">${pageHead(groet+", "+me,datum[0].toUpperCase()+datum.slice(1)+" · "+GROUP_NAME,strk?`<span class="hstreak"><span class="hstrico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span><b>${strk}</b> ${strk===1?"dag":"dagen"}<span class="hstrop"> op rij</span></span></span>`:"",true)}${UX.storageMarkup()}
-<div class="hdag">${pvdCard(ft)}${samenCard()}</div>
-<section class="hsec" data-home-section><div class="hsechd"><div><h3>Je andere dagpuzzels</h3><span class="mut">vandaag · ${dl.filter(doneToday).length} van ${dl.length} klaar</span></div></div>
-  ${dl.length>1?`<div class="dtiles">${dl.filter(t=>t!==ft).map(dayTile).join("")}</div>`:""}
-  ${raadselsOK?'<a class="hlist hli hraad" href="raadsels.html"><span class="ticon" style="background:#c2255c">÷</span><span class="daytxt"><b>Rekenraadsel van vandaag <span class="hpill">proefversie</span></b><span class="mut">Eén 3F-rekenraadsel per dag, met kladpapier en rekenmachine.</span></span><span class="hgo" aria-hidden="true">›</span></a>':""}
- </section>
- ${activeGroups.length?`<section class="hsec" data-home-section><div class="hsechd"><h3>Verder puzzelen</h3><span class="mut">${active.length} bezig</span></div><div class="hcontlist hcontgroups">${activeGroups.map(resumeGroupCard).join("")}</div></section>`:""}
- <section class="hsec" data-home-section><div class="hsechd"><h3>Vrij puzzelen</h3></div><div class="hlist hfreebtns"><button id="hFree" class="hbig">Willekeurige puzzel</button><button class="hbig soft" data-open-puzzles>Zelf kiezen</button></div></section>
- </div>`;
- h.querySelectorAll(".dtile[data-day-t]").forEach(b=>b.onclick=()=>openDay(b.dataset.dayT));
- h.querySelectorAll(".pvdbtn[data-play-feat]").forEach(b=>b.onclick=()=>openDay(b.dataset.playFeat));
- h.querySelectorAll("[data-delete-pk]").forEach(b=>b.onclick=()=>withFreshProgress(()=>discardProgress(b.dataset.deletePk)));
- h.querySelectorAll(".hcont[data-pk]").forEach(b=>b.onclick=()=>withFreshProgress(()=>resumeProgress(b.dataset.pk)));
- h.querySelectorAll("[data-open-home-group]").forEach(b=>b.onclick=()=>window.dispatchEvent(new CustomEvent("pdswitchgroup",{detail:{groupId:b.dataset.openHomeGroup,openScore:true}})));
- {h.querySelectorAll("[data-open-puzzles]").forEach(b=>b.onclick=()=>{soft(()=>{HVIEW="puzzles";renderHome();pageIn(h);window.PD_MENU_PAGE_TOP?.()})})}
- h.querySelectorAll(".htheme [data-theme-mode]").forEach(b=>b.onclick=()=>setThemeMode(b.dataset.themeMode));updTheme(false);
- UX.home();updatePeerLive();fitHomePage()}
+  UX.home();updatePeerLive();fitHomePage()}
 if(NIEUW)nieuwLayout();
 {const back=$("#tbHome");if(back){const label=document.createElement("span");label.textContent="Home";back.append(label);back.setAttribute("aria-label","Terug naar Home")}}
 document.addEventListener("pointerdown",e=>{const pop=$("#peerLivePop");if(pop&&!pop.hidden&&!e.target.closest("#peerLive,#peerLivePop,[data-live-badge]")){pop.hidden=true;document.querySelectorAll("#peerLive,[data-live-badge]").forEach(b=>b.setAttribute("aria-expanded","false"))}},true);

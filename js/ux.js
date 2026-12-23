@@ -25,7 +25,7 @@ const UX={
   const text=!exists&&!state?'Je voortgang wordt tijdens het puzzelen automatisch bewaard.':state&&state.local===false?'Bewaren op dit apparaat lukt niet. Houd deze pagina open en probeer opnieuw.':state&&state.remote==='saving'?'Op dit apparaat bewaard · synchroniseren…':state&&state.remote==='failed'?'Op dit apparaat bewaard · nog niet gedeeld.':state&&state.remote==='saved'?'Op dit apparaat bewaard en gesynchroniseerd.':PHONE?'Op dit apparaat bewaard · telefoonvoortgang blijft op dit apparaat.':'Op dit apparaat bewaard.';
   return{text,warning:!!(state&&(state.local===false||state.remote==='failed'))};
  },
- /* De opslagstatus staat alleen nog in het menu. Gaat er iets mis, dan verschijnt er een klein icoon naast het menu (of naast het profiel op Home); een tik erop opent een venstertje met uitleg en "Opnieuw proberen". */
+ /* De opslagstatus staat alleen nog in het menu. Gaat er iets mis, dan verschijnt er een klein icoon naast het menu (of rechtsboven op Home); een tik erop opent een venstertje met uitleg en "Opnieuw proberen". */
  paintStorage(){
   const{text,warning}=this.saveInfo();
   document.querySelectorAll('[data-save-status]').forEach(el=>{el.hidden=!el.closest('#more,#pmp');const span=el.querySelector('span');if(span.textContent!==text)span.textContent=text;const retry=el.querySelector('button');retry.hidden=!warning;retry.onclick=()=>{persist(true);pullCloudProgress(true)}});
@@ -33,7 +33,7 @@ const UX={
  },
  placeSaveIcon(warning){
   const b=this.saveBtn,pop=document.getElementById('savePop');if(!b)return;
-   const home=document.body.classList.contains('home'),anchor=home?document.querySelector('#home .hprofile'):(document.getElementById('tbMore')||document.getElementById('pm'));
+   const home=document.body.classList.contains('home'),anchor=home?document.querySelector('#home [data-save-anchor]'):(document.getElementById('tbMore')||document.getElementById('pm'));
   /* In de puzzelkop houdt het icoon zijn plek ook zonder probleem (onzichtbaar), zodat de tijd en de rest van de balk niet verschuiven. */
   if(!warning){if(pop)pop.hidden=true;if(home||!anchor){b.hidden=true;return}b.hidden=false;b.classList.add('idle');if(b.nextElementSibling!==anchor)anchor.before(b);return}
   b.classList.remove('idle');
