@@ -9,8 +9,6 @@ body.layout-modern.phone #home .hsection{margin-top:12px}
 /* Ook de buitenrand van het bord blijft los van de bovenste knoppen. */
 body.layout-modern.phone:not(.home):not(.newpick) #stage{margin-top:12px}
 body.layout-modern.phone #playbox{transform:translateY(var(--phone-y,0px)) scale(var(--phone-s,1))!important;transform-origin:50% 0}
-body.layout-modern.phone .sper{flex-wrap:wrap;gap:3px}
-body.layout-modern.phone .sper button{min-height:40px;padding:6px 11px}
 body.layout-modern.phone .sco .stop{flex-wrap:wrap}
 #layoutShade{position:fixed;inset:0;width:100%;height:100%;z-index:37;pointer-events:none}
 #layoutShade[hidden]{display:none}

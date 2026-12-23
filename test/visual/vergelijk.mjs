@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Vergelijkt de schermen van deze werkmap met die van develop: eerst dezelfde screenshots van develop, dan van hier.
 //   node test/visual/vergelijk.mjs                         alles (ongeveer 15 minuten)
-//   node test/visual/vergelijk.mjs --only=groep-vandaag    alleen dit scherm (opties gaan door naar snapshot.mjs)
+//   node test/visual/vergelijk.mjs --only=groep    alleen dit scherm (opties gaan door naar snapshot.mjs)
 //   node test/visual/vergelijk.mjs --basis=origin/main     met een andere versie vergelijken
 // Uitkomst: test/visual/rapport.html (voor en na naast elkaar), rapport.json en diff/.
 import { execFileSync, spawnSync } from "node:child_process";

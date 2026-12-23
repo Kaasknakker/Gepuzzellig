@@ -5,7 +5,7 @@ werkmap. Er staan daarom geen plaatjes in de repository, en er hoeft niets te wo
 
 ```sh
 node test/visual/vergelijk.mjs                                   # alles
-node test/visual/vergelijk.mjs --only=home,groep-vandaag         # alleen deze schermen
+node test/visual/vergelijk.mjs --only=home,groep         # alleen deze schermen
 node test/visual/vergelijk.mjs --only=home --device=iphone --theme=dark
 ```
 

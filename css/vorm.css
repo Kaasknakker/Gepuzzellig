@@ -1,0 +1,156 @@
+/* Bouwstenen van Gepuzzellig. Regels, maten en kleuren: docs/VORMGEVING.md.
+   - Alle namen beginnen met v-. Omgezette schermen gebruiken alleen dit bestand; geen !important, geen maten ertussenin.
+   - Kleur van mens, groep of puzzel: zet class v-k met V.kleur(...) (js/groep.js); daaruit volgen vlak, rand en tekst voor licht en donker. */
+:root{--v-vlak:#f0e9dd;--v-lijn:#e2d9ca;--v-zacht:#6b6358;--v-goed:#207643;--v-fout:#b63939;--v-hint:#935e0c;--v-tint:14%;--v-randtint:32%;--v-dag:100%}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--v-vlak:#322d27;--v-lijn:#3f3a33;--v-zacht:#b3aa9c;--v-goed:#61ad81;--v-fout:#dc8080;--v-hint:#d59738;--v-tint:19%;--v-randtint:38%;--v-dag:0%}}
+:root[data-theme=dark]{--v-vlak:#322d27;--v-lijn:#3f3a33;--v-zacht:#b3aa9c;--v-goed:#61ad81;--v-fout:#dc8080;--v-hint:#d59738;--v-tint:19%;--v-randtint:38%;--v-dag:0%}
+.v-k{--k-vlak:color-mix(in srgb,var(--k) var(--v-tint),var(--card));--k-rand:color-mix(in srgb,var(--k) var(--v-randtint),var(--card));--k-tekst:color-mix(in srgb,var(--k-licht) var(--v-dag),var(--k-donker))}
+
+/* Pagina */
+.v-pagina{max-width:1108px;margin:0 auto;padding:24px 24px 32px;display:flex;flex-direction:column;gap:24px;font-size:15px;line-height:21px;font-weight:600;color:var(--fg)}
+.v-pagina p,#home .v-pagina :is(h1,h2){margin:0}
+.v-twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.v-twee>:only-child{grid-column:1/-1}
+.v-kol,.v-blok{display:flex;flex-direction:column;min-width:0}
+.v-kol{gap:24px}.v-kol:empty{display:none}
+.v-blok{gap:12px}
+.v-bkop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+
+/* Letters: groot, titel, kop, naam, tekst, klein */
+.v-groot{font-size:34px;line-height:40px;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+#home .v-titel{font-size:28px;line-height:34px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
+#home .v-kop{font-size:20px;line-height:26px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
+.v-naam,.v-zin{font-size:17px;line-height:22px;overflow-wrap:anywhere}
+.v-naam{font-weight:800}.v-zin{font-weight:600}
+.v-tekst{font-weight:600}.v-zacht,.v-klein{color:var(--v-zacht);font-weight:600}
+.v-klein{font-size:13px;line-height:18px}
+.v-label{color:var(--k-tekst);font-weight:800}
+.v-goed{color:var(--v-goed)}.v-fout{color:var(--v-fout)}.v-hint{color:var(--v-hint)}
+
+/* Knoppen: alles wat je kunt aantikken begint kaal; de bouwsteen bepaalt de rest */
+.v-pagina button{font:inherit;color:inherit;margin:0;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;text-align:left}
+.v-pagina button:disabled{opacity:1}
+.v-pagina .v-knop{min-height:48px;padding:0 24px;background:var(--k-knop);color:#fff;font-size:17px;font-weight:800;text-align:center;box-shadow:0 3px 0 color-mix(in srgb,var(--k-knop) 75%,#000)}
+.v-pagina .v-link{color:var(--k-tekst);font-weight:800;text-decoration:none;min-height:44px;margin:-9px 0;display:inline-flex;align-items:center}
+.v-pagina .v-voet{align-self:center;margin:0}
+.v-pagina .v-terug{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-12px 0;padding-right:12px;font-weight:800;color:var(--k-tekst)}
+.v-pagina .v-rondknop{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--k-rand)}
+.v-pagina .v-rondknop:disabled{opacity:.4}
+.v-pagina .v-instel{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 16px;border:1px solid var(--v-lijn);background:var(--card);font-weight:800}
+.v-ic{flex:none;display:block}
+
+/* Paginakop */
+.v-pkop{display:flex;align-items:center;gap:16px}
+.v-pkop>div{flex:1;min-width:0}
+.v-pagina .v-titel button{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-6px 0;padding:6px 0;max-width:100%}
+.v-titel svg{color:var(--v-zacht)}
+
+/* Hoofdvlak */
+.v-hoofd{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;border:1px solid var(--k-rand);border-radius:20px;background:var(--k-vlak)}
+.v-hoofd>div:first-child{min-width:0}
+.v-hoofd .v-zin{margin-top:4px}
+.v-live{display:flex;align-items:center;gap:8px;color:var(--v-goed)}
+.v-pagina .v-live{margin-top:16px}
+.v-live[hidden]{display:none}
+.v-live i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--v-goed)}
+.v-mensen{display:flex;flex-wrap:wrap;gap:8px;flex:none;max-width:50%;justify-content:flex-end}
+.v-mensen button{border-radius:50%}
+.v-mensen .vaag{opacity:.45}
+.v-cijfers{flex-wrap:wrap}
+.v-cijfers .v-feiten{flex-basis:100%}
+.v-week{flex-direction:column;align-items:stretch}
+.v-weeknav{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:center}
+
+/* Kaart, rij, uitklappaneel */
+.v-kaart,.v-pagina button.v-kaart{background:var(--card);border:1px solid var(--v-lijn);border-radius:20px;padding:16px;min-width:0}
+.v-lijst{padding:0 16px}
+.v-lijst>*+*{border-top:1px solid var(--v-lijn)}
+.v-rij{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+.v-pagina .v-lijst .v-rij{min-height:64px;padding:12px 0;border-radius:0}
+.v-pagina .v-lijst>button.v-rij+button.v-rij{border-top:1px solid var(--v-lijn)}
+.v-rij.pressed,.v-uitrij.pressed{transform:none;opacity:.7}
+.v-rt{flex:1;min-width:0;display:flex;flex-direction:column}
+.v-chev{color:var(--v-zacht);transition:transform .24s}
+[aria-expanded=true]>.v-chev{transform:rotate(180deg)}
+.v-ga{color:var(--v-zacht);flex:none}
+.v-uitin{margin-bottom:16px;padding:4px 16px;border:2px solid var(--k);border-radius:14px}
+.v-uit[hidden]{display:none}
+.v-pagina .v-uitrij{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;width:100%;min-height:44px;padding:4px 0;border-radius:0}
+.v-uitin .v-klein{padding:4px 0}.v-uitrij .v-klein{padding:0}
+.v-uitrij .v-rt{flex-basis:80px}
+.v-tijd{flex:none;font-variant-numeric:tabular-nums}
+.v-uitslag{flex:none;min-width:64px;margin-left:auto;text-align:right}
+@media(min-width:901px){.v-uitslag{min-width:128px}}
+.v-heel{white-space:nowrap}
+@media(max-width:360px){.v-heel{white-space:normal}}
+
+/* Mensen en puzzels: rond is een mens, een afgerond vierkant is een puzzel */
+.v-av{display:block;flex:none;border-radius:50%}
+.v-av i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--k-av);color:#fff;font-size:17px;line-height:22px;font-weight:800;font-style:normal}
+.v-av.klein i{width:28px;height:28px;font-size:13px}
+.v-av.groot i{width:56px;height:56px;font-size:20px}
+.v-av.ring{padding:4px;border:4px solid var(--v-lijn)}
+.v-av.vol{border-color:var(--k)}
+.v-pz{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--k);color:#fff}
+.v-pz svg{width:24px;height:24px;fill:currentColor}
+.v-pz.klein{width:28px;height:28px;border-radius:8px}.v-pz.klein svg{width:16px;height:16px}
+.v-stapel{display:flex;align-items:center;flex:none}
+.v-stapel .v-av{border:2px solid var(--card)}
+.v-stapel .v-av+.v-av{margin-left:-8px}
+.v-stapel b{margin-left:4px;color:var(--v-zacht)}
+.v-rond{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--k-vlak);color:var(--k-tekst)}
+.v-puzzelaars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v-puzzelaars .v-ga{display:none}
+.v-uitnodig{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Cijfers */
+.v-feiten{display:flex;flex-wrap:wrap;gap:12px 32px}
+.v-feiten>span{display:flex;flex-direction:column}
+.v-persoon .v-feiten{gap:4px 24px;margin-top:8px}
+.v-hoofd .v-klein,.v-hoofd .v-zacht{color:color-mix(in srgb,var(--fg) 80%,var(--k-vlak))}
+.v-balken{display:flex;flex-direction:column;gap:4px}
+.v-balken>div{display:flex;align-items:center;gap:12px;min-height:38px}
+.v-balken .v-tekst{flex:1 0 80px}
+.v-balken .v-zacht{flex:none;min-width:72px;text-align:right}
+.v-balk{flex:0 1 140px;min-width:0;height:12px;border-radius:999px;background:var(--v-vlak);overflow:hidden}
+.v-balk i{display:block;height:100%;border-radius:999px;background:var(--k)}
+
+/* Keuzebalk: gekozen is wit */
+.v-keuze{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--k) 18%,var(--card))}
+.v-pagina .v-keuze button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:800;text-align:center}
+.v-pagina .v-keuze [aria-pressed=true]{background:var(--card);color:var(--k-tekst)}
+
+/* Kalender: niets, gepuzzeld, met meer mensen */
+.v-kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.v-kal+.v-zacht{margin-top:12px}
+.v-pagina .v-kal button{height:44px;border-radius:12px;background:var(--v-vlak);color:var(--v-zacht);font-size:13px;font-weight:800;text-align:center}
+.v-pagina .v-kal .straks{background:none}
+.v-pagina .v-kal .wel{background:var(--k-vlak);color:var(--k-tekst)}
+.v-pagina .v-kal .samen{background:var(--k-knop);color:#fff}
+.v-pagina .v-kal [aria-current]{outline:2px solid var(--fg);outline-offset:-2px}
+.v-hoofd .v-kal button{background:color-mix(in srgb,var(--card) 60%,var(--k-vlak))}
+.v-hoofd .v-kal .wel{background:var(--k-rand);color:var(--fg)}
+
+.v-pagina :is(button,a):focus-visible{outline:3px solid var(--k-tekst);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.v-chev{transition:none}}
+
+/* iPhone en smalle vensters: alles onder elkaar */
+@media(max-width:760px){
+ .v-pagina{padding:24px 16px calc(var(--navh,0px) + 24px)}
+ .v-groot{font-size:28px;line-height:34px}
+ #home .v-titel{font-size:26px;line-height:32px}
+ .v-twee,.v-puzzelaars{grid-template-columns:minmax(0,1fr)}
+ .v-hoofd{flex-direction:column;align-items:stretch;gap:16px;padding:16px}
+ .v-mensen{max-width:none;justify-content:flex-start;gap:4px}
+ .v-mensen .v-av i{width:34px;height:34px;font-size:15px}
+ .v-pagina .v-instel{width:44px;padding:0;justify-content:center}.v-instel span{display:none}
+ .v-keuze button{flex:1}.v-pagina .v-keuze button{padding:0 4px}
+ .v-puzzelaars{gap:0;background:var(--card);border:1px solid var(--v-lijn);border-radius:20px;padding:0 16px}
+ .v-pagina .v-puzzelaars .v-kaart{border:0;border-radius:0;padding:12px 0;background:none}
+ .v-pagina .v-puzzelaars .v-kaart+.v-kaart{border-top:1px solid var(--v-lijn)}
+ .v-puzzelaars .v-ga{display:block}
+ .v-kaart:has(>.v-kal){padding:12px}
+ .v-boven,.v-boven>.v-kol{display:contents}
+ .v-samen{order:1}.v-onder{order:2}.v-voet{order:3}
+ [data-breed]{display:none}
+}

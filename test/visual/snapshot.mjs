@@ -3,7 +3,7 @@
 //
 //   node test/visual/snapshot.mjs --update      screenshots vastleggen als uitgangspunt (baseline/)
 //   node test/visual/snapshot.mjs               screenshots maken en met baseline/ vergelijken
-//   opties: --only=home,groep-vandaag  --device=ipad  --theme=light  --app=<map>  --tolerance=4  --max-pixels=10  --parallel=4
+//   opties: --only=home,groep  --device=ipad  --theme=light  --app=<map>  --tolerance=4  --max-pixels=10  --parallel=4
 //
 // Verschillen zijn geen fout (bij het vernieuwen horen ze erbij); een scherm dat niet opent of een JavaScript-fout wel (exit 1).
 // Er wordt geen echt Firebase-project aangeroepen: de gstatic-modules worden vervangen door
@@ -34,7 +34,7 @@ const tikTekst = async (p, re, wacht = 700) => { await p.getByText(re).locator("
 // Een dagpuzzel openen vanaf Home: de Puzzel van de dag via de knop op de kaart, de andere via hun tegel.
 const start = (t, extra) => async p => { await tik(p, `[data-play-feat="${t}"], .dtile[data-day-t="${t}"]`, 1200); if (extra) await extra(p); };
 const nav = n => p => tik(p, `#appnav [data-nav="${n}"]`, 1200);
-const groepTab = (tab, extra) => async p => { await nav("groups")(p); if (tab !== "vandaag") await tik(p, `[data-gtab="${tab}"]`, 1000); if (extra) await extra(p); };
+const groep = extra => async p => { await nav("groups")(p); if (extra) await extra(p); };
 const profiel = extra => async p => { await nav("profile")(p); if (extra) await extra(p); };
 const legeVakken = async (p, n) => (await p.locator("#playbox div.c:not(.g)").all()).slice(0, n);
 const BREED = Object.keys(DEVICES), KERN = ["ipad", "iphone"], DAY = ["bin", "star", "nono", "hex", "plus", "mur"];
@@ -45,13 +45,12 @@ const SCREENS = {
   "home-verder": { pages: 3, go: start("bin", async p => { for (const c of await legeVakken(p, 4)) await c.click(); await p.waitForTimeout(900); await tik(p, "#tbHome", 1500); }) },
   "home-weergave": { pages: 1, devices: ["ipad"], go: p => tik(p, "[data-nav-theme]", 500) },
   puzzelen: { pages: 3, devices: BREED, go: nav("puzzles") },
-  "groep-vandaag": { pages: 3, devices: BREED, go: groepTab("vandaag") },
-  "groep-terug": { pages: 3, devices: BREED, go: groepTab("terug") },
-  "groep-dagen": { pages: 2, go: groepTab("terug", p => tik(p, "#gDagen", 1200)) },
-  "groep-puzzelaars": { pages: 3, devices: BREED, go: groepTab("puzzelaars") },
-  "groep-cijfers": { pages: 3, go: groepTab("puzzelaars", p => tik(p, "#gStats", 1200)) },
-  "groep-persoon": { pages: 3, go: groepTab("puzzelaars", p => tik(p, '[data-group-person="test-aart"]', 1200)) },
-  "groep-beheer": { pages: 3, go: groepTab("vandaag", p => tik(p, "#scoreGroupEdit", 1200)) },
+  groep: { pages: 3, devices: BREED, go: groep() },
+  "groep-uitklap": { pages: 1, devices: BREED, go: groep(p => tik(p, "[data-uit$=plus]", 700)) },
+  "groep-dagen": { pages: 3, devices: BREED, go: groep(p => tik(p, "[data-sub=dagen]", 1200)) },
+  "groep-cijfers": { pages: 3, devices: BREED, go: groep(p => tik(p, "[data-sub=cijfers]", 1200)) },
+  "groep-persoon": { pages: 3, devices: BREED, go: groep(p => tik(p, '.v-puzzelaars [data-group-person="test-aart"]', 1200)) },
+  "groep-beheer": { pages: 3, go: groep(p => tik(p, "#scoreGroupEdit", 1200)) },
   "groep-duo": { pages: 2, go: async p => { await nav("groups")(p); await tik(p, "#scoreGroupSwitch", 900); await tikTekst(p, /^Testduo/, 1800); } },
   profiel: { pages: 5, devices: BREED, go: profiel() },
   "profiel-cijfers": { pages: 3, go: profiel(p => tik(p, "#pvStats", 1200)) },
