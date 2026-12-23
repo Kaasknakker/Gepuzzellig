@@ -69,7 +69,8 @@ function testRefit(){
  const area=testAvailableRect();
  if(S.type==='mur'){const cl=$('#mclues');if(cl)cl.style.maxHeight=Math.max(PHONE?60:240,(PHONE?area.bottom:innerHeight-12)-testRect(cl).top)+'px';if(PHONE)return}
  if(S.type==='hex'&&S._hexFit){
-  const r=testRect($('#hexsvg')),ratio=Math.min((area.width-2)/r.width,(area.height-2)/r.height);
+  // De rand van 6 px om het bord en de marge erboven tellen mee, anders valt de onderrand bij een hoog bord weg.
+  const r=testRect($('#hexsvg')),ratio=Math.min((area.width-2)/r.width,(area.height-(PHONE?14:34))/r.height);
   if(ratio<1){S._hexFit.h=Math.max(20,(S._hexFit.h)*ratio-2);S._hexFit.wd=Math.max(20,S._hexFit.wd*ratio-2);rHex()}
   return;
  }
