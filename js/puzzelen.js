@@ -60,9 +60,11 @@ const PUZZELEN=(()=>{"use strict";
   const teken=()=>{const oud=open(t,nv),kaart=scherm==="dagen"?`<div class="v-bkop"><h2 class="v-kop" id="npmt">Eerdere dagpuzzels</h2><button class="v-link" type="button" data-keuze>Niveau kiezen</button></div>${kalender(t)}`
     :scherm==="vraag"?`<h2 class="v-kop" id="npmt">Nieuwe ${naam} beginnen?</h2><p class="v-zacht">Je open puzzel is ${oud&&oud.e.pc||0}% ingevuld en verdwijnt zodra je een niveau kiest.</p><div class="v-knoppen"><button class="v-knop" type="button" data-keuze>Niveau kiezen</button><button class="v-link" type="button" data-terug>Terug naar je puzzel</button></div>`
     :`<h2 class="v-kop" id="npmt">Nieuwe ${naam}</h2><div class="v-kol v-keuzes">${keuzes(t,nv,vers)}</div><button class="v-link" type="button" data-eerder>Eerdere dagpuzzels</button>`;
-   vak.innerHTML=`<div class="v-pagina v-k" style="${V.kleur(TCOL[t])}">${V.terug("npmx","Home")}<section class="v-kaart v-kies">${kaart}</section></div>`;
+   vak.innerHTML=`<div class="v-pagina v-k" style="${V.kleur(TCOL[t])}"><section class="v-kaart v-kies">${kaart}</section></div>`;
    koppelKeuzes(vak,t,nv,random,()=>{vers=true;teken()});koppelKalender(vak,t,teken);
-   const een=(sel,doe)=>{const b=vak.querySelector(sel);if(b)b.onclick=doe};een("#npmx",showHome);een("[data-eerder]",()=>{scherm="dagen";teken()});een("[data-keuze]",()=>{vers=vers||scherm==="vraag";scherm="keuze";teken()});een("[data-terug]",terug)};
+   const een=(sel,doe)=>{const b=vak.querySelector(sel);if(b)b.onclick=doe};een("[data-eerder]",()=>{scherm="dagen";teken()});een("[data-keuze]",()=>{vers=vers||scherm==="vraag";scherm="keuze";teken()});een("[data-terug]",terug)};
   teken()}
+ /* Vanuit het menu van een puzzel: meteen de eerdere dagpuzzels van die soort. */
+ const eerder=t=>{OPEN=t;DAGEN=t;MAAND="";HVIEW="puzzles";renderHome();window.PD_MENU_PAGE_TOP?.()};
  const dicht=()=>{OPEN="";NIEUW="";DAGEN="";MAAND=""};
- return{render,nieuw,dicht}})();
+ return{render,nieuw,eerder,dicht}})();

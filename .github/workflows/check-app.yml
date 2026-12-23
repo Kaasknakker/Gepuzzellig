@@ -61,6 +61,7 @@ jobs:
           node --check js/profiel.js
           node --check js/home.js
           node --check js/puzzelen.js
+          node --check js/rand.js
           node --check js/tutorials.js
           node --check js/firebase.js
       - name: App controleren

@@ -23,7 +23,7 @@ h1{font-size:20px;margin:0;flex:1}
 label.mut{display:flex;gap:6px;align-items:center}
 input{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:120px}
 button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
-#hint{display:none;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+
 .c.ht{outline:3px solid #e8590c;outline-offset:-3px;position:relative;z-index:1}
 .c.gx{color:rgba(232,89,12,.6)!important}
 .c.hr{box-shadow:inset 0 0 0 3px rgba(47,111,237,.6)}
@@ -31,18 +31,13 @@ button:disabled{opacity:.4;cursor:default}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 nav{display:flex;gap:8px;padding:0 16px 8px;flex-wrap:wrap}
 main{display:flex;gap:20px;padding:8px 16px 24px;flex-wrap:wrap;align-items:flex-start}
-#left{flex:1 1 560px;min-width:0}
-#side{flex:1 1 240px;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-#bar{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-#time{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600}
-#msg{color:var(--ok);font-weight:600}
+
 #grid{display:grid;width:max-content;max-width:100%}
 .c{width:var(--cs);height:var(--cs);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);font-size:calc(var(--cs)*.5);font-weight:600;cursor:pointer}
 #psum{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#psum b{font-size:calc(var(--cs)*.5)}#psum.on{background:var(--pc)!important;color:#fff}#psum.on b{color:#fff}
 .pt.live b,.prb.live{color:#c2410c!important;opacity:1!important}.pt.live.lok b,.prb.live.lok{color:#1d8a4b!important}.pt.live.mk::after{opacity:.25}
 #mpal,#mpal .pb,#macc button,.mc{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#board h2.feat{color:var(--pc,#c97a00)}
-#potb.on{background:color-mix(in srgb,var(--tc) 18%,var(--card));color:var(--tc);border-color:transparent}
+
 .c{position:relative}.c .nt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.52;transform:scale(.42)}.c .nt svg{width:100%;height:100%}
 /* Potlood blijft bewust kleiner en zachter dan een definitieve zet. */
 body[data-t=bin] .c .nt{inset:auto;left:6%;top:5%;width:64%;height:64%;transform:none;opacity:.56}
@@ -56,7 +51,7 @@ body[data-t=star] .c.sv{color:#c97a00!important}
 .mc .mnt{position:absolute;left:3px;right:3px;bottom:2px;z-index:7;display:flex;flex-wrap:wrap;gap:0 3px;justify-content:center;padding:1px 3px;border-radius:5px;background:color-mix(in srgb,var(--card) 86%,transparent);font-size:calc(var(--ms)*.2);line-height:1.05;pointer-events:none;font-weight:700;opacity:.88}
 .mc .mnt.nxo{top:0;bottom:0;align-items:center;font-size:calc(var(--ms)*.5);font-weight:800;background:none;opacity:1}.mc .mnt.nxo .mnx{color:color-mix(in srgb,var(--fg) 45%,transparent);opacity:1;font-weight:500;text-shadow:0 0 3px var(--card),0 0 1px var(--card)}.mc .mnt .mnx{color:var(--mut);font-style:normal;opacity:.5}
 body.potlood #grid{outline:2px dashed #6b6f78;outline-offset:6px}
-body.phone #pbot #potb,body.phone #pbot #notewipe{flex:0 0 46px;font-size:18px;padding:11px 0}
+
 .c.sbad{color:#e5484d!important;box-shadow:inset 0 0 0 3px rgba(229,72,77,.75)}
 .c.g{background:color-mix(in srgb,var(--line) 45%,var(--card));cursor:default}
 #grid .c{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -82,7 +77,7 @@ body.phone #pbot #potb,body.phone #pbot #notewipe{flex:0 0 46px;font-size:18px;p
 #pad{display:none;gap:6px;margin-top:10px;flex-wrap:wrap}
 #pad button{min-width:44px;font-size:20px;padding:10px 0;flex:0 0 44px}
 #m24{display:none}
-#hexsvg{position:relative;background:color-mix(in srgb,var(--mode-tint,var(--line)) 10%,var(--card));border-radius:20px;box-shadow:0 0 0 6px color-mix(in srgb,var(--mode-ring,var(--mode-button,var(--line))) 82%,transparent),0 8px 24px var(--sh);transition:box-shadow .2s,background .2s;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#hexw{display:none;gap:12px;align-items:flex-start}#hexbtns{display:flex;flex-direction:column;gap:10px;flex:0 0 auto}#hexbtns button{font-size:18px;padding:14px 16px}
+#hexsvg{position:relative;background:color-mix(in srgb,var(--mode-tint,var(--line)) 10%,var(--card));border-radius:20px;box-shadow:0 0 0 6px color-mix(in srgb,var(--mode-ring,var(--mode-button,var(--line))) 82%,transparent),0 8px 24px var(--sh);transition:box-shadow .2s,background .2s;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#hexw{display:none;gap:12px;align-items:flex-start}
 #tl,#ops{display:flex;gap:12px;margin:14px 0;flex-wrap:wrap}
 #tl button{font-size:34px;min-width:96px;padding:22px 10px;font-weight:600}
 #ops button{font-size:30px;min-width:70px;padding:12px 10px}
@@ -91,14 +86,10 @@ body.phone #pbot #potb,body.phone #pbot #notewipe{flex:0 0 46px;font-size:18px;p
 .cnt span{color:var(--fg)}.cnt .one{color:var(--one)}
 .cnt span.full{color:#b3b3b3}.cnt span.over{color:#d33}
 h2{font-size:15px;margin:10px 0 4px}
-.row{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}
+
 .mut{color:var(--mut);font-size:14px}
 
-.st{transition:background .2s;background:#2f9fe8;color:#fff;padding:8px 16px 6px;text-align:right;min-width:140px;line-height:1.1}
-.st span{display:block;font-size:12px;font-weight:800;letter-spacing:.02em}
-.st b{font-size:34px;font-weight:800;line-height:1.05}.st small{display:block;font-size:12px;opacity:.85}
-#hexstat{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
-#hexstat.hl .st:first-child{outline:3px solid #ff2d6f;outline-offset:2px;animation:pulseO 1.2s ease-in-out infinite}@keyframes pulseO{50%{outline-color:rgba(255,45,111,.35)}}
+@keyframes pulseO{50%{outline-color:rgba(255,45,111,.35)}}
 #hexsvg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 #hexsvg svg *{pointer-events:none!important}
 #hexsvg svg .hit{pointer-events:all!important}
@@ -106,11 +97,6 @@ h2{font-size:15px;margin:10px 0 4px}
 .shards polygon{transform-box:fill-box;transform-origin:center;animation:shard .65s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes shard{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
 
-#mb.on{background:#2f9fe8;border-color:#2f9fe8;box-shadow:0 3px 0 #1b6fa8;color:#fff}
-#mz.on{background:#35363b;border-color:#35363b;box-shadow:0 3px 0 #111;color:#fff}
-#hexbtns button{min-width:0}
-#rail #hexbtns{gap:8px}#rail #hexbtns button{font-size:16px;padding:13px 6px;white-space:nowrap}#rail .st{min-width:0;padding:7px 10px 5px;border-radius:12px}#rail .st b{font-size:28px}#rail #hexstat{margin-bottom:2px}
-@media(max-width:760px),(max-aspect-ratio:1/1){#rail #hexbtns{flex-direction:row;flex-wrap:wrap}#rail #hexstat{flex-direction:row}}
 /* ===== Uiterlijk ===== */
 :root{--pc:#2f6fed;--sh:rgba(70,50,20,.10)}
 body[data-t=bin]{--pc:#7a52d6}body[data-t=star]{--pc:#c97a00}body[data-t=nono]{--pc:#0f9d8c}
@@ -124,21 +110,17 @@ button{border-radius:12px;font-weight:600;box-shadow:0 3px 0 var(--line);transit
 /* Indrukken snel (0,07 s), loslaten rustig (0,24 s): de knop zakt een klein stukje en wordt iets kleiner, zoals een echte knop. */
 button.pressed{transform:translateY(1px) scale(.98);transition-duration:.07s,.16s,.16s,.16s}
 /* Rijen en kaarten (uitklappers, personen, groepskaart) deuken niet in: alleen een zachte kleur zolang je vinger erop staat. */
-.pvrow.pressed{transform:none;background:color-mix(in srgb,var(--line) 28%,var(--card))}
+
 button:disabled{box-shadow:none}
 button.on{background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 55%,#000)}
 
 nav{gap:10px;padding-bottom:12px}
 nav button{border-radius:999px;padding:9px 18px 9px 14px;display:flex;align-items:center;gap:8px}
-#time{background:color-mix(in srgb,var(--line) 35%,var(--card));border:1px solid transparent;border-radius:999px;padding:2px 16px;font-weight:800;box-shadow:none}
-#msg{font-weight:700}
-#side{border-radius:20px;border-top:6px solid var(--pc);box-shadow:0 10px 28px var(--sh)}
-#side strong{font-weight:800}
+
 #grid{border-radius:14px;overflow:hidden;box-shadow:0 0 0 6px color-mix(in srgb,var(--mode-ring,var(--mode-button,var(--line))) 82%,transparent),0 8px 24px var(--sh);background:var(--card)}
 body[data-t=star] #grid{position:relative}
 body[data-t=star] #grid>.star-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.row{padding:6px 10px;border-radius:10px;margin:2px 0}
-.row:first-child{background:color-mix(in srgb,var(--pc) 14%,transparent);font-weight:700}
+
 input{border-radius:10px}input:focus{outline:2px solid var(--pc);border-color:var(--pc)}
 button:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
 @keyframes pop{0%{transform:scale(.55)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
@@ -156,17 +138,11 @@ svg .shake{animation:shake .35s}
 #hexw svg g{transition:opacity .2s}
 .cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#hexbtns.mz .st,#hexstat.mz .st{background:#35363b}
-#chk{padding:14px 10px;font-weight:700}
+
 /* Fout: de ingevulde kleur blijft zichtbaar; arcering, dikke rand en een "!" dragen de betekenis (ook voor kleurenblinden). */
 .c.bad{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fg) 40%,transparent) 0 3px,transparent 3px 8px)!important;box-shadow:inset 0 0 0 3px #e5484d,inset 0 0 0 5px #fff}
 .c.bad::after{content:"!";position:absolute;top:1px;right:1px;width:calc(var(--cs)*.36);height:calc(var(--cs)*.36);border-radius:50%;background:#fff;color:#e5484d;box-shadow:0 0 0 2px #e5484d;font:900 calc(var(--cs)*.26)/calc(var(--cs)*.36) system-ui;text-align:center;pointer-events:none}
-#theme{padding:6px 14px;font-weight:700}
-.mut.lv{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 0}
-#streak{text-align:center;font-weight:700;font-size:14px;color:var(--mut)}
-#streak b{color:var(--pc);font-size:18px}
-#week{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
-.mut.sm{font-size:12px;margin:0 10px 4px}
+
 #mur{display:none;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start;width:100%}
 #mmain{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:100%}
 #mgrid{display:grid;border-radius:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--mode-ring,var(--mode-button,var(--line))) 82%,transparent),0 8px 24px var(--sh);touch-action:none}
@@ -214,168 +190,61 @@ svg .shake{animation:shake .35s}
 .mbtns .tok{width:30px;height:30px;min-width:0;min-height:0;font-size:15px}
 .mkill{font-weight:600;color:var(--ok)}
 /* ===== Indeling ===== */
-#segrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
-#next{border-radius:999px;padding:10px 18px;font-weight:700;background:var(--card);color:var(--pc);border:2px solid var(--pc)}
-#next:active{background:var(--pc);color:#fff}
+
 main{display:grid;grid-template-columns:140px minmax(0,1fr) 240px;gap:18px;padding:8px 16px 24px;align-items:start;max-width:1500px;margin:0 auto;flex-wrap:nowrap}
-#rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:8px}
-#time{text-align:center;font-size:32px;padding:10px 12px;border-radius:20px}
-#tools{display:flex;flex-direction:column;gap:4px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:18px}
-#tools button{display:flex;align-items:center;gap:10px;box-shadow:none;background:transparent;border-color:transparent;padding:11px 8px;justify-content:flex-start}
-#tools button b{font-size:21px;width:24px;text-align:center;display:inline-flex;justify-content:center}
-svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;display:block}
-#tools button:active:not(:disabled){background:var(--line)}
-#reset b{color:#e5484d}
-#hintb{padding:16px 10px;font-size:18px;font-weight:800;background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--pc) 55%,#000)}
 
 #stage{display:flex;flex-direction:column;align-items:center;min-width:0}
 #playbox{display:flex;flex-direction:column;align-items:center;max-width:100%;transform-origin:center center}
-#msg{min-height:28px;text-align:center;margin:6px 0}
+
 #grid{margin:0 auto}
 #pad{justify-content:center}
 #hexw{justify-content:center}
 #tl,#ops{justify-content:center}
 #m24{text-align:center}
-#side{max-width:none;flex:none;width:auto}
-#side #hint{max-width:none}
-#uit{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-#uit summary{cursor:pointer;font-weight:700;list-style:none}
-#uit summary::before{content:"? ";color:var(--pc);font-weight:800}
-#uit #help{margin-top:8px}
+
 @media(max-width:760px),(max-aspect-ratio:1/1){
  main{grid-template-columns:minmax(0,1fr)}
- #rail{flex-direction:row;position:static;align-items:stretch;gap:10px}
- #time{font-size:26px;padding:8px 16px;display:flex;align-items:center}
- #tools{flex-direction:row;flex:1;justify-content:space-around}
- #hintb{padding:8px 20px}
+
 }
 /* ===== Ruimte voor de puzzel ===== */
-@media(max-width:1100px){.ttl{display:none}}
-#theme,#sbtn{padding:6px 11px;font-size:17px}
+
 main{grid-template-columns:128px minmax(0,1fr);gap:14px;padding:4px 12px 16px;max-width:none}
-#rail{gap:10px;top:6px}
-#time{font-size:28px;padding:8px 10px}
-#hintb,#chk{padding:12px 8px;font-size:16px}
-#msg{text-align:center;font-weight:700;font-size:14px;line-height:1.25}
-#msg:empty{display:none}
-#segrow{margin-bottom:6px;gap:8px 12px}
-#side{display:none;position:fixed;top:56px;right:10px;width:310px;max-height:calc(100vh - 70px);overflow:auto;z-index:45;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-#side.open{display:block}
+
 @media(max-width:760px),(max-aspect-ratio:1/1){main{grid-template-columns:minmax(0,1fr)}}
-#time.hid{font-size:13px;font-weight:600;color:var(--mut);padding:8px 6px;cursor:pointer}
+
 @keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-#next.pulse{animation:pl 1.2s ease-in-out 3;background:var(--pc);color:#fff;border-color:var(--pc)}
+
 /* ===== rechterkolom met puzzelacties ===== */
 main{grid-template-columns:128px minmax(0,1fr) 150px}
-#rail2{position:sticky;top:6px;align-self:start}
-#rail2 #segrow{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0}
-#rail2 #next{padding:11px 6px;font-size:15px;border-radius:18px;line-height:1.2}
-@media(max-width:760px),(max-aspect-ratio:1/1){main{grid-template-columns:minmax(0,1fr)}#rail{order:0}#rail2{order:1;position:static}#stage{order:2}
- #rail2 #segrow{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){main{grid-template-columns:minmax(0,1fr)}#stage{order:2}
+}
 @media(max-width:1100px) and (min-aspect-ratio:1/1){
-#theme,#sbtn{padding:6px 9px}
+
 main{grid-template-columns:112px minmax(0,1fr) 126px;gap:8px;padding:4px 8px 12px}
-#tools button{padding:8px 4px;gap:5px}#tools button span{font-size:13px}#rail2 #next{font-size:14px;padding:9px 4px}
-#hintb,#chk,#helpb{font-size:14px;padding:11px 4px;white-space:nowrap}#streak{font-size:13px}}
+
+}
 /* ===== hint als zwevende kaart + overzicht ===== */
-#hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,92vw);max-width:none;z-index:40;box-shadow:0 12px 40px rgba(0,0,0,.4);border:2px solid var(--pc);font-size:15px;line-height:1.35}
-#hint button{padding:8px 16px;border-radius:12px;font-weight:700;border:1px solid var(--pc);background:var(--pc);color:#fff}
-#side{width:420px}
-#stabs{display:flex;gap:6px;margin-bottom:10px}
-#stabs button{flex:1;padding:8px;border-radius:12px;font-weight:700;font-size:15px}
-#stabs button.on{background:var(--pc);border-color:var(--pc);color:#fff}
-#sv-over[hidden]{display:none}
-.pp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.pp button{padding:5px 12px;border-radius:999px;font-size:14px}
-.pp button.on{background:var(--pc);border-color:var(--pc);color:#fff}
-.ot{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
-.ot th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:right;padding:4px 6px}
-.ot th:first-child,.ot td:first-child{text-align:left}
-.ot td{padding:5px 6px;text-align:right;border-top:1px solid var(--line)}
-.ot td small{display:block;color:var(--mut);font-size:11px}
-.ot tr.tot td{font-weight:800}
-.ot i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.dr{display:grid;grid-template-columns:70px 1fr;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
-.dr .pl{display:flex;gap:6px;align-items:center;white-space:nowrap}
-.dr .pl b{display:inline-block;width:14px;font-size:11px;color:var(--mut)}
-.dd{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;margin-right:3px}
-.dd.on{border:0}
-.dr em{font-style:normal;color:var(--mut);font-size:11px;margin-left:4px}
-#helpb{padding:10px 8px;font-size:15px;border-radius:14px;font-weight:700}
-#hm,#cm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
-#hm[hidden],#cm[hidden]{display:none}#npm[hidden]{display:none}
-.hc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;max-width:560px;max-height:85vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.hc h2{margin:0 0 10px;font-size:22px}
-.hc h3{margin:4px 0 8px;font-size:18px}.hc h3 small{font-weight:400;color:var(--mut);font-size:14px}
-.hc ul{margin:0 0 14px;padding-left:20px;font-size:17px;line-height:1.45}.hc li{margin-bottom:6px}
-.hc button{padding:10px 22px;border-radius:14px;font-weight:700;background:var(--pc);border-color:var(--pc);color:#fff}
+
+#npm[hidden]{display:none}
+
 .k.ok{opacity:.38}.k span{transition:opacity .15s}.k span.dn{opacity:.3}.k.ok span.dn{opacity:1}
-#nmode{display:flex;flex-direction:column;gap:6px}
-#nmode button{font-weight:700;padding:10px 6px;border-radius:14px;white-space:nowrap}
+
 #nf.on{background:var(--fill);border-color:var(--fill);color:var(--bg);box-shadow:0 3px 0 color-mix(in srgb,var(--fill) 60%,#000)}
 #nx.on{background:#c2410c;border-color:#c2410c;color:#fff;box-shadow:0 3px 0 #7c2d12}
 
-@media(max-width:760px),(max-aspect-ratio:1/1){#nmode{flex-direction:row}}
 /* ===== Opgelost-kaart met reactie ===== */
-#fin{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(520px,92vw);z-index:46;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px #0002;font-size:15px;line-height:1.35;max-height:80vh;overflow:auto}
-#fin[hidden]{display:none}
-#fin .hx{margin-left:auto;flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--line) 35%,var(--card));border:0;color:var(--fg);display:grid;place-items:center;box-shadow:none}
-#fin .ft{display:block;font-size:22px;font-weight:900;line-height:1.15}
-#fin .fb{margin:6px 0 2px;font-weight:600}#fin .fres{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--pc) 12%,var(--card))}#fin .fres>b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}#fin .fres .rq{font-size:12px}
-#fin .fo{margin-top:10px}
-#fin .fo .rx{margin-top:2px}
-#fin .fq{margin:10px 0 6px}
-#fin .fq small{display:block;font-size:13px}
-#fin .fe{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
-#fin .fe button{flex:1 1 64px;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:600}
-#fin .fe button b{font-size:27px;line-height:1.15;font-weight:400}
-#fin .fe button.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 22%,var(--card));box-shadow:0 0 0 2px var(--pc)}
-#fin input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:16px;background:var(--bg);color:var(--fg);-webkit-user-select:text;user-select:text}
-#fin .fa{display:flex;gap:8px}
-#fin .fa button{padding:9px 18px;border-radius:14px;font-weight:800;border-color:transparent;background:color-mix(in srgb,var(--line) 35%,var(--card));box-shadow:none}
-#fin .fa button.pr{background:var(--pc);border-color:var(--pc);color:#fff}
-#fin .fq2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-#fin .fq2 .mut{letter-spacing:0;text-transform:none;font-weight:600}#fin .fnext{flex-wrap:wrap}#fin .fnext button{flex:1 1 auto;min-height:48px;font-size:15px}#fin .fnext button.pr{flex:2 1 auto}
-#fin .fother{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin-top:10px}
-#fin .fother button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:12px;min-width:0;font-size:12px;font-weight:700;line-height:1.1;box-shadow:none;background:color-mix(in srgb,var(--line) 35%,var(--card));border-color:transparent}
-#fin .fother button span:not(.ticon){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#fin .fother button small{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
-body.phone #fin .fnext button{flex:1 1 0;min-width:0;font-size:14.5px;padding:8px 6px;line-height:1.15}body.phone #fin .fother{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}body.phone #fin .fother button{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;justify-items:start;padding:8px 10px;font-size:14px;text-align:left}body.phone #fin .fother .ticon{width:26px;height:26px;font-size:13px;grid-row:1/3}body.phone #fin .fother button small{font-size:12px}
+
 .rr{margin:2px 0 6px}
-.rx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 10px;font-size:14px;color:var(--fg)}
-.rx.mut{color:var(--mut);font-size:13px}
-.rx b{font-size:22px;font-weight:400}
-.rx .rbtn{padding:3px 10px;border-radius:999px;font-size:13px;margin-left:auto}
-/* ===== Hexcells donker ===== */
 
-:root[data-theme=dark] #mz.on{background:#0c0e12;border-color:#9aa3b5;color:#fff;box-shadow:0 3px 0 #000}:root[data-theme=dark] #hexbtns.mz .st,:root[data-theme=dark] #hexstat.mz .st{background:#0c0e12;box-shadow:inset 0 0 0 2px #4a4e58}
-@media(prefers-color-scheme:dark){
-
-:root:not([data-theme=light]) #mz.on{background:#0c0e12;border-color:#9aa3b5;color:#fff;box-shadow:0 3px 0 #000}:root:not([data-theme=light]) #hexbtns.mz .st,:root:not([data-theme=light]) #hexstat.mz .st{background:#0c0e12;box-shadow:inset 0 0 0 2px #4a4e58}}
-#hint{padding-right:44px}
-#hint .hx{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--line) 35%,var(--card));border:0;color:var(--fg);display:grid;place-items:center;box-shadow:none}
-#hint{max-height:70vh;overflow:auto}
 /* Puzzels met twee standen: elke aanraking op de pagina is meteen een tik (zie tapMode). Lijsten die kunnen scrollen houden scrollen. */
-html.tap,html.tap body,html.tap main,html.tap #stage,html.tap #rail,html.tap #rail2{touch-action:none;-webkit-touch-callout:none}
-html.tap #side,html.tap .hc,html.tap #hint,html.tap #pmp{touch-action:pan-y}
-#tikdbg{position:fixed;left:8px;bottom:8px;z-index:99;background:rgba(0,0,0,.82);color:#fff;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:pre;padding:8px 10px;border-radius:10px;pointer-events:none;max-width:70vw}
-/* Archief */
-#arch{border-radius:999px;font-weight:700;white-space:nowrap}
-#arch.on{background:var(--pc);border-color:var(--pc);color:#fff}
-#archp{display:none;position:fixed;z-index:57;width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;flex-direction:column;gap:4px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
-#archp.open{display:flex}
-#archp .sm{padding:2px 6px 4px}
-#archp button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-size:15px;box-shadow:none;text-align:left}
-#archp button.on{background:var(--pc);border-color:var(--pc);color:#fff}
-#archp .lw{display:flex;gap:3px}#archp .pw{font-style:normal;font-size:10px;font-weight:800;width:16px;height:16px;line-height:16px;border-radius:50%;background:var(--ok);color:#fff;text-align:center}
-body.phone #arch{padding:4px 9px;font-size:15px;box-shadow:none}
+html.tap,html.tap body,html.tap main,html.tap #stage{touch-action:none;-webkit-touch-callout:none}
+
 /* ===== Pluszle ===== */
-#pmode{display:flex;flex-direction:column;gap:6px}
-#pmode button{font-weight:700;padding:10px 6px;border-radius:14px;white-space:nowrap}
+
 #pxb.on{background:var(--fill);border-color:var(--fill);color:var(--bg);box-shadow:0 3px 0 color-mix(in srgb,var(--fill) 60%,#000)}
 #pob.on{background:var(--pc);border-color:var(--pc);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 55%,#000)}
 
-@media(max-width:760px),(max-aspect-ratio:1/1){#pmode{flex-direction:row}}
 .c.pl{position:relative;font-size:calc(var(--cs)*.5);font-weight:700}
 .c.pl .pn{position:relative;z-index:1;font-variant-numeric:tabular-nums;transition:opacity .15s}
 .c.pl.po::before{content:"";position:absolute;inset:14%;border:calc(var(--cs)*.055) solid var(--pc);border-radius:50%;pointer-events:none}
@@ -397,75 +266,32 @@ body.phone #arch{padding:4px 9px;font-size:15px;box-shadow:none}
 .pt.shk{animation:shk .3s}
 @keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 #grid.pdone .pt b{opacity:.5}
-body.phone #pbot #pmode{display:flex;flex-direction:row;gap:6px;flex:2 1 0;min-width:0}
-body.phone #pbot #pmode button{flex:1 1 0;min-width:0;padding:11px 4px;font-size:15px;border-radius:12px;white-space:nowrap}
-body[data-t=plus].phone #pbot #hintb span,body[data-t=plus].phone #pbot #chk span{display:none}
-body[data-t=plus].phone #pbot #hintb,body[data-t=plus].phone #pbot #chk{flex:0 0 50px}
+
 /* ===== iPhone ===== */
-#prow,#pbot,#pmp,#pm{display:none}
+
 body.phone{padding:var(--safe-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);overflow:hidden;overscroll-behavior:none}
-body.phone #pm{display:flex;position:absolute;right:5px;top:6px;width:36px;height:32px;align-items:center;justify-content:center;padding:0;font-size:18px;line-height:1;box-shadow:none}
+
 body.phone main{display:block;padding:0 4px}
-body.phone #rail,body.phone #rail2{display:none}
-body.phone #prow{display:flex;align-items:center;gap:6px;padding:2px 2px 6px;flex-wrap:nowrap;min-height:34px}
-body.phone #next{padding:4px 10px;font-size:15px;border-radius:999px;box-shadow:0 2px 0 var(--line)}
-body.phone #msg{font-size:13px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-body.phone #hexstat{flex-direction:row;gap:4px;margin:0 0 0 auto}
-body.phone #hexstat .st{min-width:0;padding:2px 8px;border-radius:10px;display:flex;gap:5px;align-items:baseline}
-body.phone #hexstat .st span{font-size:9px}body.phone #hexstat .st b{font-size:17px}body.phone #hexstat .st small{display:none}
+
 body.phone #stage{display:flex;flex-direction:column;align-items:center}
 body.phone #hexw{gap:0}
 body.phone #mur{flex-direction:column;align-items:center;gap:6px;flex-wrap:nowrap}
 body.phone #mmain{gap:6px}body.phone #mpal{gap:4px}body.phone .pb{padding:2px 9px 2px 3px;font-size:13px;gap:4px}body.phone .pb .tok{width:24px;height:24px;font-size:13px}
 body.phone #mclues{max-width:none;width:100%;min-width:0;flex:none;overflow:auto;padding:4px 12px 10px;font-size:14px;box-sizing:border-box}body.phone #mclues h2{font-size:15px;margin:2px 0}body.phone #mclues li{padding:4px 8px;gap:8px}body.phone #mclues li .tok{width:20px;height:20px;min-width:20px;min-height:20px;font-size:12px}body.phone #mclues li span{padding-top:0}body.phone #mclues .mgen{padding:5px 8px;margin-bottom:4px}body.phone #mclues h2:first-child:not(:last-of-type){display:none}body.phone #mclues .mgen::before{content:"Algemeen: ";font-weight:700}body.phone #mclues ul{gap:4px}body.phone #mclues li.sel{box-shadow:inset 4px 0 0 var(--pc)}
-body.phone #pbot{display:flex;position:fixed;left:0;right:0;bottom:0;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:30}
-body.phone #pbot>button,body.phone #pbot #nmode button{flex:1 1 0;min-width:0;padding:11px 4px;font-size:15px;border-radius:12px;white-space:nowrap}
-body.phone #pbot #undo,body.phone #pbot #redo{flex:0 0 46px;font-size:18px}
-body.phone #pbot #undo span,body.phone #pbot #redo span{display:none}
-body.phone #pbot #nmode{display:flex;flex-direction:row;gap:6px;flex:2 1 0;min-width:0}
-body.phone #pbot #mb,body.phone #pbot #mz{flex:1.4 1 0;font-size:16px}
-body.phone #pm{margin-left:2px}
-body.phone #pmp.open{display:flex;position:fixed;top:calc(var(--safe-top) + 44px);right:6px;width:230px;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;z-index:55;box-shadow:0 14px 40px rgba(0,0,0,.3)}
-body.phone #pmp button:not([hidden]),body.phone #pmp #time{width:100%;text-align:left;padding:10px 12px;font-size:15px;border-radius:12px;display:flex;gap:8px;align-items:center}
-body.phone #pmp #streak{padding:4px 12px;font-size:14px}
-body.phone #pmp #reset b{font-size:16px}
-body.phone #side{top:calc(var(--safe-top) + 44px);left:6px;right:6px;width:auto;max-height:calc(100dvh - 120px)}
-body[data-t=nono].phone #pbot #hintb span,body[data-t=nono].phone #pbot #chk span{display:none}
-body[data-t=nono].phone #pbot #hintb,body[data-t=nono].phone #pbot #chk{flex:0 0 50px}
-body.phone #hint{font-size:14px;padding:10px 44px 10px 12px;max-height:45vh}body.phone #hint button:not(.hx){padding:7px 14px}body.phone #hint .mut{font-size:12px}
-body.phone #fin{width:calc(100vw - 12px);padding:12px 12px;font-size:14px}
-body.phone #fin .fe{flex-wrap:nowrap;gap:4px}body.phone #fin .fe button{flex:1 1 0;min-width:0;padding:5px 0;font-size:11px}body.phone #fin .fe button b{font-size:23px}
-body.phone .hc{padding:16px 16px}
-@media(max-width:360px){body.phone #hexstat .st span{display:none}body.phone #pbot{gap:4px;padding-left:5px;padding-right:5px}body.phone #pbot #undo,body.phone #pbot #redo{flex-basis:38px}body.phone #pbot #nmode,body.phone #pbot #pmode{gap:4px}body.phone #pbot #nmode button,body.phone #pbot #pmode button{font-size:13.5px;padding:11px 2px}body[data-t=plus].phone #pbot #hintb,body[data-t=plus].phone #pbot #chk,body[data-t=nono].phone #pbot #hintb,body[data-t=nono].phone #pbot #chk{flex-basis:42px}body.phone #pm{right:4px;width:34px;font-size:17px}body.phone #prow{gap:4px}}
-body.phone .hc ul{font-size:15px}
+
 /* Pluszle en Nonogram houden het speelveld zelf neutraal; de modus staat eromheen. */
 #grid .c,#grid .pt{transition:background-color .12s}
 /* ===== Verfijningslaag: rust, touch en toegankelijkheid ===== */
-#msg:not(:empty){display:inline-block;max-width:min(680px,92vw);padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--pc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--pc) 20%,var(--line));box-shadow:0 2px 8px var(--sh)}
-#msg.good{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
-#msg.warn{color:#c2410c;background:color-mix(in srgb,#c2410c 10%,var(--card));border-color:color-mix(in srgb,#c2410c 35%,var(--line))}
-#reset.arm{background:#e5484d!important;border-color:#e5484d!important;color:#fff!important;box-shadow:0 3px 0 #a52f34!important}
-#hint .hht{font-size:17px;font-weight:800;color:var(--pc);margin:0 34px 6px 0}
-.hc{border-top:6px solid var(--pc)}
-#hint .hx,#fin .hx{width:40px;height:40px;min-width:40px;min-height:40px}
-#npm{width:100%}body.newpick main{grid-template-columns:1fr!important;max-width:900px;margin:0 auto}body.newpick #rail,body.newpick #rail2,body.newpick #playbox,body.newpick #pbot,body.newpick #prow,body.newpick #side,body.newpick #hint{display:none!important}body.newpick #stage{grid-column:1/-1;width:100%;min-height:65vh}body.newpick #tbMid>*{display:none!important}body.newpick #npm{display:block}#cmp{display:flex;flex-direction:column;gap:14px;margin:4px 0 16px}.csec h3{margin:0 0 7px;font-size:16px}.clist{display:grid;gap:6px}.crow{display:grid;grid-template-columns:minmax(105px,auto) 1fr;gap:10px;align-items:baseline;padding:7px 9px;border-radius:10px;background:color-mix(in srgb,var(--line) 20%,transparent);font-size:14px}.crow b{font-size:13px;white-space:nowrap}.crow span{color:var(--mut)}#cm .hc{max-width:560px}#cmx{margin-top:2px}.ckeys{display:grid;grid-template-columns:1fr;gap:7px}.ckeys span{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:6px 8px;border-radius:9px;background:color-mix(in srgb,var(--line) 20%,transparent);font-size:12px;line-height:1.4;color:var(--mut)}.ckeys kbd{color:var(--fg);flex:none}@media(max-width:520px){.crow{grid-template-columns:1fr;gap:2px}.crow b{white-space:normal}}
-#shortcuts{margin:12px 0 14px;padding-top:10px;border-top:1px solid var(--line)}
-#shortcuts h3{margin:0 0 8px;font-size:16px}
-.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;font-size:14px;color:var(--mut)}
-kbd{display:inline-block;min-width:27px;padding:2px 6px;margin-right:4px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--bg);color:var(--fg);font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
-#time:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
-#tools button,#rail2 button,#helpb,#hintb,#chk{min-height:40px}
-@media(hover:hover){button:not(:disabled):hover{border-color:color-mix(in srgb,var(--pc) 45%,var(--line))}#tools button:hover{background:color-mix(in srgb,var(--pc) 7%,var(--card))}}
-body.phone #pbot>button,body.phone #pbot #nmode button,body.phone #pbot #pmode button{min-height:48px}
-body.phone #shortcuts{display:none}
-body.phone #msg:not(:empty){padding:3px 8px;font-size:12px;max-width:92vw}
-@media(max-width:430px){.kgrid{grid-template-columns:1fr}}
+
+#npm{width:100%}body.newpick main{grid-template-columns:1fr!important;max-width:900px;margin:0 auto}body.newpick #playbox{display:none!important}body.newpick #stage{grid-column:1/-1;width:100%;min-height:65vh}body.newpick #npm{display:block}
+
+@media(hover:hover){button:not(:disabled):hover{border-color:color-mix(in srgb,var(--pc) 45%,var(--line))}}
+
 /* ===== Kleur Nonogram ===== */
 :root{--nc1:#d9564f;--nc2:#347fcf;--nc3:#e5b72d;--nc4:#3f9968}
-#nmode .ncb{display:none;align-items:center;justify-content:center;gap:6px;min-width:46px}
-#nmode .ncb i{display:block;width:16px;height:16px;border-radius:5px;background:var(--cc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+
 #nc1{--cc:var(--nc1)}#nc2{--cc:var(--nc2)}#nc3{--cc:var(--nc3)}#nc4{--cc:var(--nc4)}
-#nmode .ncb.on{background:color-mix(in srgb,var(--cc) 24%,var(--card));border-color:var(--cc)!important;color:var(--fg);box-shadow:inset 0 0 0 2px var(--cc)!important}
+
 #grid.ncolor .c{transition:background-color .12s,transform .1s}
 #grid.ncolor .c.nc1{background:var(--nc1)!important}
 #grid.ncolor .c.nc2{background:var(--nc2)!important}
@@ -480,122 +306,45 @@ body[data-t=nono] #grid .k.r>div{white-space:nowrap}
 #grid .ncl{display:inline-flex!important;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:7px;background:var(--cc);color:#fff!important;font-size:12px;font-weight:900;line-height:1;opacity:1!important}
 #grid .ncl.c1{--cc:var(--nc1)}#grid .ncl.c2{--cc:var(--nc2)}#grid .ncl.c3{--cc:var(--nc3);color:#25210d!important}#grid .ncl.c4{--cc:var(--nc4)}
 #grid .ncl.dn{opacity:.28!important}
-body.phone #nmode .ncb{min-width:38px;padding:8px 4px}
-body.phone #nmode .ncb span{display:none}
-body.phone #nmode .ncb i{width:20px;height:20px;border-radius:6px}
-#nmode.ncolor{flex-direction:row;flex-wrap:wrap;align-items:center}
-body.tablet #pbot #nmode.ncolor button{width:auto!important;min-width:44px;flex:1 1 44px}
-body.phone #nmode.ncolor{flex-wrap:nowrap}
-@media(max-width:430px){body.phone #nmode .ncb{min-width:34px}}
+
 /* ===== Verfijningslaag 2: appgevoel + toetsenbord ===== */
 .modeflash{animation:modeflash .22s ease-out}
 @keyframes modeflash{0%{transform:scale(.96)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
-body.potlood #potb{background:color-mix(in srgb,#f2a000 88%,var(--card));border-color:#d08a00;color:#1f2430;box-shadow:0 3px 0 #a96f00}
-body.potlood #grid{outline-color:#d99600;outline-style:solid}
-/* Op tablet/desktop zijn de twee standen echte segmenten in plaats van losse knoppen. */
-#nmode,#pmode{padding:3px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--line) 20%,var(--card));gap:3px}
-#nmode button,#pmode button{box-shadow:none!important;border-color:transparent}
 
-body.phone #pbot #nmode,body.phone #pbot #pmode{padding:3px;gap:2px;border-radius:15px;background:color-mix(in srgb,var(--line) 35%,var(--card));border:0}
-body.phone #pbot #nmode button,body.phone #pbot #pmode button{border-radius:11px;box-shadow:none!important}
-body.phone #pbot #potb.on{transform:none}
+body.potlood #grid{outline-color:#d99600;outline-style:solid}
+
 /* ===== Home- en speelweergave ===== */
-.ticon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;color:#fff;font-weight:900;font-size:15px;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.ticon.big{width:46px;height:46px;border-radius:13px;font-size:22px}
-.ticon svg{width:1.4em;height:1.4em;fill:currentColor}
+
 #home{display:none}
 body.nieuw.home #home{display:block}
 body.nieuw.phone.home{overflow:visible;overscroll-behavior:auto}
-body.nieuw.home main,body.nieuw.home #pbot,body.nieuw.home #topbar,body.nieuw.home #prow,body.nieuw.home #hint{display:none!important}
-.htheme{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--line) 24%,var(--card));flex:none}.htheme button{border:0;box-shadow:none;background:transparent;color:var(--mut);border-radius:10px;padding:7px 9px;font:800 12px inherit;font-family:inherit;min-height:0}.htheme button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 4px var(--sh)}.htheme button:hover{transform:none}@media(max-width:560px){.htheme button{padding:7px 8px}}
-.rq{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:color-mix(in srgb,var(--line) 24%,transparent);font-size:11px;font-weight:850;line-height:1.2}.rq.good{background:color-mix(in srgb,var(--ok) 11%,var(--card));color:var(--ok)}.peerlive{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mut);white-space:nowrap}.peerlive i{display:block;width:9px;height:9px;border-radius:50%;background:#28a745;box-shadow:0 0 0 3px color-mix(in srgb,#28a745 18%,transparent)}.peerlive{padding:5px 9px;border:1px solid color-mix(in srgb,#28a745 35%,var(--line));border-radius:999px;background:color-mix(in srgb,#28a745 8%,var(--card));color:var(--fg)}.peerlive[hidden]{display:none!important}body.tablet #topbar .peerlive{flex:none}@media(max-width:760px){.peerlive span{display:none}.peerlive{padding:7px}}
-#home .sh2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important}
+body.nieuw.home main{display:none!important}
+
 /* Speelweergave op de iPad */
-body.tablet header,body.tablet #rail,body.tablet #rail2{display:none!important}
+body.tablet header{display:none!important}
 body.tablet main{display:block;padding:6px 16px 96px;max-width:none}
 body.tablet #stage{width:auto;min-width:0}
 body.tablet #playbox{width:max-content;max-width:none}
-#topbar{display:none}
-body.tablet #topbar{display:flex;align-items:center;gap:12px;margin-top:calc(-1 * env(safe-area-inset-top));padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 6px;position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
-#topbar>button{width:42px;height:42px;border-radius:50%;font-size:20px;padding:0;flex:none;box-shadow:none}
-#tbTitle{display:flex;align-items:center;gap:10px;min-width:0}#tbTitle b{display:block;font-size:18px}#tbTitle small{display:block;color:var(--mut);font-size:12px;font-weight:700}
-#tbMid{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
-body.tablet #time{font-size:18px;padding:6px 14px;border-radius:999px}body.tablet #time.hid{font-size:14px}
-body.tablet #pbot .pgrp.modes.leeg{display:none}
-body.tablet #msg{margin:0;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.tablet #hexstat{flex-direction:row;margin:0;gap:6px}
-body.tablet #pbot{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));gap:14px;align-items:center;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px var(--sh);z-index:30;max-width:calc(100vw - 20px)}
-body.tablet #pbot .pgrp{display:flex;gap:6px;align-items:center}
-body.tablet #pbot .pgrp.modes{padding:0 6px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-body.tablet #pbot button{min-height:46px;padding:8px 14px;border-radius:13px;font-size:15px;white-space:nowrap}
-body.tablet #pbot #undo span,body.tablet #pbot #redo span{display:none}body.tablet #pbot #undo,body.tablet #pbot #redo{font-size:20px;padding:8px 12px}
-body.tablet #pbot #nmode,body.tablet #pbot #pmode,body.tablet #pbot #hexbtns{flex-direction:row}
+
 /* iPad in beide schermstanden: de knoppenbalk blijft links. */
 @media (min-width:761px){
-body.tablet #pbot{left:max(10px,env(safe-area-inset-left));right:auto;top:calc(50% + 26px);bottom:auto;transform:translateY(-50%);flex-direction:column;align-items:stretch;gap:0;padding:8px;width:128px;box-sizing:border-box;max-height:calc(100vh - 76px);overflow:auto}
-body.tablet #pbot .pgrp{flex-direction:column;align-items:stretch;gap:6px;padding:8px 0;border:0!important}
-body.tablet #pbot .pgrp:first-child{padding-top:0}body.tablet #pbot .pgrp:last-child{padding-bottom:0}
-body.tablet #pbot .pgrp.modes{padding:8px 0}
-body.tablet #pbot .pgrp.leeg{display:none}
-body.tablet #pbot .pgrp+.pgrp:not(.leeg){border-top:1px solid var(--line)!important}
-body.tablet #pbot .pgrp.leeg+.pgrp{border-top:0!important;padding-top:0}
-body.tablet #pbot .pgrp.g1{flex-direction:row}
-body.tablet #pbot .pgrp.g1 button{flex:1;padding:0;min-height:44px;display:flex;align-items:center;justify-content:center}
-body.tablet #pbot #nmode,body.tablet #pbot #pmode,body.tablet #pbot #hexbtns{flex-direction:column;gap:6px;padding:0;margin:0;border:0;background:transparent;box-shadow:none;width:100%;border-radius:0}
-body.tablet #pbot button{min-height:48px;padding:6px 8px;font-size:14px;white-space:nowrap;line-height:1.15;text-align:left;justify-content:flex-start;display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box}
+
 body.tablet #stage{margin-left:128px}
-body.tablet #pbot #pmode button{font-size:12.5px;padding:6px 6px;gap:4px}
-body.tablet #pbot #nmode button,body.tablet #pbot #pmode button{width:100%;border:1px solid var(--line)!important;border-radius:13px}
-body.tablet #pbot #nmode button:not(.on),body.tablet #pbot #pmode button:not(.on){background:color-mix(in srgb,var(--line) 35%,var(--card));box-shadow:none!important}
-body.tablet #pbot #nmode button.on,body.tablet #pbot #pmode button.on{border-color:transparent!important}
+
 /* Kleur Nonogram: compacte swatches in plaats van vijf grote verticale knoppen. */
-body.tablet #pbot #nmode.ncolor{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;padding:0}
-body.tablet #pbot #nmode.ncolor button{width:100%!important;min-width:0!important;min-height:42px!important;padding:5px!important;justify-content:center!important;text-align:center!important}
-body.tablet #pbot #nmode.ncolor .ncb span{display:none}
-body.tablet #pbot #nmode.ncolor .ncb i{width:22px;height:22px;border-radius:6px}
-body.tablet #pbot #nmode.ncolor #nx{font-size:0}
-body.tablet #pbot #nmode.ncolor #nx::after{content:"✕";font-size:20px}
+
 body.tablet main{padding-top:10px;padding-bottom:10px}
 }
-body.tablet #pbot .pgrp.leeg{display:none}
-body.tablet #pbot #undo b,body.tablet #pbot #redo b{width:auto}
-#more{display:none}
-body.tablet #more.open{display:flex;flex-direction:column;gap:10px;z-index:54!important;position:fixed;top:58px;right:max(12px,env(safe-area-inset-right));width:310px;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;z-index:56;box-shadow:0 18px 50px rgba(0,0,0,.3)}
-#more .mh{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:6px 4px 0}
-#more .mh:first-child{margin-top:0}
-#more .mlist{display:flex;flex-direction:column;gap:1px;margin:0 -4px}
-#more .mlist button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;justify-content:flex-start;padding:10px 10px;min-height:44px;border:0;border-radius:11px;background:transparent;box-shadow:none;font-size:16px;font-weight:600;color:var(--fg);white-space:nowrap}
-#more .mlist button:hover,#more .mlist button:active{background:color-mix(in srgb,var(--line) 35%,transparent)}
-#more .mlist button.on{background:color-mix(in srgb,var(--pc) 12%,transparent);color:var(--pc)}
-#more .mlist button .ic{width:24px;text-align:center;flex:none;font-size:18px;font-weight:400}
-#more .mlist #reset.arm{background:color-mix(in srgb,#d33 14%,transparent);color:#c22}
-#more .msep{height:1px;background:var(--line);margin:4px 2px;opacity:.7}
-#more #streak{padding:8px 4px 2px;border-top:1px solid var(--line);text-align:left;font-size:14px;color:var(--mut)}
-.themeMenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--line) 24%,var(--card));width:100%}.themeMenu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:6px 4px;border:0;border-radius:9px;background:transparent;color:var(--mut);box-shadow:none;font-size:15px}.themeMenu button b{font-size:10px;line-height:1.1}.themeMenu button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 4px var(--sh)}.themeMenu button:hover,.themeMenu button:active{transform:none}body.phone #pmp .themeMenu{margin:5px 0;width:100%;box-sizing:border-box}
 
-body.tablet #side{position:fixed;top:58px;right:12px;width:380px;max-height:calc(100vh - 80px);overflow:auto;z-index:55;display:none}body.tablet #side.open{display:block}
-#sideX{display:none}body.nieuw #sideX{display:block;float:right;width:36px;height:36px;padding:0;margin:-4px -6px 6px 8px;border-radius:50%;font-size:16px;box-shadow:none}
-body.nieuw.home #side.open{display:block;position:fixed;top:20px;right:12px;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;z-index:60}
 /* Hint als paneel rechts */
 body.tablet{--hintw:350px;--hintgap:24px}
-body.tablet.hintside #stage{margin-right:calc(var(--hintw) + var(--hintgap))}
-body.tablet #hint.side{position:fixed!important;top:62px!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important;width:var(--hintw)!important;max-height:calc(100vh - 146px)!important;transform:none!important;overflow:auto;border-radius:20px;border-top:6px solid var(--pc);display:block}
-body.tablet #hint.side button:not(.hx){width:100%;padding:12px;margin-top:10px}
-/* Telefoon */
-body.phone.nieuw #tbHome{padding:4px 10px;font-size:18px;border-radius:999px;box-shadow:none}
+
 /* Subtiele micro-animaties + iOS: geen grijze tap-highlight die bij navigatie blijft hangen. */
 html,body,button,a,input,label,select,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
 button,a{-webkit-touch-callout:none}
 body.tablet #stage{transition:none}
 body.tablet #playbox{transition:none;will-change:auto}
-#hint{animation:hintFadeIn .16s ease-out}
-#hint.closing{animation:hintFadeOut .12s ease-in forwards}
-body.tablet #hint.side{animation:hintSideIn .18s cubic-bezier(.2,.75,.25,1)}
-body.tablet #hint.side.closing{animation:hintSideOut .13s ease-in forwards}
-body.tablet #more.open,body.tablet #side.open{animation:panelIn .16s cubic-bezier(.2,.75,.25,1)}
-#fin:not([hidden]){animation:cardUp .18s cubic-bezier(.2,.75,.25,1)}
-#hm:not([hidden]) .hc{animation:cardIn .17s cubic-bezier(.2,.75,.25,1)}
-#nmode button,#pmode button,#mb,#mz{transition:background-color .14s ease,color .14s ease,box-shadow .14s ease,transform .1s ease}
+
 @keyframes hintFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes hintFadeOut{from{opacity:1}to{opacity:0}}
 @keyframes hintSideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
@@ -603,11 +352,7 @@ body.tablet #more.open,body.tablet #side.open{animation:panelIn .16s cubic-bezie
 @keyframes panelIn{from{opacity:0;transform:translateY(-5px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes cardUp{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.99)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){
- #hint,#hint.closing,body.tablet #hint.side,body.tablet #hint.side.closing,body.tablet #more.open,body.tablet #side.open,#fin:not([hidden]),#hm:not([hidden]) .hc{animation:none!important}
-}
-body.phone #nmode.ncolor{flex:0 0 auto!important}
-body.phone #nmode.ncolor>button{flex:0 0 32px!important;min-width:32px!important;padding:6px 2px!important}
+
 /* Klassiek/Kleur wordt buiten het speelveld gekozen; hier staan alleen invoerstanden. */
 /* ===== Gepuzzellig visuele verfijning ===== */
 body.nieuw{--tone-puz:11%;--page-tone:var(--bg);--page-pattern:none;background-color:var(--page-tone);background-image:none;isolation:isolate;transition:background-color .24s ease}
@@ -664,25 +409,11 @@ body.home{--page-pattern:var(--pp-l,none)}
 :is(body.home,.stylepreview).skin-season.season-spring{--pp-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M10 7l3 3 3-5 3 5 3-3v7a6 6 0 0 1-12 0z'/%3E%3Cpath d='M16 20v9M16 26c-3-1-5-3-6-6M16 24c3-1 4-3 5-5'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Cpath d='M5 18c4 0 6-3 8-6 3-4 9-4 11 0l3 1-3 2c0 6-6 10-12 9-3 0-5-2-7-6z'/%3E%3Ccircle cx='21' cy='11.5' r='1' fill='%236f8a3a' stroke='none'/%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='11' r='2.6'/%3E%3Ccircle cx='16' cy='5.5' r='3'/%3E%3Ccircle cx='21.2' cy='9.3' r='3'/%3E%3Ccircle cx='19.2' cy='15.4' r='3'/%3E%3Ccircle cx='12.8' cy='15.4' r='3'/%3E%3Ccircle cx='10.8' cy='9.3' r='3'/%3E%3Cpath d='M16 18.5V29M16 25c2-3 5-3 7-3'/%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Cpath d='M16 9v16'/%3E%3Cpath d='M16 14c-3-7-12-8-11-2 0 4 6 5 11 4zM16 14c3-7 12-8 11-2 0 4-6 5-11 4zM16 17c-4 0-9 2-7 6s7-1 7-4M16 17c4 0 9 2 7 6s-7-1-7-4'/%3E%3Cpath d='M14 7l2 2 2-2'/%3E%3C/g%3E%3Cg id='e' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%236f8a3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.1'%3E%3Cuse href='%23a' transform='translate(39 52) rotate(-15) scale(1.26)'/%3E%3Cuse href='%23b' transform='translate(132 274) rotate(-0) scale(1.22)'/%3E%3Cuse href='%23c' transform='translate(201 29) rotate(-12) scale(1.22)'/%3E%3Cuse href='%23c' transform='translate(201 429) rotate(-12) scale(1.22)'/%3E%3Cuse href='%23a' transform='translate(20 343) rotate(-2) scale(1.16)'/%3E%3Cuse href='%23a' transform='translate(420 343) rotate(-2) scale(1.16)'/%3E%3Cuse href='%23d' transform='translate(296 251) rotate(-10) scale(1.15)'/%3E%3Cuse href='%23c' transform='translate(325 144) rotate(-5) scale(1.25)'/%3E%3Cuse href='%23d' transform='translate(37 163) rotate(5) scale(1.08)'/%3E%3Cuse href='%23e' transform='translate(329 0) rotate(-14) scale(1.06)'/%3E%3Cuse href='%23e' transform='translate(329 400) rotate(-14) scale(1.06)'/%3E%3Cuse href='%23b' transform='translate(199 167) rotate(-20) scale(0.96)'/%3E%3C/g%3E%3C/svg%3E");--pp-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M10 7l3 3 3-5 3 5 3-3v7a6 6 0 0 1-12 0z'/%3E%3Cpath d='M16 20v9M16 26c-3-1-5-3-6-6M16 24c3-1 4-3 5-5'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Cpath d='M5 18c4 0 6-3 8-6 3-4 9-4 11 0l3 1-3 2c0 6-6 10-12 9-3 0-5-2-7-6z'/%3E%3Ccircle cx='21' cy='11.5' r='1' fill='%23d5e8b0' stroke='none'/%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='11' r='2.6'/%3E%3Ccircle cx='16' cy='5.5' r='3'/%3E%3Ccircle cx='21.2' cy='9.3' r='3'/%3E%3Ccircle cx='19.2' cy='15.4' r='3'/%3E%3Ccircle cx='12.8' cy='15.4' r='3'/%3E%3Ccircle cx='10.8' cy='9.3' r='3'/%3E%3Cpath d='M16 18.5V29M16 25c2-3 5-3 7-3'/%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Cpath d='M16 9v16'/%3E%3Cpath d='M16 14c-3-7-12-8-11-2 0 4 6 5 11 4zM16 14c3-7 12-8 11-2 0 4-6 5-11 4zM16 17c-4 0-9 2-7 6s7-1 7-4M16 17c4 0 9 2 7 6s-7-1-7-4'/%3E%3Cpath d='M14 7l2 2 2-2'/%3E%3C/g%3E%3Cg id='e' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23d5e8b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cuse href='%23a' transform='translate(39 52) rotate(-15) scale(1.26)'/%3E%3Cuse href='%23b' transform='translate(132 274) rotate(-0) scale(1.22)'/%3E%3Cuse href='%23c' transform='translate(201 29) rotate(-12) scale(1.22)'/%3E%3Cuse href='%23c' transform='translate(201 429) rotate(-12) scale(1.22)'/%3E%3Cuse href='%23a' transform='translate(20 343) rotate(-2) scale(1.16)'/%3E%3Cuse href='%23a' transform='translate(420 343) rotate(-2) scale(1.16)'/%3E%3Cuse href='%23d' transform='translate(296 251) rotate(-10) scale(1.15)'/%3E%3Cuse href='%23c' transform='translate(325 144) rotate(-5) scale(1.25)'/%3E%3Cuse href='%23d' transform='translate(37 163) rotate(5) scale(1.08)'/%3E%3Cuse href='%23e' transform='translate(329 0) rotate(-14) scale(1.06)'/%3E%3Cuse href='%23e' transform='translate(329 400) rotate(-14) scale(1.06)'/%3E%3Cuse href='%23b' transform='translate(199 167) rotate(-20) scale(0.96)'/%3E%3C/g%3E%3C/svg%3E");--page-tone:color-mix(in srgb,#8fb34c 8%,var(--bg))}
 :is(body.home,.stylepreview).skin-season.season-summer{--pp-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M4 15C7 6 25 6 28 15z'/%3E%3Cpath d='M16 9v19M4 15c2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0M10 28h12'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Cpath d='M16 27 5 14a11 11 0 0 1 22 0z'/%3E%3Cpath d='M16 27 11 8M16 27V5M16 27l5-19M16 27 7 11M16 27l9-16'/%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Cpath d='M10 15l6 14 6-14'/%3E%3Cpath d='M9 15a7 7 0 0 1 14 0z'/%3E%3Cpath d='M12 19h8M13 22l5-5'/%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3'/%3E%3C/g%3E%3Cg id='e' transform='translate(-16 -16)'%3E%3Cpath d='M3 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0'/%3E%3C/g%3E%3Cg id='f' transform='translate(-16 -16)'%3E%3Cpath d='M3 13h26M7 13c0 5 1 7 4 7s4-2 4-7M17 13c0 5 1 7 4 7s4-2 4-7'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23c2771e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.1'%3E%3Cuse href='%23a' transform='translate(112 101) rotate(-3) scale(1.25)'/%3E%3Cuse href='%23b' transform='translate(71 333) rotate(2) scale(1.05)'/%3E%3Cuse href='%23c' transform='translate(240 219) rotate(-16) scale(1.17)'/%3E%3Cuse href='%23a' transform='translate(224 -27) rotate(11) scale(1.28)'/%3E%3Cuse href='%23a' transform='translate(224 373) rotate(11) scale(1.28)'/%3E%3Cuse href='%23d' transform='translate(349 102) rotate(17) scale(0.97)'/%3E%3Cuse href='%23e' transform='translate(-17 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(383 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(93 228) rotate(-12) scale(1.26)'/%3E%3Cuse href='%23f' transform='translate(359 350) rotate(-22) scale(1.08)'/%3E%3Cuse href='%23c' transform='translate(234 80) rotate(13) scale(1.03)'/%3E%3C/g%3E%3C/svg%3E");--pp-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M4 15C7 6 25 6 28 15z'/%3E%3Cpath d='M16 9v19M4 15c2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0M10 28h12'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Cpath d='M16 27 5 14a11 11 0 0 1 22 0z'/%3E%3Cpath d='M16 27 11 8M16 27V5M16 27l5-19M16 27 7 11M16 27l9-16'/%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Cpath d='M10 15l6 14 6-14'/%3E%3Cpath d='M9 15a7 7 0 0 1 14 0z'/%3E%3Cpath d='M12 19h8M13 22l5-5'/%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3'/%3E%3C/g%3E%3Cg id='e' transform='translate(-16 -16)'%3E%3Cpath d='M3 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0'/%3E%3C/g%3E%3Cg id='f' transform='translate(-16 -16)'%3E%3Cpath d='M3 13h26M7 13c0 5 1 7 4 7s4-2 4-7M17 13c0 5 1 7 4 7s4-2 4-7'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23f3d3a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cuse href='%23a' transform='translate(112 101) rotate(-3) scale(1.25)'/%3E%3Cuse href='%23b' transform='translate(71 333) rotate(2) scale(1.05)'/%3E%3Cuse href='%23c' transform='translate(240 219) rotate(-16) scale(1.17)'/%3E%3Cuse href='%23a' transform='translate(224 -27) rotate(11) scale(1.28)'/%3E%3Cuse href='%23a' transform='translate(224 373) rotate(11) scale(1.28)'/%3E%3Cuse href='%23d' transform='translate(349 102) rotate(17) scale(0.97)'/%3E%3Cuse href='%23e' transform='translate(-17 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(383 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(93 228) rotate(-12) scale(1.26)'/%3E%3Cuse href='%23f' transform='translate(359 350) rotate(-22) scale(1.08)'/%3E%3Cuse href='%23c' transform='translate(234 80) rotate(13) scale(1.03)'/%3E%3C/g%3E%3C/svg%3E");--page-tone:color-mix(in srgb,#efb23f 8%,var(--bg))}
 
-
-
-#more.open{animation:gpPopup .16s ease-out both}
 @keyframes gpPopup{from{opacity:0;transform:translateY(-4px) scale(.99)}to{opacity:1;transform:none}}
 body.tablet.nieuw:not(.home):not(.newpick){height:100dvh;overflow:hidden}body.tablet.nieuw:not(.home):not(.newpick) main{height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain;padding-bottom:10px}body.tablet.newpick{height:100dvh;overflow:hidden}body.tablet.newpick main{height:calc(100dvh - 62px);overflow:auto;padding-bottom:0}body.tablet.newpick #stage{min-height:0}
 /* Pagina's die daadwerkelijk in het iPad-venster passen hoeven niet te rubber-banden/scrollen. */
 html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-behavior:none}
 
-@media(min-width:901px){
- .soverheroes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-}
-/* Compactere Home op tablet/desktop: dezelfde informatie, minder lege hoogte. */
-@media(min-width:761px){
-}
-@media(min-width:761px) and (max-width:900px){
- .rq{padding:2px 4px}
-}
-/* iPhone: bewust eenvoudiger en puzzelgerichter dan tablet/desktop. */
-body.phone .soverheroes{display:grid;grid-template-columns:1fr;gap:7px}
 /* ===== Persoonlijke en groepsstijlen =====
    Bestaande skins blijven presets: shared=Puzzellig, peter=Treinen, aart=Getallen. */
 /* Warme basis (Peter 14 december): de persoonlijke kleur kleurt de achtergrond niet meer mee, alleen de accenten
@@ -691,95 +422,27 @@ body.phone .soverheroes{display:grid;grid-template-columns:1fr;gap:7px}
 body.nieuw.home::before{-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 640px),transparent calc(50% - 500px),transparent calc(50% + 500px),#000 calc(50% + 640px));mask-image:linear-gradient(90deg,#000 calc(50% - 640px),transparent calc(50% - 500px),transparent calc(50% + 500px),#000 calc(50% + 640px))}
 
 :is(body.home,.stylepreview).skin-minimal{--page-pattern:none}
-.stylecolors{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.stylecolors button{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;background:var(--sw);border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);font-size:0}.stylecolors button.on{box-shadow:0 0 0 3px var(--fg)}.stylecolors button::after{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:50%;background:rgba(255,255,255,.75);opacity:0}.stylecolors button.on::after{opacity:1}
+
 .stylepreview{--page-pattern:var(--pp-l,none);margin-top:14px;padding:22px 18px;border:1px solid var(--line);border-radius:14px;background-color:var(--page-tone,var(--bg));background-image:var(--page-pattern);background-size:220px;overflow:hidden}
 :root[data-theme=dark] .stylepreview{--page-pattern:var(--pp-d,none)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stylepreview{--page-pattern:var(--pp-d,none)}}
 .stylepreview.skin-minimal{background-image:none}
-.stylepreviewlabel{display:block;margin:0 0 24px;font-size:12px;font-weight:700;color:var(--fg)}
-.stylepreviewcard{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 4px 12px var(--sh);border-top:4px solid var(--home-accent)}
-.stylepreviewtitle,.stylepreviewtext,.stylepreviewaction{display:block}.stylepreviewtitle{font-size:14px;font-weight:800}.stylepreviewtext{font-size:12px;color:var(--mut);margin:3px 0 12px}.stylepreviewaction{padding:8px;border-radius:10px;background:var(--home-accent);color:#fff;text-align:center;font-size:12px;font-weight:700}.adminreadonly #scoreGroupEdit{display:none!important}
+
+.adminreadonly #scoreGroupEdit{display:none!important}
 /* Home responsive finetuning: op iPhone geen dubbele puzzelnavigatie; op iPad grotere typografie zonder extra verticale ruimte. */
 /* iOS legt aan de bovenrand een visuele fade over scrollende inhoud. Houd de mobiele bediening daar bewust onder. */
 body.phone header{display:none!important}
-body.phone:not(.home):not(.newpick) #prow{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- min-height:58px;
- padding:14px 6px 7px;
-}
-body.phone:not(.home):not(.newpick) #prow>:not(#tbHome):not(#pm):not(#hexstat):not(#peerLive):not(#saveWarn):not(#tbTitle){display:none!important}
-body.phone:not(.home):not(.newpick) #prow #peerLive{display:flex!important;order:8;width:34px;height:34px;flex:0 0 34px;padding:0;justify-content:center;border-radius:50%;margin-left:auto}
-body.phone:not(.home):not(.newpick) #prow #peerLive span{max-width:170px;white-space:nowrap}
-body.phone:not(.home):not(.newpick) #prow #peerLive i{width:10px;height:10px}
-body.phone:not(.home):not(.newpick) #prow #peerLive[hidden]{display:none!important}
-.peerlivepop{position:fixed;z-index:80;top:calc(var(--safe-top) + 60px);right:58px;width:min(280px,calc(100vw - 78px));padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 28px #0002;font-size:12px}
-.peerlivepop[hidden]{display:none!important}.peerlivepop>b{display:block;margin-bottom:6px}.peerlivepop>div{display:flex;align-items:center;gap:8px;padding:5px 0;line-height:1.3}.peerlivepop i{display:block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#28a745}.peerlivepop span{min-width:0}
-/* Hexcells: de teller "nog te vinden" is een echte aanwijzing, dus die blijft ook op de iPhone in beeld. */
-body.phone:not(.home):not(.newpick)[data-t=hex] #prow #hexstat{display:flex!important;order:5;margin:0 8px 0 auto}
-body.phone:not(.home):not(.newpick) #prow #pm{order:9;margin-left:0}
-body.phone #prow #tbHome,
-body.phone #prow #pm{
- position:static;
- display:flex;
- width:42px;
- height:42px;
- flex:0 0 42px;
- align-items:center;
- justify-content:center;
- padding:0;
- border-radius:50%;
- font-size:20px;
- line-height:1;
- box-shadow:none;
-}
-body.phone #prow #pm{margin-left:0}
-body.phone #pmp.open{top:calc(var(--safe-top) + 72px)}
+
 /* Google-login is de vaste ingang; speler en groep komen uitsluitend uit het gekoppelde profiel. */
 .authcover{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:max(20px,var(--safe-top)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .authcover[hidden]{display:none}
-.authcard{width:min(390px,100%);max-height:calc(100dvh - 40px - var(--safe-top) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:26px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 60px color-mix(in srgb,#000 24%,transparent);text-align:center}
-.authlogo{display:inline-grid;grid-template-columns:repeat(2,9px);gap:3px;margin-bottom:12px}.authlogo i{width:9px;height:9px;border-radius:3px;background:var(--pc)}.authlogo i:nth-child(2){opacity:.7}.authlogo i:nth-child(3){opacity:.45}.authlogo i:nth-child(4){opacity:.85}
-.authcard h2{margin:0 0 7px;font-size:25px}.authcard p{margin:0 0 18px;color:var(--mut);font-size:13px;line-height:1.45}
-.authgoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 15px;border-radius:14px;background:#fff;color:#202124;border:1px solid #dadce0;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:800}
-.authgoogle .g{font:900 18px/1 Arial,sans-serif;color:#4285f4}
-.authmsg{min-height:18px;margin-top:10px!important;font-size:11px!important}
-.authwho{display:flex;align-items:center;gap:10px;text-align:left;margin:14px 0;padding:11px;border-radius:14px;background:color-mix(in srgb,var(--line) 20%,transparent)}
-.authavatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--pc) 10%,var(--card));display:grid;place-items:center;font-weight:900}
-.authwho div{min-width:0;flex:1}.authwho b,.authwho small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.authwho small{color:var(--mut);font-size:11px;margin-top:2px}.authsecondary{background:var(--card);color:var(--fg);border:1px solid var(--line)}
-body.phone #authbtn{width:100%;text-align:left}
-.authform{position:relative;text-align:left}.authform h2,.authform>p{text-align:center}.authform label{display:block;margin:11px 0 0;font-size:12px;font-weight:850;color:var(--mut)}.authform input{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 15px inherit;font-family:inherit;outline:none}.authform input:focus{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 15%,transparent)}.authform>button:not(.authx){width:100%;margin-top:14px}.authx{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:11px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--mut);box-shadow:none}.groupor{display:flex;align-items:center;gap:9px;margin:12px 0;color:var(--mut);font-size:11px}.groupor:before,.groupor:after{content:"";height:1px;background:var(--line);flex:1}.groupor span{flex:none}#onboardsuggest{width:100%;background:color-mix(in srgb,var(--pc) 10%,var(--card));border-color:var(--pc);color:var(--fg)}#signupout,#onboardout{width:100%;margin-top:8px}
-@media(max-width:560px){.authcard{padding:22px 18px}}
-/* Schakelaar voor puzzels met automatische kruisjes. */
-#autocross[hidden]{display:none!important}
-#autocross{display:flex;align-items:center;gap:10px;text-align:left;min-height:44px}
-#autocross>span:first-child{white-space:normal;flex:1;min-width:0}
-#autocross .autocrossstate{position:relative;flex:none;padding:4px 54px 4px 0;min-height:26px;display:inline-flex;align-items:center;color:var(--mut);font-size:12px;font-weight:700;box-sizing:content-box}
-#autocross .autocrossstate::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:26px;border-radius:20px;background:#8b9098;transition:background .18s ease}
-#autocross .autocrossstate::before{content:"";position:absolute;z-index:1;right:22px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .18s ease}
-#autocross[aria-checked="true"] .autocrossstate::after{background:var(--pc)}
-#autocross[aria-checked="true"] .autocrossstate::before{transform:translate(18px,-50%)}
-@media(prefers-reduced-motion:reduce){#autocross .autocrossstate::before,#autocross .autocrossstate::after{transition:none}}
+
+#onboardsuggest{width:100%;background:color-mix(in srgb,var(--pc) 10%,var(--card));border-color:var(--pc);color:var(--fg)}#signupout,#onboardout{width:100%;margin-top:8px}
+
 /* Hintvoorbeeld: lokale semantische kleuren; persoonlijke/groepsaccenten blijven intact. */
-#hint{--hint-ink:color-mix(in srgb,var(--fg) 82%,#40818a);--hint-soft:color-mix(in srgb,var(--card) 94%,#40818a);border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 10px 30px #0002;padding:18px 54px 18px 18px;line-height:1.5;font-weight:400}
-#hint .hht{font-size:18px;line-height:1.3;font-weight:700;color:var(--fg);margin:0 0 8px}
-#hint .hintprogress,#hint .hintusage{font-size:12px;line-height:1.5;color:var(--mut)}
-#hint .hintbody{font-size:15px;margin:12px 0;overflow-wrap:anywhere}
-#hint .hintlegend{font-size:12px;color:var(--fg);margin:12px 0}
-#hint button:not(.hx){min-height:48px;border-radius:14px;font-size:15px;line-height:1.4;padding:10px 12px;font-weight:800;box-shadow:none;transform:none}
-#hint .hintnext{background:var(--pc);color:#fff;border:1px solid var(--pc);width:100%}
-#hint .hintback{background:color-mix(in srgb,var(--line) 35%,var(--card));color:var(--fg);border:1px solid transparent;width:100%;margin:8px 0}
-#hint .hintusage{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-#hint button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-#hintb{background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:none;font-weight:700}
+
 body:not(.phone){--hintw:350px;--hintgap:24px}
-body:not(.phone).hintside #stage{margin-right:calc(var(--hintw) + var(--hintgap))}
-body:not(.phone) #hint.side,body.tablet #hint.side{position:fixed!important;top:74px!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;bottom:auto!important;width:var(--hintw)!important;max-height:calc(100dvh - 160px)!important;transform:none!important;overflow:auto;border:1px solid var(--line);border-radius:16px}
-body.tablet #hint.side button:not(.hx){margin-top:0}
-body.phone #hint{font-size:14px;max-height:42dvh;padding:12px 54px 12px 14px}
-body.phone #hint .hintbody{font-size:14px;margin:8px 0}
+
 :root{--hint-look:#8d651d;--hint-target:#267989}
 :root[data-theme=dark]{--hint-look:#dfbb70;--hint-target:#80c7ce}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hint-look:#dfbb70;--hint-target:#80c7ce}}
@@ -787,68 +450,30 @@ body.phone #hint .hintbody{font-size:14px;margin:8px 0}
 .c.ht,.mc.ht{outline:3px double var(--hint-target);outline-offset:-4px;box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--hint-target) 16%,transparent)}
 .c.gx{color:color-mix(in srgb,var(--fg) 60%,transparent)!important}
 #mclues li.hr{box-shadow:none;outline:2px dashed var(--hint-look);outline-offset:-2px;background:color-mix(in srgb,var(--card) 90%,var(--hint-look))}
-@media(prefers-reduced-motion:reduce){#hint,#hint.closing{animation:none!important;transition:none!important}}
-body.hintdock #hint{max-height:42dvh}
-body.hintdock #stage{max-height:var(--hint-board-height);overflow:auto;overscroll-behavior:contain;align-items:safe center}
-body.hintdock #playbox{flex-shrink:0}
-body.hintdock #hint.side{border-top-width:1px}
-body.phone.hintdock #hint{max-height:min(46dvh,calc(100dvh - var(--safe-top) - 100px));overflow-y:auto;box-sizing:border-box}
-body.hintdock #stage{min-height:0}
-html.tap body.hintdock #stage{touch-action:pan-x pan-y}
-/* Houd ook een breed bord binnen de vrije ruimte tussen bediening en hint. */
-body.hintside #stage{overflow:auto;overscroll-behavior:contain;align-items:safe center;min-height:0}
-body.hintside #playbox{flex-shrink:0}
-html.tap body.hintside #stage{touch-action:pan-x pan-y}
+
 /* Bestaande menu's verfijnen: bereikbare sluitknop, ruimere bediening en leesbare hulp. */
-.authdialoghead{position:sticky;top:-26px;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;margin:-26px -26px 12px;padding:16px 26px 10px;background:var(--card);border-bottom:1px solid var(--line)}
-@media(max-width:560px){.authdialoghead{top:-22px;margin:-22px -18px 12px;padding:12px 18px 10px}}
-.authdialoghead h2{grid-column:1;grid-row:1;margin:0;padding-left:44px;text-align:center;font-size:22px}
-.authdialoghead .authx{grid-column:2;grid-row:1;position:static;width:44px;height:44px;min-width:44px}
-.stylecolors{gap:2px;margin-left:-7px;margin-right:-7px}
-.stylecolors button{position:relative;width:44px;height:44px;min-width:44px;padding:0;border:0;background:transparent;box-shadow:none}
-.stylecolors button::before{content:"";position:absolute;inset:7px;border:3px solid var(--card);border-radius:50%;background:var(--sw);box-shadow:0 0 0 1px var(--line)}
-.stylecolors button.on{background:transparent;border:0;box-shadow:none}
-.stylecolors button.on::before{box-shadow:0 0 0 3px var(--fg)}
-.stylecolors button::after{position:absolute;left:18px;top:18px;margin:0}
+
 .stylepreview{min-height:220px;padding:14px;background-size:240px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:42px}
-.stylepreviewlabel{margin:0}
-.stylepreviewcard{width:70%;max-width:210px;padding:9px;border-top-width:3px;border-radius:11px}
-.stylepreviewtitle{font-size:12px;margin-bottom:6px}.stylepreviewaction{font-size:11px;padding:6px}
-.authmsg{font-size:12px!important;line-height:1.5}
-.authmsg{min-height:24px;overflow-wrap:anywhere;text-align:left!important}#groupnamesave{margin:10px 0 4px;min-height:44px}
-.authcard{touch-action:pan-y;overscroll-behavior:none}
+
 .mc .rl{font-size:max(10px,calc(var(--ms)*.16));font-weight:800;opacity:1;background:none;color:white;-webkit-text-stroke:max(2.2px,calc(var(--ms)*.05)) hsl(0 0% 6%);paint-order:stroke fill;text-transform:none;letter-spacing:0;line-height:1.2}.mc .rl.vv{writing-mode:vertical-rl;padding:3px 0}
 
 /* Laat de persoonlijke achtergrond ook lege, hoge vensters vullen. */
 body.nieuw{min-height:100vh;min-height:100dvh;background-repeat:repeat}
-#tbHome{display:inline-flex;align-items:center;justify-content:center;line-height:1}
-#tbHome svg{display:block;width:18px;height:18px;flex:none;color:var(--pc-btn,var(--pc))}
+
 /* Brede desktop: bediening en bord beginnen samen, binnen dezelfde speelruimte. */
 @media(min-width:1200px) and (min-aspect-ratio:23/20) and (hover:hover) and (pointer:fine){
  body.tablet.nieuw:not(.home):not(.newpick) main{max-width:1120px;margin-inline:auto;padding:24px 24px 24px 176px}
  body.tablet.nieuw:not(.home):not(.newpick) #stage{margin-left:0}
- body.tablet.nieuw:not(.home):not(.newpick) #pbot{left:max(24px,calc((100vw - 1120px)/2 + 24px));top:86px;bottom:auto;transform:none;max-height:calc(100dvh - 110px)}
+
 }
 /* Ruimte voor de 7px-rand van Hexcells binnen het scrollende hintgebied. */
 body.tablet[data-t=hex] #hexw{padding:8px 0}
-body.hintside[data-t=hex] #hexw,body.hintdock[data-t=hex] #hexw{padding:10px}
-/* Hints: korte gedachten op losse regels, met optionele verdieping. */
-#hint .hintsteps{padding-left:1.4em;display:grid;gap:7px}
-#hint .hintsteps li{padding-left:3px}
-#hint .hintdetails{border-top:1px solid var(--line);margin:10px 0}
-#hint .hintdetails summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;font-size:14px;font-weight:700;padding:10px 0}
-#hint .hintdetails summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
-#hint .hintdetails .hintbody{font-size:14px;line-height:1.55;margin:4px 0 12px}
-
 
 /* Nonogram: bordformaat in het vrije hoekvak tussen rij- en kolomaanwijzingen. */
 #grid>.nsize{display:flex;align-items:flex-end;justify-content:flex-end;padding:0 5px 4px 0;box-sizing:border-box;color:var(--mut);font-size:11px;font-weight:700;line-height:1;white-space:nowrap;opacity:.72;user-select:none;pointer-events:none}
 body.phone #grid>.nsize{font-size:10px;padding-right:3px;padding-bottom:3px}
 /* Gedeelde invulstanden: het bord blijft rustig; modus zit in omgeving, rand en knop. */
-#inputmode{display:flex;flex-direction:column;gap:6px}
-#inputmode{padding:3px;border:0;border-radius:16px;background:color-mix(in srgb,var(--line) 35%,var(--card))}
-#inputmode button{font-weight:700;padding:10px 8px;border-radius:12px;white-space:nowrap;box-shadow:none;border-color:transparent;color:var(--mut);position:relative}
-#inputmode button.on{background:var(--mode-button);border-color:var(--mode-button);color:#fff}
+
 body[data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
 body[data-input-mode=cross]{--mode-tint:#626b77;--mode-button:#505965}
 body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srgb,var(--mode-tint) 7%,var(--bg))}
@@ -858,69 +483,16 @@ body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srg
 .mc.xx .mx{display:flex;background:hsl(220 20% 10%/.16);color:var(--fg);font-weight:800;font-size:calc(var(--ms)*.5)}
 #grid>.nsize{font-size:clamp(14px,calc(var(--cs)*.32),21px);font-weight:800;color:var(--fg);opacity:.85;padding:0 8px 7px 0}
 body.phone #grid>.nsize{font-size:13px;padding:0 4px 5px 0}
-/* S19: de melding staat in de kop tussen de knoppen (positie door doCheck), nooit over het bord. */
-#checkfeedback.good,#checkfeedback.warn{position:fixed;z-index:100;top:max(84px,calc(var(--safe-top) + 64px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:6px 14px;border:2px solid currentColor;border-radius:14px;box-shadow:0 4px 16px #0003;font-size:17px;font-weight:900;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card)}
-#checkfeedback.good{color:var(--bg);background:var(--ok)}#checkfeedback.warn{color:#fff;background:#d84b4b}
-@media(max-width:760px),(max-aspect-ratio:1/1){#inputmode{flex-direction:row}}
-body.phone #pbot #inputmode{flex-direction:row;gap:6px;flex:2 1 0;min-width:0}
-body.phone #pbot #inputmode button{flex:1 1 0;min-width:0;padding:10px 4px;font-size:14px}
 
-#checkfeedback:empty{display:none}
-body.phone:is([data-t=bin],[data-t=star],[data-t=mur]) #pbot #hintb span,body.phone:is([data-t=bin],[data-t=star],[data-t=mur]) #pbot #chk span{display:none}
-body.phone:is([data-t=bin],[data-t=star],[data-t=mur]) #pbot #hintb,body.phone:is([data-t=bin],[data-t=star],[data-t=mur]) #pbot #chk{flex:0 0 38px}
-body.phone #pbot #inputmode{min-width:84px;gap:3px}
-body.phone #pbot #inputmode button{font-size:19px;min-height:48px;overflow:hidden}
-@media(max-width:359px){body.phone #pbot #undo,body.phone #pbot #redo{flex-basis:32px}body.phone #pbot #potb{flex-basis:36px}}
-/* Dezelfde onlineknop op Home, overzichten en puzzels. */
-.peerlive,.hlivebadge{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;min-height:34px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--ok) 8%,var(--card));color:var(--fg);font-size:13px;font-weight:750;white-space:nowrap;cursor:pointer;box-shadow:none}
-.peerlive[hidden]{display:none!important}
-.peerlive>i{display:block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 15%,transparent)}
-.hlivebadge{justify-self:start}
-body.phone:not(.home):not(.newpick) #prow #peerLive{width:auto;flex:0 0 auto;min-height:34px;padding:5px 9px;border-radius:999px;gap:6px}
-body.phone:not(.home):not(.newpick) #prow #peerLive span{display:inline;font-size:12px}
-/* Home-knop op het puzzelscherm: zelfde herkenbare knop als de terugknoppen (afgerond vlak, rand, chevron in de knopkleur). */
-#tbHome{gap:4px;width:auto!important;min-width:44px;padding:6px 14px 6px 9px!important;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:none;color:var(--fg)}
-#tbHome span{font-size:15px;font-weight:800}
-body.phone #prow #tbHome{width:auto;flex:0 0 auto;gap:2px;padding:6px 12px 6px 7px!important}
-body.phone #prow #tbHome svg{width:18px;height:18px;flex:none}
-.peerlivepop{max-height:min(420px,70dvh);overflow:auto;overscroll-behavior:contain;font-size:14px;width:min(340px,calc(100vw - 16px))}
 /* Eén vriendelijke modustaal: symbool + geselecteerde knop + duidelijke rand, zonder gekleurd speelveld. */
 body[data-t=hex][data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
 body[data-t=hex][data-input-mode=cross]{--mode-tint:#626b77;--mode-button:#505965}
-body[data-input-mode] #inputmode button.on,body[data-input-mode] #nmode button.on,body[data-input-mode] #pmode button.on,body[data-input-mode] #mb.on,body[data-input-mode] #mz.on{background:color-mix(in srgb,var(--mode-button) 88%,var(--card))!important;border-color:var(--mode-button)!important;color:#fff!important;box-shadow:none!important}
 
-.peerlive>span{display:inline;min-width:0;overflow:hidden;text-overflow:ellipsis}
-body.phone #prow #peerLive{max-width:44vw}
-
-@media(max-width:359px){
- body.phone #pbot:has(#notewipe:not([style*="none"])) #undo,body.phone #pbot:has(#notewipe:not([style*="none"])) #redo,body.phone #pbot:has(#notewipe:not([style*="none"])) #potb,body.phone #pbot:has(#notewipe:not([style*="none"])) #notewipe,body.phone #pbot:has(#notewipe:not([style*="none"])) #hintb,body.phone #pbot:has(#notewipe:not([style*="none"])) #chk{flex-basis:30px}
- body.phone #pbot:has(#notewipe:not([style*="none"])) #inputmode{min-width:78px}
-}
-@media(max-width:359px){
- body.phone:not(.home):not(.newpick)[data-t=hex] #prow{flex-wrap:wrap;gap:6px}
- body.phone:not(.home):not(.newpick)[data-t=hex] #prow #hexstat{order:10;flex:1 0 100%;width:100%;justify-content:center;margin:0}
-}
-@media(max-width:760px){
- body.phone:not(.home):not(.newpick)[data-t=hex] #prow:has(#peerLive:not([hidden])){flex-wrap:wrap;gap:6px}
- body.phone:not(.home):not(.newpick)[data-t=hex] #prow:has(#peerLive:not([hidden])) #hexstat{order:10;flex:1 0 100%;width:100%;justify-content:center;margin:0}
-}
-body.tablet #topbar #peerLive{width:max-content;height:34px;min-width:0;flex:0 0 auto;padding:5px 11px;font-size:13px;border-radius:999px}
-body.tablet #topbar #peerLive span{max-width:180px}
-/* Dagpuzzels: grote infoknop links, een afzonderlijke speelknop rechts. */
-
-.hlivebadge.liveactivity{white-space:normal;border-radius:14px;text-align:left;max-width:100%;padding:8px 12px}
-.hlivebadge.liveactivity>span{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;row-gap:2px;overflow:visible;line-height:1.4}
-.hlivebadge.liveactivity b{font-size:13px;overflow-wrap:anywhere}
-.hlivebadge.liveactivity small{font-size:12px;color:var(--mut);font-weight:650}
-@media(max-width:760px){
- .hlivebadge.liveactivity>span{display:block}
- .hlivebadge.liveactivity b,.hlivebadge.liveactivity small{display:block}
-}
 /* Vaststaande Binair-vakjes zijn herkenbaar, met een rustiger grijstint. */
 body[data-t=bin] #grid .c.g:not([class*=dg]){background:color-mix(in srgb,var(--line) 22%,var(--card))}
 body[data-t=bin] #grid .c.g.pick:not([class*=dg]){background:color-mix(in srgb,var(--acc) 16%,var(--card))}
 body[data-t=bin] #grid .c.g.dup{background:color-mix(in srgb,var(--dup) 65%,color-mix(in srgb,var(--line) 22%,var(--card)))}
-body[data-input-mode] #nmode .ncb.on i{box-shadow:0 0 0 2px #fff}
+
 /* Gepuzzellig-beeldmerk: strak 2x2 puzzelraster. */
 .brandmark{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;transform:none}
 .brandmark i{display:flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:4px;font-style:normal;font-weight:900;line-height:1;color:#fff}
@@ -930,14 +502,9 @@ body[data-input-mode] #nmode .ncb.on i{box-shadow:0 0 0 2px #fff}
 .authlogo.brandmark i{width:32px;height:32px;border-radius:9px}
 .authlogo.brandmark .brand-star{font-size:21px}.authlogo.brandmark .brand-cross{font-size:31px}.authlogo.brandmark .brand-dot::after{width:12px;height:12px}
 /* Duidelijke feedback bij wisselen van invulstand. */
-#inputmode button.modeflash{animation:inputModeConfirm .34s ease-out}
+
 @keyframes inputModeConfirm{0%{transform:scale(.92)}45%{transform:scale(1.07);filter:brightness(1.14)}100%{transform:scale(1);filter:none}}
-body.phone #pbot #inputmode{padding:2px;border-radius:14px}
-/* Definitieve modusweergave: symbool + volle actieve knop + dezelfde bordrand.
-   Geen extra tekst/statusstip; de inactieve keuze blijft bewust rustig. */
-body[data-input-mode] :is(#inputmode,#nmode,#pmode) button:not(.on){background:color-mix(in srgb,var(--line) 35%,var(--card))!important;border-color:transparent!important;color:var(--mut)!important;box-shadow:none!important}
-body[data-input-mode] :is(#inputmode,#nmode,#pmode) button.on,
-body[data-input-mode] :is(#mb,#mz).on{background:var(--mode-button)!important;border-color:var(--mode-button)!important;color:#fff!important;box-shadow:none!important}
+
 /* Hexcells is bewust de uitzondering: ook het vlak achter de cellen volgt de modus. */
 /* Moduskleuren volgen de markeringen van iedere puzzel.
    Negatieve actie is wit; plaatsen/invullen gebruikt de eigen puzzelkleur.
@@ -953,9 +520,6 @@ body[data-t=mur][data-input-mode=fill]{--mode-tint:#b5483a;--mode-button:#b5483a
 body[data-t=hex][data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc;--mode-fg:#fff;--mode-edge:#2f86bc}
 body[data-t=hex][data-input-mode=cross]{--mode-tint:#35363b;--mode-button:#35363b;--mode-fg:#fff;--mode-edge:#35363b}
 
-body[data-input-mode] :is(#inputmode,#nmode,#pmode) button.on,
-body[data-input-mode] :is(#mb,#mz).on{background:var(--mode-button)!important;border-color:var(--mode-edge)!important;color:var(--mode-fg)!important}
-
 body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srgb,var(--mode-tint) 7%,var(--bg))}
 /* Speelvelden blijven rustig: modus zit in rand + subtiele pagina.
    Hexcells blijft de bewuste uitzondering en gebruikt zijn zachtere oorspronkelijke modusvlak. */
@@ -963,44 +527,19 @@ body[data-t=plus][data-input-mode] #grid,
 body[data-t=bin][data-input-mode] #grid,
 body[data-t=star][data-input-mode] #grid,
 body[data-t=nono][data-input-mode] #grid{background:var(--card)!important}
-/* Bij dynamische kleuren blijft de geselecteerde kleur zelf leidend. */
-body[data-t=nono][data-input-mode=fill] #nmode .ncb.on{background:color-mix(in srgb,var(--mode-button) 24%,var(--card))!important;border-color:var(--mode-button)!important;color:var(--fg)!important;box-shadow:inset 0 0 0 2px var(--mode-button)!important}
-body[data-t=mur][data-input-mode=fill] #inputmode button.on{background:var(--mode-button)!important;border-color:var(--mode-button)!important;color:#fff!important}
-/* Fase 7: persoonlijke hoofdnavigatie en dagvoorkeuren */
-.profileprefs{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px}.profileprefs>small{display:block;font-weight:700;margin-bottom:4px}.prefrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,160px);gap:10px;align-items:center;padding:7px 0}.prefrow select{width:100%}@media(max-width:520px){.prefrow{grid-template-columns:1fr}}
-/* Fase 8: persoonsgericht groepsoverzicht en eerlijke vergelijkingen. */
-.todayperson{margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.todaypersonhead,.todaypuzzle{display:flex;align-items:center;justify-content:space-between;gap:12px}.todaypersonhead{padding-bottom:8px;border-bottom:1px solid var(--line)}
-.todaypersonhead>span{font-size:12px;color:var(--mut);font-weight:750}.todaypuzzle{padding:8px 0;font-size:13px}.todaypuzzle>span:first-child{display:flex;align-items:center;gap:7px;min-width:0}.todaypuzzle i{width:9px;height:9px;border-radius:50%;flex:none}.todaypuzzle small{color:var(--mut)}
-@media(max-width:760px){.todaypuzzle{align-items:flex-start}.todaypuzzle>span:last-child{text-align:right}}
-/* Gegroepeerd Verder puzzelen: één rustige Home-tegel per puzzelsoort; details pas na openen. */.hcontgroup{width:100%}
-/* Verder puzzelen klapt op Home zelf open. */
-details.hcontgroup{display:block;border:0;background:transparent;align-self:start}details.hcontgroup>summary{list-style:none;width:100%;cursor:pointer;position:relative;z-index:1;background:color-mix(in srgb,var(--tc,var(--pc)) 6%,var(--card));border-color:color-mix(in srgb,var(--tc,var(--pc)) 25%,var(--line))}details.hcontgroup>summary::-webkit-details-marker{display:none}
+
 /* Uitklappers worden in core.js geanimeerd, omdat native details-autohoogte op iPad niet betrouwbaar animeert. */
 
-/* Compacte multi-groepenweergave op Home. */.rqok{color:var(--ok);font-weight:800;white-space:nowrap}.mhelpleg{list-style:none;margin:0 0 10px -1.2em;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,transparent);line-height:1.9}.hexdot{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;stroke-width:1.6;stroke-linejoin:round}.hexdot.b{fill:#2f86bc;stroke:#fff}.hexdot.z{fill:#35363b;stroke:#fff}
 /* ===== Designronde 2026-10-25: rustige hiërarchie, minder dashboard/AI-look ===== */
-/* Verder puzzelen: gesloten kaarten blijven keuzes, geen mini-dashboards. */
-details.hcontgroup>summary{box-shadow:none}
-/* Instellingen: visuele secties, zonder voor ieder onderdeel een nieuwe kaartstijl. */
-.authform>.profileprefs{box-shadow:none}
-.authform>label,.profileprefs{scroll-margin-top:18px}
-.authform small{letter-spacing:.01em}
-.profileprefs .mut.sm{line-height:1.45}
 
 /* Designverfijning: functionele lijniconen en schaalbare groepsweergave. */
 .uiicon{width:18px;height:18px;flex:0 0 18px}
 .uiinl{width:1em;height:1em;flex:none;vertical-align:-.15em}
-/* Functionele iconenset: één rustige lijnstijl door de interface. */
-#hintb,#helpb,#ctrlb{align-items:center;gap:7px}
-#hintb .uiicon,#helpb .uiicon,#ctrlb .uiicon{width:17px;height:17px;flex:0 0 17px}
-#more .ic{display:grid;place-items:center}
-#more .ic .uiicon{width:19px;height:19px}
+
 /* Thema-afstemming: patroon als textuur, kaarten als onderdeel van dezelfde achtergrond. */
 body.nieuw{--surface-card:var(--card);--surface-soft:color-mix(in srgb,var(--card) 92%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 82%,transparent);--surface-shadow:color-mix(in srgb,var(--sh) 70%,transparent)}
 body.nieuw::before{opacity:.78}
-body.nieuw.home .hcontgroup{border-color:color-mix(in srgb,var(--line) 62%,transparent)}
-body.nieuw.home .hcontgroup:hover{background:color-mix(in srgb,var(--pc) 4%,var(--surface-card))}
+
 /* Persoonlijke patronen blijven herkenbaar, maar concurreren minder met inhoud. */
 :is(body.home,.stylepreview)[class*="skin-"]::before{opacity:.72}
 .stylepreview{--surface-card:color-mix(in srgb,var(--card) 95%,var(--page-tone))}
@@ -1014,48 +553,35 @@ body.nieuw:not(.home)::before{opacity:.58}
 :root[data-theme=dark] body.nieuw{--tone-puz:16%;--surface-card:color-mix(in srgb,var(--card) 94%,var(--page-tone));--surface-soft:color-mix(in srgb,var(--card) 88%,var(--page-tone));--surface-line:color-mix(in srgb,var(--line) 76%,transparent)}
 :root[data-theme=dark] body.nieuw::before{opacity:.62}
 :root[data-theme=dark] body.nieuw:not(.home)::before{opacity:.48}
-/* Statistiekiconen: compact in gedeelde uitleg; persoonlijke statistieken verfijnen dit verder. */
-.stat-icon{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:0 0 auto}
+
 /* Murdoku-objecten: vaste Gepuzzellig-lijniconen i.p.v. platformemoji. */
 .mobjicon{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.24em;color:currentColor}.ob .mobjicon{width:100%;height:100%;vertical-align:0;filter:drop-shadow(0 2px 1.5px hsl(0 0% 0%/.38))}.mlegicon{display:inline-flex;width:1.8em;height:1.8em;align-items:center;justify-content:center;vertical-align:-.3em}.mlegicon .mobjicon{width:100%;height:100%}
 /* Murdoku: vriendelijke mini-illustraties, met één consistente kleurtaal. */
 .mobjicon .mi-main{fill:color-mix(in srgb,var(--tc,#5f7fa8) 72%,#fff);stroke:none}.mobjicon .mi-dark{fill:color-mix(in srgb,var(--tc,#5f7fa8) 78%,#263342);stroke:none}.mobjicon .mi-light{fill:color-mix(in srgb,var(--tc,#5f7fa8) 22%,#fff);stroke:none}.mobjicon .mi-line{fill:none;stroke:color-mix(in srgb,var(--fg) 72%,transparent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* Murdoku v3: bordspelachtige objectillustraties met stevige contour en vaste kleuren. */
 .mobjicon{overflow:visible}.mobjicon .ta{fill:var(--ca,hsl(var(--th,215) 34% 58%))}.mobjicon .tb{fill:var(--cb,hsl(var(--th,215) 30% 38%))}.mobjicon .tc{fill:var(--cc,hsl(var(--th,215) 40% 90%))}.mobjicon .td{fill:hsl(220 16% 24%)}.mobjicon .tk{fill:hsl(200 35% 52%)}.mobjicon .tw{fill:hsl(0 0% 97%)}.mobjicon .tkb{fill:hsl(220 16% 20%)}.mobjicon .tr{fill:hsl(28 42% 34%)}.mobjicon .tq{fill:hsl(30 48% 56%)}.mobjicon .o2{stroke:hsl(25 25% 12%);stroke-width:.9}.mobjicon .ln2{fill:none;stroke:white;stroke-width:1.3}.mobjicon .ty{fill:hsl(48 92% 70%)}.mobjicon .tg{fill:hsl(125 34% 48%)}.mobjicon .tgd{fill:hsl(125 34% 36%)}.mobjicon .tp{fill:hsl(18 48% 52%)}.mobjicon .tl{fill:hsl(48 90% 70%/.45)}.mobjicon .o{stroke:hsl(25 25% 12%);stroke-width:1.5;stroke-linejoin:round}.mobjicon .ln{fill:none;stroke:hsl(var(--th,215) 30% 30%);stroke-width:.7}.mobjicon .fill{stroke:#111820;stroke-width:1.35;stroke-linejoin:round}.mobjicon .line{fill:none;stroke:#111820;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.mobjicon .line.thin{stroke-width:.85}.mobjicon .dot{fill:#111820}.mobjicon .red{fill:#ee4058}.mobjicon .gray{fill:#7d8794}.mobjicon .blue{fill:#6f9fe8}.mobjicon .blue2{fill:#9fc0f2}.mobjicon .cream{fill:#f7f0dc}.mobjicon .orange{fill:#f29a45}.mobjicon .orange2{fill:#df7d2e}.mobjicon .gold{fill:#e8b94e}.mobjicon .brown{fill:#9b6a43}.mobjicon .green{fill:#63ad68}.mobjicon .terracotta{fill:#c96e50}.mobjicon .charcoal{fill:#3f4855}.mobjicon .cyan{fill:#78c7d6}.mobjicon .teal{fill:#5ba8a0}.mobjicon .purple{fill:#8d6bc4}.mobjicon .pink{fill:#e780ad}.mobjicon .navy{fill:#50668e}
-/* Fase 9: generieke, rustige stap-voor-stap tutorial. */
-.tutorialcard{max-width:34rem}.tutorialprogress{font-size:.82rem;color:var(--mut);margin:.15rem 0 .65rem}.tutorialtext{line-height:1.55;margin:.4rem 0 1rem}.tutorialactions{display:flex;gap:.55rem;justify-content:flex-end;flex-wrap:wrap}.tutorialactions .tutorialskip{margin-right:auto}.tutorialrestart{display:block;margin-top:.8rem;width:max-content;max-width:100%}@media(max-width:560px){.tutorialactions{display:grid;grid-template-columns:1fr 1fr}.tutorialactions .tutorialskip{grid-column:1/-1;width:100%}.tutorialactions button{width:100%}}
+
 /* Puzzelcatalogus: ontdekken, starten en Home-favorieten zijn aparte acties. */
-.puzzlefavstatus{margin:0 4px;color:var(--mut);font-size:13px}.puzzlefavstatus:empty{display:none}.profileprefs .prefrow label{min-width:0}.profileprefs .prefrow b{font-size:.86rem}
+.puzzlefavstatus{margin:0 4px;color:var(--mut);font-size:13px}.puzzlefavstatus:empty{display:none}
 
 /* Rustige, niet-blokkerende motion-laag. State en puzzeltimers wachten nooit op animaties. */
 :root{--motion-fast:160ms;--motion-ui:210ms;--motion-ease:cubic-bezier(.2,.7,.3,1)}
-#hm:not([hidden]),#cm:not([hidden]),.authcover:not([hidden]){animation:gpCoverIn var(--motion-ui) var(--motion-ease) both}
-#hm:not([hidden])>.hc,#cm:not([hidden])>.hc,.authcover:not([hidden])>.authcard{animation:gpDialogIn var(--motion-ui) var(--motion-ease) both}
-#fin:not([hidden]){animation:gpFinIn var(--motion-ui) var(--motion-ease) both}
-.peerlivepop:not([hidden]),#archp.open,#pmp.open{animation:gpPopup var(--motion-fast) var(--motion-ease) both}
+
 body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 @keyframes gpCoverIn{from{opacity:0}to{opacity:1}}
 @keyframes gpDialogIn{from{opacity:.2;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes gpPanelIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes gpFinIn{from{opacity:.2;transform:translate(-50%,7px) scale(.985)}to{opacity:1;transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
- .pagein,#more.open,#hm:not([hidden]),#cm:not([hidden]),.authcover:not([hidden]),#hm:not([hidden])>.hc,#cm:not([hidden])>.hc,.authcover:not([hidden])>.authcard,#fin:not([hidden]),.peerlivepop:not([hidden]),#archp.open,#pmp.open,body.newpick #npm{animation:none!important}
+ .pagein,body.newpick #npm{animation:none!important}
 }
-
 
 /* Laatste consistente paginapolish. */
 :root{--motion-fast:190ms;--motion-ui:270ms;--motion-ease:cubic-bezier(.16,.78,.28,1)}
 
-
 @keyframes gpDialogIn{from{opacity:.08;transform:translateY(10px) scale(.982)}to{opacity:1;transform:none}}
 @keyframes gpPanelIn{from{opacity:.08;transform:translateY(9px)}to{opacity:1;transform:none}}
 
-/* Puzzelmenu: functionele iconen overal dezelfde lijnstijl. */
-#more .themeMenu .uiicon,#pmp .themeMenu .uiicon{width:18px;height:18px;display:block;margin:auto}
-#reset b{display:grid;place-items:center}
-#reset b .uiicon{width:18px;height:18px}
-#reset{color:var(--fg)!important}
-#reset.arm{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 45%,var(--line))!important}
 /* Licht thema: warmer papier, duidelijkere lagen en iets meer Gepuzzellig-karakter. */
 :root[data-theme=light]{--bg:#f7f3ec;--card:#fffdf9;--line:#e2d9ca;--sh:rgba(70,50,20,.08)}
 :root[data-theme=light] body.home.nieuw::before{opacity:1;filter:saturate(1.08) contrast(1.04)}
@@ -1069,66 +595,27 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 /* Pre-live polish v198: neutrale hoofdnavigatie, veilige iPad-randen en ruimere groepschevrons. */
 @supports (padding-top:env(safe-area-inset-top)){body{background-color:var(--bg)}}
 
-
-/* v199: paginanavigatie links en menu-identiteit op één vaste lijn. */
-.authdialoghead{grid-template-columns:44px minmax(0,1fr) 44px!important}
-.authdialoghead .authx{grid-column:1!important;grid-row:1;justify-self:start}
-.authdialoghead h2{grid-column:2!important;grid-row:1;padding-left:0!important;text-align:center}
-#more #authbtn{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left}
-#more #authbtn>span{min-width:0}
-#more .mlist #reset{color:var(--fg)}
-#more .mlist #reset .ic{color:var(--mut)}
-#more .mlist #reset.arm{color:#c22}
-#more .mlist #reset.arm .ic{color:currentColor}
-/* v200: Profiel en Groep gebruiken op alle schermgroottes hetzelfde volledige-paginamodel. */
-
-@media(max-width:760px){.authdialoghead{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
-#authbtn .authpersonicon{width:22px;height:22px;flex:0 0 22px}
-#more #authbtn{justify-content:flex-start}
-
 /* Actieve hoofdnavigatie is een duidelijke bestemming, niet alleen een klein bolletje. */
-/* Betekenisvolle kleur blijft zichtbaar zonder het hele menu bont te maken. */
-#more #streak{display:flex;align-items:center;gap:8px;color:var(--fg)}
-#more #streak .streakicon{width:21px;height:21px;color:#e88918;fill:color-mix(in srgb,#e88918 18%,transparent)}
-#more .themeMenu button.on{color:var(--pc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 35%,var(--line))}
-#more #authbtn .authpersonicon{color:var(--pc)}
-#more .mlist #reset.arm{background:color-mix(in srgb,#d33 14%,transparent);color:#c22}
-
 
 /* Niet-puzzelweergaven houden overal een natuurlijk verticaal iOS-scrolloppervlak. */
-body.home #home,#side,#more{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+body.home #home{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 body.home #home{min-height:calc(100dvh + 2px)}
 body:not(.home) #stage{overscroll-behavior:none}
 /* v203: touchzones onzichtbaar, chevrons lucht, echte scrolloppervlakken en stabiele reveals. */
 /* Alle app-/menu-/overzichtspagina's zijn echte verticale scrollers; het puzzelbord blijft vast. */
 body.home{overflow:hidden}
 body.home #home{height:calc(100dvh - var(--safe-top));min-height:calc(100dvh - var(--safe-top));overflow-y:scroll!important;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:max(2px,env(safe-area-inset-bottom))}
-#side,#more{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}
+
 body:not(.home):not(.newpick){overflow:hidden}
 body:not(.home):not(.newpick) #stage{overscroll-behavior:none}
-
 
 @media(prefers-reduced-motion:reduce){.pagein{animation:none!important}}
 
 /* Binair-potlood iets terug voor meer onderscheid met definitieve invoer. */
 body[data-t=bin] .c .nt{left:7%;top:6%;width:58%;height:58%;opacity:.54}
 
-/* v210: bestaande presence hersteld; op iPhone blijft de onlineknop bewust compact. */
-@media(max-width:560px){
- body.phone .peerlive{min-height:30px;padding:4px 8px;gap:5px;font-size:11px}
- body.phone .peerlive>i{width:7px;height:7px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 15%,transparent)}
- body.phone #prow #peerLive{min-height:30px;max-width:44vw;padding:4px 7px;gap:5px}
- body.phone #prow #peerLive span{font-size:11px}
- body.phone.home .hlivebadge.liveactivity{padding:6px 9px}
- body.phone.home .hlivebadge.liveactivity b{font-size:12px}
- body.phone.home .hlivebadge.liveactivity small{font-size:10px}
-}
 /* v225 pre-live interactiepolish: functionele kleur, Murdoku-lagen en controlefeedback. */
-#potb:not(.on)>span:first-child{color:#7455b8;font-weight:850}
-#hintb .uiicon{color:#c58a18}
-#chk{color:color-mix(in srgb,var(--ok) 82%,var(--fg))}
-#tools #undo b,#tools #redo b{color:color-mix(in srgb,var(--pc) 72%,var(--fg))}
-#helpb .uiicon,#ctrlb .uiicon{color:color-mix(in srgb,var(--pc) 62%,var(--fg))}
+
 #grid.checkgood,#mgrid.checkgood{animation:boardCheckGood 2.5s ease-out}
 #grid.checkbad,#mgrid.checkbad{animation:boardCheckBad 4.5s ease-out}
 @keyframes boardCheckGood{0%,60%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 85%,transparent),0 0 18px 2px color-mix(in srgb,var(--ok) 40%,transparent)}}
@@ -1159,9 +646,7 @@ body:not(.phone) .appnav{top:0;padding:calc(var(--safe-top,0px) + 8px) 16px 8px;
 body.phone .appnav{bottom:0;padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);border-top:1px solid var(--line)}
 body.phone .appnav button{flex-direction:column;gap:2px;min-height:50px;font-size:12px}
 body.hasnav:not(.phone){padding-top:var(--navh)}
-/* ===== S41e Home (B13): rustige kop, vaste kolommen, lijsten in je eigen kleur ===== */
-.hbig.soft{background:color-mix(in srgb,var(--line) 45%,var(--card));color:var(--fg)}
-.hbig{border:0;box-shadow:none;flex:1;min-height:48px;border-radius:14px;padding:0 12px;background:var(--pc-btn,var(--pc));color:var(--on-pc,#fff);font-size:15px;font-weight:800}
+
 /* ===== Herontwerp (Peter 14 december): logo en weergave in de balk, de reeks rechtsboven op Home ===== */
 .appnav .navlogo,.appnav .navtheme{display:none}
 body:not(.phone) .appnav:not([hidden]){display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
@@ -1172,58 +657,12 @@ body:not(.phone) .appnav .navlogo{display:inline-flex;justify-self:start;gap:10p
 @media(max-width:900px){body:not(.phone) .appnav .navlogo{gap:0;font-size:0}}
 body:not(.phone) .appnav .navtheme{display:grid;justify-self:end;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--home-accent,var(--pc)) 10%,var(--card));color:var(--home-accent,var(--pc))}
 .navtheme .uiicon{width:20px;height:20px}
-.navthemepop{position:fixed;z-index:90;top:calc(var(--navh,60px) + 6px);right:16px;width:260px;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 10px 30px var(--sh)}
-.navthemepop[hidden]{display:none}
-.navthemepop>b{display:block;margin:2px 4px 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.navthemepop .themeMenu{margin:0}
-/* ===== Herontwerp stap 2 (Peter 14 december): Puzzel van de dag als eigen kaart in de kleur van die puzzel ===== */
-@media(max-width:400px){.hbig{font-size:14px;padding:0 6px}}
-/* ===== S41e2 Puzzelen (B13): vaste rij per puzzel, Start rechts ===== */
-.prefrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px}
-.prefrow .ticon{width:26px;height:26px;border-radius:7px;font-size:13px;box-shadow:none}
-@media(max-width:400px){.prefrow{grid-template-columns:26px minmax(0,1fr)}.prefrow .htheme{grid-column:2}}
-/* S41h deel 2: instellingen op de plek zelf. */
-.setform{display:flex;grid-column:2;gap:8px}
-.setform input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:2px solid var(--pc-btn,var(--pc));border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px}
-.setform .hbig{flex:none;min-height:44px}
-.stylechips{display:flex;flex-wrap:wrap;gap:8px}
-.stylechips button{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,var(--card));box-shadow:none;color:var(--fg);font-size:14px;font-weight:700}
-.stylechips button.on{background:var(--pc-btn,var(--pc));color:var(--on-pc,#fff)}
-.uxsheet .stylepreview{min-height:120px;margin-top:10px;gap:16px}
-.uxitem{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px}
-.uxitem>span{display:flex;flex-direction:column;min-width:0}
-.uxitem small{font-size:13px;overflow-wrap:anywhere}
-.uxnote{color:var(--mut);line-height:1.4}
-.uxadmin{margin:14px 2px 0;font-size:14px}
-.uxadmin a{color:var(--pc-btn,var(--pc));font-weight:800;text-decoration:none}
+
 /* S41h deel 3: Groepsinstellingen als pagina, groep kiezen als paneel. */
-/* Terugknop linksboven (Peter 13 december: moet herkenbaar zijn als knop): afgerond vlak met rand, chevron in de knopkleur. */
-.gscode{justify-content:space-between}
-.gscode code{font-size:22px;font-weight:900;letter-spacing:.12em}
-.gscode .hbig{flex:none;min-height:40px}
-.uxitem.gscode{justify-content:space-between}
-.uxitem.gscode>span{flex:1}
-.uxitem.gscode code{font-size:17px;font-weight:900;letter-spacing:.1em}
-.uxarea{width:100%;box-sizing:border-box;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
-.uxlinkout{display:grid;gap:8px;margin-top:12px}
-.uxlinkout[hidden]{display:none}
-.uxlinkout input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
-.uxpick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--fg);text-align:left}
-.uxpick b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.uxpick span{font-size:13px}
-.uxpick[aria-current]{background:color-mix(in srgb,var(--pc) 8%,var(--card))}
-.uxpick .uxcheck{color:var(--pc-btn,var(--pc));font-weight:900}
-.uxform{margin-top:2px}
-.uxform input{font-size:16px}
+
 /* S41i: persoonlijke pagina volgens het ontwerp. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pvrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto 18px;align-items:center;column-gap:12px;width:100%;padding:12px 14px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--fg);text-align:left}
-.pvrow .ticon{width:30px;height:30px;border-radius:8px;font-size:15px;box-shadow:none}
-.pvok{color:var(--ok);font-size:13px;font-weight:800}
-.pvbad{color:var(--bad);font-weight:800}
-.pvhint{display:inline-flex;align-items:center;gap:2px;color:#9a6a00;font-weight:800}
-.pvic{width:14px;height:14px}
-.pvm{gap:8px;font-size:13px}
+
 /* Jaaroverzicht: banner op de persoonlijke pagina (december tot half januari) en de dia's. */
 .jaar{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 22px);color:#fff;cursor:pointer}
 .jaarbar{display:flex;gap:4px}
@@ -1242,31 +681,7 @@ body:not(.phone) .appnav .navtheme{display:grid;justify-self:end;place-items:cen
 .gbav{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0;border:2px solid var(--c);border-radius:50%;background:var(--card);box-shadow:none;color:var(--c);font-size:14px;font-weight:900;min-height:0}
 .gbav.done{background:var(--c);color:#fff}
 .gbav.done::after{content:"✓";position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;line-height:1}
-.ddpeople .pvm{gap:8px}
-/* S41k: dagpuzzel op Home klapt open zoals de rest van de app: zacht vlak, vaste kolommen. */
-.ddpeople{display:grid;grid-template-columns:minmax(0,auto) auto 1fr;align-items:center;gap:6px 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--line) 22%,var(--card));font-size:14px}
-.ddpeople>*{min-height:28px;display:flex;align-items:center;min-width:0}
-.ddpeople>b{justify-content:flex-end;font-variant-numeric:tabular-nums}
-.ddnm{font-weight:800}
-.ddnote{grid-column:1/-1;font-size:13px}
-/* S41f: puzzelschermen in de nieuwe stijl (bord ongewijzigd): plat gereedschap, kop met titel, hint- en Klaar-kaart als de panelen elders. */
-:is(#pbot,#prow,#topbar,#fin) button{box-shadow:none}
-#pbot button:not(.on){background:color-mix(in srgb,var(--line) 35%,var(--card));border-color:transparent}
-body.phone #prow #tbTitle{flex:1;justify-content:center;gap:8px;min-width:0;cursor:pointer}
-body.phone #prow #tbTitle>div{min-width:0}
-body.phone #prow #tbTitle b{font-size:15px}
-body.phone #prow #tbTitle small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.phone #prow #tbTitle .ticon{width:26px;height:26px;border-radius:7px;font-size:12px;box-shadow:none}
-body.phone #prow #tbTitle .tbtime{font-variant-numeric:tabular-nums}
-body.phone[data-t=hex] #prow #tbTitle{display:none}
-#hint .hhtic{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;background:color-mix(in srgb,#9a6a00 14%,var(--card));color:#9a6a00;vertical-align:middle}
-#hint .hhtic .pvic{width:17px;height:17px}
-#hint .hx svg,#fin .hx svg{width:16px;height:16px}
-.fhd{display:flex;align-items:center;gap:10px}
-.fhd .mut{display:block;font-size:13px}
-.fchk{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--pc);color:#fff}
-.fchk svg{width:20px;height:20px}
-#fin .fres .pvm{display:flex;gap:8px;font-size:14px}
+
 /* Eén rustige bewegingsstijl: pagina's komen kort en zacht binnen (220 ms), uitklappen 240 ms, indrukken 120 ms, allemaal met dezelfde curve. */
 .pagein{animation:gpPageIn .32s cubic-bezier(.22,1,.36,1) both}
 /* View Transitions: de pagina vervaagt zacht in de volgende; de navigatiebalk blijft staan. */
@@ -1277,3 +692,8 @@ body.phone[data-t=hex] #prow #tbTitle{display:none}
 @keyframes gpVtUit{to{opacity:0}}
 @keyframes gpVtIn{from{opacity:0}}
 @keyframes gpPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Toetsenbord op het bord, en knijpen om in te zoomen */
+[data-ux-cell]:focus-visible{outline:3px solid var(--pc);outline-offset:-3px;z-index:3}
+#grid,#grid .c,#mgrid,#mgrid .mc,#hexsvg,#hexsvg svg,#mpal,#mpal .pb{touch-action:pinch-zoom!important}
+[data-ux-clue]:focus-visible,[data-ux-line]:focus-visible{outline:3px solid var(--pc);outline-offset:-2px}

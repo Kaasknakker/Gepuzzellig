@@ -171,7 +171,7 @@ assert.equal(suppressed,false,'a separate click elsewhere is not swallowed');
 // Scrolls in account dialogs must not toggle the underlying Murdoku mode or
 // suppress the browser's Pencil scroll gesture.
 const modalEvents={},modal=vm.createContext({S:{type:'mur',p:{},mxm:false},document:{addEventListener:(name,fn)=>{(modalEvents[name]??=[]).push(fn)}}});
-vm.runInContext(section('const BGX=','/* Verborgen tik-meter'),modal);
+vm.runInContext(section('const BGX=','$("#nf").onpointerdown'),modal);
 let modalPrevented=false;
 const modalEvent={pointerType:'pen',button:0,changedTouches:[{touchType:'stylus'}],target:{closest:s=>s.includes('.authcover')?{}:null},preventDefault(){modalPrevented=true}};
 for(const name of ['pointerdown','touchstart','touchend'])for(const fn of modalEvents[name]||[])fn(modalEvent);
@@ -194,7 +194,7 @@ const dismiss=vm.createContext({window:{addEventListener:(name,fn)=>dismissHandl
 vm.runInContext(core.slice(0,core.indexOf('function fastPenUI(')),dismiss);
 for(const navigation of [false,true]){
  open=true;let stopped=false;
- const e={target:{closest:s=>navigation&&s==='#tbHome,#tbMore,#pm'},preventDefault(){stopped=true},stopImmediatePropagation(){stopped=true}};
+ const e={target:{closest:s=>navigation&&s==='#tbHome,#tbMore'},preventDefault(){stopped=true},stopImmediatePropagation(){stopped=true}};
  dismissHandlers.pointerdown(e);assert.equal(open,false);assert.equal(stopped,!navigation,'navigation acts immediately; background only dismisses');
  stopped=false;dismissHandlers.pointerdown(e);assert.equal(stopped,false,'next contact is not swallowed');
 }
@@ -217,7 +217,7 @@ const home=vm.createContext({progressDeletedAt:()=>0,rememberProgressDeletion:()
  UX:{saves:new Map(),storage:(k,v)=>{status={...status,...v}},paintStorage(){}},
  $:id=>elements[id]??={value:'test',hidden:false,classList:{remove(){}}},
  document:{body:{classList:{add:x=>flags.add(x),remove:x=>flags.delete(x),contains:x=>flags.has(x)}}},
- clearOnline(){},pingOnline(){},clearHint(){},toggleSide(){},tapMode(){},renderHome(){rendered=true},HOME:{dicht(){}},PUZZELEN:{dicht(){}},pageIn(){},soft(r){r()},cloudClearProgress(){},
+ clearOnline(){},pingOnline(){},clearHint(){},RAND:{menu(){}},tapMode(){},renderHome(){rendered=true},HOME:{dicht(){}},PUZZELEN:{dicht(){}},pageIn(){},soft(r){r()},cloudClearProgress(){},
  window:{scrollTo(){},PD_DB:{saveProgress:o=>{noNestedArrays(o.entry);captured=o.entry;if(failSave)throw new Error('save failed');return Promise.resolve()}}}
 });
 for(const [a,b]of [

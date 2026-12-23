@@ -1,0 +1,202 @@
+/* De rand om de puzzel (bovenbalk, knoppen, menu, hint, uitslag) en alle vensters. Regels, maten en kleuren: docs/VORMGEVING.md.
+   - De kleur staat op body (RAND.kleur in js/rand.js); vlak, rand en tekst volgen daaruit, zie .v-k in css/vorm.css.
+   - De plek van bord, knoppen en hintkaart rekent js/layout.js uit (--rail-x, --layout-top, --card-left ...). */
+#topbar,#pbot,#more{display:none}
+body:not(.home) #topbar{display:flex}
+body:not(.home):not(.newpick) #pbot{display:flex}
+body.layout-tray-open #pbot{visibility:hidden}
+body.newpick #tbMid{visibility:hidden}
+body.newpick #tbMore{display:none}
+
+/* Bovenbalk: terug, titel, stand van de puzzel, wie er online is, menu */
+#topbar{position:sticky;top:0;z-index:30;align-items:center;gap:12px;box-sizing:border-box;margin-top:calc(-1*var(--safe-top));padding:calc(6px + var(--safe-top)) max(16px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));border-bottom:1px solid var(--v-lijn);background:var(--card);color:var(--fg)}
+#topbar button,#pbot button{display:inline-flex;align-items:center;margin:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-weight:800}
+#topbar #tbHome{gap:4px;flex:none;min-width:44px;min-height:44px;padding:0 12px 0 8px;border-radius:14px;color:var(--k-tekst);font-size:15px;line-height:21px}
+#topbar #tbMore{flex:none;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--v-lijn);border-radius:50%}
+#tbTitle{display:flex;align-items:center;gap:12px;min-width:0}
+#tbTitle .v-rt>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtime,#time,#hexstat b{font-variant-numeric:tabular-nums}
+#tbMid{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;min-width:0}
+#hexstat{display:flex;gap:8px}
+body[data-t=hex] #tbMid{flex-shrink:0}
+#msg:not(:empty),#time,#hexstat>span,#topbar .peerlive{position:relative;display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;min-height:36px;padding:0 16px;border-radius:999px;background:var(--v-vlak);font-size:13px;line-height:18px;font-weight:800;white-space:nowrap}
+#msg:not(:empty){display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:36px;background:var(--k-vlak);color:var(--k-tekst)}
+#msg.good:not(:empty){color:var(--v-goed)}#msg.warn:not(:empty){color:var(--v-fout)}
+#time{flex:none;cursor:pointer}#time.hid{color:var(--v-zacht)}
+#hexstat b{font-size:17px;line-height:22px}
+#hexstat.hl>:first-child{outline:3px solid var(--v-hint);outline-offset:2px}
+.peerlive span{display:flex;gap:4px}
+#topbar .peerlive{flex:none;gap:8px;border:1px solid var(--v-lijn);background:none}
+#topbar .peerlive[hidden]{display:none}
+.peerlive i{width:12px;height:12px;border-radius:50%;background:var(--v-goed)}
+/* De labels zijn 36 hoog; het tikvlak is 44. */
+#time::after,.peerlive::after{content:"";position:absolute;inset:-4px 0}
+
+/* De uitslag van Controleren staat even in de bovenbalk, op de plek van de titel. */
+#checkfeedback{position:fixed;z-index:100;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 16px;border-radius:14px;color:#fff;font-size:17px;line-height:22px;font-weight:800;white-space:nowrap;overflow:hidden}
+#checkfeedback:empty{display:none}
+#checkfeedback.good{background:#207643}#checkfeedback.warn{background:#b63939}
+
+/* Knoppen bij het bord. Gekozen is gevuld in de kleur van de puzzel; de rest is rustig. */
+#pbot{position:fixed;z-index:30;box-sizing:border-box;border:1px solid var(--v-lijn);background:var(--card);color:var(--fg)}
+#pbot .pgrp.leeg{display:none}
+#pbot button{gap:6px;box-sizing:border-box;min-width:0;border-radius:12px;font-size:13px;line-height:18px;white-space:nowrap}
+#pbot button:disabled{opacity:.4}
+#inputmode,#nmode,#pmode{display:flex}
+#pbot .modes button{background:var(--v-vlak)}
+#pbot .modes .on{background:var(--k-knop);color:#fff;box-shadow:none}
+.ncb i{display:block;width:20px;height:20px;border-radius:6px;background:var(--cc)}
+#pbot .on.ncb i{outline:2px solid #fff}
+#mb svg{fill:#2f9fe8;stroke:#2f9fe8}#mz svg{fill:#35363b;stroke:var(--v-zacht)}
+#pbot :is(#mb,#mz).on svg{stroke:#fff}
+#pbot #potb.on{background:color-mix(in srgb,var(--v-hint) 18%,var(--card));color:var(--v-hint);box-shadow:inset 0 0 0 2px var(--v-hint)}
+:is(#topbar,#pbot,#hint) :is(button,summary,[tabindex]):focus-visible{outline:3px solid var(--k-tekst);outline-offset:2px}
+.modeflash{animation:inputModeConfirm .34s ease-out}
+
+/* Groot scherm: een kolom links van het bord */
+body.tablet #pbot{left:var(--rail-x,8px);top:var(--rail-y,var(--layout-top));flex-direction:column;width:128px;max-height:var(--layout-height);padding:8px;border-radius:20px;overflow:auto}
+.tablet .pgrp,.tablet :is(#inputmode,#nmode,#pmode){flex-direction:column;gap:6px}
+.tablet .pgrp{display:flex}
+.tablet .pgrp:not(.leeg)~.pgrp:not(.leeg){margin-top:8px;padding-top:8px;border-top:1px solid var(--v-lijn)}
+.tablet .pgrp.g1{flex-direction:row}
+.tablet #pbot button{width:100%;min-height:44px;padding:0 6px}
+.tablet #pmode svg{width:16px}
+.tablet #pbot .g1 button,.tablet #nmode.ncolor button{justify-content:center;padding:0}
+.tablet .g1 span,.tablet .ncolor span{display:none}
+.tablet #nmode.ncolor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* iPhone: een balk onderaan met alleen tekens (bij Hexcells is er plaats voor woorden) */
+.phone #pbot{left:0;right:0;bottom:0;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-width:1px 0 0}
+.phone .pgrp,.phone .pgrp.leeg{display:contents}
+.phone #pbot button{flex:1 1 0;justify-content:center;height:48px;padding:0}
+.phone :is(#inputmode,#nmode,#pmode){flex:2.6 1 0;gap:4px;min-width:0}
+.phone #nmode.ncolor{flex-grow:5}
+.phone[data-t=hex] #pbot button{gap:8px;font-size:17px;line-height:22px}
+.phone:not([data-t=hex]) #pbot span{display:none}
+.phone #topbar{flex-wrap:wrap;gap:6px 8px;padding-left:4px;padding-right:12px}
+.phone #tbHome{width:44px;justify-content:center;padding:0}
+.phone #topbar #tbHome{padding:0}
+.phone #tbHome span,.phone :is(#msg,#time),.phone:not([data-t=hex]) #tbMid,.phone.newpick #tbMid{display:none}
+.phone #tbTitle{flex:1;gap:8px;min-height:44px;cursor:pointer}
+.phone #tbMid{order:9;flex-basis:100%}
+.phone #topbar .peerlive{padding:0 12px}
+.phone #hexstat>span{min-height:28px}
+@media(max-width:360px){.phone .peerlive .v-woord{display:none}}
+
+/* Menu en andere kaarten die zweven */
+#more.open{display:flex}
+#more,.peerlivepop,.savepop,.navthemepop{position:fixed;z-index:54;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);box-shadow:0 12px 32px var(--sh);touch-action:pan-y}
+.v-pagina [hidden]{display:none}
+.v-pagina.v-los{max-width:none;margin:0;gap:16px}
+#more{top:calc(var(--safe-top) + 60px);right:max(8px,env(safe-area-inset-right));width:min(320px,calc(100vw - 16px));max-height:calc(100dvh - var(--safe-top) - 72px);gap:0;padding:8px}
+#more>button{display:flex;align-items:center;gap:12px;flex:none;width:100%;min-height:44px;padding:0 12px;border-radius:12px;font-weight:800}
+#more>button[hidden]{display:none}
+#more>button:disabled{opacity:.4}
+#more>button>svg{color:var(--v-zacht)}
+#more>button>span{flex:1}
+#more .arm{color:var(--v-fout)}
+#more hr{flex:none;width:calc(100% - 24px);height:0;margin:8px 12px;border:0;border-top:1px solid var(--v-lijn)}
+#more [role=switch]::after{content:"";flex:none;box-sizing:border-box;width:48px;height:28px;border-radius:999px;background:radial-gradient(circle at 14px 50%,var(--card) 10px,transparent 10.5px) var(--v-zacht)}
+#more [role=switch][aria-checked=true]::after{background:radial-gradient(circle at 34px 50%,var(--card) 10px,transparent 10.5px) var(--k-knop)}
+#weergave{padding:4px 12px}
+:is(#weergave,.navthemepop) .v-keuze{background:var(--v-vlak)}
+:is(#weergave,.navthemepop) .v-keuze button{flex:1;padding:0 4px}
+#more>:is(p,div:last-of-type){padding:4px 12px}
+.v-pagina.peerlivepop{gap:4px;width:min(340px,calc(100vw - 16px));max-height:70dvh;padding:16px}
+.peerlivepop .v-rij{padding:4px 0}
+.v-pagina.savepop{right:8px;gap:12px;width:min(320px,calc(100vw - 16px));padding:16px}
+.v-pagina.navthemepop{top:calc(var(--navh,60px) + 8px);right:16px;gap:12px;width:280px;padding:16px}
+:is(.peerlivepop,.savepop,.navthemepop)[hidden]{display:none}
+#topbar .savewarn,.savewarn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:none;box-shadow:none;color:var(--v-hint)}
+.savewarn svg{width:24px;height:24px}
+#topbar .savewarn.idle,.savewarn[hidden]{display:none}
+
+/* Vensters: iPhone van onderen, groot scherm in het midden */
+.uxcover{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:16px;background:rgba(31,28,24,.45)}
+.uxcover[hidden],.authcover[hidden]{display:none}
+.uxsheet{box-sizing:border-box;border:1px solid var(--v-lijn);width:min(560px,100%);max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding:0 24px 24px;border-radius:20px;background:var(--card);box-shadow:0 12px 32px var(--sh);touch-action:pan-y}
+.v-pagina.uxsheet{gap:0;padding:0 24px 24px}
+.uxhead{position:sticky;top:0;z-index:1;margin:0 -24px;padding:16px 24px 12px;background:var(--card)}
+.uxsheet>*{flex:none}
+.uxbody{gap:16px}
+.uxbody .v-bewerk{display:flex}
+.v-pagina .v-knop.v-fout{color:var(--v-fout)}
+.uxbody .v-naam:is(h3){margin-top:8px}
+.uxbody a{color:var(--k-tekst);font-weight:800}
+.uxbody p:empty{display:none}
+.uxbody .v-wikkel .v-rt{flex-basis:96px}
+.phone .uxcover{place-items:end stretch;padding:0}
+.phone .uxsheet{width:100%;border-radius:20px 20px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.phone .uxsheet::before{content:"";display:block;flex:none;width:40px;height:4px;margin:8px auto 0;border-radius:999px;background:var(--v-lijn)}
+.phone .uxhead{margin:0 -16px;padding:8px 16px 12px}
+.v-punten{display:flex;flex-direction:column;gap:8px;margin:0;padding-left:20px}
+.v-uitlegrij{align-items:baseline}
+.v-uitlegrij>b{flex:0 0 36%}.v-uitlegrij>span{flex:1;min-width:0}
+.uxbody kbd{display:inline-block;padding:4px 8px;border-radius:8px;background:var(--v-vlak);font:inherit;font-size:13px;line-height:18px}
+.v-veld,.v-invoer input{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:12px 16px;border:2px solid var(--v-lijn);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-size:17px;line-height:22px;resize:vertical;-webkit-user-select:text;user-select:text}
+:is(.v-veld,.v-invoer input,.v-bewerk input):focus{outline:none;border-color:var(--k-knop)}
+.v-invoer{display:flex;gap:8px}
+.v-kleuren,.v-chips{display:flex;flex-wrap:wrap;gap:8px}
+.v-pagina .v-kleuren button{width:44px;height:44px;border:6px solid var(--card);border-radius:50%;background:var(--k)}
+.v-pagina .v-kleuren [aria-pressed=true]{box-shadow:0 0 0 3px var(--fg)}
+.v-pagina .v-chips button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--v-vlak);font-weight:800}
+.v-pagina .v-chips [aria-pressed=true]{background:var(--k-knop);color:#fff}
+.v-pagina .stylepreview{display:block;min-height:0;margin:0;padding:24px;border:1px solid var(--v-lijn);border-radius:20px}
+
+/* Welkom en aanmelden */
+.authcover{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:max(16px,var(--safe-top)) 16px max(16px,env(safe-area-inset-bottom));background:var(--bg)}
+.v-pagina.authcard{box-sizing:border-box;width:min(420px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:24px;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);touch-action:pan-y}
+.authcard .authlogo{align-self:center}
+#authgate .authcard{text-align:center}
+.authcard .v-bewerk{display:flex}
+.v-of{display:flex;align-items:center;gap:12px;color:var(--v-zacht)}
+.v-of::before,.v-of::after{content:"";flex:1;height:1px;background:var(--v-lijn)}
+.authwho{display:flex;align-items:center;gap:12px}
+.authwho:empty{display:none}
+.authwho>div{flex:1;min-width:0}
+.authwho :is(b,small){display:block;overflow-wrap:anywhere}
+.authwho small{color:var(--v-zacht);font-size:13px;line-height:18px}
+.authavatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--k-knop);color:#fff;font-size:17px;font-weight:800;object-fit:cover}
+
+/* Hint: een kaart naast het bord, op de iPhone een strook onderaan */
+#hint{display:none;position:fixed;z-index:40;left:var(--card-left);top:var(--card-top);width:var(--card-width);height:var(--card-height);box-sizing:border-box;flex-direction:column;gap:8px;padding:4px 16px 16px;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);color:var(--fg);box-shadow:0 12px 32px var(--sh);font-size:15px;line-height:21px;font-weight:600;overflow:hidden}
+#hint>*{flex:none}
+#hint :is(p,h2,ol){margin:0}
+#hint button{margin:0;border:0;box-shadow:none;font:inherit;font-weight:800}
+#hint .hht{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:44px;font-size:17px;line-height:22px;font-weight:800}
+.hhtic{display:grid;color:var(--v-hint)}
+#hint .hx{position:absolute;top:4px;right:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:none;color:var(--v-zacht)}
+#hint .hx svg{width:20px;height:20px}
+#hint .layout-copy{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.layout-copy>*{flex:none}
+#hint :is(.hintprogress,.hintlegend,.hintusage){color:var(--v-zacht);font-size:13px;line-height:18px}
+.hintsteps{display:grid;gap:8px;padding-left:20px}
+.hintdetails summary{display:list-item;align-content:center;min-height:44px;color:var(--k-tekst);font-weight:800;cursor:pointer}
+#hint .hintfocus{display:flex;align-items:center;min-height:44px;padding:0;background:none;color:var(--k-tekst)}
+#hint .hintfocus[aria-pressed=true]{text-decoration:underline}
+.layout-actions{display:flex;gap:8px;flex:none}
+#hint .hintnext{flex:1;min-width:0;min-height:48px;padding:4px 12px;border-radius:14px;background:var(--k-knop);color:#fff;font-size:17px;line-height:22px}
+#hint .hintback{flex:none;min-width:64px;min-height:48px;padding:0 12px;border-radius:14px;background:var(--v-vlak);color:var(--fg)}
+#hint.layout-tray{gap:4px;padding:4px 16px calc(12px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:20px 20px 0 0;left:0;width:100%}
+#hint.layout-tray :is(.hintprogress,.hintusage){display:none}
+
+/* Uitslag na het oplossen */
+#fin{position:fixed;left:50%;bottom:12px;z-index:46;transform:translateX(-50%);box-sizing:border-box;width:min(560px,calc(100vw - 16px));max-height:80dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);color:var(--fg);box-shadow:0 12px 32px var(--sh);touch-action:pan-y}
+#fin[hidden]{display:none}
+#fin .v-pagina{padding:16px}
+.v-uitkomst{justify-content:flex-start;gap:4px 16px;padding:16px}
+.v-krap .v-rij{min-height:44px}
+.v-finknop{flex-wrap:wrap;gap:12px}
+.v-pagina .v-finknop .v-knop{flex:1 1 auto;padding:4px 12px}
+.v-volgende{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:8px}
+.v-pagina .v-volgende button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;background:var(--v-vlak)}
+@media(max-width:760px){.v-uitkomst{flex-direction:row;align-items:center}.v-volgende{grid-template-columns:repeat(2,minmax(0,1fr))}.v-pagina .v-volgende .v-tekst{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+@media(max-width:360px){.v-volgende{grid-template-columns:minmax(0,1fr)}}
+
+@media(prefers-reduced-motion:no-preference){
+ .uxcover:not([hidden]),.authcover:not([hidden]){animation:gpCoverIn var(--motion-ui) var(--motion-ease) both}
+ .uxcover:not([hidden])>.uxsheet{animation:gpDialogIn var(--motion-ui) var(--motion-ease) both}
+ #fin:not([hidden]){animation:gpFinIn var(--motion-ui) var(--motion-ease) both}
+ #more.open,:is(.peerlivepop,.savepop,.navthemepop):not([hidden]){animation:gpPopup var(--motion-fast) var(--motion-ease) both}
+}
