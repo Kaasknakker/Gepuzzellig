@@ -18,9 +18,9 @@
 
 ## Aangesloten schermen
 
-- **Persoonlijke pagina** (`mePageHtml` in core.js), alleen je eigen pagina.
-  - De motor krijgt precies dezelfde rijen als de statistiekenpagina (`statsRows`). Daarin is een dagpuzzel die je zowel op het grote scherm als op de telefoon maakte al samengevoegd, en de resultaten gelden voor de gekozen groep. Het totaal in het verhaal is daardoor gelijk aan "alles" op de statistiekenpagina.
-  - Zolang er geen nieuwe resultaten zijn, krijgt de motor dezelfde lijst (`PVROWS`) en rekent hij niet opnieuw.
+- **Profiel** (`js/profiel.js`), alleen je eigen pagina: `mine()` levert de zinnen in het hoofdvlak en Mooie momenten (hetzelfde moment staat er één keer).
+  - De motor krijgt precies dezelfde rijen als Alle cijfers (`statsRows`, via `alleenIk`). Daarin is een dagpuzzel die je zowel op het grote scherm als op de telefoon maakte al samengevoegd, en de resultaten gelden voor de gekozen groep. Het totaal in het hoofdvlak is daardoor gelijk aan "alles" bij Alle cijfers.
+  - De uitnodiging (`invite`) wordt sinds 23 december niet meer getoond; bij elke puzzel op Profiel staat nu wanneer je hem voor het laatst speelde.
 
 De groepspagina staat in `js/groep.js`; `motor(D)` is daar de ene, gedeelde aanroep voor de groep.
 
@@ -37,7 +37,7 @@ De groepspagina staat in `js/groep.js`; `motor(D)` is daar de ene, gedeelde aanr
 
 - **Home · groepskaart**: `home()` per groep, met `PD_MOMENTS.build` in plaats van `get`. Home rekent met de groepsactiviteit die het al heeft (een paar dagen); `get` heeft één geheugenplek en die blijft zo voor de groepspagina.
 
-- **Jaaroverzicht**: `year(jaar, {groupName})` op de persoonlijke pagina, van 1 december tot en met 15 januari, als banner boven het verhaal. Dezelfde aanroep als de groepspagina (`get` met dezelfde rijen en mensen), dus gedeeld geheugen.
+- **Jaaroverzicht**: `year(jaar, {groupName})` op de persoonlijke pagina, van 1 december tot en met 15 januari, als knop in het hoofdvlak van Profiel. Dezelfde aanroep als de groepspagina (`get` met dezelfde rijen en mensen), dus gedeeld geheugen.
 
 ## Wat de aanroeper moet meegeven
 
@@ -70,7 +70,7 @@ PD_MOMENTS.get({
 | `together()` | Groep, Mooie momenten | "X en Y maakten al ruim N keer dezelfde puzzel" (een ondergrens, vanaf 10 keer) en "Samen dekken jullie de dag: …" (alleen bij 2 tot 4 mensen met verschillende dagdelen). |
 | `person(uid)` | Groep en de pagina van een puzzelaar | `character` (vast per kalendermaand; "Is net begonnen…" de eerste maand of de eerste 20 puzzels) en het nieuwste `moment`. |
 | `year(jaar, {groupName})` | Jaaroverzicht | Dia's `{kind, kop, groot, tekst, base?, hist?, uids?}`: intro, dagen, favoriet, een mooi moment, iets nieuws, ritme, samen ("op dezelfde dag"; "minstens" als het zicht pas na 1 januari begon). `null` bij minder dan tien speeldagen. Geen snelste tijden of reeksen. |
-| `mine()` | Persoonlijke pagina | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
+| `mine()` | Profiel | `story`, `moments` (laatste 60 dagen, hooguit 4, anders je eerste puzzel) en `invite` (een soort of `null`). |
 | `when(dag)` | overal | vandaag, gisteren, dinsdag, 3 dec, 3 dec 2025. |
 
 Elk moment ziet er zo uit: `{kind, key, icon, text, day}`. `icon` is een naam (mijlpaal, ster, eerste, oud, samen, welkom, vroeg, laat), geen emoji. De schermen tekenen er een eigen lijnicoon bij (`MICON` in core.js). In de app komen geen emoji.

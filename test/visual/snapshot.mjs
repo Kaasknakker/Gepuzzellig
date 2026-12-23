@@ -53,7 +53,9 @@ const SCREENS = {
   "groep-beheer": { pages: 3, go: groep(p => tik(p, "#scoreGroupEdit", 1200)) },
   "groep-duo": { pages: 2, go: async p => { await nav("groups")(p); await tik(p, "#scoreGroupSwitch", 900); await tikTekst(p, /^Testduo/, 1800); } },
   profiel: { pages: 5, devices: BREED, go: profiel() },
-  "profiel-cijfers": { pages: 3, go: profiel(p => tik(p, "#pvStats", 1200)) },
+  "profiel-cijfers": { pages: 3, go: profiel(p => tik(p, "[data-pv=cijfers]", 1200)) },
+  "profiel-dagen": { pages: 2, go: profiel(p => tik(p, "[data-pv=dagen]", 1200)) },
+  "profiel-instellingen": { pages: 2, devices: BREED, go: profiel(p => tik(p, "[data-pv=instellingen]", 1200)) },
   // Vrij puzzelen
   "vrij-niveau": { pages: 1, go: async p => { await nav("puzzles")(p); await tik(p, '[data-free-t="star"]', 1000); } },
   "vrij-kalender": { pages: 2, go: async p => { await nav("puzzles")(p); await tik(p, '[data-free-t="star"]', 1000); await tikTekst(p, /Vorige dagelijkse puzzels/, 1200); } },

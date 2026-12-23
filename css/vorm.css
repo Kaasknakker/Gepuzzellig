@@ -21,7 +21,7 @@
 #home .v-titel{font-size:28px;line-height:34px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
 #home .v-kop{font-size:20px;line-height:26px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
 .v-naam,.v-zin{font-size:17px;line-height:22px;overflow-wrap:anywhere}
-.v-naam{font-weight:800}.v-zin{font-weight:600}
+.v-naam{font-weight:800;-webkit-hyphens:auto;hyphens:auto}.v-zin{font-weight:600}
 .v-tekst{font-weight:600}.v-zacht,.v-klein{color:var(--v-zacht);font-weight:600}
 .v-klein{font-size:13px;line-height:18px}
 .v-label{color:var(--k-tekst);font-weight:800}
@@ -31,6 +31,8 @@
 .v-pagina button{font:inherit;color:inherit;margin:0;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;text-align:left}
 .v-pagina button:disabled{opacity:1}
 .v-pagina .v-knop{min-height:48px;padding:0 24px;background:var(--k-knop);color:#fff;font-size:17px;font-weight:800;text-align:center;box-shadow:0 3px 0 color-mix(in srgb,var(--k-knop) 75%,#000)}
+.v-pagina .v-knop.rustig{background:var(--v-vlak);color:var(--fg);box-shadow:none}
+.v-pagina .v-knop:disabled{opacity:.5}
 .v-pagina .v-link{color:var(--k-tekst);font-weight:800;text-decoration:none;min-height:44px;margin:-9px 0;display:inline-flex;align-items:center}
 .v-pagina .v-voet{align-self:center;margin:0}
 .v-pagina .v-terug{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-12px 0;padding-right:12px;font-weight:800;color:var(--k-tekst)}
@@ -61,13 +63,19 @@
 .v-week{flex-direction:column;align-items:stretch}
 .v-weeknav{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:center}
 
+.v-stapelvlak{flex-direction:column;align-items:stretch;gap:16px}
+.v-hoofdrij{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.v-hoofdrij>div{min-width:0}.v-hoofdrij>button{flex:none}
+.v-band{display:flex;gap:4px;height:16px;border-radius:999px;overflow:hidden}
+.v-band i{flex:1 1 4px;background:var(--k)}
+
 /* Kaart, rij, uitklappaneel */
 .v-kaart,.v-pagina button.v-kaart{background:var(--card);border:1px solid var(--v-lijn);border-radius:20px;padding:16px;min-width:0}
 .v-lijst{padding:0 16px}
 .v-lijst>*+*{border-top:1px solid var(--v-lijn)}
 .v-rij{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
 .v-pagina .v-lijst .v-rij{min-height:64px;padding:12px 0;border-radius:0}
-.v-pagina .v-lijst>button.v-rij+button.v-rij{border-top:1px solid var(--v-lijn)}
+.v-pagina .v-lijst>*+.v-rij{border-top:1px solid var(--v-lijn)}
 .v-rij.pressed,.v-uitrij.pressed{transform:none;opacity:.7}
 .v-rt{flex:1;min-width:0;display:flex;flex-direction:column}
 .v-chev{color:var(--v-zacht);transition:transform .24s}
@@ -99,6 +107,11 @@
 .v-stapel .v-av+.v-av{margin-left:-8px}
 .v-stapel b{margin-left:4px;color:var(--v-zacht)}
 .v-rond{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--k-vlak);color:var(--k-tekst)}
+.v-rond.v-rustig{background:var(--v-vlak);color:var(--fg)}
+.v-profiel{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.v-tegels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v-pagina .v-tegel{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.v-tegel .v-rt{flex:none}
 .v-puzzelaars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .v-puzzelaars .v-ga{display:none}
 .v-uitnodig{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -120,6 +133,25 @@
 .v-pagina .v-keuze button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:800;text-align:center}
 .v-pagina .v-keuze [aria-pressed=true]{background:var(--card);color:var(--k-tekst)}
 
+.v-kaart .v-keuze{background:var(--v-vlak)}
+
+/* Instellingen: schakelaar, invoerveld, groepscode */
+.v-schakel{cursor:pointer}
+.v-schakel input{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;margin:0;padding:4px;border:0;border-radius:999px;background:var(--v-zacht);cursor:pointer;transition:background .15s}
+.v-schakel input::before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--card);transition:transform .15s}
+.v-schakel input:checked{background:var(--k-knop)}
+.v-schakel input:checked::before{transform:translateX(20px)}
+.v-schakel input:focus-visible{outline:3px solid var(--k-tekst);outline-offset:2px}
+.v-wikkel{flex-wrap:wrap}
+.v-pagina .v-bewerk{flex-direction:column;align-items:stretch;gap:8px}
+.v-bewerk label{display:flex;flex-direction:column;gap:8px}
+.v-bewerk input{width:100%;min-height:48px;padding:0 16px;border:2px solid var(--k-knop);border-radius:14px;background:var(--card);color:var(--fg);font-size:17px;font-weight:600}
+.v-knoppen{display:flex;align-items:center;gap:24px}
+.v-knoppen .v-link{margin:0}
+.v-code{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.v-code code{font-family:inherit;user-select:text;-webkit-user-select:text}
+.v-code p{flex-basis:100%}
+
 /* Kalender: niets, gepuzzeld, met meer mensen */
 .v-kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .v-kal+.v-zacht{margin-top:12px}
@@ -131,8 +163,9 @@
 .v-hoofd .v-kal button{background:color-mix(in srgb,var(--card) 60%,var(--k-vlak))}
 .v-hoofd .v-kal .wel{background:var(--k-rand);color:var(--fg)}
 
+[data-smal]{display:none}
 .v-pagina :is(button,a):focus-visible{outline:3px solid var(--k-tekst);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.v-chev{transition:none}}
+@media(prefers-reduced-motion:reduce){.v-chev,.v-schakel input,.v-schakel input::before{transition:none}}
 
 /* iPhone en smalle vensters: alles onder elkaar */
 @media(max-width:760px){
@@ -150,7 +183,12 @@
  .v-pagina .v-puzzelaars .v-kaart+.v-kaart{border-top:1px solid var(--v-lijn)}
  .v-puzzelaars .v-ga{display:block}
  .v-kaart:has(>.v-kal){padding:12px}
- .v-boven,.v-boven>.v-kol{display:contents}
+ .v-boven,.v-boven>.v-kol,.v-profiel,.v-profiel>.v-kol{display:contents}
+ .v-pvpuzzels{order:1}.v-pvsamen{order:2}.v-pvkal{order:3}
+ .v-tegels{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v-hoofdrij{display:contents}.v-hoofdrij>button{order:1}
+ .v-wikkel .v-keuze{flex-basis:100%}
  .v-samen{order:1}.v-onder{order:2}.v-voet{order:3}
- [data-breed]{display:none}
+ .v-pagina [data-breed]{display:none}
+ [data-smal]{display:block;order:4}
 }
