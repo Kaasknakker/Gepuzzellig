@@ -1,0 +1,50 @@
+name: Schermvergelijking
+
+# Maakt screenshots van develop en van de PR en laat zien welke schermen veranderen. Zie test/visual/README.md.
+# Verschillen maken de run niet rood; een scherm dat niet opent of een JavaScript-fout wel.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop]
+    paths: ["css/**", "js/**", "index.html", "scripts/seed-test-groups.mjs", "test/visual/**", ".github/workflows/visual-check.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: schermvergelijking-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  schermen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NODE_PATH: /tmp/pw/node_modules
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Playwright installeren (buiten de repository, vaste versie)
+        run: |
+          npm install --prefix /tmp/pw --no-audit --no-fund playwright@1.63.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+      - name: Schermen vergelijken met develop
+        run: node test/visual/vergelijk.mjs
+      - name: Resultaat bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schermvergelijking
+          retention-days: 14
+          path: |
+            test/visual/rapport.html
+            test/visual/rapport.json
+            test/visual/dekking.json
+            test/visual/baseline/
+            test/visual/out/
+            test/visual/diff/
+          if-no-files-found: ignore
