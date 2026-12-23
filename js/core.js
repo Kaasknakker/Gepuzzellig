@@ -1812,36 +1812,45 @@ if(PHONE)phoneLayout();
 /* ===== Vandaag-scherm, rustige speelweergave en hintpaneel ===== */
 let HOMEREADY=false;
 /* Puzzeliconen (herontwerp stap 3): eigen tekeningen in plaats van teksttekens, zodat ze overal even groot en scherp zijn. */
-const TGLYPH={bin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.4"/><circle cx="16.8" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.75 6.3.8-4.6 4.4 1.15 6.25L12 16.95 6.4 20l1.15-6.25-4.6-4.4 6.3-.8z"/></svg>',nono:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2" opacity=".45"/><rect x="4" y="13" width="7" height="7" rx="1.2" opacity=".45"/></svg>',hex:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg>',plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>',mur:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'};
+const TGLYPH={bin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.2" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M13.6 8.2l7.2 7.6M20.8 8.2l-7.2 7.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.75 6.3.8-4.6 4.4 1.15 6.25L12 16.95 6.4 20l1.15-6.25-4.6-4.4 6.3-.8z"/></svg>',nono:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2" opacity=".45"/><rect x="4" y="13" width="7" height="7" rx="1.2" opacity=".45"/></svg>',hex:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg>',plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>',mur:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'};
 const FREE_NAME=(t,nv)=>t==="nono"&&nv==="color"?"Kleurnonogram":TYPES[t]||t;
-/* Vaste tekening per puzzelsoort voor de kaart Puzzel van de dag (herontwerp stap 2). Een leeg bord in de puzzelkleur, geen oplossing.
-   Kleuren via CSS (.pvdart), zodat licht en donker vanzelf kloppen. */
-const pvdArt=t=>{const B=(x,y,w,h,c="pb",r=0)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:""}/>`,
- lines=(n,x0,y0,w,h)=>{let d="";for(let i=1;i<n;i++){const x=(x0+i*w/n).toFixed(1),y=(y0+i*h/n).toFixed(1);d+=`M${x} ${y0}V${y0+h}M${x0} ${y}H${x0+w}`}return`<path class="pg" d="${d}"/>`},
- T=(x,y,v,f=12,c="")=>`<text${c?` class="${c}"`:""} x="${x}" y="${y}" font-size="${f}">${v}</text>`,frame=inner=>`<clipPath id="pvdc-${t}"><rect x="4" y="4" width="104" height="104" rx="12"/></clipPath>`+B(4,4,104,104,"pb",12)+`<g clip-path="url(#pvdc-${t})">${inner}</g>`+B(4,4,104,104,"pe",12);
+/* Vaste tekening per puzzelsoort voor de Puzzel van de dag: een leeg bord in de echte kleuren en vormen van dat puzzelscherm, geen oplossing. */
+const pvdArt=t=>{const R=(x,y,w,h,f,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${e}/>`,T=(x,y,v,f,c,w=800)=>`<text x="${x}" y="${y}" font-size="${f}" fill="${c}" font-weight="${w}" text-anchor="middle" dominant-baseline="central">${v}</text>`,
+ grid=(n,m,x0,y0,s,c)=>{let d="";for(let i=1;i<n;i++)d+=`M${x0+i*s} ${y0}v${m*s}`;for(let j=1;j<m;j++)d+=`M${x0} ${y0+j*s}h${n*s}`;return`<path d="${d}" stroke="${c}" stroke-width="1" fill="none"/>`},
+ frame=(c,w=4,r=12,bg="#fff")=>`<rect x="${w/2+2}" y="${w/2+2}" width="${108-w}" height="${108-w}" rx="${r}" fill="${bg}" stroke="${c}" stroke-width="${w}"/>`,
+ clip=(id,body,w=4)=>`<clipPath id="pvdc-${id}"><rect x="${w+2}" y="${w+2}" width="${108-2*w}" height="${108-2*w}" rx="9"/></clipPath><g clip-path="url(#pvdc-${id})">${body}</g>`;
  const art={
-  /* Star Battle: 5×5, vijf gebieden in twee tinten met dikke grenzen. */
-  star:(()=>{const s=104/5,o=4,R=["aabbb","aabcb","ddccc","deecc","deeee"],tint={a:1,b:2,c:1,d:2,e:3};let f="",d="";
-   for(let r=0;r<5;r++)for(let c=0;c<5;c++){f+=B(o+c*s,o+r*s,s,s,"pt"+tint[R[r][c]]);if(c<4&&R[r][c]!==R[r][c+1])d+=`M${o+(c+1)*s} ${o+r*s}v${s}`;if(r<4&&R[r][c]!==R[r+1][c])d+=`M${o+c*s} ${o+(r+1)*s}h${s}`}
-   return f+lines(5,o,o,104,104)+`<path class="pr" d="${d}"/>`})(),
-  /* Binair: 6×6 met een paar gegeven bolletjes, vol en open. */
-  bin:(()=>{const s=104/6,o=4,G=[[0,1,1],[0,4,0],[1,2,0],[2,0,1],[2,5,1],[3,3,0],[4,1,0],[4,4,1],[5,2,1],[5,5,0]];
-   return lines(6,o,o,104,104)+G.map(([r,c,v])=>`<circle class="${v?"pdot":"pring"}" cx="${(o+c*s+s/2).toFixed(1)}" cy="${(o+r*s+s/2).toFixed(1)}" r="5.2"/>`).join("")})(),
-  /* Nonogram: een getinte rand met de aanwijzingen, daarbinnen een leeg 5×5-veld. */
-  nono:(()=>{const o=34,s=74/5,top=[["1","1"],["","3"],["","5"],["2","1"],["","2"]],left=[["2","1"],["","3"],["","5"],["1","1"],["","2"]];
-   return B(4,4,104,30,"pf")+B(4,34,30,74,"pf")+lines(5,o,o,74,74)+top.map((v,i)=>T(o+i*s+s/2,13,v[0],10,"pn")+T(o+i*s+s/2,25,v[1],10,"pn")).join("")+left.map((v,i)=>T(13,o+i*s+s/2,v[0],10,"pn")+T(25,o+i*s+s/2,v[1],10,"pn")).join("")+`<path class="pr" d="M34 4V108M4 34H108"/>`})(),
-  /* Pluszle: 4×4 getallen, met de doelsommen in rondjes langs rechts en onder. */
-  plus:(()=>{const s=19,o=10,N=[[3,8,1,6],[7,2,9,4],[5,6,3,8],[2,9,4,1]],rs=[9,13,11,6],cs=[10,8,12,5];
-   return lines(4,o,o,76,76)+B(o,o,76,76,"pe",4)+N.map((r,i)=>r.map((v,j)=>T(o+j*s+s/2,o+i*s+s/2,v,11)).join("")).join("")+rs.map((v,i)=>`<circle class="pf pe" cx="98" cy="${o+i*s+s/2}" r="8"/>`+T(98,o+i*s+s/2,v,9,"pn")).join("")+cs.map((v,j)=>`<circle class="pf pe" cx="${o+j*s+s/2}" cy="98" r="8"/>`+T(o+j*s+s/2,98,v,9,"pn")).join("")})(),
-  /* Hexcells: een honingraat van platte zeshoeken; een paar open met een getal, de rest nog dicht. */
-  hex:(()=>{const r=12,h=r*Math.sqrt(3),n=[3,4,5,4,3],open={"0,1":"1","1,2":"2","2,0":"0","2,2":"3","3,1":"2","4,2":"1"};let out="";
-   n.forEach((k,c)=>{const x=56+(c-2)*1.5*r;for(let i=0;i<k;i++){const y=56+(i-(k-1)/2)*h,v=open[c+","+i],p=[0,60,120,180,240,300].map(g=>{const q=g*Math.PI/180;return(x+r*.9*Math.cos(q)).toFixed(1)+" "+(y+r*.9*Math.sin(q)).toFixed(1)}).join("L");out+=`<path class="${v!=null?"pb":"phx"}" d="M${p}Z"/>`+(v!=null?T(x,y,v,11):"")}});return out})(),
-  /* Murdoku: een plattegrond met kamers, muren met deuropeningen en een paar meubels. */
-  mur:(()=>{const s=104/6,o=4;return B(4,4,52,52,"pt1")+B(56,4,52,34.7,"pt2")+B(4,56,34.7,52,"pt2")+B(38.7,56,69.3,52,"pt3")+lines(6,o,o,104,104)
-   +`<path class="pw" d="M56 4v20.8M56 38.6v17.4M4 56h20.8M38.7 56h17.3M56 38.7h17.4M90.7 38.7H108M38.7 56v17.4M38.7 90.6V108"/>`
-   +B(13,13,16,10,"pfu",2)+`<circle class="pfu" cx="${4+5.5*s}" cy="${4+.5*s}" r="5"/>`+B(4+3*s+4,4+5*s+4,s*2-8,s-8,"pfu",2)+`<circle class="pfu" cx="${4+.5*s}" cy="${4+4.5*s}" r="5"/>`})()
+  /* Star Battle: pastelkleurige gebieden met dikke donkere grenzen. */
+  star:(()=>{const o=6,s=20,M=["aabbb","aabcb","ddccc","deecc","deeee"],C={a:"#c9d6ec",b:"#ece6c8",c:"#c9eadb",d:"#ecc9c9",e:"#dcccec"};let f="",d="";
+   for(let r=0;r<5;r++)for(let c=0;c<5;c++){f+=R(o+c*s,o+r*s,s,s,C[M[r][c]]);if(c<4&&M[r][c]!==M[r][c+1])d+=`M${o+(c+1)*s} ${o+r*s}v${s}`;if(r<4&&M[r][c]!==M[r+1][c])d+=`M${o+c*s} ${o+(r+1)*s}h${s}`}
+   return frame("#3b3f47")+clip("star",f+grid(5,5,o,o,s,"#dfe3ea")+`<path d="${d}" stroke="#262a31" stroke-width="2.6" stroke-linecap="square" fill="none"/>`)})(),
+  /* Binair: open rondjes en kruisjes, met de aanwijzingen links en onder. */
+  bin:(()=>{const o=26,s=16,G=[[0,0,"o"],[0,3,"x"],[1,1,"x"],[1,4,"o"],[2,2,"o"],[3,0,"x"],[3,3,"o"],[4,1,"o"],[4,4,"x"]],L=[["3","2"],["2","3"],["4","1"],["2","3"],["3","2"]];
+   const sym=([r,c,v])=>{const x=o+c*s+s/2,y=6+r*s+s/2;return v==="o"?`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#7a52d6" stroke-width="2"/>`:`<path d="M${x-4.2} ${y-4.2}l8.4 8.4M${x+4.2} ${y-4.2}l-8.4 8.4" stroke="#22252b" stroke-width="2" stroke-linecap="round"/>`};
+   return frame("#3b3f47")+clip("bin",R(6,6,20,100,"#f4f5f8")+R(6,86,100,20,"#f4f5f8")+grid(5,5,o,6,s,"#dde1e8")+`<path d="M${o} 6V86M6 86H106" stroke="#cfd4dc" stroke-width="1.2"/>`+G.map(sym).join("")+L.map((v,i)=>T(16,6+i*s+s/2-3.6,v[0],7,"#22252b")+T(16,6+i*s+s/2+4,v[1],7,"#7a52d6")).join("")+["2","3","1","3","2"].map((v,i)=>T(o+i*s+s/2,92.5,v,7,"#22252b")+T(o+i*s+s/2,100,["3","2","4","2","3"][i],7,"#7a52d6")).join(""))})(),
+  /* Nonogram: gekleurde aanwijzingen boven en links, een leeg raster. */
+  nono:(()=>{const o=40,s=13.2,K={r:"#d9534f",b:"#2f7fd0",y:"#e3b22b"},chip=(x,y,v,k)=>`<rect x="${x-4.6}" y="${y-4.6}" width="9.2" height="9.2" rx="2.4" fill="${K[k]}"/>`+T(x,y+.3,v,6.6,k==="y"?"#2b2205":"#fff"),
+   top=[[["2","r"],["1","y"]],[["3","b"]],[["1","r"],["2","y"]],[["4","y"]],[["1","b"],["1","r"]]],left=[[["1","r"],["3","y"]],[["2","b"]],[["1","y"],["1","r"],["2","b"]],[["3","r"]],[["2","y"],["1","b"]]];
+   let c="";top.forEach((col,i)=>col.slice().reverse().forEach(([v,k],j)=>c+=chip(o+i*s+s/2,o-7-j*11,v,k)));left.forEach((row,i)=>row.slice().reverse().forEach(([v,k],j)=>c+=chip(o-7-j*11,o+i*s+s/2,v,k)));
+   return frame("#e06a6a")+c+R(o,o,5*s,5*s,"#fff")+grid(5,5,o,o,s,"#dde1e8")+`<rect x="${o}" y="${o}" width="${5*s}" height="${5*s}" fill="none" stroke="#c9ced8" stroke-width="1"/>`})(),
+  /* Pluszle: witte vakken met getallen, de sommen in lichtblauw rechts en onder. */
+  plus:(()=>{const o=6,s=20,N=[[9,5,2,1],[2,6,7,8],[8,4,1,5],[3,2,9,2]];
+   return frame("#4a8ad8")+clip("plus",R(o+4*s,o,s,100,"#d3e3f6")+R(o,o+4*s,100,s,"#d3e3f6")+grid(5,5,o,o,s,"#c9d6e8")+`<path d="M${o+4*s} ${o}V106M${o} ${o+4*s}H106" stroke="#8fb3e3" stroke-width="1.4"/>`+N.map((r,i)=>r.map((v,j)=>T(o+j*s+s/2,o+i*s+s/2+.5,v,12,"#1f2937")).join("")).join("")+["11","16","8","9"].map((v,i)=>T(o+4*s+s/2,o+i*s+s/2+.5,v,10,"#2a5ea8")).join("")+["12","13","8","14"].map((v,j)=>T(o+j*s+s/2,o+4*s+s/2+.5,v,10,"#2a5ea8")).join("")+T(o+4*s+s/2,o+4*s+s/2+.5,"Σ",11,"#2a5ea8"))})(),
+  /* Hexcells: oranje zeshoeken met witte naden, een paar blauw of zwart met een getal. */
+  hex:(()=>{const r=11.2,h=r*Math.sqrt(3),n=[3,4,5,4,3],spec={"1,1":["#2f9be4","2"],"2,2":["#2f9be4","5"],"3,2":["#2b2e33","2"],"2,4":["#2f9be4","3"]};let out="";
+   n.forEach((k,c)=>{const x=56+(c-2)*1.5*r;for(let i=0;i<k;i++){const y=56+(i-(k-1)/2)*h,sp=spec[c+","+i],p=[0,60,120,180,240,300].map(g=>{const q=g*Math.PI/180;return(x+r*Math.cos(q)).toFixed(1)+" "+(y+r*Math.sin(q)).toFixed(1)}).join("L");out+=`<path d="M${p}Z" fill="${sp?sp[0]:"#f0ad40"}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`+(sp?T(x,y+.5,sp[1],10,"#fff"):"")}});
+   return frame("#4b96cc",4,12,"#eaf2f9")+out})(),
+  /* Murdoku: een plattegrond van 5×5 met vijf kamers in eigen vloerkleur, dichte muren en meubels midden in een vak. */
+  mur:(()=>{const o=6,s=20,cx=c=>o+c*s+s/2,K="#2a2c31",
+   chair=(c,r)=>`<g transform="translate(${cx(c)} ${cx(r)})" stroke="${K}" stroke-width="1.3" stroke-linejoin="round"><rect x="-4.6" y="-6.8" width="9.2" height="7.5" rx="3" fill="#fff"/><rect x="-4.4" y="-.6" width="8.8" height="4.6" rx="1.4" fill="#e9e9ee"/><rect x="-7.4" y="-2.6" width="3.4" height="7.6" rx="1.6" fill="#fff"/><rect x="4" y="-2.6" width="3.4" height="7.6" rx="1.6" fill="#fff"/><path d="M-5.6 5.4v1.6M5.6 5.4v1.6" stroke="#4a5d7a" stroke-width="1.8" stroke-linecap="round"/></g>`,
+   plant=(c,r)=>`<g transform="translate(${cx(c)} ${cx(r)})" stroke="${K}" stroke-width="1" stroke-linejoin="round"><path d="M0 0C-1-5-5-8-8-7c1 4 4 6 8 7zM0 0C1-5 5-8 8-7c-1 4-4 6-8 7zM0 0c-1.5-4-.5-7.5 0-8.5.5 1 1.5 4.5 0 8.5z" fill="#4d9a4b"/><path d="M-5 0h10l-1.4 7h-7.2z" fill="#c96a45"/><path d="M-5.6 0h11.2" stroke-width="1.4"/></g>`,
+   table=(c,r)=>`<g transform="translate(${cx(c)} ${cx(r)})" stroke="${K}" stroke-width="1.3" stroke-linejoin="round"><rect x="-6.5" y="-5" width="13" height="8.5" rx="1.6" fill="#c9a06a"/><path d="M-4.6 -2.6h9.2" stroke="#e8cfa3" stroke-width="1"/><path d="M-4.8 3.5v3M4.8 3.5v3" stroke-width="1.8" stroke-linecap="round"/></g>`,
+   gift=(c,r)=>`<g transform="translate(${cx(c)} ${cx(r)})" stroke="${K}" stroke-width="1.3" stroke-linejoin="round"><rect x="-6" y="-3" width="12" height="9" rx="1.2" fill="#d6455a"/><rect x="-7" y="-5.5" width="14" height="3.4" rx="1" fill="#d6455a"/><path d="M0 -5.5V6" stroke="#f2c230" stroke-width="2.4"/><path d="M-1 -5.8c-3-3.5-6-1-3.2.2M1 -5.8c3-3.5 6-1 3.2.2" fill="none" stroke="#f2c230" stroke-width="1.6"/></g>`;
+   return frame("#c8485a")+clip("mur",R(6,6,40,40,"#ece4cc")+R(46,6,20,100,"#efe3e3")+R(66,6,40,60,"#efedd0")+R(6,46,40,60,"#ecd6d6")+R(66,66,40,40,"#d5ebe0")+grid(5,5,o,o,s,"rgba(60,50,40,.14)")
+    +`<path d="M46 6V106M66 6V106M6 46H46M66 66H106" stroke="#24262b" stroke-width="3.4" fill="none"/>`
+    +chair(0,0)+table(1,1)+plant(2,1)+chair(4,0)+gift(0,3)+chair(1,4)+table(3,4)+plant(4,3))})()
  };
- return`<svg class="pvdart" viewBox="0 0 112 112" role="img" aria-label="Tekening van een ${TYPES[t]||"puzzel"}-bord">${art[t]?(t==="hex"?art[t]:frame(art[t])):frame(lines(6,4,4,104,104))}</svg>`};
+ return`<svg class="pvdart" viewBox="0 0 112 112" role="img" aria-label="Tekening van een ${TYPES[t]||"puzzel"}-bord">${art[t]||frame("#3b3f47")+grid(6,6,6,6,100/6,"#dde1e8")}</svg>`};
 const tIcon=(t,big,nv)=>{const bg=t==="nono"&&nv==="color"?"linear-gradient(135deg,#e84d5b 0 25%,#f2c94c 25% 50%,#27ae60 50% 75%,#2f80ed 75% 100%)":TCOL[t]||"#888";return `<span class="ticon${big?" big":""}" style="background:${bg}">${TGLYPH[t]||"•"}</span>`};
 function nieuwLayout(){const B=document.body;B.classList.add("nieuw");
  /* Terug naar Vandaag */
