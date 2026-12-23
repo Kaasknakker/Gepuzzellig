@@ -35,7 +35,7 @@ De groepspagina staat in `js/groep.js`; `motor(D)` is daar de ene, gedeelde aanr
 
 - **Alle dagen**: het weekverhaal (`week(offset).lines`), en bij eerdere weken ook de weekmomenten van die week. Bij deze week staan die al op de groepspagina.
 
-- **Home · groepskaart**: `home()` per groep, met `PD_MOMENTS.build` in plaats van `get`. Home rekent met de groepsactiviteit die het al heeft (een paar dagen); `get` heeft één geheugenplek en die blijft zo voor de groepspagina.
+- **Home**: gebruikt de motor op dit moment niet. `home()` bestaat nog, maar de groepskaart waar het voor was is vervangen door Vandaag samen.
 
 - **Jaaroverzicht**: `year(jaar, {groupName})` op de persoonlijke pagina, van 1 december tot en met 15 januari, als knop in het hoofdvlak van Profiel. Dezelfde aanroep als de groepspagina (`get` met dezelfde rijen en mensen), dus gedeeld geheugen.
 

@@ -14,7 +14,9 @@ const V=(()=>{"use strict";
  const persoon=u=>STYLE_ACCENTS[styleForPlayer(u).accent]||STYLE_ACCENTS.blue;
  const avatar=(u,naam,o={})=>`<span class="v-av v-k${o.maat?" "+o.maat:""}${o.ring===undefined?"":o.ring?" ring vol":" ring"}" style="${kleur(persoon(u))}" aria-hidden="true"><i>${UX.esc(naam).slice(0,1).toUpperCase()}</i></span>`;
  const puzzel=(t,klein)=>`<span class="v-pz${klein?" klein":""}" style="--k:${TCOL[t]}" aria-hidden="true">${TGLYPH[t]||""}</span>`;
- const stapel=xs=>`<span class="v-stapel" aria-hidden="true">${xs.slice(0,4).map(x=>avatar(x.u,x.naam,{maat:"klein"})).join("")}${xs.length>4?`<b>+${xs.length-4}</b>`:""}</span>`;
+ const stapel=(xs,meer=Math.max(0,xs.length-4))=>`<span class="v-stapel" aria-hidden="true">${xs.slice(0,4).map(x=>avatar(x.u,x.naam,{maat:"klein"})).join("")}${meer?`<b>+${meer}</b>`:""}</span>`;
+ /* Hoe ver een puzzel is ingevuld (dat zegt niets over goed of fout). */
+ const ring=(p,c,label)=>`<svg class="v-ring" viewBox="0 0 36 36" ${label?`role="img" aria-label="${p}% ingevuld"`:'aria-hidden="true"'} style="--k:${c}"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="${Math.max(2,p)} 100" transform="rotate(-90 18 18)"/></svg>`;
  const kop=(tekst,rechts="")=>`<div class="v-bkop"><h2 class="v-kop">${tekst}</h2>${rechts}</div>`;
  const blok=(tekst,inhoud,rechts="",soort="",attr="")=>`<section class="v-blok${soort}"${attr}>${kop(tekst,rechts)}${inhoud}</section>`;
  const link=(tekst,attr)=>`<button class="v-link" type="button" ${attr}>${tekst}</button>`;
@@ -30,7 +32,7 @@ const V=(()=>{"use strict";
  const feiten=xs=>xs.length?`<div class="v-feiten">${xs.map(([w,l])=>`<span><b class="v-kop">${w}</b><span class="v-klein">${l}</span></span>`).join("")}</div>`:"";
  const balken=xs=>{const max=Math.max(1,...xs.map(x=>x[1]));return`<div class="v-kaart v-balken">${xs.map(([t,n])=>`<div>${puzzel(t,true)}<span class="v-tekst">${TYPES[t]}</span><span class="v-balk" aria-hidden="true"><i style="width:${Math.max(3,Math.round(100*n/max))}%;--k:${TCOL[t]}"></i></span><span class="v-zacht">${getal(n)} keer</span></div>`).join("")}</div>`};
  const getal=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
- return{IC,lijnen,kleur,persoon,avatar,puzzel,stapel,blok,link,lijst,tekst,moment,uitklap,keuze,instelrij,terug,feiten,balken,getal}})();
+ return{IC,lijnen,kleur,persoon,avatar,puzzel,stapel,ring,blok,link,lijst,tekst,moment,uitklap,keuze,instelrij,terug,feiten,balken,getal}})();
 
 /* ---- Pagina's ---- */
 const GROEP=(()=>{"use strict";
@@ -201,4 +203,4 @@ const GROEP=(()=>{"use strict";
   alle("[data-maatje]",b=>heen(()=>{SCOREORIGIN="maatje";SCOREWHO=b.dataset.maatje}));
   if(GFOCUS||DOEL){const doel=h.querySelector(DOEL||`[data-gday="${GFOCUS}"]`);GFOCUS=null;DOEL="";if(doel)requestAnimationFrame(()=>requestAnimationFrame(()=>scrollHomeTo(doel)))}
   UX.home();updatePeerLive();fitHomePage()}
- return{render,gegevens,alleenIk,motor,puzzelaar,alleDagen,kalender,perSoort,subkop,pagina,goedePeriode,koppel,naar,heen,maandnaam,wanneer,hoofdletter,zonderPunt,opsomming}})();
+ return{render,gegevens,alleenIk,motor,puzzelaar,alleDagen,kalender,perSoort,subkop,pagina,goedePeriode,koppel,naar,heen,maandnaam,wanneer,hoofdletter,zonderPunt,opsomming,niveau,resultaat}})();

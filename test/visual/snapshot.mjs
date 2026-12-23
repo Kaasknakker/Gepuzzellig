@@ -32,7 +32,7 @@ const ROOT = normalize(args.app ? resolve(String(args.app)) : join(HERE, "../.."
 const tik = async (p, sel, wacht = 700) => { await p.locator(sel).locator("visible=true").first().click({ timeout: 8000 }); await p.waitForTimeout(wacht); };
 const tikTekst = async (p, re, wacht = 700) => { await p.getByText(re).locator("visible=true").first().click({ timeout: 8000 }); await p.waitForTimeout(wacht); };
 // Een dagpuzzel openen vanaf Home: de Puzzel van de dag via de knop op de kaart, de andere via hun tegel.
-const start = (t, extra) => async p => { await tik(p, `[data-play-feat="${t}"], .dtile[data-day-t="${t}"]`, 1200); if (extra) await extra(p); };
+const start = (t, extra) => async p => { await tik(p, `[data-begin="${t}"], [data-klap="${t}"], [data-play-feat="${t}"], .dtile[data-day-t="${t}"]`, 1200); if (await p.evaluate(() => document.body.classList.contains("home"))) await tik(p, `[data-paneel="${t}"] [data-begin]`, 1200); if (extra) await extra(p); };
 const nav = n => p => tik(p, `#appnav [data-nav="${n}"]`, 1200);
 const groep = extra => async p => { await nav("groups")(p); if (extra) await extra(p); };
 const profiel = extra => async p => { await nav("profile")(p); if (extra) await extra(p); };
@@ -43,6 +43,7 @@ const SCREENS = {
   // Overzichten
   home: { pages: 3, devices: BREED },
   "home-verder": { pages: 3, go: start("bin", async p => { for (const c of await legeVakken(p, 4)) await c.click(); await p.waitForTimeout(900); await tik(p, "#tbHome", 1500); }) },
+  "home-uitslagen": { pages: 2, devices: BREED, go: p => tik(p, "[data-klap]", 800) },
   "home-weergave": { pages: 1, devices: ["ipad"], go: p => tik(p, "[data-nav-theme]", 500) },
   puzzelen: { pages: 3, devices: BREED, go: nav("puzzles") },
   groep: { pages: 3, devices: BREED, go: groep() },
