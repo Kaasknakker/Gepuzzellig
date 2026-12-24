@@ -44,7 +44,7 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
 // 1. Nog niemand gepuzzeld vandaag
 {
   const api = run(BASE);
-  eq(api.today().line, "De puzzels van vandaag liggen klaar.", "niemand: zin op Vandaag");
+  eq(api.today().line, "Wie begint er vandaag?", "niemand: zin op Vandaag");
   eq(api.today().moments.length, 0, "niemand: geen momenten op Vandaag");
   eq(api.home().line, "Vandaag is er nog niet gepuzzeld.", "niemand: zin op Home");
   eq(api.home().moment, null, "niemand: geen moment op Home");
@@ -106,7 +106,7 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
   const eerder = [...PEOPLE, { uid: "noor", name: "Noor", full: false, since: TODAY, joined: "2026-01-01" }];
   ok(!run([...BASE, R("noor", TODAY, "bin.1")], { people: eerder }).today().moments.some(m => m.kind === "nieuw"), "nieuw: niet als Noor al lid was voordat jij zicht had");
   const leeg = run([], { people: [{ uid: "peter", name: "Peter", full: true }] }).mine();
-  eq(leeg.story[0], "Je eerste puzzel ligt klaar.", "nieuw: helemaal leeg");
+  eq(leeg.story[0], "Tijd voor je eerste puzzel.", "nieuw: helemaal leeg");
 }
 // 7. Een rustige week, een lege week, een gewone week zonder bijzonders
 {

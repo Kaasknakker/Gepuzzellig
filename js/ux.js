@@ -20,10 +20,10 @@ const UX={
   const text=!exists&&!state?'Je voortgang wordt tijdens het puzzelen automatisch bewaard.':state&&state.local===false?'Bewaren op dit apparaat lukt niet. Houd deze pagina open en probeer opnieuw.':state&&state.remote==='saving'?'Op dit apparaat bewaard · synchroniseren…':state&&state.remote==='failed'?'Op dit apparaat bewaard · nog niet gedeeld.':state&&state.remote==='saved'?'Op dit apparaat bewaard en gesynchroniseerd.':PHONE?'Op dit apparaat bewaard · telefoonvoortgang blijft op dit apparaat.':'Op dit apparaat bewaard.';
   return{text,warning:!!(state&&(state.local===false||state.remote==='failed'))};
  },
- /* De opslagstatus staat alleen nog in het menu. Gaat er iets mis, dan verschijnt er een klein icoon naast het menu (of rechtsboven op Home); een tik erop opent een venstertje met uitleg en "Opnieuw proberen". */
+ /* Bewaren gaat vanzelf. Alleen als er iets misgaat staat het in het menu, en verschijnt er een klein icoon naast het menu (of rechtsboven op Home); een tik erop opent een venstertje met uitleg en "Opnieuw proberen". */
  paintStorage(){
   const{text,warning}=this.saveInfo();
-  document.querySelectorAll('[data-save-status]').forEach(el=>{el.hidden=!el.closest('#more');const span=el.querySelector('span');if(span.textContent!==text)span.textContent=text;const retry=el.querySelector('button');retry.hidden=!warning;retry.onclick=()=>{persist(true);pullCloudProgress(true)}});
+  document.querySelectorAll('[data-save-status]').forEach(el=>{el.hidden=!warning||!el.closest('#more');const span=el.querySelector('span');if(span.textContent!==text)span.textContent=text;const retry=el.querySelector('button');retry.hidden=!warning;retry.onclick=()=>{persist(true);pullCloudProgress(true)}});
   this.placeSaveIcon(warning);
  },
  placeSaveIcon(warning){
@@ -66,7 +66,7 @@ const UX={
  },
  home(){this.paintStorage()},
  init(){
-  const menu=document.getElementById('more');if(menu)menu.insertAdjacentHTML('beforeend',this.storageMarkup()+'<p class="v-klein">Telefoonpuzzels blijven op dit apparaat. Groot-schermpuzzels worden tussen grote schermen gedeeld zodra je online bent. Opgeloste resultaten worden wel gedeeld.</p>');
+  const menu=document.getElementById('more');if(menu)menu.insertAdjacentHTML('beforeend',this.storageMarkup());
   const so=document.getElementById('pshowonline');if(so){so.checked=showOnlineOn();so.onchange=()=>{lsSet('pdshowonline',so.checked?'1':'0');if(so.checked)pingOnline(true);else clearOnline(true)}}
   const sb=document.createElement('button');sb.type='button';sb.id='saveWarn';sb.className='savewarn';sb.hidden=true;sb.title='Opslag';sb.setAttribute('aria-label','Opslag: aandacht nodig');sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>';sb.onclick=e=>{e.stopPropagation();this.savePop()};this.saveBtn=sb;
   document.addEventListener('pointerup',e=>{if(!e.target.closest('#grid,#hexsvg,#mgrid,#mpal,#mclues'))return;requestAnimationFrame(()=>{if(!document.body.classList.contains('home'))this.board()})});

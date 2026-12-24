@@ -108,15 +108,15 @@ De iPhone-maten tellen niet als extra groottes. Cijfers in puzzelborden vallen b
 | 4 | Kaart | Wit, lijn, geen schaduw. Kop en inhoud. |
 | 5 | Feit | Een zin met het cijfer erin, met één regel uitleg. |
 | 6 | Tegel | Een puzzel op de iPad. Klaar: zacht gekleurd met vinkje. Bezig: ring. Nog te doen: pijltje. |
-| 7 | Uitklappaneel | Klapt onder een tegel of rij open in de kleur van de puzzel. Steeds één tegelijk. Geen los venster. |
+| 7 | Uitklappaneel | Klapt onder een tegel of rij open in de kleur van de puzzel. Steeds één tegelijk. Geen los venster. De open tegel krijgt de rand en het vlak van de puzzel, en op de iPad staat de naam in het paneel. Op de iPhone zijn rij en paneel één gekleurd vlak, zonder kader erin. |
 | 8 | Rij | Icoon of avatar, naam, één regel, rechts een teken. Op de iPhone ook voor puzzels. |
 | 9 | Moment | Rond icoon, zin, datum. |
 | 10 | Keuzebalk | Twee tot vier keuzes, gekozen is wit. |
-| 11 | Knoppen | Gevuld, rustig, tekst en terug. Bij het bord is de gekozen stand gevuld in de kleur van de puzzel, met tekens uit één set (`RAND.IC`). |
+| 11 | Knoppen | Gevuld, rustig, tekst en terug. Bij het bord is de gekozen stand gevuld in de kleur van wat je invult (`--mode-knop`): de puzzelkleur, donker voor een kruisje, blauw of zwart bij Hexcells, de verfkleur bij Kleurnonogram en de persoon bij Murdoku. Tekens komen uit één set (`RAND.IC`). |
 | 12 | Mensen | Avatar met letter. Volle ring: vandaag gepuzzeld of nu bezig. Eronder in woorden wat iemand doet. Geen aantallen. |
 | 13 | Puzzeliconen | De zes vaste tekeningen (`TGLYPH`). |
 | 14 | Status | Klaar, bezig, foutloos, fouten, hints. Altijd teken én woord. |
-| 15 | Kalender | Drie standen: niets, gepuzzeld, met meer mensen. Elk getal leesbaar. |
+| 15 | Kalender | Drie standen: niets, gepuzzeld, met meer mensen. Elk getal leesbaar. Bij eerdere dagpuzzels: vol is klaar, een rand is nog bezig. In de uitleg staat nooit "donker" of "licht": dat draait om in de donkere weergave. |
 
 Past iets hier niet in, dan is dat eerst een vraag aan Peter en pas daarna een nieuwe bouwsteen.
 

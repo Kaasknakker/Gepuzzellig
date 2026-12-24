@@ -37,14 +37,16 @@ body[data-t=hex] #tbMid{flex-shrink:0}
 #checkfeedback:empty{display:none}
 #checkfeedback.good{background:#207643}#checkfeedback.warn{background:#b63939}
 
-/* Knoppen bij het bord. Gekozen is gevuld in de kleur van de puzzel; de rest is rustig. */
+/* Knoppen bij het bord. Gekozen is gevuld in de kleur van wat je invult (--mode-knop, css/app.css): de puzzelkleur, donker voor een kruisje, blauw of zwart bij Hexcells. */
 #pbot{position:fixed;z-index:30;box-sizing:border-box;border:1px solid var(--v-lijn);background:var(--card);color:var(--fg)}
 #pbot .pgrp.leeg{display:none}
 #pbot button{gap:6px;box-sizing:border-box;min-width:0;border-radius:12px;font-size:13px;line-height:18px;white-space:nowrap}
 #pbot button:disabled{opacity:.4}
 #inputmode,#nmode,#pmode{display:flex}
 #pbot .modes button{background:var(--v-vlak)}
-#pbot .modes .on{background:var(--k-knop);color:#fff;box-shadow:none}
+#pbot .modes .on{background:var(--mode-knop,var(--k-knop));color:var(--mode-fg,#fff);box-shadow:none}
+[data-input-mode=""] #pbot .modes button{background:var(--v-vlak);color:inherit;opacity:.4}
+[data-t=hex][data-input-mode=cross] #pbot .modes .on{box-shadow:inset 0 0 0 2px color-mix(in srgb,transparent var(--v-dag),var(--v-zacht))}
 .ncb i{display:block;width:20px;height:20px;border-radius:6px;background:var(--cc)}
 #pbot .on.ncb i{outline:2px solid #fff}
 #mb svg{fill:#2f9fe8;stroke:#2f9fe8}#mz svg{fill:#35363b;stroke:var(--v-zacht)}
@@ -180,10 +182,25 @@ body.tablet #pbot{left:var(--rail-x,8px);top:var(--rail-y,var(--layout-top));fle
 #hint.layout-tray{gap:4px;padding:4px 16px calc(12px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:20px 20px 0 0;left:0;width:100%}
 #hint.layout-tray :is(.hintprogress,.hintusage){display:none}
 
-/* Uitslag na het oplossen */
-#fin{position:fixed;left:50%;bottom:12px;z-index:46;transform:translateX(-50%);box-sizing:border-box;width:min(560px,calc(100vw - 16px));max-height:80dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);color:var(--fg);box-shadow:0 12px 32px var(--sh);touch-action:pan-y}
-#fin[hidden]{display:none}
-#fin .v-pagina{padding:16px}
+/* Uitslag na het oplossen. Kort: op de plek van de knoppen. Open: een kaart over het bord. */
+#fin{position:fixed;left:var(--rail-x,8px);top:var(--fin-y,var(--rail-y));z-index:46;box-sizing:border-box;width:128px;max-height:80dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);color:var(--fg);box-shadow:0 12px 32px var(--sh);touch-action:pan-y}
+#fin[hidden],:is(.home,.newpick) #fin{display:none}
+body:has(#fin:not([hidden])) #pbot{visibility:hidden}
+#fin .v-pagina{padding:16px 8px}
+.v-finkort{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.v-finkort .v-rt{gap:4px}
+.v-pagina .v-finkort .v-knop{width:100%;padding:0 8px}
+.v-finvol{gap:16px}
+#fin.open{left:50%;top:auto;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100vw - 16px))}
+#fin.open .v-pagina{padding:16px}
+.phone #fin{left:0;top:auto;bottom:0;transform:none;width:100%;border-width:1px 0 0;border-radius:20px 20px 0 0}
+.phone #fin .v-pagina{padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.phone .v-finkort{flex-direction:row;text-align:left}
+.phone .v-finkort .v-rt{display:block}
+.phone .v-finkort .v-kop{display:block}
+.phone .v-finkort .v-tekst+.v-tekst::before{content:" · "}
+.phone .v-pagina .v-finkort .v-knop{width:auto;padding:0 24px}
+.phone #fin.open .v-pagina{padding-top:16px}
 .v-uitkomst{justify-content:flex-start;gap:4px 16px;padding:16px}
 .v-krap .v-rij{min-height:44px}
 .v-finknop{flex-wrap:wrap;gap:12px}
@@ -197,6 +214,6 @@ body.tablet #pbot{left:var(--rail-x,8px);top:var(--rail-y,var(--layout-top));fle
 @media(prefers-reduced-motion:no-preference){
  .uxcover:not([hidden]),.authcover:not([hidden]){animation:gpCoverIn var(--motion-ui) var(--motion-ease) both}
  .uxcover:not([hidden])>.uxsheet{animation:gpDialogIn var(--motion-ui) var(--motion-ease) both}
- #fin:not([hidden]){animation:gpFinIn var(--motion-ui) var(--motion-ease) both}
+ #fin:not([hidden]) .v-pagina,#fin.open .v-finvol{animation:gpFinIn var(--motion-ui) var(--motion-ease) both}
  #more.open,:is(.peerlivepop,.savepop,.navthemepop):not([hidden]){animation:gpPopup var(--motion-fast) var(--motion-ease) both}
 }

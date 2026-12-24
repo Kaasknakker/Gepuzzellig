@@ -20,7 +20,7 @@ const RAND=(()=>{"use strict";
  /* iPhone: soort, niveau en (als je hem aan hebt staan) de tijd; op een groot scherm ook de maat. */
  function kop(){if(!S||!S.p)return;const t=S.type,W=S.p.W||S.p.N||0,H=S.p.H||S.p.N||0;
   document.querySelectorAll("#pbot .pgrp").forEach(g=>g.classList.toggle("leeg",![...g.children].some(x=>getComputedStyle(x).display!=="none")));document.documentElement.style.setProperty("--tc",TCOL[t]);
-  const soort=S.practice?(PHONE?"Vrij":"Vrij puzzelen"):S.arch?(PHONE?dnl(S.date).replace(/^\S+ /,""):"Dagpuzzel van "+dnl(S.date)):PHONE&&LVN[t]?"":"Dagpuzzel",kleurnono=t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":"Klassiek"):"";
+  const soort=S.practice?(PHONE?"Vrij":"Vrij puzzelen"):S.arch?(PHONE?dnl(S.date).replace(/^\S+ /,""):"Dagpuzzel van "+dnl(S.date)):PHONE&&LVN[t]?"":"Dagpuzzel",kleurnono=t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":PHONE?"":"Klassiek"):"";
   titel(t,t==="nono"&&S.practice?S.nv:"",[soort,kleurnono,LVN[t]?LVL[S.lvl]:"",!PHONE&&W&&H?`${W}×${H}`:"",PHONE?`<span class="tbtime">${TSHOW?lastT:""}</span>`:""].filter(x=>x&&!x.includes("></span>")).join(" · "));updatePeerLive()}
  function tijd(t){const e=$("#time");e.textContent=TSHOW?t:"Tijd tonen";e.classList.toggle("hid",!TSHOW);$("#tijdrij").setAttribute("aria-checked",String(TSHOW));
   const tt=$("#tbTitle .tbtime");if(tt&&TSHOW)tt.textContent=t;else if(PHONE&&!!tt!==TSHOW&&S&&S.p&&!document.body.classList.contains("newpick"))kop()}
@@ -51,12 +51,15 @@ const RAND=(()=>{"use strict";
   UX.dialog("Bediening van "+TYPES[S.type],card=>{card.innerHTML=V.lijst(d.rows.filter(x=>!PHONE||!/muis/i.test(x[0])).map(x=>rij(PHONE?x[0].replace(/ \/ [a-z]*klik/,""):x[0],x[1])))
    +(PHONE?"":`<h3 class="v-naam">Sneltoetsen</h3>${V.lijst(d.keys.map(x=>rij(`<kbd>${x[0]}</kbd>`,x[1])))}`)})}
 
- /* ---- Uitslag na het oplossen: hoe het ging, hoe de anderen het deden, en meteen door ---- */
- function uitslag(sub,r,t,rest){const f=$("#fin"),z=r||{},secs=TSHOW?Math.round(S&&S.done&&S.secs||0):0,hints=HINTT.includes(t)?z.hints:0,schoon=z.mist===0&&!(hints>0);
-  const hoe=schoon?`<span class="v-goed">Foutloos${hints===0&&HINTT.includes(t)?", zonder hint":""}</span>`:[z.mist>0?`<span class="v-fout">${z.mist} ${z.mist===1?"fout":"fouten"}</span>`:"",hints>0?`<span class="v-hint">${hints} ${hints===1?"hint":"hints"}</span>`:""].filter(Boolean).join(" · ");
-  f.innerHTML=`<div class="v-pagina v-los v-k" style="${V.kleur(TCOL[t])}"><div class="v-rij"><span class="v-vink">${teken("vink")}</span><span class="v-rt"><b class="v-kop">Klaar!</b><span class="v-zacht">${UX.esc(sub)}</span></span><button class="v-link" type="button" data-dicht>Sluiten</button></div>
-   ${secs||hoe||S.p&&S.p.pic?`<div class="v-hoofd v-uitkomst">${secs?`<b class="v-groot">${fmt(secs)}</b>`:""}<span class="v-tekst">${[hoe,t==="nono"&&S.p&&S.p.pic?"Het plaatje: "+UX.esc(S.p.pic):""].filter(Boolean).join("<br>")}</span></div>`:""}${rest}</div>`;
-  f.querySelector("[data-dicht]").onclick=()=>{f.hidden=true};return f}
+ /* ---- Uitslag na het oplossen: eerst kort, op de plek van de knoppen, zodat het bord in beeld blijft. Verder klapt de rest uit: hoe de anderen het deden, en meteen door. ---- */
+ const klap=open=>{const f=$("#fin");f.classList.toggle("open",open);f.querySelector(".v-finkort").hidden=open;f.querySelector(".v-finvol").hidden=!open};
+ const inklap=()=>{if($("#fin").classList.contains("open"))klap(false)};
+ function uitslag(sub,r,t,rest){const f=$("#fin"),z=r||{},secs=TSHOW?Math.round(S&&S.done&&S.secs||0):0,hints=HINTT.includes(t)?z.hints:0,schoon=z.mist===0&&!(hints>0),plaatje=t==="nono"&&S.p&&S.p.pic?UX.esc(S.p.pic):"";
+  const delen=schoon?['<span class="v-goed">Foutloos</span>']:[z.mist>0?`<span class="v-fout">${z.mist} ${z.mist===1?"fout":"fouten"}</span>`:"",hints>0?`<span class="v-hint">${hints} ${hints===1?"hint":"hints"}</span>`:""].filter(Boolean),hoe=schoon&&hints===0&&HINTT.includes(t)?'<span class="v-goed">Foutloos, zonder hint</span>':delen.join(" · ");
+  f.innerHTML=`<div class="v-pagina v-los v-k" style="${V.kleur(TCOL[t])}"><div class="v-finkort"><span class="v-vink">${teken("vink")}</span><span class="v-rt"><b class="v-kop">Klaar!</b>${[plaatje,secs?fmt(secs):"",...delen].filter(Boolean).map(x=>`<span class="v-tekst">${x}</span>`).join("")}</span><button class="v-knop" type="button" data-verder>Verder</button></div>
+   <div class="v-finvol v-kol" hidden><div class="v-rij"><span class="v-vink">${teken("vink")}</span><span class="v-rt"><b class="v-kop">Klaar!</b><span class="v-zacht">${UX.esc(sub)}</span></span><button class="v-link" type="button" data-dicht>Bekijk het bord</button></div>
+   ${secs||hoe||plaatje?`<div class="v-hoofd v-uitkomst">${secs?`<b class="v-groot">${fmt(secs)}</b>`:""}<span class="v-tekst">${[hoe,plaatje?"Het plaatje: "+plaatje:""].filter(Boolean).join("<br>")}</span></div>`:""}${rest}</div></div>`;
+  f.querySelector("[data-verder]").onclick=()=>{klap(true);f.querySelector("[data-fin]")?.focus({preventScroll:true})};f.querySelector("[data-dicht]").onclick=inklap;klap(false);return f}
  function anderen(date,t){const g=$("#group").value.trim().toLowerCase(),wie=groupPlayers().filter(p=>uidOf(p)!==uid).map(p=>({u:uidOf(p),nm:playerName(p),r:lastRows.find(r=>r.uid===uidOf(p)&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t)})).filter(x=>x.r);
   return wie.length?V.lijst(wie.map(x=>`<div class="v-rij">${V.avatar(x.u,x.nm,{maat:"klein"})}<b class="v-tekst v-rt">${UX.esc(x.nm)}</b><span class="v-zacht">${[x.r.secs>0?fmt(Math.round(x.r.secs)):"",G.resultaat({q:r=>r},x.r)].filter(Boolean).join(", ")}</span></div>`)," v-krap"):""}
  const G=GROEP;
@@ -68,5 +71,7 @@ const RAND=(()=>{"use strict";
    <div class="v-volgende">${rij.map(x=>`<button type="button" data-fin="t:${x}">${V.puzzel(x,true)}<span class="v-tekst">${TYPES[x]}</span></button>`).join("")}</div>`,koppel:f=>f.querySelectorAll("[data-fin]").forEach(b=>b.onclick=()=>{f.hidden=true;acties[b.dataset.fin]()})}}
  function klaar(type,date){const[t,l]=type.split("."),vrij=!date,v=verder(vrij,date||S.date,t),niveau=LVN[t]?LVL[+(l||2)]:"";
   const f=uitslag([FREE_NAME(t,vrij&&S?S.nv:""),niveau,vrij?"vrij":dnl(date)].filter(Boolean).join(" · "),vrij?XS_FREE():XS[date+type],t,(vrij?"":anderen(date,t))+v.html);v.koppel(f);
-  f.hidden=false;f.style.bottom=PHONE?$("#pbot").offsetHeight+8+"px":""}
- return{IC,teken,kleur,stand,titel,kop,tijd,menu,bouw,uitleg,bediening,klaar}})();
+  f.hidden=false;
+  /* Groot scherm: midden naast het bord, op dezelfde hoogte als de knoppen die er stonden. */
+  if(!PHONE){const k=$("#pbot").getBoundingClientRect();f.style.setProperty("--fin-y",Math.round(k.top+(k.height-f.offsetHeight)/2)+"px")}}
+ return{IC,teken,kleur,stand,titel,kop,tijd,menu,bouw,uitleg,bediening,klaar,inklap}})();

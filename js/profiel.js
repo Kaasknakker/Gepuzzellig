@@ -18,8 +18,8 @@ const PROFIEL=(()=>{"use strict";
   const ik=G.alleenIk(D),x=ik.st[0]||{u:uid,nm:playerNameUid(uid),streak:0,best:0},me=G.motor(ik).mine(),n=ik.alle.length,soorten=G.perSoort(ik.alle),eerste=[...ik.perDag.keys()].sort()[0];
   const laatst=t=>ik.alle.reduce((d,r)=>baseT(r)===t&&r.date>d?r.date:d,""),rest=Object.keys(TYPES).filter(t=>!soorten.some(s=>s[0]===t)),zin=me.story.filter(l=>!/^Je speelde inmiddels/.test(l)).map(l=>l.replace(/<\/?b>/g,"")).join(" ")+(soorten[1]&&soorten[0][1]>soorten[1][1]&&!me.story.some(l=>l.includes("favoriet"))&&n>=20?` ${TYPES[soorten[0][0]]} speel je het vaakst.`:"");
   const tegel=(t,attr,regel,klein)=>`<button class="v-kaart v-tegel" type="button" ${attr}="${t}">${V.puzzel(t)}<span class="v-rt"><b class="v-naam">${TYPES[t]}</b>${regel?`<span class="v-tekst">${regel}</span>`:""}${klein?`<span class="v-klein">${klein}</span>`:""}</span></button>`;
-  const knop=jaar?`<button class="v-knop" id="pvJaar" type="button">Bekijk jouw ${jaar.jaar}</button>`:"";
-  const hoofd=`<section class="v-hoofd v-stapelvlak"><div class="v-hoofdrij"><div><p class="v-groot">${n>1?`Al ${V.getal(n)} puzzels opgelost`:n?"Je eerste puzzel is opgelost":"Je eerste puzzel ligt klaar"}</p>${n&&zin?`<p class="v-zin">${zin}</p>`:""}</div>${knop}</div>${soorten.length>1?`<div class="v-band" role="img" aria-label="Verdeling van je puzzels: ${soorten.map(([t,a])=>TYPES[t]+" "+a+" keer").join(", ")}">${soorten.map(([t,a])=>`<i style="flex-grow:${a};--k:${TCOL[t]}"></i>`).join("")}</div>`:""}</section>`;
+  const knop=jaar?`<button class="v-knop" id="pvJaar" type="button">Bekijk jouw ${jaar.jaar}</button>`:n?"":'<button class="v-knop" id="pvEerste" type="button">Kies een puzzel</button>';
+  const hoofd=`<section class="v-hoofd v-stapelvlak"><div class="v-hoofdrij"><div><p class="v-groot">${n>1?`Al ${V.getal(n)} puzzels opgelost`:n?"Je eerste puzzel is opgelost":"Tijd voor je eerste puzzel"}</p>${n&&zin?`<p class="v-zin">${zin}</p>`:""}</div>${knop}</div>${soorten.length>1?`<div class="v-band" role="img" aria-label="Verdeling van je puzzels: ${soorten.map(([t,a])=>TYPES[t]+" "+a+" keer").join(", ")}">${soorten.map(([t,a])=>`<i style="flex-grow:${a};--k:${TCOL[t]}"></i>`).join("")}</div>`:""}</section>`;
   const mom=me.moments.length&&n?V.blok("Mooie momenten",V.lijst(me.moments.filter((m,i,a)=>a.findIndex(o=>o.text===m.text)===i).map(m=>V.moment(m.icon,kaal(m.text),G.hoofdletter(G.wanneer(D,m.day))+(m.secs?", in "+fmt(m.secs):"")))),""," v-pvmom"):"";
   const puzzels=V.blok(n?"Jouw puzzels":"Waar begin je mee?",`<div class="v-tegels">${soorten.map(([t,a])=>tegel(t,"data-soort",V.getal(a)+" keer","Laatst "+G.wanneer(D,laatst(t)))).join("")}${rest.map(t=>tegel(t,"data-probeer",n?"Eens proberen?":"","")).join("")}</div>`,n?V.link("Alle cijfers",'data-pv="cijfers"'):""," v-pvpuzzels");
   const wie=maatjes(D),samen=wie.length?V.blok("Met wie je puzzelt",V.lijst(wie),""," v-pvsamen"):"";
@@ -33,7 +33,7 @@ const PROFIEL=(()=>{"use strict";
   setHomeSkin(PROFILE_STYLE);
   h.innerHTML=G.pagina(V.persoon(uid),terug+(PVSUB==="cijfers"?G.puzzelaar(D,true):PVSUB==="dagen"?G.subkop("Alle dagen","Wat je maakte, per dag")+G.alleDagen(G.alleenIk(D)):PVSUB==="instellingen"?instellingen():overzicht(D,jaar)));
   G.koppel(h);koppelInstellingen(h);
-  const pj=h.querySelector("#pvJaar");if(pj)pj.onclick=()=>openJaar(jaar.J,D.st);
+  const pe=h.querySelector("#pvEerste");if(pe)pe.onclick=()=>navGo("puzzles");const pj=h.querySelector("#pvJaar");if(pj)pj.onclick=()=>openJaar(jaar.J,D.st);
   h.querySelectorAll("[data-probeer]").forEach(b=>b.onclick=()=>openType(b.dataset.probeer))}
 
  /* ---- Instellingen ---- */
@@ -46,8 +46,8 @@ const PROFIEL=(()=>{"use strict";
     V.instelrij('data-set="style"',IC.stijl,"Kleur en achtergrond",stijlnaam(PROFILE_STYLE)),
     `<label class="v-rij v-schakel"><span class="v-rond v-rustig">${V.lijnen(IC.oog,20,2)}</span>${V.tekst("Online zichtbaar","Anderen in je groep zien wanneer je puzzelt")}<input type="checkbox" role="switch" data-set-online${showOnlineOn()?" checked":""}></label>`]))}</div>
    <div class="v-kol">${V.blok("De app",V.lijst([
-    `<div class="v-rij v-wikkel"><span class="v-rond v-rustig">${V.lijnen(IC.maan,20,2)}</span>${V.tekst("Licht of donker","")}${V.keuze("Licht of donker","data-theme-mode",[["system","Systeem"],["light","Licht"],["dark","Donker"]],mode)}</div>`,
-    V.instelrij('data-set="prefs"',V.IC.schuif,"Puzzelvoorkeuren","Het niveau van je dagpuzzels")]))}
+    `<div class="v-rij v-wikkel"><span class="v-rond v-rustig">${V.lijnen(IC.maan,20,2)}</span>${V.tekst("Licht of donker","")}${V.keuze("Licht of donker","data-theme-mode",[["light","Licht"],["dark","Donker"],["system","Systeem"]],mode)}</div>`,
+    V.instelrij('data-set="prefs"',V.IC.schuif,"Puzzelvoorkeuren","Het niveau van je dagpuzzels")]))}<p class="v-klein">Een puzzel die nog niet af is, blijft op je telefoon alleen op dat toestel. Tussen een iPad en een computer gaat hij wel mee.</p>
    ${V.blok("Account",V.lijst([V.instelrij('data-set="account"',IC.slot,"Google-account",acc?(acc.anonymous?"Nog niet gekoppeld":"Gekoppeld"):""),V.instelrij('data-set="out"',IC.uit,"Uitloggen","",false)]))}</div></div>`}
  function koppelInstellingen(h){
   h.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>b.dataset.set==="name"?bewerk(b,{label:"Naam",max:30,value:playerName(uid),hint:"Deze naam zien de anderen in je groepen.",save:window.PD_AUTH?.saveName,done:v=>{const n=$("#name");if(n)n.value=v}}):settingsGo(b.dataset.set));
