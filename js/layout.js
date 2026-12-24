@@ -69,7 +69,8 @@ function testRefit(){
  const area=testAvailableRect();
  if(S.type==='mur'){const cl=$('#mclues');if(cl)cl.style.maxHeight=Math.max(PHONE?60:240,(PHONE?area.bottom:innerHeight-12)-testRect(cl).top)+'px';if(PHONE)return}
  if(S.type==='hex'&&S._hexFit){
-  const r=testRect($('#hexsvg')),ratio=Math.min((area.width-2)/r.width,(area.height-2)/r.height);
+  // De rand van 6 px om het bord en de marge erboven tellen mee, anders valt de onderrand bij een hoog bord weg.
+  const r=testRect($('#hexsvg')),ratio=Math.min((area.width-2)/r.width,(area.height-(PHONE?14:34))/r.height);
   if(ratio<1){S._hexFit.h=Math.max(20,(S._hexFit.h)*ratio-2);S._hexFit.wd=Math.max(20,S._hexFit.wd*ratio-2);rHex()}
   return;
  }
@@ -194,6 +195,8 @@ function testPhoneBoardY(trayTop){
  const base=Math.max(0,(area.height-play.height)/2),top0=play.top-y0;
  return Math.max(0,Math.min(base,trayTop-8-play.height-top0));
 }
+/* Wat er niet past: van de tekst die scrolt, en van kop en knoppen als de kaart daar al te laag voor is. */
+const testMissing=(b,copy)=>copy.scrollHeight-copy.clientHeight+Math.max(0,b.scrollHeight-b.clientHeight);
 function testGrowTray(b,c){
  const copy=b.querySelector('.layout-copy');
  if(!PHONE||!c.tray||!copy)return c;
@@ -203,7 +206,7 @@ function testGrowTray(b,c){
   const play=testRect($('#playbox')),area=testAvailableRect(),y0=parseFloat($('#playbox').style.getPropertyValue('--phone-y'))||0;
   max=Math.min(max,Math.round(innerHeight-(play.top-y0+play.height+8)));
  }
- const missing=copy.scrollHeight-copy.clientHeight;
+ const missing=testMissing(b,copy);
  if(missing<=0)return c;
  /* Past de tekst niet onder het bord (hoog bord, zoals een grote Hexcells), dan wordt het bord tijdelijk kleiner in plaats van dat de tekst wegvalt. */
  if(S.type!=='mur'&&c.height+missing>max){
@@ -222,7 +225,7 @@ function testGrowTray(b,c){
 function testGrowCard(b,c,h){
  const copy=b.querySelector('.layout-copy');
  if(PHONE||c.tray||c.replaceControls||!copy)return c;
- const missing=copy.scrollHeight-copy.clientHeight;if(missing<=0)return c;
+ const missing=testMissing(b,copy);if(missing<=0)return c;
  const area=testAvailableRect(),height=Math.min(Math.round(innerHeight*.62),c.height+missing);
  if(height<=c.height)return c;
  let top=c.top+c.height>innerHeight-24?c.top+c.height-height:c.top;
@@ -246,7 +249,7 @@ function testHintPosition(h){
  let c=h.testCard;b.classList.add('layout-hint');b.classList.toggle('layout-tray',c.tray);document.body.classList.toggle('layout-tray-open',c.tray||!!c.replaceControls);
  const setCard=card=>{for(const [k,v]of Object.entries({left:card.left,top:card.top,width:card.width,height:card.height}))b.style.setProperty('--card-'+k,Math.round(v)+'px')};
  setCard(c);
- b.style.display='block';
+ b.style.display='flex';
  if(!b.querySelector('.layout-copy')){
   const copy=document.createElement('div');copy.className='layout-copy';const actions=document.createElement('div');actions.className='layout-actions';
   for(const e of [...b.children])if(e.matches('.hintnext,.hintback')){if(c.tray&&e.matches('.hintback')){e.setAttribute('aria-label',e.textContent);e.textContent='←'}actions.append(e)}else if(!e.matches('.hx,.hht'))copy.append(e);

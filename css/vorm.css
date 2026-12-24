@@ -4,11 +4,12 @@
 :root{--v-vlak:#f0e9dd;--v-lijn:#e2d9ca;--v-zacht:#6b6358;--v-goed:#207643;--v-fout:#b63939;--v-hint:#935e0c;--v-tint:14%;--v-randtint:32%;--v-dag:100%}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--v-vlak:#322d27;--v-lijn:#3f3a33;--v-zacht:#b3aa9c;--v-goed:#61ad81;--v-fout:#dc8080;--v-hint:#d59738;--v-tint:19%;--v-randtint:38%;--v-dag:0%}}
 :root[data-theme=dark]{--v-vlak:#322d27;--v-lijn:#3f3a33;--v-zacht:#b3aa9c;--v-goed:#61ad81;--v-fout:#dc8080;--v-hint:#d59738;--v-tint:19%;--v-randtint:38%;--v-dag:0%}
-.v-k{--k-vlak:color-mix(in srgb,var(--k) var(--v-tint),var(--card));--k-rand:color-mix(in srgb,var(--k) var(--v-randtint),var(--card));--k-tekst:color-mix(in srgb,var(--k-licht) var(--v-dag),var(--k-donker))}
+body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
+.v-k,body{--k-vlak:color-mix(in srgb,var(--k) var(--v-tint),var(--card));--k-rand:color-mix(in srgb,var(--k) var(--v-randtint),var(--card));--k-tekst:color-mix(in srgb,var(--k-licht) var(--v-dag),var(--k-donker))}
 
 /* Pagina */
 .v-pagina{max-width:1108px;margin:0 auto;padding:24px 24px 32px;display:flex;flex-direction:column;gap:24px;font-size:15px;line-height:21px;font-weight:600;color:var(--fg)}
-.v-pagina p,#home .v-pagina :is(h1,h2){margin:0}
+.v-pagina :is(h1,h2,h3,p,form){margin:0}
 .v-twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .v-twee>:only-child{grid-column:1/-1}
 .v-kol,.v-blok{display:flex;flex-direction:column;min-width:0}
@@ -18,8 +19,8 @@
 
 /* Letters: groot, titel, kop, naam, tekst, klein */
 .v-groot{font-size:34px;line-height:40px;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
-#home .v-titel{font-size:28px;line-height:34px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
-#home .v-kop,#npm .v-kop{font-size:20px;line-height:26px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
+.v-pagina .v-titel{font-size:28px;line-height:34px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
+.v-pagina .v-kop{font-size:20px;line-height:26px;font-weight:800;letter-spacing:0;overflow-wrap:anywhere}
 .v-naam,.v-zin{font-size:17px;line-height:22px;overflow-wrap:anywhere}
 .v-naam{font-weight:800;-webkit-hyphens:auto;hyphens:auto}.v-zin{font-weight:600}
 .v-tekst{font-weight:600}.v-zacht,.v-klein{color:var(--v-zacht);font-weight:600}
@@ -116,8 +117,6 @@
 .v-maand{display:flex;flex-direction:column;gap:12px;width:100%;max-width:560px}
 .v-kaart .v-rondknop{border-color:var(--v-lijn)}
 #npm .v-pagina{max-width:608px}
-#npm .v-kop{margin:0}
-body.tablet #npmx{display:none}
 #puzzlefavstatus:empty{position:absolute}
 
 /* Home */
@@ -240,7 +239,7 @@ body.tablet #npmx{display:none}
 @media(max-width:760px){
  .v-pagina{padding:24px 16px calc(var(--navh,0px) + 24px)}
  .v-groot{font-size:28px;line-height:34px}
- #home .v-titel{font-size:26px;line-height:32px}
+ .v-pagina .v-titel{font-size:26px;line-height:32px}
  .v-twee,.v-puzzelaars{grid-template-columns:minmax(0,1fr)}
  .v-hoofd{flex-direction:column;align-items:stretch;gap:16px;padding:16px}
  .v-mensen{max-width:none;justify-content:flex-start;gap:4px}

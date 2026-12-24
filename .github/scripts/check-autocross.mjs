@@ -17,7 +17,7 @@ S={type:'star',p:{N:3},cur:[2,0,0,0,0,0,0,0,1],nt:{6:2}};
 assert.equal(autoCrossOn(),true);assert.equal(disp(1),1);assert.equal(noteDisp(7),1);
 const before=JSON.stringify(S);toggleAutoCross();
 assert.equal(autoCrossOn(),false);assert.equal(disp(1),0);assert.equal(disp(8),1);assert.equal(noteDisp(7),0);assert.equal(JSON.stringify(S),before);
-updateAutoCross();assert.equal(button.hidden,false);assert.equal(button.state['aria-checked'],'false');assert.equal(button.textContent,'Uit');
+updateAutoCross();assert.equal(button.hidden,false);assert.equal(button.state['aria-checked'],'false');
 S.type='bin';updateAutoCross();assert.equal(button.hidden,true);
 S.type='nono';assert.equal(autoCrossOn(),true);S.type='star';assert.equal(autoCrossOn(),false);
 toggleAutoCross();assert.equal(disp(1),1);

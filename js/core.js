@@ -13,11 +13,11 @@
  const stop=e=>{e.preventDefault();e.stopImmediatePropagation()};
  window.addEventListener("pointerdown",e=>{
   dismissing=false;
-  for(const [id,inside] of [["more","#more,#tbMore,#archp"],["pmp","#pmp,#pm"],["archp","#archp,#arch"],["side","#side,#sbtn"]]){
+  for(const [id,inside] of [["more","#more,#tbMore"]]){
    const menu=document.getElementById(id);
    if(menu&&menu.classList.contains("open")&&!e.target.closest(inside)){menu.classList.remove("open");dismissing=true}
   }
-  if(dismissing&&!e.target.closest("#tbHome,#tbMore,#pm"))stop(e);else dismissing=false;
+  if(dismissing&&!e.target.closest("#tbHome,#tbMore"))stop(e);else dismissing=false;
  },{capture:true,passive:false});
  for(const type of ["pointermove","pointerup","pointercancel","touchstart","touchend","click","dblclick","contextmenu"])
   window.addEventListener(type,e=>{if(dismissing&&!(type==="click"&&e.detail===0))stop(e)},{capture:true,passive:false});
@@ -27,7 +27,7 @@
    Puzzelvelden en teken/rekenvlakken houden hun eigen bediening. */
 function fastPenUI(){
  const excluded="#grid,#mgrid,#hexsvg,#mur,#m24,#mpal,#papier,canvas,.calc";
- const targetAt=(x,y)=>{const el=document.elementFromPoint(x,y),b=el&&el.closest&&el.closest("button,a[href],summary,[role=button]");if(!b||b.matches(":disabled")||b.closest(excluded)||b.closest("#home,.authcover,.uxcover,#side,#more,#pmp,#archp,#hm,#cm,#npm,#hint"))return null;return b};
+ const targetAt=(x,y)=>{const el=document.elementFromPoint(x,y),b=el&&el.closest&&el.closest("button,a[href],summary,[role=button]");if(!b||b.matches(":disabled")||b.closest(excluded)||b.closest("#home,.authcover,.uxcover,#more,#npm,#hint"))return null;return b};
  const active=new Set();let firing=false,last=null,lastAt=-1e9,lastX=0,lastY=0;
  const fire=b=>{if(!b)return false;const now=performance.now();if(b===last&&now-lastAt<35)return true;firing=true;try{b.click()}finally{firing=false}last=b;lastAt=now;return true};
  document.addEventListener("pointerdown",e=>{if(e.pointerType!=="pen"||e.button>0)return;const b=targetAt(e.clientX,e.clientY);if(!b)return;e.preventDefault();active.add(e.pointerId);lastX=e.clientX;lastY=e.clientY;fire(b)},true);
@@ -37,37 +37,10 @@ function fastPenUI(){
  document.addEventListener("click",e=>{if(firing||!last||performance.now()-lastAt>520)return;const b=e.target.closest&&e.target.closest("button,a[href],summary,[role=button]");if(b===last||(e.detail!==0&&Math.hypot(e.clientX-lastX,e.clientY-lastY)<24)){e.preventDefault();e.stopImmediatePropagation()}},true);
 }
 fastPenUI();
-/* Details hebben op iPad geen betrouwbare vloeiende auto-hoogte-animatie.
-   Animeer daarom het hele details-element; dit werkt gelijk voor touch, Pencil en muis. */
-function smoothDetails(){
- const selector='details.hcontgroup,#uit',running=new WeakMap();
- const setOpen=(details,opening)=>{
-  if(!details?.matches?.(selector)||details.open===opening&&opening)return false;
-  if(matchMedia?.('(prefers-reduced-motion: reduce)').matches||!details.animate){details.open=opening;return true}
-  running.get(details)?.forEach(a=>a.cancel());
-  const summary=details.querySelector(':scope > summary'),start=details.getBoundingClientRect().height;
-  if(opening)details.open=true;
-  const end=opening?details.scrollHeight:summary.getBoundingClientRect().height,bodies=[...details.children].filter(x=>x!==summary);
-  details.style.overflow='hidden';
-  const main=details.animate([{height:start+'px'},{height:end+'px'}],{duration:opening?340:240,easing:opening?EASE:EASE_DICHT});
-  const extras=bodies.map(el=>el.animate(opening?[{opacity:0,transform:'translateY(-6px)'},{opacity:0,offset:.2},{opacity:1,transform:'translateY(0)'}]:[{opacity:1,transform:'translateY(0)'},{opacity:0,offset:.6},{opacity:0,transform:'translateY(-6px)'}],{duration:opening?340:220,easing:opening?EASE:EASE_DICHT}));
-  running.set(details,[main,...extras]);
-  main.onfinish=()=>{if(!opening)details.open=false;details.style.height='';details.style.overflow='';running.delete(details)};
-  main.oncancel=()=>{details.style.height='';details.style.overflow=''};
-  return true
- };
- document.addEventListener('click',e=>{
-  const summary=e.target.closest?.('summary'),details=summary?.parentElement;
-  if(!details?.matches?.(selector)||details.firstElementChild!==summary||details.classList.contains('daybox'))return;
-  e.preventDefault();setOpen(details,!details.open)
- });
- return setOpen
-}
 /* Eigen lijniconen in plaats van emoji (besluit 12 december 2026: geen emoji in de app), in de stijl van de instellingen.
    Eén set voor de hele app: momenten op de overzichten (V.moment in js/groep.js) en kleine iconen in tekst (uic). */
 const MICON={mijlpaal:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',eerste:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/>',oud:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',kalender:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',samen:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',welkom:'<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/>',vroeg:'<path d="M12 3v5M5.6 9.6l1.4 1.4M18.4 9.6 17 11M2 18h20M7 18a5 5 0 0 1 10 0"/>',laat:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',ster:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',slachtoffer:'<path d="M5 11a7 7 0 1 1 14 0c0 2.2-1 3.7-2 4.6V19H7v-3.4C6 14.7 5 13.2 5 11z"/><circle cx="9.5" cy="11" r="1.5"/><circle cx="14.5" cy="11" r="1.5"/><path d="M10.5 19v-2M13.5 19v-2"/>'};
 const uic=k=>`<svg class="uiicon uiinl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MICON[k]}</svg>`;
-const setDetailsOpen=smoothDetails();
 /* Pencil-scroll in accountvensters: begin elke veeg binnen de echte grenzen,
    zodat terug omhoog na de onderrand niet in iOS-overscroll blijft hangen. */
 function penScrollDialogs(){
@@ -156,18 +129,16 @@ let uid="x";
 const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 const autoCrossPrefs=Object.fromEntries(["star","nono","mur"].map(t=>[t,lsGet("pdautocross:"+t)!=="off"]));
 const autoCrossOn=(t=S.type)=>autoCrossPrefs[t]!==false;
-function updateAutoCross(){const b=$("#autocross");if(!b)return;b.hidden=!["star","nono","mur"].includes(S.type);b.setAttribute("aria-checked",String(autoCrossOn()));b.querySelector(".autocrossstate").textContent=autoCrossOn()?"Aan":"Uit"}
+function updateAutoCross(){const b=$("#autocross");if(!b)return;b.hidden=!["star","nono","mur"].includes(S.type);b.setAttribute("aria-checked",String(autoCrossOn()))}
 /* De voorkeur verandert geen opgeslagen zetten of ongedaan-geschiedenis. Nonogram past hem toe bij volgende zetten. */
 function toggleAutoCross(){autoCrossPrefs[S.type]=!autoCrossOn();lsSet("pdautocross:"+S.type,autoCrossOn()?"on":"off");clearHint();render()}
 let nonoVariant=lsGet("pdnvar")==="color"?"color":"classic";
 /* iPhone (of andere kleine telefoon): eigen indeling en eigen puzzelformaten (niveau 4-6, hoger dan breed).
    Testen op de computer kan met ?tel=1 achter de link, uitzetten met ?tel=0. */
 /* De nieuwe indeling (Vandaag-scherm) is nu standaard. Met ?oud=1 krijg je nog de oude indeling. */
-const NIEUW=new URLSearchParams(location.search).get("oud")!=="1";
 const PHONE=(()=>{const q=new URLSearchParams(location.search).get("tel");if(q==="1")return true;if(q==="0")return false;
  return /iPhone|iPod/.test(navigator.userAgent)||(Math.min(screen.width,screen.height)<500&&matchMedia("(pointer:coarse)").matches)})();
 const LVN=Object.fromEntries(ACTIVE.map(t=>[t,(PUZZLE_REGISTRY[t].levels||{})[PHONE?"phone":"wide"]||[]])),LVL={1:"Makkelijk",2:"Normaal",3:"Moeilijk",4:"Makkelijk",5:"Normaal",6:"Moeilijk"};
-const lvLabel=l=>LVL[l];
 const LVS=Object.fromEntries(ACTIVE.map(t=>[t,PUZZLE_REGISTRY[t].sizes||{}]));
 let LV={};try{LV=JSON.parse(lsGet("pdlvl")||"{}")}catch(e){}
 /* Voorkeursniveau voor vrije puzzels; dagpuzzels kiezen hun niveau op basis van dag en apparaat. */
@@ -194,7 +165,7 @@ const nonoDayVariant=ds=>{if(ds<NONORANDOMVANAF)return nonoLegacyVariant(ds);con
  return b};
 
 let TSHOW=lsGet("pdtime")==="1",lastT="0:00";
-function setT(t){lastT=t;const e=$("#time");e.textContent=TSHOW?t:"Tijd tonen";e.classList.toggle("hid",!TSHOW);const tt=$("#tbTitle .tbtime");if(tt)tt.textContent=TSHOW?t:"tijd tonen"}
+function setT(t){lastT=t;RAND.tijd(t)}
 const MAX_REASONABLE_SECS=6*3600,MAX_REASONABLE_MS=MAX_REASONABLE_SECS*1000;
 const playMs=()=>!S||!S.start?0:Math.max(0,(S.pauseAt||Date.now())-S.start);
 const playScreenActive=()=>!!(S&&S.start&&!S.done&&!document.hidden&&!document.body.classList.contains("home")&&!document.body.classList.contains("newpick"));
@@ -223,7 +194,7 @@ const isWk=ds=>{const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDa
 let RANDOM=false;const rndType=not=>{const L=Object.keys(TYPES).filter(t=>t!==not);return L[Math.floor(Math.random()*L.length)]};
 const rndLevel=t=>{const L=LVN[t]||[2];return L[Math.floor(Math.random()*L.length)]};
 const randomPick=not=>UX.chooseRandom(not);
-function startRandomPick(p,confirmed){if(!p||!TYPES[p.t])return;pauseAndPersistActive(true);const old=latestFreeProgress(p.t,p.t==="nono"?p.nv:undefined);if(old&&!confirmed){UX.dialog("Je hebt nog een vrije "+FREE_NAME(p.t,p.nv),(card,close)=>{UX.text(card,"Deze puzzel is "+(old.e.pc||0)+"% ingevuld. Kies of je verdergaat of de puzzel vervangt.");for(const [label,action,cls]of [["Verder puzzelen",()=>resumeProgress(old.k),"uxmain"],["Vervangen",()=>startRandomPick(p,true),"uxsoft"]]){const button=document.createElement("button");button.className=cls;button.textContent=label;button.onclick=()=>{close();action()};card.append(button)}});return}if(old)clearFreeProgressType(p.t,null,p.t==="nono"?p.nv:null);RANDOM=true;const had=Object.prototype.hasOwnProperty.call(LV,p.t),oldL=LV[p.t],oldNv=nonoVariant;if(LVN[p.t])LV[p.t]=p.l;if(p.t==="nono")nonoVariant=p.nv;const m=$("#npm");if(m)m.hidden=true;document.body.classList.remove("home","newpick");load(p.t,true,true,undefined,true);if(LVN[p.t]){if(had)LV[p.t]=oldL;else delete LV[p.t];lsSet("pdlvl",JSON.stringify(LV))}if(p.t==="nono"){nonoVariant=oldNv;lsSet("pdnvar",oldNv)}}
+function startRandomPick(p,confirmed){if(!p||!TYPES[p.t])return;pauseAndPersistActive(true);const old=latestFreeProgress(p.t,p.t==="nono"?p.nv:undefined);if(old&&!confirmed){UX.dialog("Je hebt nog een vrije "+FREE_NAME(p.t,p.nv),(card,close)=>{UX.text(card,"Deze puzzel is "+(old.e.pc||0)+"% ingevuld. Kies of je verdergaat of de puzzel vervangt.");UX.knop(card,"Verder puzzelen",()=>{close();resumeProgress(old.k)});UX.knop(card,"Vervangen",()=>{close();startRandomPick(p,true)},true)});return}if(old)clearFreeProgressType(p.t,null,p.t==="nono"?p.nv:null);RANDOM=true;const had=Object.prototype.hasOwnProperty.call(LV,p.t),oldL=LV[p.t],oldNv=nonoVariant;if(LVN[p.t])LV[p.t]=p.l;if(p.t==="nono")nonoVariant=p.nv;const m=$("#npm");if(m)m.hidden=true;document.body.classList.remove("home","newpick");load(p.t,true,true,undefined,true);if(LVN[p.t]){if(had)LV[p.t]=oldL;else delete LV[p.t];lsSet("pdlvl",JSON.stringify(LV))}if(p.t==="nono"){nonoVariant=oldNv;lsSet("pdnvar",oldNv)}}
 function startRandomFree(not){startRandomPick(randomPick(not||""))}
 const MAX_OPEN_DAILY=50;
 const MAX_DAY_PROGRESS=50;
@@ -232,11 +203,11 @@ function dayProgressLimitReached(type,date,key){
  const dd=date||dstr(),m=dailyResumeMeta(type,dd,key),lvl=m?m.lvl:dagLv(type,dd),sf=sfx(lvl),targetKey="d:"+dd+":"+type+sf;
  return !progAll()[targetKey]&&progressList({practice:false}).length>=MAX_DAY_PROGRESS
 }
-function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily=!practice&&!fresh?dailyResumeMeta(type,date||dstr(),resumeKey):null;if(!practice&&dayProgressLimitReached(type,date,resumedDaily?.k)){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels opgeslagen. Rond er eerst één af of wis er één voordat je een nieuwe dagpuzzel begint.");const ok=document.createElement("button");ok.className="uxmain";ok.textContent="Begrepen";ok.onclick=close;card.append(ok)});return}const targetDate=!practice&&date?date:dstr(),targetKey=!practice?"d:"+targetDate+":"+type+sfx(resumedDaily?resumedDaily.lvl:dagLv(type,targetDate)):"";if(!practice&&targetKey&&!progAll()[targetKey]&&!myDone(targetDate,type)&&progressList({practice:false}).length>=MAX_OPEN_DAILY){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels bewaard. Rond er eerst één af of wis er één bij Verder puzzelen voordat je een nieuwe dagpuzzel begint.");const ok=document.createElement("button");ok.className="uxmain";ok.textContent="Begrepen";ok.onclick=close;card.append(ok)});return}if($("#checkfeedback"))$("#checkfeedback").textContent="";clearHomeSkinAccent();document.documentElement.classList.remove("pagefit");document.body.classList.remove("pagefit");try{if(!skipPersist)pauseAndPersistActive(true)}catch(e){console.warn("Vorige puzzel opslaan mislukt; nieuwe puzzel wordt toch geopend",e)}if(!practice)RANDOM=false;if(NIEUW&&HOMEREADY){if(document.body.classList.contains("home")||document.body.classList.contains("newpick"))window.scrollTo(0,0);document.body.classList.remove("home","newpick");const np=$("#npm");if(np)np.hidden=true}
- const dd=!practice&&date?date:dstr(),id=++loadId,lvl0=practice?lvOf(type):(resumedDaily?resumedDaily.lvl:dagLv(type,dd)),sf0=sfx(lvl0);lsSet("pdtab",type);{const fn=$("#fin");if(fn)fn.hidden=true}potlood=false;S={nt:{},type,practice,date:dd,hard:!practice&&isWk(dd)&&!dagVast(dd),arch:dd!==dstr(),start:0,done:false,secs:0,sel:-1,id,hist:[],redo:[],pen:0,mist:0,hints:0,flash:-1,hl:-1,lvl:lvl0,sf:sf0,nv:type==="nono"?(practice?nonoVariant:(resumedDaily?nonoMetaVariant(resumedDaily):nonoDayVariant(dd))):"classic"};hideHint();ub();$("#next").classList.remove("pulse");
+function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily=!practice&&!fresh?dailyResumeMeta(type,date||dstr(),resumeKey):null;if(!practice&&dayProgressLimitReached(type,date,resumedDaily?.k)){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels opgeslagen. Rond er eerst één af of wis er één voordat je een nieuwe dagpuzzel begint.");UX.knop(card,"Begrepen",close)});return}const targetDate=!practice&&date?date:dstr(),targetKey=!practice?"d:"+targetDate+":"+type+sfx(resumedDaily?resumedDaily.lvl:dagLv(type,targetDate)):"";if(!practice&&targetKey&&!progAll()[targetKey]&&!myDone(targetDate,type)&&progressList({practice:false}).length>=MAX_OPEN_DAILY){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels bewaard. Rond er eerst één af of wis er één bij Verder puzzelen voordat je een nieuwe dagpuzzel begint.");UX.knop(card,"Begrepen",close)});return}if($("#checkfeedback"))$("#checkfeedback").textContent="";clearHomeSkinAccent();document.documentElement.classList.remove("pagefit");document.body.classList.remove("pagefit");try{if(!skipPersist)pauseAndPersistActive(true)}catch(e){console.warn("Vorige puzzel opslaan mislukt; nieuwe puzzel wordt toch geopend",e)}if(!practice)RANDOM=false;if(HOMEREADY){if(document.body.classList.contains("home")||document.body.classList.contains("newpick"))window.scrollTo(0,0);document.body.classList.remove("home","newpick");const np=$("#npm");if(np)np.hidden=true}
+ const dd=!practice&&date?date:dstr(),id=++loadId,lvl0=practice?lvOf(type):(resumedDaily?resumedDaily.lvl:dagLv(type,dd)),sf0=sfx(lvl0);lsSet("pdtab",type);{const fn=$("#fin");if(fn)fn.hidden=true}potlood=false;S={nt:{},type,practice,date:dd,hard:!practice&&isWk(dd)&&!dagVast(dd),arch:dd!==dstr(),start:0,done:false,secs:0,sel:-1,id,hist:[],redo:[],pen:0,mist:0,hints:0,flash:-1,hl:-1,lvl:lvl0,sf:sf0,nv:type==="nono"?(practice?nonoVariant:(resumedDaily?nonoMetaVariant(resumedDaily):nonoDayVariant(dd))):"classic"};hideHint();ub();
  const pk0=progKey(type,practice,S.date,sf0),sv0=fresh?null:progAll()[pk0];if(fresh)progDel(pk0);
- document.body.dataset.t=type;pageIn($("#stage"));document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",b.dataset.t===type);if(PHONE&&b.dataset.t===type)try{b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})}catch(e){}});updateArchiveVisibility();{const nb=$("#next");if(nb.closest("#more"))nb.innerHTML='<span class="ic"><svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span>Nieuwe puzzel</span>';else nb.textContent=PHONE?"Nieuwe puzzel":"Nieuwe puzzel ➜"}if(PHONE)$("#next").style.display="";$("#next").title="Nieuwe puzzel";
- $("#help").textContent=helpOf(type);$("#grid").innerHTML="";$("#m24").innerHTML="";$("#mur").innerHTML="";$("#hexsvg").innerHTML="";$("#pad").style.display="none";$("#m24").style.display="none";
+ document.body.dataset.t=type;pageIn($("#stage"));
+ $("#grid").innerHTML="";$("#m24").innerHTML="";$("#mur").innerHTML="";$("#hexsvg").innerHTML="";$("#pad").style.display="none";$("#m24").style.display="none";
  $("#msg").textContent="Puzzel maken...";setT("0:00");$("#grid").classList.remove("nfin");
  setTimeout(()=>{if(id!==loadId)return;
   const seed=practice?(sv0&&sv0.seed?sv0.seed:"q"+Math.random()):type+S.date+sf0,mv=type==="mur"?murVersion(seed,sv0):null,bv=type==="bin"?binVersion(seed,sv0):null,hv=type==="hex"?hexVersion(seed,sv0):null,ck=type+seed+(type==="nono"?"|"+S.nv:"")+(mv?"|"+mv:"")+(bv?"|"+bv:"")+(hv?"|"+hv:"");S.seed=seed;if(mv)S.mv=mv;if(bv)S.bv=bv;if(hv)S.hv=hv;
@@ -251,8 +222,8 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
    if(sv0.rev&&S.hx)S.hx.rev=new Set(sv0.rev);if(sv0.cs&&S.hx)S.cs=sv0.cs;
    if(type==="m24"&&sv0.r){S.r=sv0.r;setRound()}
    if(sv0.str&&S.str)S.str=new Set(sv0.str);if(sv0.sstr&&S.str)S.sstr=new Set(sv0.sstr);if(sv0.nt)S.nt=Object.assign({},sv0.nt);if(type!=="m24"){S.hist=Array.isArray(sv0.hist)?sv0.hist.slice(-60):[];S.redo=Array.isArray(sv0.redo)?sv0.redo.slice(-30):[]}S.pen=0;S.mist=sv0.mist||0;S.hints=sv0.hints||0;restoreHintUsage(sv0);S._saveAt=sv0.at||0;{const oldEl=+sv0.el||0,safeEl=oldEl>=0&&oldEl<=MAX_REASONABLE_MS?oldEl:0;S.start=Date.now()-safeEl}S.pauseAt=0;S.resumed=true}catch(e){}}
-  $("#msg").textContent=S.done?(S.arch?"Al klaar in ":"Vandaag al klaar in ")+fmt(S.secs):(!practice&&type===featOf(S.date))?(PHONE?"Van de dag":"Puzzel van de dag"+(S.hard?" · weekend":"")):S.arch?"Dagpuzzel van "+dnl(S.date)+(S.hard?" · weekend":""):S.hard?"Weekendpuzzel: wat pittiger":"";setT(S.resumed?fmt(Math.round(playMs()/1000)):fmt(S.secs));
-  try{updTabs()}catch(e){}render();ub();window.dispatchEvent(new CustomEvent("pdpuzzleloaded",{detail:{type,practice:!!practice,date:S.date}}));setTimeout(()=>pingOnline(true),0)},30)}
+  $("#msg").textContent=S.done?(S.arch?"Al klaar in ":"Vandaag al klaar in ")+fmt(S.secs):!practice&&type===featOf(S.date)?"Puzzel van de dag":S.hard?"Weekendpuzzel: wat pittiger":"";setT(S.resumed?fmt(Math.round(playMs()/1000)):fmt(S.secs));
+  render();ub();window.dispatchEvent(new CustomEvent("pdpuzzleloaded",{detail:{type,practice:!!practice,date:S.date}}));setTimeout(()=>pingOnline(true),0)},30)}
 
 const LANDQ=matchMedia("(orientation:landscape) and (min-aspect-ratio:23/20)");
 const availBot=()=>{const b=$("#pbot");if(b&&!PHONE&&document.body.classList.contains("tablet")&&(document.body.classList.contains("layout-rail")||LANDQ.matches)&&!window.LAYOUT_BOTTOM)return innerHeight+(window.scrollY||0)-14-HINTPAD;return b?b.getBoundingClientRect().top+(window.scrollY||0)-(PHONE?8:18)-HINTPAD:innerHeight-14};
@@ -266,7 +237,7 @@ function celebrate(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)r
    dat aanrakingen op de pagina geen scrollen of zoomen zijn (net als in het Hexcells-veld). Alleen als de pagina niet hoeft te scrollen. */
 function tapMode(){const de=document.documentElement,on=["bin","star","nono","plus","hex","mur"].includes(S.type);de.classList.remove("tap");if(document.body.classList.contains("home"))return;if(on&&(PHONE||(de.scrollHeight<=innerHeight+60&&de.scrollWidth<=innerWidth+20)))de.classList.add("tap")}
 addEventListener("resize",()=>{setTimeout(tapMode,60);setTimeout(fitHomePage,80)});
-function render(){render0();paintNotes();updateAutoCross();if(NIEUW)updTop();UX.board()}
+function render(){render0();paintNotes();updateAutoCross();RAND.kop();UX.board()}
 function render0(){const t=S.type;ub();setTimeout(tapMode,0);if(!S.p)return;
  const pk=S.id+t,prev=S.pk===pk?[...document.querySelectorAll("#grid .c")].map(d=>d.classList.contains("gx")?"":d.textContent):null;S.pk=pk;
  $("#hexw").style.display=t==="hex"?"flex":"none";
@@ -542,18 +513,18 @@ function check(){const{type,p,cur}=S;let ok;
 
 function finish(){const completedOn=dstr();S.secs=Math.max(1,Math.round(playMs()/1000));S.done=true;clearOnline(true);if(S.type==="nono"){const g=$("#grid");if(g)g.classList.add("nfin")}if(S.practice)clearFreeProgressType(S.type,null,S.type==="nono"?S.nv:null);else progDel(progKey(S.type,false,S.date,S.sf));hideHint();if(S.type==="hex")S.p.sol.forEach((v,i)=>S.hx.rev.add(i));
  setT(fmt(S.secs));
- const fm=$("#msg");if(fm.classList){fm.classList.remove("warn");fm.classList.add("good")}fm.textContent=(S.practice?"Opgelost!":"Klaar!"+(TSHOW?" "+fmt(S.secs):""));if(S.practice)$("#next").classList.add("pulse");
+ const fm=$("#msg");if(fm.classList){fm.classList.remove("warn");fm.classList.add("good")}fm.textContent="Klaar!";
  if(S.type!=="m24")render();
  celebrate();
  if(S.practice){const sid=String(S.seed).replace(/\W/g,"").slice(-8),row={name:$("#name").value.trim()||"Speler",group:$("#group").value.trim(),date:completedOn,type:"v~"+S.type+S.sf+"~"+sid,secs:S.secs,uid,mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals()};
   const fl=freeLoc();fl.push({date:row.date,type:row.type,secs:row.secs,group:row.group,mist:row.mist,hints:row.hints,hintSteps:row.hintSteps});lsSet("pdfree",JSON.stringify(fl.slice(-400)));
-  lastRows=lastRows.filter(r=>!(r.uid===uid&&r.type===row.type));lastRows.push(row);renderStats();
-  dbSave(row);setTimeout(()=>{if(S.done&&S.practice)showFinFree(S.type+S.sf)},900);return}
+  lastRows=lastRows.filter(r=>!(r.uid===uid&&r.type===row.type));lastRows.push(row);
+  dbSave(row);setTimeout(()=>{if(S.done&&S.practice)RAND.klaar(S.type+S.sf)},900);return}
  {const sk=S.date+S.type+S.sf;store[sk]=S.secs;SG[sk]=$("#group").value.trim();save();saveSG();XS[sk]={mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals(),completedOn}}xsSave();
  const row=myRow(S.date,S.type+S.sf);
  lastRows=lastRows.filter(r=>!(r.uid===uid&&r.date===row.date&&r.type===row.type));lastRows.push(row);board(lastRows);
  dbSave(row).catch(()=>{$("#msg").textContent+=" (scorebord niet bereikbaar)"});
- setTimeout(()=>{if(S.done&&!S.practice)showFin(S.date,S.type+S.sf)},900)}
+ setTimeout(()=>{if(S.done&&!S.practice)RAND.klaar(S.type+S.sf,S.date)},900)}
 
 setInterval(()=>{if(S.start&&!S.done)setT(fmt(Math.round(playMs()/1000)))},500);
 
@@ -783,7 +754,7 @@ let hexMode="b";
 const clueTxt=c=>c.type===1?"{"+c.cnt+"}":c.type===2?"-"+c.cnt+"-":String(c.cnt);
 /* "?" = zwart vakje zonder getal. Blauwe vakjes met een getal: open vanaf het begin (zs) of pas zichtbaar als je ze vindt (zh). */
 const hexQ=(P,i)=>{if(!P._qs)P._qs=new Set(P.qs||[]);return P._qs.has(i)},hexZn=(P,i)=>(P.zs||[]).includes(i)||(P.zh||[]).includes(i);
-function hexMsg(){if(!S.done)persist();let n=0;S.p.sol.forEach((v,i)=>{if(v&&!S.hx.rev.has(i))n++});if(!S.done)$("#msg").textContent="";$("#hexstat").innerHTML=PHONE?`<div class="st"><span>NOG</span><b>${n}</b></div><div class="st"><span>FOUT</span><b>${S.mist}</b></div>`:`<div class="st"><span>NOG TE VINDEN</span><b>${n}</b></div><div class="st"><span>FOUTEN</span><b>${S.mist}</b></div>`}
+function hexMsg(){if(!S.done)persist();let n=0;S.p.sol.forEach((v,i)=>{if(v&&!S.hx.rev.has(i))n++});if(!S.done)$("#msg").textContent="";$("#hexstat").innerHTML=`<span>${PHONE?"Nog":"Nog te vinden"} <b>${n}</b></span><span>${S.mist===1?"Fout":"Fouten"} <b>${S.mist}</b></span>`}
 function rHex(){if(!S.p||S.type!=="hex"||!S.hx)return;{const hs=$("#hexstat");if(hs)hs.classList.toggle("hl",!!(S.hint&&S.hint.rest))}const P=S.p,w=$("#hexsvg"),sz=30,sq=Math.sqrt(3),D=isDark(),K={hid:D?"#d6922a":"#f2ae3d",blu:D?"#2f8fdc":"#2f9fe8",blk:D?"#0c0e12":"#35363b",bd:D?"#1a1f29":"#fff",lab:D?"#aeb7c6":"#4a4f5a",arr:D?"#8b94a5":"#7d838f",lnk:D?"#3a4354":"#fff"},cs=S.cs||{};
  const TR=PHONE,px=(q,r)=>{const x=sz*1.5*q,y=sz*sq*(r+q/2);return TR?[y,x]:[x,y]},pts=P.cells.map(c=>px(c.q,c.r));P.lineShow.forEach(j=>{const l=P.lines[j];pts.push(px(l.vq,l.vr))});
  /* Plek van de getallen bij de lijnen eerst uitrekenen, zodat ze altijd binnen beeld vallen (ook als ze opzij moeten voor een ander getal). */
@@ -946,16 +917,15 @@ function hexPress(cx,cy,pt0,forcedMode,mouseButton){if(S.type!=="hex"||!S.p)retu
 /* Alleen pointer-events: vroeger reageerde ook touchstart, waardoor één tik soms twee keer telde (een lijn aan en meteen weer uit). */
 $("#hexsvg").addEventListener("pointerdown",e=>{e._hx=true;const mb=mouseLR(e);if(mb==="")return;e.preventDefault();const forced=mb==="r"?(hexMode==="b"?"z":"b"):null;hexPress(e.clientX,e.clientY,e.pointerType,forced,mb)});
 $("#hexsvg").addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
-$("#sbtn").onclick=()=>$("#side").classList.toggle("open");
-document.addEventListener("pointerdown",e=>{const sd=$("#side");if(sd.classList.contains("open")&&!e.target.closest("#side,#sbtn")){sd.classList.remove("open");e._closed=true}},true);
+
 /* Naast het veld tikken (vinger of Pencil) wisselt de stand. Alles wat zelf iets doet (knoppen, menu's, scorebord, hint) telt niet mee;
    de lege ruimte in de kolommen links en rechts wel. */
-const BGX="#topbar,#more,#home,#archp,#grid,#mgrid,#mclues,#mpal,#macc,#hexsvg,button,summary,input,label,select,a,.authcover,.uxcover,#side,header,nav,#pick,#hint,#fin,#hm,#cm,#npm,#pbot,#prow,#pmp,#time,#streak,#hexstat,#sbtn";
+const BGX="#topbar,#more,#home,#grid,#mgrid,#mclues,#mpal,#macc,#hexsvg,button,summary,input,label,select,a,.authcover,.uxcover,nav,#hint,#fin,#npm,#pbot";
 const twoMode=()=>["bin","star","nono","plus","hex","mur"].includes(S.type)&&S.p&&!S.done;
 function pulseEl(el){if(!el)return;el.classList.remove("modeflash");void el.offsetWidth;el.classList.add("modeflash");setTimeout(()=>el.classList.remove("modeflash"),260)}
 function flashMode(){const el=S.type==="plus"?(plusMode==="x"?$("#pxb"):$("#pob")):S.type==="nono"?(nonoMode==="x"?$("#nx"):S.nv==="color"?$("#nc"+nonoColorMode):$("#nf")):S.type==="hex"?(hexMode==="b"?$("#mb"):$("#mz")):["bin","star","mur"].includes(S.type)?$("#inputmode .on"):null;pulseEl(el)}
 function toggleTwoMode(){if(!twoMode())return false;if(S.type==="bin"||S.type==="star"){S.inputAlt=!S.inputAlt;binLastTap={t:0,i:-1};starLastTap={t:0,i:-1};ub();flashMode()}else if(S.type==="plus")setPlusMode(plusMode==="x"?"o":"x");else if(S.type==="nono"){if(S.nv==="color"){if(nonoMode==="x")setNonoColorMode(nonoColorMode);else setNonoMode("x")}else setNonoMode(nonoMode==="f"?"x":"f")}else if(S.type==="mur"){S.mxm=!S.mxm;murLastTap=null;paintMur();ub();flashMode()}else setHexMode(hexMode==="b"?"z":"b");return true}
-document.addEventListener("pointerdown",e=>{if(e._closed||e._hx||!twoMode()||e.button>0||(e.target.closest&&e.target.closest(BGX)))return;e.preventDefault();tdAdd("→ wissel");toggleTwoMode()});
+document.addEventListener("pointerdown",e=>{if(e._closed||e._hx||!twoMode()||e.button>0||(e.target.closest&&e.target.closest(BGX)))return;e.preventDefault();toggleTwoMode()});
 /* Zoals in het Hexcells-veld: iOS niet laten wachten op een mogelijk gebaar (scrollen, dubbeltik-zoom) bij een tik naast het veld.
    Alleen als de pagina niet hoeft te scrollen (anders kun je niet meer scrollen). */
 /* Een aanraking van de Apple Pencil (touchType "stylus") naast het veld houden we altijd tegen, ook als de pagina kan scrollen:
@@ -965,11 +935,6 @@ const bgTouch=e=>{if(!twoMode())return;const t=e.target;if(t.closest&&t.closest(
 document.addEventListener("touchstart",bgTouch,{passive:false,capture:true});document.addEventListener("touchend",e=>{if(isStylus(e))bgTouch(e)},{passive:false,capture:true});
 document.addEventListener("dblclick",e=>{if(twoMode()||S&&S.type==="star")e.preventDefault()},{capture:true});
 document.addEventListener("contextmenu",e=>{if(!(twoMode()||S&&["star","bin"].includes(S.type)))return;const t=e.target;if(t&&t.closest&&t.closest("#grid,#hexsvg,#mgrid"))e.preventDefault()},{capture:true});
-/* Verborgen tik-meter (5 keer snel op het logo tikken): laat zien welke aanrakingen de iPad doorgeeft, met de tijd ertussen. */
-let TD=null,tdTaps=[];const tdLog=[];let tdLast=0;
-function tdAdd(s){if(!TD)return;const n=performance.now();tdLog.unshift(String(Math.round(n-tdLast)).padStart(5)+" ms  "+s);tdLast=n;tdLog.length=Math.min(tdLog.length,16);TD.textContent="Tik-meter (5x op logo = uit)\n"+tdLog.join("\n")}
-$("header h1").addEventListener("pointerdown",()=>{const n=performance.now();tdTaps=tdTaps.filter(t=>n-t<3000);tdTaps.push(n);if(tdTaps.length>=5){tdTaps=[];if(TD){TD.remove();TD=null}else{TD=document.createElement("div");TD.id="tikdbg";document.body.append(TD);tdLog.length=0;tdAdd("aan")}}});
-["pointerdown","pointerup","pointercancel","touchstart","touchend","touchcancel","click","dblclick"].forEach(t=>document.addEventListener(t,e=>{if(!TD)return;const tt=e.changedTouches?[...e.changedTouches].map(x=>x.touchType||"?").join(","):"";const tg=e.target||{};tdAdd(t+" "+(e.pointerType||tt)+" "+(tg.id||(typeof tg.className==="string"?tg.className:"")||tg.tagName||""))},true));
 $("#nf").onpointerdown=e=>{e.preventDefault();setNonoMode("f")};$("#nx").onpointerdown=e=>{e.preventDefault();setNonoMode("x")};[1,2,3,4].forEach(q=>$("#nc"+q).onpointerdown=e=>{e.preventDefault();setNonoColorMode(q)});
 $("#pxb").onpointerdown=e=>{e.preventDefault();setPlusMode("x")};$("#pob").onpointerdown=e=>{e.preventDefault();setPlusMode("o")};
 function setHexMode(m){const ch=hexMode!==m;hexMode=m;ub();if(ch)setTimeout(flashMode,0)}
@@ -1092,7 +1057,7 @@ function plusHint(){plusSetup();const p=S.p,cur=S.cur,num=p.num;
 /* ---- Ongedaan maken / opnieuw / reset ---- */
 function ub(){setTimeout(()=>{try{syncA11y()}catch(e){}},0);ub0()}
 function ub0(){const set=(id,v)=>{$(id).disabled=!!v};const off=!S.p||S.done;{const pb=$("#potb"),nw=$("#notewipe"),hasNotes=!!(S.nt&&Object.keys(S.nt).some(k=>S.nt[k]));if(pb){pb.style.display=NOTET.includes(S.type)?"":"none";pb.disabled=off;if(off&&potlood)setPotlood(false);pb.classList.toggle("on",potlood)}if(nw){nw.style.display=NOTET.includes(S.type)&&hasNotes?"":"none";nw.disabled=off}}
- if(typeof syncInputModes==="function"&&$("#inputmode"))syncInputModes();const hx=S.type==="hex";$("#chk").style.display=["bin","star","nono","kak","mur","plus"].includes(S.type)?"":"none";set("#chk",off);$("#hintb").style.display=HINTT.includes(S.type)?"":"none";set("#hintb",off);for(const k of["#undo","#redo","#reset"])$(k).style.display=hx?"none":"";$("#tools").style.display=hx?"none":"";$("#mb").style.display=$("#mz").style.display=hx?"":"none";$("#hexbtns").style.display=hx?"":"none";$("#hexstat").style.display=hx?"":"none";$("#hexbtns").classList.toggle("mz",hexMode==="z");$("#hexstat").classList.toggle("mz",hexMode==="z");$("#nmode").style.display=S.type==="nono"?"":"none";const ncol=S.type==="nono"&&S.nv==="color";$("#nmode").classList.toggle("ncolor",ncol);$("#nf").style.display=ncol?"none":"";$("#nf").classList.toggle("on",!ncol&&nonoMode==="f");$("#nx").classList.toggle("on",nonoMode==="x");for(let q=1;q<=4;q++){const b=$("#nc"+q);b.style.display=ncol&&S.p&&q<=S.p.K?"flex":"none";b.classList.toggle("on",ncol&&nonoMode==="f"&&nonoColorMode===q)}$("#grid").classList.toggle("ncolor",ncol);$("#grid").classList.toggle("nx",S.type==="nono"&&nonoMode==="x");$("#grid").classList.toggle("nf",S.type==="nono"&&!ncol&&nonoMode==="f"&&!S.done);$("#pmode").style.display=S.type==="plus"?"":"none";$("#pxb").classList.toggle("on",plusMode==="x");$("#pob").classList.toggle("on",plusMode==="o");$("#grid").classList.toggle("pom",S.type==="plus"&&plusMode==="o"&&!S.done);$("#grid").classList.toggle("pxm",S.type==="plus"&&plusMode==="x"&&!S.done);$("#mb").classList.toggle("on",hexMode==="b");$("#mz").classList.toggle("on",hexMode==="z");$("#hexsvg").classList.toggle("mb",hexMode==="b");$("#hexw").classList.toggle("mz",hexMode==="z");$("#hexsvg").classList.toggle("mz",hexMode==="z");set("#undo",off||!S.hist||!S.hist.length);set("#redo",off||!S.redo||!S.redo.length);set("#reset",off)}
+ if(typeof syncInputModes==="function"&&$("#inputmode"))syncInputModes();const hx=S.type==="hex";$("#chk").style.display=["bin","star","nono","kak","mur","plus"].includes(S.type)?"":"none";set("#chk",off);$("#hintb").style.display=HINTT.includes(S.type)?"":"none";set("#hintb",off);for(const k of["#undo","#redo","#reset"])$(k).style.display=hx?"none":"";$("#mb").style.display=$("#mz").style.display=hx?"":"none";$("#hexstat").style.display=hx?"":"none";$("#nmode").style.display=S.type==="nono"?"":"none";const ncol=S.type==="nono"&&S.nv==="color";$("#nmode").classList.toggle("ncolor",ncol);$("#nf").style.display=ncol?"none":"";$("#nf").classList.toggle("on",!ncol&&nonoMode==="f");$("#nx").classList.toggle("on",nonoMode==="x");for(let q=1;q<=4;q++){const b=$("#nc"+q);b.style.display=ncol&&S.p&&q<=S.p.K?"":"none";b.classList.toggle("on",ncol&&nonoMode==="f"&&nonoColorMode===q)}$("#grid").classList.toggle("ncolor",ncol);$("#grid").classList.toggle("nx",S.type==="nono"&&nonoMode==="x");$("#grid").classList.toggle("nf",S.type==="nono"&&!ncol&&nonoMode==="f"&&!S.done);$("#pmode").style.display=S.type==="plus"?"":"none";$("#pxb").classList.toggle("on",plusMode==="x");$("#pob").classList.toggle("on",plusMode==="o");$("#grid").classList.toggle("pom",S.type==="plus"&&plusMode==="o"&&!S.done);$("#grid").classList.toggle("pxm",S.type==="plus"&&plusMode==="x"&&!S.done);$("#mb").classList.toggle("on",hexMode==="b");$("#mz").classList.toggle("on",hexMode==="z");$("#hexsvg").classList.toggle("mb",hexMode==="b");$("#hexw").classList.toggle("mz",hexMode==="z");$("#hexsvg").classList.toggle("mz",hexMode==="z");set("#undo",off||!S.hist||!S.hist.length);set("#redo",off||!S.redo||!S.redo.length);set("#reset",off)}
 function begin(){S.gs=S.cur.slice()}
 function commit(){if(S.gs&&S.gs.join()!==S.cur.join()){S.hist.push(S.gs);S.redo=[];pingBusy()}S.gs=null;ub();paintNotes()}
 function initCur(){const p=S.p;return S.type==="bin"?p.giv.slice():Array(S.type==="kak"||S.type==="nono"||S.type==="plus"?p.W*p.H:p.N*p.N).fill(S.type==="mur"?-1:0)}
@@ -1117,14 +1082,14 @@ function reset(){if(S.done||!S.p)return;clearHint();
 $("#potb").onclick=()=>setPotlood(!potlood);$("#notewipe").onclick=clearAllNotes;function bindFastHistoryButton(id,fn){const b=$(id);let fastAt=0,clickAt=-1e9;b.onpointerdown=e=>{if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;e.preventDefault();const t=performance.now();fastAt=t;if(t-clickAt<100)return;fn()};b.onclick=()=>{const t=performance.now();if(t-fastAt<500)return;clickAt=t;fn()}}bindFastHistoryButton("#undo",undo);bindFastHistoryButton("#redo",redo);$("#reset").onclick=reset;
 /* Reset is op touchscreens makkelijk per ongeluk te raken. Bij echte voortgang moet je daarom twee keer tikken. */
 let resetArm=0;
-function disarmReset(){if(resetArm){clearTimeout(resetArm);resetArm=0}const b=$("#reset");if(!b)return;b.classList.remove("arm");const sp=b.querySelector("span:not(.ic)")||b.querySelector("span");if(sp)sp.textContent="Reset"}
+function disarmReset(){if(resetArm){clearTimeout(resetArm);resetArm=0}const b=$("#reset");if(!b)return;b.classList.remove("arm");b.querySelector("span").textContent="Opnieuw beginnen"}
 function safeReset(){if(S.done||!S.p)return;let changed=false;
  if(S.type!=="m24"&&S.cur){const z=initCur();changed=z.length===S.cur.length&&z.some((v,i)=>v!==S.cur[i])}
  changed=changed||!!(S.nt&&Object.keys(S.nt).length)||(S.type==="m24"&&!!(S.hist&&S.hist.length));
  if(!changed){reset();return}
  if(resetArm){disarmReset();reset();const m=$("#msg");m.classList.remove("good","warn");m.textContent="Bord opnieuw begonnen";setTimeout(()=>{if(m.textContent==="Bord opnieuw begonnen")m.textContent=""},1800);return}
- const b=$("#reset");b.classList.add("arm");const sp=b.querySelector("span:not(.ic)")||b.querySelector("span");if(sp)sp.textContent="Nogmaals";const m=$("#msg");m.classList.remove("good");m.classList.add("warn");m.textContent="Nogmaals op Reset tikken om het bord te wissen";
- resetArm=setTimeout(()=>{resetArm=0;b.classList.remove("arm");if(sp)sp.textContent="Reset";if(m.textContent.includes("Nogmaals op Reset")){m.textContent="";m.classList.remove("warn")}},2600)}
+ const b=$("#reset");b.classList.add("arm");const sp=b.querySelector("span");sp.textContent="Tik nog een keer";const m=$("#msg");m.classList.remove("good");m.classList.add("warn");m.textContent="Tik nog een keer om het bord te wissen";
+ resetArm=setTimeout(()=>{resetArm=0;b.classList.remove("arm");sp.textContent="Opnieuw beginnen";if(m.textContent.startsWith("Tik nog een keer")){m.textContent="";m.classList.remove("warn")}},2600)}
 $("#reset").onclick=safeReset;
 
 /* ---- Maak 24 ---- */
@@ -1149,7 +1114,6 @@ function tileTap(i){if(S.done)return;if(!S.start)S.start=Date.now();
   if(z[0]===24&&z[1]===1){S.r++;if(S.r>=5){finish();rM24();return}setRound();$("#msg").textContent="Goed! Volgende ronde"}
   else{S.mist=(S.mist||0)+1;$("#msg").textContent="Dat is "+tx(z)+", geen 24. Probeer opnieuw.";S.tiles=S.hist[0];S.hist=[]}}
  rM24()}
-
 
 /* ---- Potlood: kleine aantekeningen (Binair, Star Battle, Nonogram, Murdoku). Ze tellen niet mee en de app kijkt er niet naar. ---- */
 let potlood=false;const MNX=1<<20;const NOTET=["bin","star","mur"];
@@ -1199,7 +1163,7 @@ function rMur(){if(S._murMS){MURFIX=0;MURMS=S._murMS;rMur0();return}MURFIX=0;MUR
 function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const dark=isDark();
  const top=m.getBoundingClientRect().top+(window.scrollY||0),sw=$("#stage").clientWidth,wide=sw>=640;
  const pbh=$("#pbot")?$("#pbot").offsetHeight:0,availH=innerHeight-(m.getBoundingClientRect().top)-pbh-HINTPAD;
- const ms=MURMS|| (PHONE?Math.max(HINTPAD?20:30,Math.min(Math.floor((sw-8)/N),Math.floor(HINTPAD?(availH-14)/N:availH*.55/N))):Math.max(40,Math.min(100,wide?Math.min(Math.floor((availBot()+14-top-(NIEUW?165:150))/N)-MURFIX,Math.floor((sw-330)/N)):Math.floor((sw-8)/N))));MURMS=ms;
+ const ms=MURMS|| (PHONE?Math.max(HINTPAD?20:30,Math.min(Math.floor((sw-8)/N),Math.floor(HINTPAD?(availH-14)/N:availH*.55/N))):Math.max(40,Math.min(100,wide?Math.min(Math.floor((availBot()+14-top-165)/N)-MURFIX,Math.floor((sw-330)/N)):Math.floor((sw-8)/N))));MURMS=ms;
  const main=document.createElement("div");main.id="mmain";const g=document.createElement("div");g.id="mgrid";g.style.gridTemplateColumns=`repeat(${N},${ms}px)`;g.style.setProperty("--ms",ms+"px");g.style.setProperty("--th",p.th!=null?p.th:215);
  const first=[],vert=[];{/* Naam van de ruimte op een plek waar hij past: het eerste vakje met genoeg ruimte naar rechts (anders het breedste stuk). */
   const fs=Math.max(10,ms*.16),runOf=i=>{let n=1;while(i%N+n<N&&p.reg[i+n]===p.reg[i])n++;return n},best=[];
@@ -1407,10 +1371,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
 const MGV="m7",MUR6FROM="2026-12-10",MUR7FROM="2026-12-11",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
 let XS={};try{XS=JSON.parse(lsGet("pdx")||"{}")}catch(e){XS={}}
 const xsSave=()=>lsSet("pdx",JSON.stringify(XS));
-let OLDRULES=false;
 let PROFILE_NAMES={},GROUP_NAME=(window.PD_SETUP&&window.PD_SETUP.groupName)||"Puzzelsukkels",GROUP_MEMBERS=[],GROUP_MEMBERSHIPS=[],HOME_GROUPS=[],GROUP_INFO={},GROUP_PLANS=[];
-const groupPlan=(u,date)=>GROUP_PLANS.find(p=>p&&p.playerId===u&&p.date===date)||null;
-const diffLabel=d=>({easy:"Makkelijk",normal:"Normaal",hard:"Moeilijk"}[d]||LVL[+d]||String(d||""));
 const uidOf=p=>{const v=String(p||"");if(GROUP_MEMBERS.some(x=>x&&x.playerId===v))return v;const m=GROUP_MEMBERS.find(x=>x&&x.displayName===v&&x.playerId);if(m)return m.playerId;if(/^u-[a-z0-9-]+$/i.test(v))return v;return"u-"+v.toLowerCase().replace(/[^a-z0-9]/g,"")};
 const memberByUid=u=>GROUP_MEMBERS.find(x=>x&&x.playerId===u)||null;
 const playerName=p=>{const u=uidOf(p),m=memberByUid(u);return PROFILE_NAMES[u]||(m&&m.displayName)||SET.players.find(x=>uidOf(x)===u)||String(p||"Speler")};
@@ -1418,63 +1379,16 @@ const playerNameUid=(u,fallback)=>PROFILE_NAMES[u]||(memberByUid(u)&&memberByUid
 const groupPlayers=()=>{const gid=($("#group")&&$("#group").value)||legacyGroup(),members=GROUP_MEMBERS.filter(x=>x&&x.playerId&&(!gid||!x.groupId||x.groupId===gid));if(members.length)return[...new Set(members.map(x=>x.playerId))];return SET.players.map(uidOf)};
 const pIdx=r=>{const a=groupPlayers(),k=a.indexOf(r.uid);return k<0?99:k};
 const othersTxt=()=>{const o=groupPlayers().filter(p=>uidOf(p)!==uid).map(playerName);return o.length===1?o[0]:"de anderen"};
-const badges=(r,t)=>{t=String(t).split(".")[0];const a=[];if(r.mist===0)a.push("foutloos");if(HINTT.includes(t)&&r.hints===0)a.push("zonder hint");return a.join(" · ")};
-const badgeLong=(r,t)=>{t=String(t).split(".")[0];const a=[];if(r.mist===0)a.push(`<svg class="stat-icon ico-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="m15.5 8.5 4-4M17 4.5h2.5V7"/></svg> foutloos`);else if(r.mist>0)a.push(r.mist===1?"1 fout gezien":r.mist+" fouten gezien");
- if(HINTT.includes(t)){if(r.hints===0)a.push(`<svg class="stat-icon ico-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 14.5A6 6 0 1 1 15.8 14.5c-1.1.8-1.3 1.5-1.3 2.5h-5c0-1-.2-1.7-1.3-2.5z"/><path d="M9.5 18h5M10.5 21h3"/></svg> zonder hint`);else if(r.hints>0)a.push(hintSummary(r))}return a.join(" · ")};
-/* Fouten en hints overal hetzelfde: groen vinkje bij geen fouten en geen hints, anders kruisje/lampje mét aantal. Met alleen {mist:0} of {hints:0} geeft het het vinkje als label-icoon. */
-/* Eén manier om fouten, hints en foutloos te tonen (gewone tekst, geen pillen): Home, groepspagina en persoonlijke pagina. */
-/* Wie een puzzel nog niet speelde: één rustige regel in plaats van een rij per persoon. */
-const notYetLine=names=>names.length?`<span class="mut ddnote">Nog niet gespeeld: ${names.length>3?names.length+" anderen":names.slice(0,-1).join(", ")+(names.length>1?" en ":"")+names[names.length-1]}</span>`:"";
-const LAMP_SVG='<svg class="pvic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.2 14.5A6 6 0 1 1 15.8 14.5c-1.1.8-1.3 1.5-1.3 2.5h-5c0-1-.2-1.7-1.3-2.5z"/></svg>',markHtml=(z,t)=>{if(!z)return"";t=String(t).split(".")[0];const o=[];if(z.mist===0&&!(HINTT.includes(t)&&z.hints>0))o.push('<span class="pvok">✓ foutloos</span>');else if(z.mist>0)o.push(`<span class="pvbad">✕ ${z.mist}</span>`);if(HINTT.includes(t)&&z.hints>0)o.push(`<span class="pvhint">${LAMP_SVG} ${z.hints}</span>`);return o.join("")};
-const quickBadges=(r,t)=>{if(!r)return"";t=String(t).split(".")[0];const ks=Object.keys(r);if(ks.length===1)return r.mist===0||r.hints===0?'<span class="rq good"><svg class="stat-icon ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>':"";const m=r.mist!=null?r.mist:null,h=HINTT.includes(t)&&r.hints!=null?r.hints:null;if(!m&&!h&&(m===0||h===0))return'<span class="rqok" title="'+(m===0?"Foutloos":"Zonder hint")+'">✓ '+(m===0?"foutloos":"zonder hint")+'</span>';return(m?'<span class="rq rq-bad" title="'+m+(m===1?" fout":" fouten")+'"><svg class="stat-icon ico-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg><b>'+m+'</b></span>':"")+(h?'<span class="rq rq-hint" title="'+hintSummary(r)+'"><svg class="stat-icon ico-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 14.5A6 6 0 1 1 15.8 14.5c-1.1.8-1.3 1.5-1.3 2.5h-5c0-1-.2-1.7-1.3-2.5z"/><path d="M9.5 18h5M10.5 21h3"/></svg><b>'+h+'</b></span>':"")};
+const LAMP_SVG=RAND.teken("hint",18);
 function ownDayResult(date,t){const ty=t+sfx(dagLv(t,date)),sync=lastRows.find(x=>x.uid===uid&&x.date===date&&x.type===ty);let r=localDone(date+ty)?myRow(date,ty):sync?Object.assign({},sync):null;if(r&&sync){if(r.mist==null&&sync.mist!=null)r.mist=sync.mist;if(r.hints==null&&sync.hints!=null)r.hints=sync.hints;if(!r.hintSteps&&sync.hintSteps)r.hintSteps=sync.hintSteps;if(!r.secs&&sync.secs)r.secs=sync.secs}if(r){r.type=ty;r.secs=r.secs||store[date+ty]||0}return r}
 function myRow(date,type){const x=XS[date+type]||{},r={name:$("#name").value.trim()||"Speler",group:$("#group").value.trim(),date,type,secs:store[date+type]||1,uid};
  if(x.mist!=null)r.mist=x.mist;if(x.hints!=null)r.hints=x.hints;if(x.hintSteps)r.hintSteps=x.hintSteps;if(x.completedOn)r.completedOn=x.completedOn;return r}
 function dbSave(row){if(!window.PD_DB)return Promise.resolve();
  return window.PD_DB.save(row).catch(e=>{const compatible=Object.assign({},row);delete compatible.hintSteps;
- return window.PD_DB.save(compatible).catch(()=>{const b={};BASEF.forEach(k=>b[k]=row[k]);if(row.personalOnly)b.personalOnly=true;OLDRULES=true;board(lastRows);return window.PD_DB.save(b)})})}
-function resRow(r,td){if(r.uid===uid&&XS[(r.puzzleDate||r.date)+r.type]){const x=XS[(r.puzzleDate||r.date)+r.type];r=Object.assign({},r,{mist:x.mist!=null?x.mist:r.mist,hints:x.hints!=null?x.hints:r.hints})}
- const d=document.createElement("div");d.className="row";const a=document.createElement("span"),b=document.createElement("span");a.textContent=playerNameUid(r.uid,r.name)+" ✓ "+badges(r,r.type);b.className="mut";b.textContent=TSHOW?fmt(r.secs):"";d.append(a,b);return d}
+ return window.PD_DB.save(compatible).catch(()=>{const b={};BASEF.forEach(k=>b[k]=row[k]);if(row.personalOnly)b.personalOnly=true;board(lastRows);return window.PD_DB.save(b)})})}
 /* Puzzel van de dag: elke dag één vaste soort, voor iedereen dezelfde. De andere dagpuzzels kunnen, maar hoeven niet. */
 const FEATORD=["star","bin","mur","nono","plus","hex"];
 function featOf(ds){const L=FEATORD.filter(t=>TYPES[t]);const[y,m,d]=ds.split("-").map(Number),n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,0,5))/864e5);return L[((n%L.length)+L.length)%L.length]}
-function updTabs(){const td=dstr(),ft=featOf(td);
- document.querySelectorAll("#tabs button").forEach(b=>{const t=b.dataset.t,ty=t+sfx(lvOf(t));
-  let st=b.querySelector(".tfeat");if(!st){st=document.createElement("i");st.className="tfeat";st.innerHTML=uic("ster");st.title="Puzzel van de dag";b.append(st)}st.hidden=t!==ft;
-  let ok=b.querySelector(".tdone");if(!ok){ok=document.createElement("span");ok.className="tdone";ok.textContent="✓";b.append(ok)}ok.hidden=!myDone(td,t)})}
-function toggleSide(on){const sd=$("#side");if(sd)sd.classList.toggle("open",on)}
-/* Korte opgelost-kaart: hoe het ging en wat de ander van deze puzzel heeft. Verdwijnt vanzelf of met een tik. */
-let finT=0;
-function finHead(f,sub){f.innerHTML="";const x=document.createElement("button");x.className="hx";x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};
- const h=document.createElement("div");h.className="fhd";h.innerHTML='<span class="fchk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b class="ft">Klaar!</b><span class="mut">'+UX.esc(sub)+'</span></span>';h.append(x);f.append(h)}
-function finResult(f,r,t){const secs=TSHOW?Math.round(S&&S.done&&S.secs||0):0,z=r||{},clean=z.mist===0&&!(HINTT.includes(t)&&z.hints>0),d=document.createElement("div");d.className="fres";d.innerHTML=(secs?`<b>${fmt(secs)}</b>`:"")+`<span class="pvm">${clean?'<span class="pvok">✓ foutloos'+(HINTT.includes(t)&&z.hints===0?" · zonder hint":"")+"</span>":markHtml(z,t)}</span>`;f.append(d)}
-function showFin(date,type){const f=$("#fin"),me=XS[date+type]||{},t=type.split(".")[0],lv=+(type.split(".")[1]||2),g=$("#group").value.trim().toLowerCase();
- finHead(f,TYPES[t]+(LVN[t]?" · "+LVL[lv]:"")+" · "+dnl(date));finResult(f,me,t);picLine(f);
- const peers=groupPlayers().filter(p=>uidOf(p)!==uid),res=u=>lastRows.find(r=>r.uid===u&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t);
- const list=peers.map(p=>({nm:UX.esc(playerName(p)),r:res(uidOf(p))})),klaar=list.filter(x=>x.r).sort((a,b)=>(a.r.secs||0)-(b.r.secs||0));
- if(klaar.length){const o=document.createElement("div");o.className="fo ddpeople";o.innerHTML=klaar.map(x=>`<span class="ddnm">${x.nm}</span><b>${fmt(Math.round(x.r.secs||0))}</b><span class="pvm">${markHtml(x.r,t)}</span>`).join("")+notYetLine(list.filter(x=>!x.r).map(x=>x.nm));f.append(o)}
- if(OLDRULES){const w=document.createElement("div");w.className="mut sm";w.style.marginTop="6px";w.textContent="Let op: foutloos/hintstatus wordt nog niet gedeeld. Werk in Firebase de regels bij (stappenplan, stap 3).";f.append(w)}
- finActs(f,false,date,t);finShow(f)}
-function showDayResult(date,t){const r=ownDayResult(date,t);if(!r)return;const f=$("#fin"),ty=r.type||t+sfx(dagLv(t,date)),lv=+(ty.split(".")[1]||dagLv(t,date));f.innerHTML="";const x=document.createElement("button");x.className="hx";x.textContent="✕";x.setAttribute("aria-label","Sluiten");x.onclick=()=>{f.hidden=true};f.append(x);const h=document.createElement("div");h.className="ft";h.textContent="Klaar ✓";f.append(h);const sub=document.createElement("div");sub.className="mut";sub.textContent=TYPES[t]+(t==="nono"?" · "+(nonoDayVariant(date)==="color"?"Kleur":"Klassiek"):"")+(LVN[t]?" · "+lvLabel(lv):"")+" · "+dnl(date);f.append(sub);const rs=document.createElement("div");rs.className="fb fres";rs.innerHTML="<b>"+fmt(r.secs||0)+"</b>"+quickBadges(r,t);f.append(rs);const bl=badgeLong(r,t);if(bl){const b=document.createElement("div");b.className="mut";b.style.marginTop="6px";b.innerHTML=bl;f.append(b)}const a=document.createElement("div");a.className="fa fnext";const b=document.createElement("button");b.className="pr";b.textContent="Puzzel bekijken";b.onclick=()=>{f.hidden=true;load(t,false,false,date)};a.append(b);f.append(a);finShow(f)}
-function picLine(f){if(S.type==="nono"&&S.p&&S.p.pic){const d=document.createElement("div");d.className="fb";d.textContent="Het plaatje: "+S.p.pic;f.append(d)}}
-function finShow(f){f.hidden=false;if(PHONE&&!document.body.classList.contains("home")){const pb=$("#pbot");f.style.bottom=(innerHeight-pb.getBoundingClientRect().top+6)+"px"}else f.style.bottom="12px";clearTimeout(finT)}
-/* Na het oplossen: meteen door naar de volgende puzzel (of terug naar Vandaag). */
-function finActs(f,free,date,t){const td=dstr();date=free?td:date;
- const btn=(par,txt,cls,fn)=>{const b=document.createElement("button");b.innerHTML=txt;if(cls)b.className=cls;b.onclick=()=>{f.hidden=true;fn()};par.append(b);return b};
- const ft=featOf(date),open=Object.keys(TYPES).filter(x=>!myDone(date,x));
- const q=document.createElement("div");q.className="fq2";
- q.innerHTML='<span>Verder</span><span class="mut">'+(!open.length?(date===td?"alle dagpuzzels van vandaag zijn af":"alles van "+dnl(date)+" is af"):(date===td?(open.length===1?"nog 1 dagpuzzel te gaan":"nog "+open.length+" dagpuzzels te gaan"):"nog "+open.length+" van "+dnl(date)+" open"))+'</span>';f.append(q);
- const a=document.createElement("div");a.className="fa fnext";
- const curNv=t==="nono"&&S&&S.nv?S.nv:null,curName=FREE_NAME(t,curNv);
- if(free&&RANDOM){const rp=randomPick(t),rn=FREE_NAME(rp.t,rp.nv),rl=LVN[rp.t]?LVL[rp.l]:"";btn(a,"Volgende: "+rn+(rl?" · "+rl:""),"pr",()=>startRandomPick(rp));btn(a,"Stop random · "+curName,"",()=>{RANDOM=false;showNewFree(t,false,false,curNv)})}
- else btn(a,"Nog een "+curName,"pr",()=>showNewFree(t,false,false,curNv));if(NIEUW)btn(a,"Naar Vandaag","",showHome);f.append(a);
- const g=document.createElement("div"),dayOpen=[ft,...Object.keys(TYPES).filter(x=>x!==ft)].filter(x=>x!==t&&!myDone(date,x));g.className="fother";
- (dayOpen.length?dayOpen:Object.keys(TYPES).filter(x=>x!==t)).forEach(x=>{const day=dayOpen.includes(x);
-  btn(g,tIcon(x)+`<span>${TYPES[x]}</span><small>${day?(x===ft?"van de dag":"dagpuzzel"):"vrij"}</small>`,"",()=>day?load(x,false,false,date===td?undefined:date):showNewFree(x,false))});
- f.append(g)}
-function showFinFree(type){const f=$("#fin"),t=type.split(".")[0],lv=+(type.split(".")[1]||2);
- finHead(f,"Vrij puzzelen · "+FREE_NAME(t,S&&S.nv?S.nv:"classic")+(LVN[t]?" · "+lvLabel(lv):""));finResult(f,XS_FREE(),t);picLine(f);
- finActs(f,true,S.date,t);finShow(f)}
 const XS_FREE=()=>({mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals()});
 document.addEventListener("pointerdown",e=>{const f=$("#fin");if(f&&!f.hidden&&!e.target.closest("#fin")){f.hidden=true}},true);
 /* ---- Reeksen en weekstand ---- */
@@ -1489,25 +1403,8 @@ function allRows(personal=false){const g=$("#group").value.trim().toLowerCase(),
 /* Reeks: dagen achter elkaar waarvan je de dagpuzzel hebt opgelost. Telt op de puzzeldatum, dus een ingehaalde dagpuzzel (via Eerder) herstelt de reeks; de oplosdatum blijft gelden voor tijden en activiteit. */
 const streakDay=r=>r.puzzleDate||r.date;
 function streakOf(rows,u){const ds=new Set(rows.filter(r=>r.uid===u).map(streakDay));let d=dstr();if(!ds.has(d))d=addDays(d,-1);let n=0;while(ds.has(d)){n++;d=addDays(d,-1)}return n}
-function renderStats(){const raw=allRows(true),all=statsRows(raw),rows=all.filter(r=>!isFree(r)),frs=all.filter(isFree),today=dstr(),dow=(new Date().getDay()+6)%7,mon=addDays(today,-dow),sun=addDays(mon,6);
- const pl=new Map();groupPlayers().forEach(p=>pl.set(uidOf(p),playerName(p)));rows.forEach(r=>{if(!pl.has(r.uid))pl.set(r.uid,r.name)});
- const sc=new Map([...pl.keys()].map(u=>[u,{pts:0,n:0,w:0,fw:0,ft:0}])),grp=new Map();
- rows.filter(r=>r.date>=mon&&r.date<=sun).forEach(r=>{const k=r.date+"|"+r.type;if(!grp.has(k))grp.set(k,[]);grp.get(k).push(r)});
- grp.forEach(a=>a.forEach(r=>{const x=sc.get(r.uid);if(!x)return;x.n++;x.pts++;const q=r.uid===uid&&XS[(r.puzzleDate||r.date)+r.type]?XS[(r.puzzleDate||r.date)+r.type]:r;if(q.mist===0)x.fl=(x.fl||0)+1;if(HINTT.includes(baseT(r))&&q.hints===0)x.nh=(x.nh||0)+1}));
- frs.forEach(r=>{const x=sc.get(r.uid);if(!x)return;if(r.date>=mon&&r.date<=sun)x.fw++;if(r.date===today)x.ft++});
- const list=[...sc.entries()];
- const el=$("#week");el.innerHTML="";
- const h=document.createElement("h2");h.textContent="Weekstand";el.append(h);
- const sub=document.createElement("div");sub.className="mut";sub.textContent=dnl(mon)+" t/m "+dnl(sun);el.append(sub);
- list.forEach(([u,x],i)=>{const d=document.createElement("div");d.className="row";const a=document.createElement("span"),b=document.createElement("span");
-  a.textContent=pl.get(u);b.textContent=x.n+(x.n===1?" dagpuzzel":" dagpuzzels")+(x.fl?" · "+x.fl:"")+(x.nh?" · "+x.nh:"");d.append(a,b);el.append(d);
-  const m=document.createElement("div");m.className="mut sm";m.textContent=x.fw+" vrij gepuzzeld ("+x.ft+" vandaag)";el.append(m)});
- const h2=document.createElement("h2");h2.textContent="Reeks";el.append(h2);
- [...pl.entries()].forEach(([u,nm])=>{const n=streakOf(rows,u),d=document.createElement("div");d.className="row";const a=document.createElement("span"),b=document.createElement("span");a.textContent=nm;b.textContent=n+(n===1?" dag":" dagen");d.append(a,b);el.append(d)});
- const note=document.createElement("div");note.className="mut sm";note.style.marginTop="6px";note.textContent="Geen wedstrijd: gewoon kijken hoeveel we samen oplossen. = foutloos, = zonder hint. Reeks: dagen achter elkaar minstens één dagpuzzel; een ingehaalde dagpuzzel (via Eerder) telt mee voor zijn eigen dag.";el.append(note);
-{const sv=streakOf(rows,uid);$("#streak b").textContent=sv;const su=$("#streak .streakunit");if(su)su.textContent=sv===1?"dag":"dagen";}renderOver(all,pl)}
 const TCOL=Object.fromEntries(Object.entries(PUZZLE_REGISTRY).map(([t,p])=>[t,p.color]));
-let OPER=lsGet("pdper")||"maand",ODAYS=21,SVIEW="today";
+let OPER=lsGet("pdper")||"maand";
 const baseT=r=>isFree(r)?r.type.split("~")[1].split(".")[0]:r.type.split(".")[0];
 const dayForm=r=>{const l=+(String(r.type).split(".")[1]||2);return l>3?"phone":"large"};
 function collapseDaily(rows){const m=new Map();rows.forEach(r=>{const k=r.uid+"|"+r.date+"|"+baseT(r),old=m.get(k);/* Groot scherm is de vaste primaire statistiek als beide varianten zijn gemaakt. */if(!old||dayForm(old)==="phone"&&dayForm(r)==="large")m.set(k,r)});return[...m.values()]}
@@ -1516,54 +1413,10 @@ function collapseDaily(rows){const m=new Map();rows.forEach(r=>{const k=r.uid+"|
 const statsRows=all=>[...collapseDaily(all.filter(r=>!isFree(r))),...all.filter(isFree)].map(r=>({...r,puzzleDate:r.date,date:r.completedOn||r.date}));
 const freeLvl=r=>{if(!isFree(r))return 0;const p=(r.type.split("~")[1]||"").split("."),l=+(p[1]||2);return l};
 const diffGroup=l=>l===1||l===4?1:l===2||l===5?2:l===3||l===6?3:0;
-function renderOver(all,pl){const el=$("#sv-over");if(!el||el.hidden)return;el.innerHTML="";
- const today=dstr(),dow=(new Date().getDay()+6)%7,mon=addDays(today,-dow);
- const inP=d=>OPER==="dag"?d===today:OPER==="week"?d>=mon&&d<=addDays(mon,6):OPER==="maand"?d.slice(0,7)===today.slice(0,7):OPER==="jaar"?d.slice(0,4)===today.slice(0,4):true;
- const pw=document.createElement("div");pw.className="pp";[["dag","Dag"],["week","Week"],["maand","Maand"],["jaar","Jaar"],["alles","Alles"]].forEach(([k,t])=>{const b=document.createElement("button");b.textContent=t;b.className=k===OPER?"on":"";b.onclick=()=>{OPER=k;lsSet("pdper",k);renderOver(all,pl)};pw.append(b)});el.append(pw);
- const us=[...pl.keys()],cnt={};us.forEach(u=>{cnt[u]={}});
- all.forEach(r=>{if(!cnt[r.uid]||!TYPES[baseT(r)]||!inP(r.date))return;const c=cnt[r.uid],t=baseT(r);c[t]=c[t]||{d:0,v:0};if(isFree(r))c[t].v++;else c[t].d++});
- const tb=document.createElement("table");tb.className="ot";let hd="<tr><th>Puzzel</th>";us.forEach(u=>hd+="<th>"+pl.get(u)+"</th>");tb.innerHTML=hd+"</tr>";
- const tot={};us.forEach(u=>tot[u]={d:0,v:0});
- Object.keys(TYPES).forEach(t=>{const tr=document.createElement("tr");let x='<td><i style="background:'+TCOL[t]+'"></i>'+TYPES[t]+"</td>";
-  us.forEach(u=>{const c=cnt[u][t]||{d:0,v:0};tot[u].d+=c.d;tot[u].v+=c.v;x+="<td>"+(c.d+c.v)+(c.v||c.d?"<small>"+c.d+" dag · "+c.v+" vrij</small>":"")+"</td>"});tr.innerHTML=x;tb.append(tr)});
- const tr=document.createElement("tr");tr.className="tot";let x="<td>Totaal</td>";us.forEach(u=>x+="<td>"+(tot[u].d+tot[u].v)+"<small>"+tot[u].d+" dag · "+tot[u].v+" vrij</small></td>");tr.innerHTML=x;tb.append(tr);el.append(tb);
- /* Hoe ging het? Per puzzel hoe vaak foutloos en zonder hint, plus langste reeks en favoriete puzzel. */
- {const h3=document.createElement("h2");h3.textContent="Hoe ging het";el.append(h3);
-  const st={};us.forEach(u=>{st[u]={}});
-  all.forEach(r=>{if(!st[r.uid]||!TYPES[baseT(r)]||!inP(r.date))return;const t=baseT(r),q=r.uid===uid&&XS[(r.puzzleDate||r.date)+r.type]?XS[(r.puzzleDate||r.date)+r.type]:r,o=st[r.uid][t]=st[r.uid][t]||{n:0,km:0,fl:0,kh:0,nh:0};o.n++;
-   if(q.mist!=null){o.km++;if(q.mist===0)o.fl++}if(HINTT.includes(t)&&q.hints!=null){o.kh++;if(q.hints===0)o.nh++}});
-  const t2=document.createElement("table");t2.className="ot";let hh="<tr><th>Puzzel</th>";us.forEach(u=>hh+="<th>"+pl.get(u)+"</th>");t2.innerHTML=hh+"</tr>";
-  const pc=(a,b)=>b?Math.round(100*a/b)+"%":"–";
-  Object.keys(TYPES).forEach(t=>{const tr=document.createElement("tr");let x='<td><i style="background:'+TCOL[t]+'"></i>'+TYPES[t]+"</td>";
-   us.forEach(u=>{const o=st[u][t];x+="<td>"+(o&&o.km?""+pc(o.fl,o.km):"–")+(o&&o.kh?"<small>"+pc(o.nh,o.kh)+" zonder hint</small>":"")+"</td>"});tr.innerHTML=x;t2.append(tr)});
-  el.append(t2);
-  const rows=all.filter(r=>!isFree(r));
-  us.forEach(u=>{const ds=[...new Set(rows.filter(r=>r.uid===u).map(streakDay))].sort();let best=0,cur=0,prev=null;ds.forEach(d=>{cur=prev&&addDays(prev,1)===d?cur+1:1;best=Math.max(best,cur);prev=d});
-   const per={};all.forEach(r=>{if(r.uid===u&&TYPES[baseT(r)]&&inP(r.date))per[baseT(r)]=(per[baseT(r)]||0)+1});const fav=Object.entries(per).sort((a,b)=>b[1]-a[1])[0];
-   const d=document.createElement("div");d.className="row";d.innerHTML="<span>"+pl.get(u)+"</span><span>langste reeks "+best+(best===1?" dag":" dagen")+(fav?" · meest gespeeld: "+TYPES[fav[0]]:"")+"</span>";el.append(d)});
-  const k2=document.createElement("div");k2.className="mut sm";k2.style.marginTop="4px";k2.textContent="Foutloos en zonder hint gelden voor de puzzels in deze periode.";el.append(k2)}
- const h=document.createElement("h2");h.textContent="Per dag";el.append(h);
- const byD=new Map();all.forEach(r=>{if(!TYPES[baseT(r)])return;if(!byD.has(r.date))byD.set(r.date,{});const m=byD.get(r.date);(m[r.uid]=m[r.uid]||{d:new Set(),v:0});if(isFree(r))m[r.uid].v++;else m[r.uid].d.add(baseT(r))});
- const first=[...byD.keys()].sort()[0]||today;let d=today,shown=0,any=false;
- while(d>=first&&shown<ODAYS){const m=byD.get(d);if(m){any=true;shown++;const row=document.createElement("div");row.className="dr";const dl=document.createElement("div");dl.textContent=dnl(d);row.append(dl);
-  const pc=document.createElement("div");us.forEach(u=>{const e=m[u]||{d:new Set(),v:0},pl2=document.createElement("div");pl2.className="pl";let hh="<b>"+pl.get(u)[0]+"</b>";Object.keys(TYPES).forEach(t=>{hh+='<span class="dd'+(e.d.has(t)?" on":"")+'" style="'+(e.d.has(t)?"background:"+TCOL[t]:"")+'"></span>'});if(e.v)hh+="<em>+"+e.v+" vrij</em>";pl2.innerHTML=hh;pc.append(pl2)});row.append(pc);el.append(row)}
-  d=addDays(d,-1)}
- if(!any){const n=document.createElement("div");n.className="mut";n.textContent="Nog geen puzzels opgelost.";el.append(n)}
- if(d>=first){const mb=document.createElement("button");mb.textContent="Toon meer";mb.style.marginTop="8px";mb.onclick=()=>{ODAYS+=21;renderOver(all,pl)};el.append(mb)}
- const k=document.createElement("div");k.className="mut sm";k.style.marginTop="8px";k.textContent="Gekleurde bolletjes = dagpuzzel opgelost (in de volgorde van de tabbladen). \"vrij\" = los gepuzzeld.";el.append(k)}
-document.querySelectorAll("#stabs button").forEach(b=>b.onclick=()=>{SVIEW=b.dataset.s;document.querySelectorAll("#stabs button").forEach(x=>x.classList.toggle("on",x===b));$("#sv-today").hidden=SVIEW!=="today";$("#sv-over").hidden=SVIEW!=="over";renderStats()});
 /* ---- Scorebord ---- */
-/* Nieuwe data (statussen, plannen, resultaten) tekent de pagina opnieuw. Open uitklapregels en de scrollpositie blijven dan staan,
-   anders klapt een regel "uit zichzelf" dicht en verspringt de pagina (Peter 13 december). */
-function stilRender(){const h=$("#home");if(!h)return;const open=[...h.querySelectorAll('.pvrow[aria-expanded="true"]')].map(b=>b.dataset.pv),y=h.scrollTop,wy=scrollY;renderHome();
- open.forEach(k=>{const b=h.querySelector('.pvrow[data-pv="'+CSS.escape(k)+'"]'),d=b?.nextElementSibling;if(d){b.setAttribute("aria-expanded","true");d.hidden=false}});h.scrollTop=y;if(scrollY!==wy)scrollTo(0,wy)}
-function board(rows){try{localStorage.setItem("pdrows",JSON.stringify(lastRows))}catch(e){}if(NIEUW&&document.body.classList.contains("home"))try{stilRender()}catch(e){}const el=$("#board");el.classList.remove("mut");el.innerHTML="";
- const g=$("#group").value.trim().toLowerCase(),td=dstr();rows=rows.filter(r=>(r.group||"").toLowerCase()===g&&r.date===td);
- const players=groupPlayers();if(!g){el.innerHTML='<div class="mut">Je speelt solo. Sluit je aan bij een groep om hier samen te puzzelen.</div>';updTabs();renderStats();return}
- for(const p of players){const u=uidOf(p),plan=groupPlan(u,td),types=(plan&&Array.isArray(plan.favoritePuzzleTypes)?plan.favoritePuzzleTypes:Object.keys(TYPES)).filter(t=>TYPES[t]),card=document.createElement("div");card.className="todayperson";const hd=document.createElement("div");hd.className="todaypersonhead";const solved=types.filter(t=>rows.some(r=>r.uid===u&&baseT(r)===t)).length;hd.innerHTML="<b>"+playerName(p)+(u===uid?' <span class="mut">(jij)</span>':"")+"</b><span>"+solved+"/"+types.length+" gekozen</span>";card.append(hd);
-  for(const t of types){const r=rows.find(x=>x.uid===u&&baseT(x)===t),line=document.createElement("div");line.className="todaypuzzle";const dif=plan&&plan.difficulties&&plan.difficulties[t]?diffLabel(plan.difficulties[t]):(r?diffLabel(String(r.type).split(".")[1]||"normal"):"");let state=r?"✓"+(TSHOW&&r.secs?" · "+fmt(r.secs):""):"Nog niet klaar";if(!r){const st=STAT.find(x=>x.uid===u&&(x.group||"").toLowerCase()===g&&x.date===td&&baseT(x)===t),b=st&&busyOf(u,td,st.type);if(b)state=b===2?"Bezig":"Begonnen"}line.innerHTML='<span><i style="background:'+TCOL[t]+'"></i><b>'+TYPES[t]+'</b><small>'+dif+'</small></span><span>'+state+'</span>';card.append(line)}
-  if(!plan){const n=document.createElement("div");n.className="mut sm";n.textContent="Nog geen gedeeld dagplan; legacy resultaten blijven zichtbaar.";card.append(n)}el.append(card)}
- updTabs();renderStats()}
+/* Nieuwe data (statussen, plannen, resultaten) tekent de pagina opnieuw. De scrollpositie blijft staan; wat openstaat onthouden de pagina's zelf. */
+function stilRender(){const h=$("#home");if(!h)return;const y=h.scrollTop,wy=scrollY;renderHome();h.scrollTop=y;if(scrollY!==wy)scrollTo(0,wy)}
+function board(rows){try{localStorage.setItem("pdrows",JSON.stringify(lastRows))}catch(e){}if(document.body.classList.contains("home"))try{stilRender()}catch(e){}}
 let unsub=null,listenDate="";
 /* "Bezig": als iemand een dagpuzzel heeft aangeraakt, ziet de ander dat (alleen de soort, geen zetten). */
 let STAT=[],unsubS=null,lastPing={k:"",t:0},lastOnline=0;
@@ -1575,29 +1428,19 @@ function liveTitle(st){if(!st)return"";if(st.onlineView==="home")return(st.name|
 function livePeersNow(){return SET&&SET.players?groupPlayers().map(p=>({p,u:uidOf(p)})).filter(x=>x.u!==uid).map(x=>({p:x.p,st:liveOf(x.u)})).filter(x=>x.st):[]}
 function updatePeerLive(){
  const peers=livePeersNow();
- if(document.body.classList.contains("home")){
-  const h=$("#home"),head=h&&h.querySelector(".htop,.stop");
-  /* Zelfde online-knop op Home, de groepspagina en in de puzzel. */
-  if(head&&!h.querySelector("[data-live-badge]")){const badge=document.createElement("button");badge.type="button";badge.className="peerlive hlivebadge";badge.dataset.liveBadge="";badge.innerHTML="<i></i><span></span>";head.after(badge)}
- }
  /* Wie er nu is: Vandaag samen op Home, en de live-regel op de groepspagina. */
  HOME.ververs();
  const ll=document.querySelector("[data-live-line]");if(ll){const bz=peers.filter(o=>o.st.onlineView!=="home"),q=bz.length?bz:peers,nm=q.map(o=>playerName(o.p)),t=q.length===1&&bz.length&&TYPES[q[0].st.onlineType],samen=bz.length>1&&bz.every(o=>o.st.onlineType===bz[0].st.onlineType)&&TYPES[bz[0].st.onlineType];ll.hidden=!q.length;ll.querySelector("span").textContent=!q.length?"":q.length===1?nm[0]+(bz.length?" is nu bezig"+(t?" met "+t:""):" is nu online"):nm.slice(0,-1).join(", ")+" en "+nm[nm.length-1]+(!bz.length?" zijn nu online":samen?" zijn nu bezig met "+samen:" zijn nu aan het puzzelen")}
- document.querySelectorAll("#peerLive,[data-live-badge]").forEach(el=>{
-  el.hidden=!peers.length;if(!peers.length)el.setAttribute("aria-expanded","false");const sp=el.querySelector("span"),homeSingle=peers.length===1&&el.hasAttribute("data-live-badge");
-  el.classList.toggle("liveactivity",homeSingle);if(sp){sp.replaceChildren();if(homeSingle){const name=document.createElement("b"),activity=document.createElement("small");name.textContent=playerName(peers[0].p)+" is online";activity.textContent=liveTitle(peers[0].st).split(" · ").slice(1).join(" · ");sp.append(name,activity)}else sp.textContent=peers.length===1?playerName(peers[0].p)+" · "+(liveTitle(peers[0].st).split(" · ")[1]||"online"):peers.length+" online"}
-  el.title="Bekijk wie online is en welke puzzel ze spelen";el.setAttribute("aria-label",(peers.length===1?playerName(peers[0].p)+" is online":peers.length+" online")+" · bekijk wie er puzzelt");el.setAttribute("aria-controls","peerLivePop");
-  el.onclick=e=>{e.stopPropagation();togglePeerLivePop(el)};
- });
+ const el=$("#peerLive");el.hidden=!peers.length;if(!peers.length)el.setAttribute("aria-expanded","false");
+ el.querySelector("span").innerHTML=peers.length===1&&!PHONE?UX.esc(playerName(peers[0].p)):`<b>${peers.length}</b><span class="v-woord">online</span>`;
+ el.title="Bekijk wie online is en welke puzzel ze spelen";el.setAttribute("aria-label",(peers.length===1?playerName(peers[0].p)+" is online":peers.length+" online")+", bekijk wie er puzzelt");el.setAttribute("aria-controls","peerLivePop");
+ el.onclick=e=>{e.stopPropagation();togglePeerLivePop()};
  const pop=$("#peerLivePop");if(pop&&!pop.hidden){if(!peers.length)pop.hidden=true;else renderPeerLivePop()}
 }
-function renderPeerLivePop(){
- const pop=$("#peerLivePop");if(!pop)return;pop.replaceChildren();const title=document.createElement("b");title.textContent="Nu online";pop.append(title);
- for(const o of livePeersNow()){const row=document.createElement("div"),dot=document.createElement("i"),text=document.createElement("span");text.textContent=playerName(o.p)+" · "+liveTitle(o.st).split(" · ").slice(1).join(" · ");row.append(dot,text);pop.append(row)}
-}
+function renderPeerLivePop(){$("#peerLivePop").innerHTML='<b class="v-naam">Nu online</b>'+livePeersNow().map(o=>`<div class="v-rij">${V.avatar(uidOf(o.p),playerName(o.p),{maat:"klein"})}${V.tekst(UX.esc(playerName(o.p)),UX.esc(liveTitle(o.st).split(" · ").slice(1).join(", ")))}</div>`).join("")}
 function togglePeerLivePop(el=$("#peerLive")){
- if(!el||el.hidden)return;let pop=$("#peerLivePop");if(!pop){pop=document.createElement("div");pop.id="peerLivePop";pop.className="peerlivepop";pop.hidden=true;pop.setAttribute("role","region");pop.setAttribute("aria-label","Online puzzelaars");document.body.append(pop)}
- const open=pop.hidden;document.querySelectorAll("#peerLive,[data-live-badge]").forEach(b=>b.setAttribute("aria-expanded","false"));
+ if(!el||el.hidden)return;let pop=$("#peerLivePop");if(!pop){pop=document.createElement("div");pop.id="peerLivePop";pop.className="peerlivepop v-pagina v-los v-k";pop.hidden=true;pop.setAttribute("role","region");pop.setAttribute("aria-label","Online puzzelaars");document.body.append(pop)}
+ const open=pop.hidden;$("#peerLive").setAttribute("aria-expanded","false");
  if(open){renderPeerLivePop();pop.hidden=false;const r=el.getBoundingClientRect(),width=pop.getBoundingClientRect().width;pop.style.left=Math.max(8,Math.min(innerWidth-width-8,r.right-width))+"px";pop.style.right="auto";pop.style.top=Math.max(8,Math.min(innerHeight-pop.offsetHeight-8,r.bottom+8))+"px"}else pop.hidden=true;
  el.setAttribute("aria-expanded",String(open));
 }
@@ -1607,7 +1450,6 @@ function pingOnline(force){try{if(ADMIN_READONLY||!showOnlineOn())return;if(!win
 function clearOnline(solved){try{if(ADMIN_READONLY)return;lastOnline=0;const p={uid,group:$("#group").value.trim(),name:$("#name").value.trim()||"Speler",onlineAt:0};if(solved){lastPing={k:"",t:0};p.date="";p.type="";p.at=0}if(window.PD_DB&&window.PD_DB.setStatus&&uid&&uid!=="x")window.PD_DB.setStatus(p).catch(()=>{})}catch(e){}}
 function pingBusy(){if(ADMIN_READONLY||!showOnlineOn())return;pingOnline();try{if(!window.PD_DB||!window.PD_DB.setStatus||!S.p||S.practice||S.done||S.date!==dstr())return;const k=S.date+S.type+S.sf,now=Date.now();if(lastPing.k===k&&now-lastPing.t<90000)return;lastPing={k,t:now};
  window.PD_DB.setStatus({uid,group:$("#group").value.trim(),name:$("#name").value.trim()||"Speler",date:S.date,type:S.type+S.sf,at:now}).catch(()=>{})}catch(e){}}
-function busyOf(u,date,ty){const g=($("#group").value||"").trim().toLowerCase(),st=STAT.find(x=>x.uid===u&&(x.group||"").toLowerCase()===g);if(!st||st.date!==date||st.type!==ty)return 0;return Date.now()-st.at<10*60000?2:1}
 function startStatus(){if(!window.PD_DB||!window.PD_PROFILE_LINKED||!window.PD_DB.listenStatus)return;if(unsubS)unsubS();try{unsubS=window.PD_DB.listenStatus($("#group").value.trim(),r=>{STAT=r;try{updatePeerLive();board(lastRows);if(document.body.classList.contains("home")&&typeof renderHome==="function"&&HVIEW==="")renderHome()}catch(e){}},()=>{clearTimeout(startStatus.t);startStatus.t=setTimeout(startStatus,30000)})}catch(e){}}
 setInterval(()=>{try{updatePeerLive()}catch(e){}},15000);
 setInterval(()=>pingOnline(false),30000);
@@ -1616,7 +1458,7 @@ addEventListener("pagehide",clearOnline);
 /* S28: elke profielmelding (lidmaatschap, leden, groep) startte het scorebord opnieuw op en las de hele geschiedenis opnieuw (7x per koude start gemeten). Alleen opnieuw opstarten als speler/groep/lidmaatschapsdatum of de dag verandert, of als er expliciet om gevraagd wordt (startBoard(true)). */
 let boardKeyNow="";
 function startBoard(force){if(ADMIN_READONLY||!window.PD_DB||!window.PD_PROFILE_LINKED)return;const key=window.PD_DB.boardKey?window.PD_DB.boardKey():"";if(force!==true&&unsub&&key&&key===boardKeyNow&&listenDate===dstr())return;boardKeyNow=key;if(unsub)unsub();listenDate=dstr();startStatus();
- unsub=window.PD_DB.listenFrom(addDays(listenDate,-800),rows=>{lastRows=mergeRows(lastRows,rows);pullMine(lastRows);board(lastRows);resync(rows)},()=>{$("#board").textContent="Scorebord niet bereikbaar";clearTimeout(startBoard.t);startBoard.t=setTimeout(()=>startBoard(true),30000)})}
+ unsub=window.PD_DB.listenFrom(addDays(listenDate,-800),rows=>{startBoard.weg=false;lastRows=mergeRows(lastRows,rows);pullMine(lastRows);board(lastRows);resync(rows)},()=>{startBoard.weg=true;clearTimeout(startBoard.t);startBoard.t=setTimeout(()=>startBoard(true),30000)})}
 /* Scores worden nooit weggehaald: een (gedeeltelijke) momentopname uit de cache mag dus nooit regels laten verdwijnen. */
 function mergeRows(oud,nieuw){const m=new Map();const k=r=>(r.group||"")+"|"+r.uid+"|"+r.date+"|"+r.type;oud.forEach(r=>m.set(k(r),r));nieuw.forEach(r=>m.set(k(r),r));return[...m.values()]}
 /* Andersom: dagpuzzels die volgens het scorebord al af zijn, maar die dit apparaat niet (meer) kent
@@ -1649,8 +1491,8 @@ if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname
  addEventListener("pageshow",swCheck);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")swCheck()});
 }
-addEventListener("online",()=>{const m=$("#board");if(window.PD_DB&&m&&/niet bereikbaar/.test(m.textContent))startBoard(true);pullCloudProgress(true)});
-addEventListener("pdnodb",e=>{$("#board").textContent=e.detail||"Scorebord nog niet ingesteld (zie stappenplan)."});
+addEventListener("online",()=>{if(window.PD_DB&&startBoard.weg)startBoard(true);pullCloudProgress(true)});
+
 if(window.PD_DB)startBoard();
 /* Vangnet naast de live verbinding: elke 45 seconden (en bij terugkomen in de app) de nieuwste scores en "bezig" rechtstreeks ophalen. */
 /* Leesbudget: elke opgehaalde regel telt als één read. De ronde vraagt daarom alleen wat ná de nieuwste bekende score is binnengekomen (10 minuten marge), niet elke keer opnieuw alles sinds gisteren; de aanwezigheid ("bezig") komt al live binnen en wordt maar om de vier rondes meegenomen. */
@@ -1672,19 +1514,7 @@ addEventListener("pdgroupchanged",()=>{if(document.body.classList.contains("home
 addEventListener("pdgroupplans",e=>{const d=e.detail||{};GROUP_PLANS=Array.isArray(d.plans)?d.plans:[];try{board(lastRows)}catch(_){}});
 addEventListener("pdauthout",()=>{PLAYER_PREFS={favoritePuzzleTypes:[],dailyDifficulty:{}};DAILY_PLANS={};GROUP_PLANS=[];window.PD_PROFILE_LINKED=false;uid="x";$("#name").value="";PROFILE_NAMES={};GROUP_MEMBERS=[];GROUP_MEMBERSHIPS=[];HOME_GROUPS=[];GROUP_INFO={};PROFILE_STYLE={theme:"shared",accent:"blue"};GROUP_STYLE={theme:"shared",accent:"orange"};GROUP_NAME=SET.groupName||"Puzzelsukkels";$("#group").value=SET.group});
 addEventListener("pdadminview",e=>{const d=e.detail||{};ADMIN_READONLY=true;window.PD_ADMIN_READONLY=true;window.PD_PROFILE_LINKED=false;try{if(unsub){unsub();unsub=null}if(unsubS){unsubS();unsubS=null}}catch(x){}PROFILE_NAMES={};GROUP_MEMBERS=d.members||[];GROUP_INFO=d.group||{};(GROUP_MEMBERS||[]).forEach(x=>{if(x&&x.playerId&&x.displayName)PROFILE_NAMES[x.playerId]=x.displayName});GROUP_NAME=d.groupName||"Groep";GROUP_STYLE=cleanStyle(d.group||{},"shared","orange");$("#group").value=d.groupId||"";lastRows=d.rows||[];STAT=d.status||[];HVIEW="score";SCOREWHO=d.personId&&GROUP_MEMBERS.some(x=>x.playerId===d.personId)?d.personId:"all";document.body.classList.remove("newpick");document.body.classList.add("home","adminreadonly");const np=$("#npm");if(np)np.hidden=true;soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})});
-for(const t in TYPES){const b=document.createElement("button");b.dataset.t=t;const sp=document.createElement("span");sp.textContent=TYPES[t];b.append(sp);b.onclick=()=>openType(t);$("#tabs").append(b)}
-function updateArchiveVisibility(){const a=$("#arch");if(a){a.style.display=S.practice?"none":"";a.classList.toggle("on",!!S.arch)}}
-/* Archief: de dagpuzzels van de afgelopen 7 dagen (met ✓ als jij hem al hebt, en de letter van wie hem nog meer heeft). */
-{const ab=document.createElement("button");ab.id="arch";ab.title="Dagpuzzels van de afgelopen week";ab.setAttribute("aria-label","Eerder");ab.innerHTML=uic("kalender")+(PHONE?"":" Eerder");$("#next").before(ab);
- const pop=document.createElement("div");pop.id="archp";document.body.append(pop);
- ab.onclick=e=>{e.stopPropagation();if(pop.classList.contains("open")){pop.classList.remove("open");return}pop.innerHTML="";const td=dstr(),g=($("#group").value||"").trim().toLowerCase(),t=S.type;
-  const h=document.createElement("div");h.className="mut sm";h.textContent=TYPES[t];pop.append(h);
-  for(let k=0;k<=7;k++){const d=addDays(td,-k),ty=t+sfx(dagLv(t,d)),b=document.createElement("button");b.className=d===S.date?"on":"";
-   const who=groupPlayers().filter(pl=>{const u=uidOf(pl);return(u===uid&&store[d+ty])||lastRows.some(r=>r.uid===u&&r.date===d&&r.type===ty&&(r.group||"").toLowerCase()===g)}).map(pl=>'<i class="pw'+(uidOf(pl)===uid?" me":"")+'">'+playerName(pl)[0]+"</i>").join("");
-   b.innerHTML="<span>"+(k===0?"Vandaag":k===1?"Gisteren":dnl(d))+(featOf(d)===t?" · van de dag":"")+(isWk(d)?" · weekend":"")+"</span>"+(who?'<span class="lw">'+who+"</span>":"");
-   b.onclick=ev=>{ev.stopPropagation();pop.classList.remove("open");load(S.type,false,false,d)};pop.append(b)}
-  const r=ab.getBoundingClientRect();pop.style.top=Math.round(r.bottom+6)+"px";pop.style.left=Math.round(Math.max(6,Math.min(innerWidth-236,r.left+r.width/2-115)))+"px";pop.classList.add("open")};
- document.addEventListener("pointerdown",e=>{if(pop.classList.contains("open")&&!e.target.closest("#archp,#arch")){pop.classList.remove("open");e._closed=true}},true)}$("#next").onclick=()=>RANDOM?UX.randomSettings(S.type):showNewFree(S.type,false,true);
+$("#next").onclick=()=>RANDOM?UX.randomSettings(S.type):showNewFree(S.type,false,true);
 let LAYW=innerWidth,LAYH=innerHeight,LAYRT=0;
 function resetPuzzleFit(){if(!S)return;delete S._csFit;delete S._hexFit;delete S._murMS;MURMS=0}
 addEventListener("resize",()=>{clearTimeout(LAYRT);LAYRT=setTimeout(()=>{const w=innerWidth,h=innerHeight,dw=Math.abs(w-LAYW),dh=Math.abs(h-LAYH),turn=(w>h)!==(LAYW>LAYH);if(!turn&&dw<24&&dh<100)return;LAYW=w;LAYH=h;resetPuzzleFit();if(S.p)render()},140)});
@@ -1769,9 +1599,9 @@ function doCheck(){if(S.done||!S.p||!["bin","star","nono","kak","mur","plus"].in
  const els=bad.map(i=>S.type==="kak"?$("#grid").children[i]:S.type==="mur"?S.mcells[i]:S.cells[i]).filter(Boolean);els.forEach(d=>d.classList.add("bad"));
  if(bad.length)registerErrors(bad);persist();
  const t=bad.length?(bad.length===1?"1 vakje klopt niet":bad.length+" vakjes kloppen niet"):"Alles wat je hebt ingevuld klopt",short=bad.length?bad.length+(bad.length===1?" fout":" fouten"):"Tot nu toe goed";
- m.setAttribute("role","status");m.setAttribute("aria-live","polite");m.setAttribute("aria-label",t);m.classList.remove("good","warn");m.classList.add(bad.length?"warn":"good");m._lv=[(bad.length?"⚠ ":"✓ ")+short,bad.length?"⚠ "+bad.length:"✓ Klopt tot nu",bad.length?"⚠":"✓"];m.textContent=m._lv[0];placeCheckMsg(m);const shown=m.textContent;clearTimeout(m._timer);m._timer=setTimeout(()=>{els.forEach(d=>d.classList.remove("bad"));if(m.textContent===shown){m.textContent="";m.classList.remove("good","warn")}},bad.length?4500:2500)}
+ m.setAttribute("role","status");m.setAttribute("aria-live","polite");m.setAttribute("aria-label",t);m.classList.remove("good","warn");m.classList.add(bad.length?"warn":"good");m._lv=[(bad.length?"":"✓ ")+short,bad.length?short:"✓ Klopt",bad.length?String(bad.length):"✓"];m.textContent=m._lv[0];placeCheckMsg(m);const shown=m.textContent;clearTimeout(m._timer);m._timer=setTimeout(()=>{els.forEach(d=>d.classList.remove("bad"));if(m.textContent===shown){m.textContent="";m.classList.remove("good","warn")}},bad.length?4500:2500)}
 /* De uitslag staat in de kop, tussen de Home-knop en de knoppen rechts, zodat hij het bord nooit afdekt. */
-function placeCheckMsg(m){const a=$("#tbHome")?.getBoundingClientRect(),t=$("#tbTitle")?.getBoundingClientRect(),tm=[$("#msg"),$("#time")].find(e=>e&&!e.hidden&&e.getBoundingClientRect().width>0),tr=tm?tm.getBoundingClientRect():null,rs=["#saveWarn","#peerLive","#tbMore","#pm"].map(id=>$(id)).filter(e=>e&&!e.hidden&&e.getBoundingClientRect().width>0).map(e=>e.getBoundingClientRect().left);
+function placeCheckMsg(m){const a=$("#tbHome")?.getBoundingClientRect(),t=$("#tbTitle")?.getBoundingClientRect(),tm=[$("#msg"),$("#time")].find(e=>e&&!e.hidden&&e.getBoundingClientRect().width>0),tr=tm?tm.getBoundingClientRect():null,rs=["#saveWarn","#peerLive","#tbMore"].map(id=>$(id)).filter(e=>e&&!e.hidden&&e.getBoundingClientRect().width>0).map(e=>e.getBoundingClientRect().left);
  if(!a||!a.width||!rs.length){m.style.top=m.style.height=m.style.left=m.style.maxWidth=m.style.minWidth="";return}
  /* Past de volledige tekst niet tussen de Home-knop en de knoppen rechts (bijv. iPhone met iemand online), dan een kortere variant, zodat hij nooit over een knop komt. */
  const lv=m._lv||[m.textContent];
@@ -1785,31 +1615,15 @@ let THEME_MODE=(()=>{const t=lsGet("pdtheme");return t==="light"||t==="dark"||t=
 const themeIcon=m=>m==="light"?'<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>':m==="dark"?'<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></svg>':'<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" opacity=".18"/></svg>';
 function updTheme(redraw){const mode=themeMode(),root=document.documentElement;if(mode==="system")root.removeAttribute("data-theme");else root.dataset.theme=mode;
  const dark=isDark(),meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#171e2d":"#f4ebd4";
- const th=$("#theme"),ico=themeIcon(mode),lbl=mode==="system"?"Systeem":mode==="dark"?"Donker":"Licht";
- if(th){if(th.closest&&th.closest("#more"))th.innerHTML='<span class="ic">'+ico+'</span><span>Weergave: '+lbl+'</span>';else th.innerHTML=ico+(PHONE?" <span>"+lbl+"</span>":"");th.title="Weergave: "+lbl+" · tik om te wisselen"}
+ const ico=themeIcon(mode),lbl=mode==="system"?"Systeem":mode==="dark"?"Donker":"Licht";
  const nt=document.querySelector("[data-nav-theme]");if(nt){nt.innerHTML=ico;nt.setAttribute("aria-label","Weergave: "+lbl)}
- document.querySelectorAll(".htheme [data-theme-mode],.themeMenu [data-theme-mode]").forEach(b=>{const on=b.dataset.themeMode===mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ document.querySelectorAll("[data-theme-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeMode===mode)));
  if(redraw&&typeof S!=="undefined"&&S&&S.p&&!document.body.classList.contains("home")){if(S.type==="hex")setTimeout(rHex,0);else render()}}
 function setThemeMode(mode){if(!["system","light","dark"].includes(mode))mode="system";THEME_MODE=mode;if(mode==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=mode;lsSet("pdtheme",mode);updTheme(true)}
 addEventListener("storage",e=>{if(e.key!=="pdtheme")return;const m=e.newValue;THEME_MODE=m==="light"||m==="dark"||m==="system"?m:"system";updTheme(true)});
-function makeThemeSeg(){const d=document.createElement("div");d.className="themeMenu";d.setAttribute("role","group");d.setAttribute("aria-label","Weergave");[["light","Licht"],["dark","Donker"],["system","Systeem"]].forEach(([m,tx])=>{const b=document.createElement("button");b.type="button";b.dataset.themeMode=m;b.innerHTML=`<span>${themeIcon(m)}</span><b>${tx}</b>`;b.onclick=()=>setThemeMode(m);d.append(b)});return d}
-$("#theme").onclick=()=>{const m=themeMode(),next=m==="system"?"light":m==="light"?"dark":"system";setThemeMode(next)};
+function makeThemeSeg(){const d=document.createElement("div");d.innerHTML=V.keuze("Weergave","data-theme-mode",[["light","Licht"],["dark","Donker"],["system","Systeem"]],themeMode());d.querySelectorAll("button").forEach(b=>b.onclick=()=>setThemeMode(b.dataset.themeMode));return d.firstChild}
 updTheme(false);{const mq=matchMedia("(prefers-color-scheme: dark)"),fn=()=>{if(themeMode()==="system")updTheme(true)};if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn)}
-/* ---- iPhone-indeling: bovenbalk, compact menu en knoppenbalk onderaan ---- */
-function phoneLayout(){document.body.classList.add("phone");const hd=$("header"),main=$("main");
- const pm=document.createElement("button");pm.id="pm";pm.textContent="⋯";pm.title="Menu";
- const pmp=document.createElement("div");pmp.id="pmp";document.body.append(pmp);
- const prow=document.createElement("div");prow.id="prow";main.insertBefore(prow,main.firstChild);const plive=document.createElement("button");plive.type="button";plive.id="peerLive";plive.className="peerlive";plive.hidden=true;plive.innerHTML="<i></i><span></span>";plive.setAttribute("aria-expanded","false");plive.onclick=e=>{e.stopPropagation();togglePeerLivePop()};const plivePop=document.createElement("div");plivePop.id="peerLivePop";plivePop.className="peerlivepop";plivePop.hidden=true;document.body.append(plivePop);prow.append(plive,pm);document.addEventListener("pointerdown",e=>{if(!plivePop.hidden&&!e.target.closest("#peerLive,#peerLivePop,[data-live-badge]")){plivePop.hidden=true;plive.setAttribute("aria-expanded","false")}},true);
- const pbot=document.createElement("div");pbot.id="pbot";document.body.append(pbot);
- prow.append($("#arch"),$("#hexstat"),$("#msg"));
- pbot.append($("#undo"),$("#redo"),$("#nmode"),$("#pmode"),$("#mb"),$("#mz"),$("#potb"),$("#notewipe"),$("#hintb"),$("#chk"));$("#potb").innerHTML="✎";$("#notewipe").innerHTML="×";$("#pxb").textContent="✕";$("#pob").textContent="○";$("#nf").textContent="■";$("#nx").textContent="✕";
- $("#sbtn").insertAdjacentHTML("beforeend","<span>Scorebord</span>");pmp.append($("#next"),$("#autocross"),$("#sbtn"),$("#helpb"),$("#ctrlb"),$("#reset"),$("#time"),$("#streak"),makeThemeSeg(),$("#authbtn"));$("#theme").hidden=true;
- $("#chk").innerHTML="✓<span> Klopt?</span>";{const ico=$("#hintb").querySelector("svg");$("#hintb").innerHTML=(ico?ico.outerHTML:"")+"<span> Hint</span>";}
- pm.onclick=()=>pmp.classList.toggle("open");pmp.addEventListener("click",e=>{if(e.target.closest("button"))setTimeout(()=>pmp.classList.remove("open"),80)});
- document.addEventListener("pointerdown",e=>{if(pmp.classList.contains("open")&&!e.target.closest("#pmp,#pm")){pmp.classList.remove("open");e._closed=true}},true);
- const SH={bin:"Binair",star:"Star",nono:"Nono",hex:"Hex",plus:"Plus",mur:"Moord"};document.querySelectorAll("#tabs button").forEach(b=>{const sp=b.querySelector("span");if(sp&&SH[b.dataset.t])sp.textContent=SH[b.dataset.t]});
- updTheme()}
-if(PHONE)phoneLayout();
+document.body.classList.toggle("phone",PHONE);
 /* ===== Vandaag-scherm, rustige speelweergave en hintpaneel ===== */
 let HOMEREADY=false;
 /* Puzzeliconen (herontwerp stap 3): eigen tekeningen in plaats van teksttekens, zodat ze overal even groot en scherp zijn. */
@@ -1852,37 +1666,8 @@ const pvdArt=t=>{const R=(x,y,w,h,f,e="")=>`<rect x="${x}" y="${y}" width="${w}"
     +chair(0,0)+table(1,1)+plant(2,1)+chair(4,0)+gift(0,3)+chair(1,4)+table(3,4)+plant(4,3))})()
  };
  return`<svg class="pvdart" viewBox="0 0 112 112" role="img" aria-label="Tekening van een ${TYPES[t]||"puzzel"}-bord">${art[t]||frame("#3b3f47")+grid(6,6,6,6,100/6,"#dde1e8")}</svg>`};
-const tIcon=(t,big,nv)=>{const bg=t==="nono"&&nv==="color"?"linear-gradient(135deg,#e84d5b 0 25%,#f2c94c 25% 50%,#27ae60 50% 75%,#2f80ed 75% 100%)":TCOL[t]||"#888";return `<span class="ticon${big?" big":""}" style="background:${bg}">${TGLYPH[t]||"•"}</span>`};
-function nieuwLayout(){const B=document.body;B.classList.add("nieuw");
- /* Terug naar Vandaag */
- if(PHONE){const bk=document.createElement("button");bk.id="tbHome";bk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';bk.setAttribute("aria-label","Terug naar Vandaag");bk.title="Terug naar Vandaag";$("#prow").prepend(bk);bk.onclick=showHome;const ti=document.createElement("div");ti.id="tbTitle";ti.setAttribute("role","button");ti.tabIndex=0;ti.setAttribute("aria-label","Tijd tonen of verbergen");ti.onclick=()=>$("#time").click();bk.after(ti)}
- else{B.classList.add("tablet");
-  const tb=document.createElement("div");tb.id="topbar";
-  tb.innerHTML='<button id="tbHome" title="Terug naar Vandaag" aria-label="Terug naar Vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><div id="tbTitle"></div><div id="tbMid"></div><button type="button" id="peerLive" class="peerlive" hidden><i></i><span></span></button><button id="tbMore" title="Meer" aria-label="Meer">⋯</button>';
-  $("main").before(tb);$("#tbMid").append($("#msg"),$("#hexstat"),$("#time"));
-  const pbot=document.createElement("div");pbot.id="pbot";document.body.append(pbot);
-  const g1=document.createElement("div");g1.className="pgrp g1";g1.append($("#undo"),$("#redo"));
-  const g2=document.createElement("div");g2.className="pgrp modes";g2.append($("#nmode"),$("#pmode"),$("#mb"),$("#mz"));
-  const g3=document.createElement("div");g3.className="pgrp";g3.append($("#potb"),$("#notewipe"),$("#hintb"),$("#chk"));
-  pbot.append(g1,g2,g3);
-  const more=document.createElement("div");more.id="more";document.body.append(more);
-  const sec=(t)=>{const h=document.createElement("div");h.className="mh";h.textContent=t;more.append(h)};
-  const lst=(...ids)=>{const d=document.createElement("div");d.className="mlist";ids.forEach(i=>d.append($(i)));more.append(d)};
-  const ic=(b,i,t)=>{b.innerHTML='<span class="ic">'+i+'</span><span>'+t+'</span>'};
-  sec("Puzzel");lst("#arch","#next","#autocross");sec("Weergave");more.append(makeThemeSeg());sec("Overig");lst("#sbtn","#helpb","#ctrlb","#reset","#authbtn");more.append($("#streak"));$("#theme").hidden=true;
-  ic($("#arch"),"<svg class=\"uiicon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5.5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M7.5 3.5v4M16.5 3.5v4M3.5 10h17\"/><path d=\"M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01\"/></svg>","Eerdere dagpuzzels");ic($("#next"),"<svg class=\"uiicon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg>","Nieuwe puzzel");ic($("#sbtn"),"<svg class=\"uiicon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V11M10 20V5M16 20v-7M22 20H2\"/></svg>","Overzicht en statistieken");ic($("#helpb"),"<svg class=\"uiicon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.7 9a2.5 2.5 0 1 1 3.2 2.4c-.9.4-.9 1.1-.9 1.8\"/><path d=\"M12 17h.01\"/></svg>","Uitleg van deze puzzel");ic($("#ctrlb"),"<svg class=\"uiicon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"3\"/><path d=\"M8 9v6M5 12h6M15 10h.01M18 14h.01\"/></svg>","Bediening");
-  {const r=$("#reset");r.innerHTML='<span class="ic"><svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7H3.5v-3.5"/><path d="M4 7a8.5 8.5 0 1 1-.4 9"/></svg></span><span>Opnieuw beginnen</span>'}updTheme();
-  $("#tbHome").onclick=showHome;$("#tbMore").onclick=e=>{e.stopPropagation();more.classList.toggle("open")};
-  /* Het menu blijft open; alleen bij "Nog een puzzel" gaat het dicht. */
-  more.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.id==="next")setTimeout(()=>more.classList.remove("open"),80)});
-  document.addEventListener("pointerdown",e=>{if(more.classList.contains("open")&&!e.target.closest("#more,#tbMore,#archp")){more.classList.remove("open");e._closed=true}},true)}
- document.body.append($("#side"));{const x=document.createElement("button");x.id="sideX";x.textContent="✕";x.title="Sluiten";x.setAttribute("aria-label","Sluiten");x.onclick=()=>toggleSide(false);$("#side").prepend(x)}
- const home=document.createElement("section");home.id="home";$("main").before(home)}
-function updTop(){if(!S||!S.p)return;document.querySelectorAll("#pbot .pgrp").forEach(mg=>mg.classList.toggle("leeg",![...mg.children].some(x=>getComputedStyle(x).display!=="none")));const t=S.type,ti=$("#tbTitle");document.documentElement.style.setProperty("--tc",TCOL[t]);
- const fnv=t==="nono"&&S.practice?S.nv:"",ttl=FREE_NAME(t,fnv),W=S.p.W||S.p.N||0,H=S.p.H||S.p.N||0,size=W&&H?`${W}×${H}`:"",sub=[S.practice?"Vrij puzzelen":S.arch?"Dagpuzzel van "+dnl(S.date):"Dagpuzzel",t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":"Klassiek"):"",LVN[t]?LVL[S.lvl]:"",size,!S.practice&&featOf(S.date)===t?"van de dag":""].filter(Boolean).join(" · ");
- /* iPhone: alleen het niveau (of vrij) onder de naam, met de tijd erachter; tik op de titel om de tijd te tonen of te verbergen. */
- const psub=[S.practice?"Vrij":"",t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":"Klassiek"):"",LVN[t]?LVL[S.lvl]:""].filter(Boolean).join(" · ");
- if(ti)ti.innerHTML=tIcon(t,false,fnv)+`<div><b>${ttl}</b><small>${PHONE?(psub?psub+" · ":"")+`<span class="tbtime">${TSHOW?lastT:"tijd tonen"}</span>`:sub}</small></div>`;updatePeerLive()}
+/* De pagina's van Home, Puzzelen, Groepen en Profiel staan in #home; de puzzel zelf in main. */
+{const home=document.createElement("section");home.id="home";$("main").before(home)}
 /* Scroll alleen de pagina (#home) naar een element. scrollIntoView schoof op de iPad het hele venster 61px op
    als de pagina zelf niets te scrollen had, en daar kon je niet meer van terug. */
 function scrollHomeTo(el,gap=12){const hm=$("#home"),root=document.scrollingElement;if(!hm||!el)return;const top=hm.scrollTop+el.getBoundingClientRect().top-hm.getBoundingClientRect().top-gap;hm.scrollTo({top:Math.max(0,top),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(root&&root.scrollTop)root.scrollTop=0}
@@ -1892,7 +1677,7 @@ window.PD_MENU_PAGE_TOP=menuPageTop;
    iPhone onderaan, groot scherm bovenaan; weg tijdens het puzzelen. */
 function navActive(){if(!document.body.classList.contains("home"))return"";return HVIEW==="groupset"?"groups":HVIEW==="puzzles"?"puzzles":HVIEW==="score"?(SCOREORIGIN==="maatje"||SCOREWHO===uid&&SCOREORIGIN==="profile"?"profile":"groups"):HVIEW===""?"home":""}
 /* Herontwerp (Peter 14 december): weergave als rond icoon rechts in de balk (iPad), met een klein menu. De instelling zelf staat in Profiel; dit is een snelkoppeling. */
-function toggleNavTheme(btn){let pop=$("#navThemePop");if(!pop){pop=document.createElement("div");pop.id="navThemePop";pop.className="navthemepop";pop.hidden=true;pop.setAttribute("role","region");pop.setAttribute("aria-label","Weergave");const t=document.createElement("b");t.textContent="Weergave";pop.append(t,makeThemeSeg());document.body.append(pop);updTheme(false)}
+function toggleNavTheme(btn){let pop=$("#navThemePop");if(!pop){pop=document.createElement("div");pop.id="navThemePop";pop.className="navthemepop v-pagina v-los v-k";pop.hidden=true;pop.setAttribute("role","region");pop.setAttribute("aria-label","Weergave");const t=document.createElement("b");t.textContent="Weergave";t.className="v-naam";pop.append(t,makeThemeSeg());document.body.append(pop);updTheme(false)}
  const open=pop.hidden;pop.hidden=!open;btn.setAttribute("aria-expanded",String(open));
  const close=e=>{if(e.type==="keydown"&&e.key!=="Escape")return;if(e.type==="click"&&pop.contains(e.target))return;pop.hidden=true;btn.setAttribute("aria-expanded","false");document.removeEventListener("click",close);document.removeEventListener("keydown",close)};
  if(open){document.addEventListener("click",close);document.addEventListener("keydown",close)}}
@@ -1902,7 +1687,7 @@ function navGo(n){$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){sh
  PUZZELEN.dicht();soft(()=>{HVIEW=n==="puzzles"?"puzzles":"";renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
 {const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const lg=n.querySelector("[data-nav-logo]");if(lg)lg.onclick=()=>navGo("home");const tb=n.querySelector("[data-nav-theme]");if(tb)tb.onclick=e=>{e.stopPropagation();toggleNavTheme(tb)};const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",syncNav)}}
 function showHome(){if(HOMEREADY&&!document.body.classList.contains("home")){soft(showHomeNow);return}showHomeNow()}
-function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();PUZZELEN.dicht();clearHint();const m=$("#more");if(m)m.classList.remove("open");toggleSide(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
+function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();PUZZELEN.dicht();clearHint();RAND.menu(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
 const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),phone)};
 const dayTypeDevice=(t,ds,phone)=>{const l=dayLvDevice(t,ds,phone);return t+sfx(l||dagLv(t,ds))};
 function myDone(td,t){if(!dagVast(td)){const re=new RegExp("^"+td+t+"(\\.\\d)?$");return Object.keys(store).find(k=>re.test(k))||""}const ty=dayTypeDevice(t,td,PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
@@ -1921,13 +1706,12 @@ function discardProgress(k){
  const m=progressList().find(m=>m.k===k);if(!m)return;
  UX.dialog("Puzzel wissen?",(card,close)=>{
   UX.text(card,"Wil je de voortgang van "+FREE_NAME(m.type,nonoMetaVariant(m))+" wissen? Je kunt dit niet ongedaan maken.");
-  const remove=document.createElement("button");remove.textContent="Wis puzzel";remove.className="uxsoft uxdanger";
+  const remove=UX.knop(card,"Wis puzzel",()=>{},true);remove.classList.add("v-fout");
   remove.onclick=()=>{
    if(S&&S.p&&progKey(S.type,S.practice,S.date,S.sf)===k){pausePlay();S.discarded=true}
    progDel(k);UX.saves.delete(k);close();renderHome();
    requestAnimationFrame(()=>document.querySelector("#home [data-weg],#home [data-pk],#home [data-begin]")?.focus());
   };
-  card.append(remove);
  });
 }
 function resumeProgress(k){const e=progAll()[k],m=progressMeta(k,e);if(!m)return;if(!m.practice){load(m.type,false,false,m.date,false,m.k);return}clearFreeProgressType(m.type,k,m.type==="nono"?nonoMetaVariant(m):null);RANDOM=false;setFreePreferences(m.type,m.lvl,nonoMetaVariant(m));load(m.type,true,false)}
@@ -1938,9 +1722,9 @@ function startChosenFree(t,l,nv,random,replace){pauseAndPersistActive(true);if(r
 function showNewFree(t,random,fromCurrent,nvForced){if(!TYPES[t])return;if($("#checkfeedback"))$("#checkfeedback").textContent="";
  clearHomeSkinAccent();const origin=currentSessionMeta();
  pauseAndPersistActive(true)
- clearOnline();document.body.classList.remove("home");document.body.classList.add("newpick");toggleSide(false);
+ clearOnline();document.body.classList.remove("home");document.body.classList.add("newpick");
  const m=$("#npm"),nv=t==="nono"?(nvForced||(random?(Math.random()<.5?"classic":"color"):(origin&&origin.type==="nono"&&origin.nv?origin.nv:nonoVariant))):"classic";
- const titleName=()=>FREE_NAME(t,nv);document.body.dataset.t=t;document.documentElement.style.setProperty("--tc",TCOL[t]||"var(--pc)");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));const ti=$("#tbTitle");if(ti)ti.innerHTML=tIcon(t,false,t==="nono"?nv:"")+`<div><b>${titleName()}</b><small>Vrij puzzelen · Nieuwe puzzel</small></div>`;m.hidden=false;pageIn(m);window.scrollTo(0,0);
+ document.body.dataset.t=t;document.documentElement.style.setProperty("--tc",TCOL[t]||"var(--pc)");RAND.titel(t,t==="nono"?nv:"",PHONE?"Vrij puzzelen":"Vrij puzzelen · Nieuwe puzzel");m.hidden=false;pageIn(m);window.scrollTo(0,0);
  PUZZELEN.nieuw(m,{t,nv,random,vanuit:fromCurrent,terug:()=>origin?load(origin.type,origin.practice,false,origin.date):showHome()})}
 
 /* Puzzelsoort openen: hervat eerst de meest recente onafgemaakte sessie van dit type. Een bewust nieuwe vrije puzzel loopt via showNewFree(). */
@@ -1975,7 +1759,7 @@ function seasonNow(d){d=d||new Date();const m=d.getMonth()+1,day=d.getDate(),md=
 /* Knopkleur uit de themakleur (S41a): witte tekst als dat leesbaar is (contrast ≥ 4,5), anders iets donkerder; lichte kleuren als oranje krijgen donkere tekst. */
 const hexRgb=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)),relLum=h=>{const v=hexRgb(h).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},contrast=(a,b)=>{const x=[relLum(a),relLum(b)].sort((p,q)=>q-p);return(x[0]+.05)/(x[1]+.05)},mixHex=(a,b,t)=>{const A=hexRgb(a),B=hexRgb(b);return"#"+A.map((v,i)=>Math.round(v*(1-t)+B[i]*t).toString(16).padStart(2,"0")).join("")};
 function buttonColors(c){if(!/^#[0-9a-f]{6}$/i.test(c||""))return null;if(contrast(c,"#ffffff")<3&&contrast(c,"#1f2430")>=4.5)return{bg:c,fg:"#1f2430"};let d=c,t=0;while(contrast(d,"#ffffff")<4.5&&t<.6){t+=.04;d=mixHex(c,"#141821",t)}return{bg:d,fg:"#ffffff"}}
-function setHomeSkin(style){const x=typeof style==="string"?cleanStyle({theme:style},style==="aart"?"aart":style==="peter"?"peter":"shared",style==="aart"?"orange":"blue"):cleanStyle(style);document.body.classList.remove(...STYLE_THEMES.map(t=>"skin-"+t));document.body.classList.add("skin-"+x.theme);document.body.classList.remove("season-autumn","season-sint","season-xmas","season-winter","season-spring","season-summer");if(x.theme==="season")document.body.classList.add("season-"+seasonNow());document.body.style.setProperty("--home-accent",STYLE_ACCENTS[x.accent]);document.body.style.setProperty("--pc",STYLE_ACCENTS[x.accent]);const bc=buttonColors(STYLE_ACCENTS[x.accent]);if(bc){document.body.style.setProperty("--pc-btn",bc.bg);document.body.style.setProperty("--on-pc",bc.fg)}}
+function setHomeSkin(style){const x=typeof style==="string"?cleanStyle({theme:style},style==="aart"?"aart":style==="peter"?"peter":"shared",style==="aart"?"orange":"blue"):cleanStyle(style);document.body.classList.remove(...STYLE_THEMES.map(t=>"skin-"+t));document.body.classList.add("skin-"+x.theme);document.body.classList.remove("season-autumn","season-sint","season-xmas","season-winter","season-spring","season-summer");if(x.theme==="season")document.body.classList.add("season-"+seasonNow());document.body.style.setProperty("--home-accent",STYLE_ACCENTS[x.accent]);RAND.kleur(STYLE_ACCENTS[x.accent]);document.body.style.setProperty("--pc",STYLE_ACCENTS[x.accent]);const bc=buttonColors(STYLE_ACCENTS[x.accent]);if(bc){document.body.style.setProperty("--pc-btn",bc.bg);document.body.style.setProperty("--on-pc",bc.fg)}}
 function clearHomeSkinAccent(){["--home-accent","--pc","--pc-btn","--on-pc"].forEach(v=>document.body.style.removeProperty(v))}
 function applyCurrentHomeStyle(){if(!document.body.classList.contains("home"))return;if(HVIEW==="score")setHomeSkin(SCOREWHO==="all"?GROUP_STYLE:styleForPlayer(SCOREWHO));else setHomeSkin(PROFILE_STYLE)}
 function updateStylePreview(style,kind,el){const box=el||$("#profstylepreview");if(!box)return;const x=cleanStyle(style,"shared",kind==="group"?"orange":"blue");
@@ -2008,58 +1792,60 @@ const isRekensukkels=()=>($("#group").value||"").trim().toLowerCase()==="peter-a
 /* Profiel = je persoonlijke pagina (S41b, B13): onderaan de instellingen. Een regel opent het bestaande instellingenscherm op de juiste plek. */
 function showMe(){PVSUB="";SCOREORIGIN="profile";HVIEW="score";SCOREWHO=uid;soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
 const ACCENT_NL={blue:"blauw",purple:"paars",teal:"zeegroen",green:"groen",orange:"oranje",pink:"roze",red:"rood"},STYLE_NL={shared:"Puzzellig",peter:"Treinen",aart:"Getallen",stars:"Sterren",nature:"Natuur",retro:"Retro",animals:"Dieren",sea:"Zee",travel:"Reizen",music:"Muziek",party:"Feest",coffee:"Koffie & taart",season:"Seizoen",minimal:"Rustig"};
+/* Vensters achter de instellingen. Opbouw en knoppen komen uit UX.dialog (js/ux.js) en de bouwstenen (V, js/groep.js). */
+const meldregel=card=>{const st=UX.text(card,"");st.setAttribute("role","status");return st};
 function styleSheet(kind){const group=kind==="group",base=group?GROUP_STYLE:PROFILE_STYLE,cur={theme:base.theme,accent:base.accent},save=group?window.PD_GROUP?.saveStyle:window.PD_AUTH?.saveStyle;UX.dialog(group?"Kleur en achtergrond van de groep":"Kleur en achtergrond",card=>{
- const prev=document.createElement("div");prev.innerHTML=`<small class="stylepreviewlabel">Voorbeeld</small><div class="stylepreviewcard"><span class="stylepreviewtitle">${group?"Groepsstijl":"Jouw stijl"}</span><span class="stylepreviewaction">${group?"Groepsoverzicht":"Verder puzzelen"} →</span></div>`;card.append(prev);
- UX.text(card,"Kleur","h3");const cols=document.createElement("div");cols.className="stylecolors";cols.setAttribute("role","group");cols.setAttribute("aria-label","Kleur");
- Object.entries(STYLE_ACCENTS).forEach(([k,c])=>{const b=document.createElement("button");b.type="button";b.dataset.color=k;b.title=ACCENT_NL[k]||k;b.setAttribute("aria-label",b.title);b.style.setProperty("--sw",c);b.onclick=()=>{cur.accent=k;pick()};cols.append(b)});card.append(cols);
- UX.text(card,"Achtergrond","h3");const chips=document.createElement("div");chips.className="stylechips";chips.setAttribute("role","group");chips.setAttribute("aria-label","Achtergrond");
- STYLE_THEMES.forEach(t=>{const b=document.createElement("button");b.type="button";b.dataset.theme=t;b.textContent=STYLE_NL[t]||t;b.onclick=()=>{cur.theme=t;pick()};chips.append(b)});card.append(chips);
- const st=UX.text(card,group?"Deze stijl zien alle leden op de groepspagina. Je keuze wordt meteen bewaard.":"Seizoen wisselt vanzelf. Je keuze wordt meteen bewaard.");st.className="mut";st.setAttribute("role","status");
- const paint=()=>{cols.querySelectorAll("button").forEach(b=>{const on=b.dataset.color===cur.accent;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});chips.querySelectorAll("button").forEach(b=>{const on=b.dataset.theme===cur.theme;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});updateStylePreview(cur,kind,prev)};
+ card.innerHTML=`<div data-voorbeeld><div class="v-hoofd v-k"><span class="v-rt"><b class="v-naam">Voorbeeld</b><span class="v-zacht">${group?"Zo ziet de groepspagina eruit":"Zo zien jouw pagina's eruit"}</span></span></div></div>
+  <h3 class="v-naam">Kleur</h3><div class="v-kleuren" role="group" aria-label="Kleur">${Object.entries(STYLE_ACCENTS).map(([k,c])=>`<button type="button" data-color="${k}" title="${ACCENT_NL[k]||k}" aria-label="${ACCENT_NL[k]||k}" style="--k:${c}"></button>`).join("")}</div>
+  <h3 class="v-naam">Achtergrond</h3><div class="v-chips" role="group" aria-label="Achtergrond">${STYLE_THEMES.map(t=>`<button type="button" data-theme="${t}">${STYLE_NL[t]||t}</button>`).join("")}</div>`;
+ const prev=card.querySelector("[data-voorbeeld]"),st=UX.text(card,group?"Deze stijl zien alle leden op de groepspagina. Je keuze wordt meteen bewaard.":"Seizoen wisselt vanzelf. Je keuze wordt meteen bewaard.");st.setAttribute("role","status");
+ const paint=()=>{card.querySelectorAll("[data-color]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===cur.accent)));card.querySelectorAll("button[data-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===cur.theme)));updateStylePreview(cur,kind,prev);prev.firstElementChild.style.cssText=V.kleur(STYLE_ACCENTS[cur.accent])};
  const pick=()=>{paint();setHomeSkin(cur);st.textContent="Opslaan…";Promise.resolve().then(()=>{if(!save)throw new Error("Opslaan kan nu niet, je bent offline of niet ingelogd.");return save(cur.theme,cur.accent)}).then(t=>{if(t)st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."})};
+ card.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{cur.accent=b.dataset.color;pick()});card.querySelectorAll("button[data-theme]").forEach(b=>b.onclick=()=>{cur.theme=b.dataset.theme;pick()});
  paint()});const c=$("#uxClose");if(c)c.addEventListener("click",()=>{if(document.body.classList.contains("home"))renderHome()},{once:true})}
-function accountSheet(){const a=window.PD_AUTH?.account?.();UX.dialog("Account",card=>{const list=document.createElement("div");list.className="uxlist";card.append(list);
- const row=document.createElement("div");row.className="uxitem";row.innerHTML=`<svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Google-account</b><small class="mut">${!a?"niet ingelogd":a.anonymous?"nog niet gekoppeld":UX.esc(a.email||"gekoppeld")}</small></span>`;list.append(row);
- const note=document.createElement("div");note.className="uxitem uxnote";note.textContent=a&&a.anonymous?"Koppel een Google-account, dan staan je puzzels en reeks ook op je andere apparaten.":"Met een gekoppeld account staan je puzzels en reeks ook op je andere apparaten.";list.append(note);
- const msg=UX.text(card,"");msg.setAttribute("role","status");
- if(a&&a.anonymous){const b=document.createElement("button");b.type="button";b.className="uxmain";b.textContent="Google-account koppelen";b.onclick=async()=>{b.disabled=true;msg.textContent="Google-account koppelen…";try{await window.PD_AUTH.linkGoogle();msg.textContent="Google-account gekoppeld ✓";setTimeout(()=>{$("#uxDialog").hidden=true;renderHome()},700)}catch(e){msg.textContent=e?.code==="gepuzzellig/account-conflict"?e.message:"Koppelen lukt niet: "+(e?.code||"onbekende fout");b.disabled=false}};card.append(b)}
- if(a&&a.admin){const l=document.createElement("p");l.className="uxadmin";l.innerHTML='<a href="admin.html">Beheer Gepuzzellig</a> <span class="mut">· alleen voor beheerders van de app</span>';card.append(l)}})}
+function accountSheet(){const a=window.PD_AUTH?.account?.();UX.dialog("Account",card=>{
+ card.innerHTML=`<div class="v-rij"><span class="v-rond v-rustig">${V.lijnen('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',20,2)}</span>${V.tekst("Google-account",!a?"niet ingelogd":a.anonymous?"nog niet gekoppeld":UX.esc(a.email||"gekoppeld"))}</div><p class="v-zacht">${a&&a.anonymous?"Koppel een Google-account, dan staan je puzzels en reeks ook op je andere apparaten.":"Met een gekoppeld account staan je puzzels en reeks ook op je andere apparaten."}</p>`;
+ const msg=meldregel(card);
+ if(a&&a.anonymous)UX.knop(card,"Google-account koppelen",async b=>{b.disabled=true;msg.textContent="Google-account koppelen…";try{await window.PD_AUTH.linkGoogle();msg.textContent="Google-account gekoppeld ✓";setTimeout(()=>{$("#uxDialog").hidden=true;renderHome()},700)}catch(e){msg.textContent=e?.code==="gepuzzellig/account-conflict"?e.message:"Koppelen lukt niet: "+(e?.code||"onbekende fout");b.disabled=false}});
+ if(a&&a.admin)card.insertAdjacentHTML("beforeend",'<p class="v-zacht"><a href="admin.html">Beheer Gepuzzellig</a>, alleen voor beheerders van de app</p>')})}
 function settingsGo(k){
- if(k==="prefs"){UX.dialog("Puzzelvoorkeuren",card=>{UX.text(card,"Kies per puzzel het niveau van je dagpuzzel. Een wijziging geldt vanaf morgen; de dagpuzzel van vandaag blijft hetzelfde.");const st=document.createElement("p");st.id="prefstatus";st.className="mut";st.setAttribute("role","status");const list=document.createElement("div");list.className="uxlist";card.append(list);
-  favoriteTypes().filter(t=>TYPES[t]).forEach(t=>{const row=document.createElement("div"),d=validDailyDifficulty(PLAYER_PREFS.dailyDifficulty?.[t]);row.className="prefrow";row.innerHTML=`${tIcon(t,false)}<b>${TYPES[t]}</b><span class="htheme" role="group" aria-label="Dagniveau ${TYPES[t]}">${[["easy","Makkelijk"],["normal","Normaal"],["hard","Moeilijk"]].map(([v,l])=>`<button type="button" data-daily-diff="${v}" class="${v===d?"on":""}" aria-pressed="${v===d}">${l}</button>`).join("")}</span>`;
-   row.querySelectorAll("[data-daily-diff]").forEach(b=>b.onclick=()=>{const v=b.dataset.dailyDiff;PLAYER_PREFS.dailyDifficulty=Object.assign({},PLAYER_PREFS.dailyDifficulty,{[t]:v});row.querySelectorAll("[data-daily-diff]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",String(x===b))});st.textContent="";window.dispatchEvent(new CustomEvent("pdupdatedailydifficulty",{detail:{type:t,difficulty:v}}))});list.append(row)});
-  UX.text(card,"Welke puzzels op Home staan, kies je bij Puzzelen.").className="mut prefnote";card.append(st)});return}
+ if(k==="prefs"){UX.dialog("Puzzelvoorkeuren",card=>{
+  card.innerHTML='<p class="v-zacht">Kies per puzzel het niveau van je dagpuzzel. Een wijziging geldt vanaf morgen; de dagpuzzel van vandaag blijft hetzelfde.</p>'
+   +V.lijst(favoriteTypes().filter(t=>TYPES[t]).map(t=>`<div class="v-rij v-wikkel" data-soort="${t}">${V.puzzel(t,true)}<b class="v-naam v-rt">${TYPES[t]}</b>${V.keuze("Dagniveau "+TYPES[t],"data-daily-diff",[["easy","Makkelijk"],["normal","Normaal"],["hard","Moeilijk"]],validDailyDifficulty(PLAYER_PREFS.dailyDifficulty?.[t]))}</div>`))
+   +'<p class="v-zacht">Welke puzzels op Home staan, kies je bij Puzzelen.</p><p id="prefstatus" class="v-fout" role="status"></p>';
+  card.querySelectorAll("[data-soort]").forEach(row=>{const t=row.dataset.soort,alle=row.querySelectorAll("[data-daily-diff]");alle.forEach(b=>b.onclick=()=>{const v=b.dataset.dailyDiff;PLAYER_PREFS.dailyDifficulty=Object.assign({},PLAYER_PREFS.dailyDifficulty,{[t]:v});alle.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#prefstatus").textContent="";window.dispatchEvent(new CustomEvent("pdupdatedailydifficulty",{detail:{type:t,difficulty:v}}))})})});return}
  if(k==="style"){styleSheet("profile");return}
  if(k==="account"){accountSheet();return}
  if(k==="out"){window.PD_AUTH?.signOut?.();return}}
 /* Groepsbeheer op de groepspagina (S41c, B13): de groepsnaam opent het wisselen, het tandwiel (alleen groepsbeheerders) de instellingen. */
 function groupManager(){const g=($("#group").value||"").trim().toLowerCase();return GROUP_MEMBERSHIPS.some(m=>m&&String(m.groupId||"").toLowerCase()===g&&m.status==="approved"&&m.role==="admin")}
 function openGroupSettings(){HVIEW="groupset";soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()})}
-function castSheet(G){UX.dialog("Personen in Murdoku",card=>{UX.text(card,"Eén naam per regel. Gebruik familie, vrienden of verzonnen namen. Extra namen worden neutraal aangevuld.").className="mut";
- const ta=document.createElement("textarea");ta.className="uxarea";ta.rows=8;ta.maxLength=500;ta.spellcheck=false;ta.setAttribute("aria-label","Personen in Murdoku");ta.value=(G.murNames||[]).join("\n");card.append(ta);
- const st=UX.text(card,"");st.setAttribute("role","status");
- const save=document.createElement("button");save.type="button";save.className="uxmain";save.textContent="Opslaan";save.onclick=()=>{save.disabled=true;st.textContent="Opslaan…";Promise.resolve().then(()=>window.PD_GROUP.saveCast(ta.value)).then(t=>{st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."}).finally(()=>save.disabled=false)};
- const use=document.createElement("button");use.type="button";use.className="uxsoft";use.textContent="Gebruik groepsleden";use.onclick=()=>{const n=G.memberNames||[];ta.value=n.join("\n");st.textContent=n.length?"Groepsleden ingevuld. Voeg eventueel nog namen toe.":"Nog geen groepsleden gevonden."};
- card.append(save,use)});const c=$("#uxClose");if(c)c.addEventListener("click",()=>{if(HVIEW==="groupset")renderHome()},{once:true})}
-function inviteSheet(){UX.dialog("Iemand uitnodigen",card=>{UX.text(card,"Vul het Google-e-mailadres in waarmee diegene gaat inloggen. Gepuzzellig stuurt de uitnodiging per e-mail en maakt ook een link die je zelf kunt delen.").className="mut";
- const lab=document.createElement("label");lab.textContent="Google-e-mailadres";const inp=document.createElement("input");inp.type="email";inp.autocomplete="email";inp.placeholder="naam@gmail.com";lab.append(inp);card.append(lab);
- const st=UX.text(card,"");st.setAttribute("role","status");const out=document.createElement("div");out.className="uxlinkout";out.hidden=true;const link=document.createElement("input");link.type="text";link.readOnly=true;link.setAttribute("aria-label","Uitnodigingslink");
- const copy=document.createElement("button");copy.type="button";copy.className="uxsoft";copy.textContent="Kopieer link";copy.onclick=()=>Promise.resolve().then(()=>navigator.clipboard.writeText(link.value)).then(()=>st.textContent="Link gekopieerd ✓").catch(()=>st.textContent="Kopieer de link handmatig.");out.append(link,copy);
- const go=document.createElement("button");go.type="button";go.className="uxmain";go.textContent="Stuur uitnodiging";go.onclick=()=>{go.disabled=true;st.textContent="Uitnodiging maken…";Promise.resolve().then(()=>window.PD_GROUP.invite(inp.value)).then(r=>{link.value=r.link;out.hidden=false;st.textContent=r.msg}).catch(e=>{st.textContent=e?.message||"Uitnodiging maken lukt niet."}).finally(()=>go.disabled=false)};
- card.append(go,out)})}
-function groupSheet(focus){UX.dialog("Groep kiezen",card=>{const list=document.createElement("div");list.className="uxlist";list.innerHTML='<div class="uxitem mut">Groepen laden…</div>';card.append(list);
- const st=UX.text(card,"");st.setAttribute("role","status");
- Promise.resolve().then(()=>window.PD_GROUP?.list?.()||[]).then(rows=>{list.innerHTML="";if(!rows.length){list.innerHTML='<div class="uxitem mut">Je speelt nu solo.</div>';return}
-  rows.forEach(m=>{const b=document.createElement("button");b.type="button";b.className="uxpick";if(m.on)b.setAttribute("aria-current","true");b.disabled=m.status!=="approved";b.innerHTML=`<b>${UX.esc(m.name)}</b><span class="mut">${m.status==="pending"?"wacht op goedkeuring":m.on?"huidige groep":m.admin?"beheerder":"lid"}</span>${m.on?'<span class="uxcheck" aria-hidden="true">✓</span>':""}`;
-   b.onclick=()=>{if(m.on){$("#uxDialog").hidden=true;return}$("#uxDialog").hidden=true;window.dispatchEvent(new CustomEvent("pdswitchgroup",{detail:{groupId:m.groupId,openScore:true}}))};list.append(b)})}).catch(()=>{list.innerHTML='<div class="uxitem mut">Groepen laden lukt nu niet.</div>'});
- {const G=window.PD_GROUP?.info?.();if(G&&G.gid){UX.text(card,"Deze groep","h3");const box=document.createElement("div");box.className="uxlist";card.append(box);
-  if(G.code){const r=document.createElement("div");r.className="uxitem gscode";r.innerHTML=`<span><b>Groepscode</b><small class="mut">deel hem met nieuwe leden</small></span><code>${UX.esc(G.code)}</code>`;const c=document.createElement("button");c.type="button";c.className="hbig soft";c.textContent="Kopieer";c.onclick=()=>Promise.resolve().then(()=>navigator.clipboard.writeText(G.code)).then(()=>st.textContent="Code gekopieerd ✓").catch(()=>st.textContent="Code: "+G.code);r.append(c);box.append(r)}
-  const inv=document.createElement("button");inv.type="button";inv.className="uxpick";inv.innerHTML='<b>+ Iemand uitnodigen</b><span aria-hidden="true">›</span>';inv.onclick=inviteSheet;box.append(inv)}}
- const field=(h3,label,ph,max,btn,act)=>{UX.text(card,h3,"h3");const f=document.createElement("form");f.className="setform uxform";const i=document.createElement("input");i.maxLength=max;i.placeholder=ph;i.setAttribute("aria-label",label);const b=document.createElement("button");b.className="hbig";b.type="submit";b.textContent=btn;f.append(i,b);
-  f.onsubmit=e=>{e.preventDefault();b.disabled=true;st.textContent="Bezig…";Promise.resolve().then(()=>act(i.value)).then(t=>{st.textContent=t}).catch(er=>{st.textContent=er?.message||"Dat lukt nu niet."}).finally(()=>b.disabled=false)};card.append(f);return i};
- field("Deelnemen met groepscode","Groepscode","Bijv. PUZZEL6",12,"Deelnemen",v=>window.PD_GROUP.join(v));
- const nw=field("Nieuwe groep maken","Naam van de groep","Naam van de groep",40,"Maken",v=>window.PD_GROUP.create(v));
- card.append(st);if(focus==="new")setTimeout(()=>nw.focus(),60)})}
+function castSheet(G){UX.dialog("Personen in Murdoku",card=>{
+ card.innerHTML='<p class="v-zacht">Eén naam per regel. Gebruik familie, vrienden of verzonnen namen. Extra namen worden neutraal aangevuld.</p><textarea class="v-veld" rows="8" maxlength="500" spellcheck="false" aria-label="Personen in Murdoku"></textarea>';
+ const ta=card.querySelector("textarea"),st=meldregel(card);ta.value=(G.murNames||[]).join("\n");
+ UX.knop(card,"Opslaan",b=>{b.disabled=true;st.textContent="Opslaan…";Promise.resolve().then(()=>window.PD_GROUP.saveCast(ta.value)).then(t=>{st.textContent=t}).catch(e=>{st.textContent=e?.message||"Opslaan lukt niet."}).finally(()=>b.disabled=false)});
+ UX.knop(card,"Gebruik groepsleden",()=>{const n=G.memberNames||[];ta.value=n.join("\n");st.textContent=n.length?"Groepsleden ingevuld. Voeg eventueel nog namen toe.":"Nog geen groepsleden gevonden."},true)});
+ const c=$("#uxClose");if(c)c.addEventListener("click",()=>{if(HVIEW==="groupset")renderHome()},{once:true})}
+function inviteSheet(){UX.dialog("Iemand uitnodigen",card=>{
+ card.innerHTML='<p class="v-zacht">Vul het Google-e-mailadres in waarmee diegene gaat inloggen. Gepuzzellig stuurt de uitnodiging per e-mail en maakt ook een link die je zelf kunt delen.</p><label class="v-bewerk"><span class="v-naam">Google-e-mailadres</span><input type="email" autocomplete="email" placeholder="naam@gmail.com"></label>';
+ const inp=card.querySelector("input"),st=meldregel(card),out=document.createElement("div");
+ UX.knop(card,"Stuur uitnodiging",b=>{b.disabled=true;st.textContent="Uitnodiging maken…";Promise.resolve().then(()=>window.PD_GROUP.invite(inp.value)).then(r=>{link.value=r.link;out.hidden=false;st.textContent=r.msg}).catch(e=>{st.textContent=e?.message||"Uitnodiging maken lukt niet."}).finally(()=>b.disabled=false)});
+ out.className="v-kol";out.hidden=true;out.innerHTML='<input class="v-veld" type="text" readonly aria-label="Uitnodigingslink">';const link=out.firstChild;
+ UX.knop(out,"Kopieer link",()=>Promise.resolve().then(()=>navigator.clipboard.writeText(link.value)).then(()=>st.textContent="Link gekopieerd ✓").catch(()=>st.textContent="Kopieer de link handmatig."),true);card.append(out)})}
+function groupSheet(focus){UX.dialog("Groep kiezen",card=>{const G=window.PD_GROUP?.info?.();
+ const regel=t=>`<p class="v-rij v-zacht">${t}</p>`,formulier=(id,kop,label,ph,max,knop)=>`<form class="v-bewerk" data-formulier="${id}"><label for="gs-${id}" class="v-naam">${kop}</label><div class="v-invoer"><input id="gs-${id}" maxlength="${max}" placeholder="${ph}" aria-label="${label}"><button class="v-knop rustig" type="submit">${knop}</button></div></form>`;
+ card.innerHTML=`<div class="v-kaart v-lijst" data-groepen>${regel("Groepen laden…")}</div>`
+  +(G&&G.gid?`<h3 class="v-naam">Deze groep</h3>${V.lijst([...(G.code?[`<div class="v-rij">${V.tekst("Groepscode "+UX.esc(G.code),"Deel hem met nieuwe leden")}<button class="v-link" type="button" data-kopieer>Kopieer</button></div>`]:[]),`<button class="v-rij" type="button" data-nodig>${V.tekst("Iemand uitnodigen")}<span class="v-ga">${V.lijnen(V.IC.rechts,18)}</span></button>`])}`:"")
+  +formulier("mee","Deelnemen met groepscode","Groepscode","Bijv. PUZZEL6",12,"Deelnemen")+formulier("nieuw","Nieuwe groep maken","Naam van de groep","Naam van de groep",40,"Maken");
+ const st=meldregel(card),list=card.querySelector("[data-groepen]"),dicht=()=>{$("#uxDialog").hidden=true};
+ Promise.resolve().then(()=>window.PD_GROUP?.list?.()||[]).then(rows=>{if(!rows.length){list.innerHTML=regel("Je speelt nu solo.");return}
+  list.innerHTML=rows.map((m,i)=>`<button class="v-rij" type="button" data-groepnr="${i}"${m.on?' aria-current="true"':""}${m.status!=="approved"?" disabled":""}>${V.tekst(UX.esc(m.name),m.status==="pending"?"Wacht op goedkeuring":m.on?"Hier kijk je nu naar":m.admin?"Beheerder":"")}${m.on?`<span class="v-vink">${RAND.teken("vink",18)}</span>`:""}</button>`).join("");
+  list.querySelectorAll("[data-groepnr]").forEach(b=>b.onclick=()=>{const m=rows[+b.dataset.groepnr];dicht();if(!m.on)window.dispatchEvent(new CustomEvent("pdswitchgroup",{detail:{groupId:m.groupId,openScore:true}}))})}).catch(()=>{list.innerHTML=regel("Groepen laden lukt nu niet.")});
+ const kop=card.querySelector("[data-kopieer]");if(kop)kop.onclick=()=>Promise.resolve().then(()=>navigator.clipboard.writeText(G.code)).then(()=>st.textContent="Code gekopieerd ✓").catch(()=>st.textContent="Code: "+G.code);
+ const nodig=card.querySelector("[data-nodig]");if(nodig)nodig.onclick=inviteSheet;
+ const acties={mee:v=>window.PD_GROUP.join(v),nieuw:v=>window.PD_GROUP.create(v)};
+ card.querySelectorAll("form").forEach(f=>f.onsubmit=e=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;st.textContent="Bezig…";Promise.resolve().then(()=>acties[f.dataset.formulier](f.querySelector("input").value)).then(t=>{st.textContent=t}).catch(er=>{st.textContent=er?.message||"Dat lukt nu niet."}).finally(()=>b.disabled=false)});
+ if(focus==="new")setTimeout(()=>$("#gs-nieuw")?.focus(),60)})}
 function showScore(who="all"){SCOREORIGIN="home";GSUB="";HVIEW="score";SCOREWHO=who||"all";soft(()=>{renderHome();pageIn($("#home"));window.PD_MENU_PAGE_TOP?.()});pingOnline(true)}
 /* Zelfde resultaten als de vorige keer: dezelfde lijst doorgeven, dan rekent de momentenmotor niet opnieuw (per scherm een sleutel). */
 const MROWS={};
@@ -2083,26 +1869,22 @@ function openJaar(J,st){if(!J)return;const ov=document.createElement("div");ov.c
 /* Welk hoofdscherm er staat: Home (js/home.js), Groepen (js/groep.js), Profiel (js/profiel.js) of Puzzelen (js/puzzelen.js). */
 function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return SCOREWHO===uid&&!ADMIN_READONLY?PROFIEL.render(h):GROEP.render(h);if(HVIEW==="groupset")return PROFIEL.groepsinstellingen(h);
  Object.keys(TYPES).forEach(latestFreeProgress);if(HVIEW==="puzzles")PUZZELEN.render(h);else HOME.render(h)}
-if(NIEUW)nieuwLayout();
-{const back=$("#tbHome");if(back){const label=document.createElement("span");label.textContent="Home";back.append(label);back.setAttribute("aria-label","Terug naar Home")}}
-document.addEventListener("pointerdown",e=>{const pop=$("#peerLivePop");if(pop&&!pop.hidden&&!e.target.closest("#peerLive,#peerLivePop,[data-live-badge]")){pop.hidden=true;document.querySelectorAll("#peerLive,[data-live-badge]").forEach(b=>b.setAttribute("aria-expanded","false"))}},true);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const pop=$("#peerLivePop");if(pop)pop.hidden=true;document.querySelectorAll("#peerLive,[data-live-badge]").forEach(b=>b.setAttribute("aria-expanded","false"))}});
-{const td=dstr(),ft=featOf(td),first=lsGet("pdfeat")!==td;lsSet("pdfeat",td);
- if(!NIEUW){const t=first&&!myDone(td,ft)?ft:TYPES[lsGet("pdtab")]?lsGet("pdtab"):ft;first&&!myDone(td,ft)?load(t,false):openType(t)}}
-if(NIEUW){showHome();HOMEREADY=true}
+RAND.bouw();
+document.addEventListener("pointerdown",e=>{const pop=$("#peerLivePop");if(pop&&!pop.hidden&&!e.target.closest("#peerLive,#peerLivePop")){pop.hidden=true;$("#peerLive").setAttribute("aria-expanded","false")}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const pop=$("#peerLivePop");if(pop)pop.hidden=true;$("#peerLive").setAttribute("aria-expanded","false")}});
+showHome();HOMEREADY=true;
 /* Laat de uiteindelijke layout eerst volledig berekenen en schilder hem daarna in één keer. */
 requestAnimationFrame(()=>document.documentElement.removeAttribute("data-ui-pending"));
 
-$("#notewipe").textContent=PHONE?"⌫":"Wis notities";$("#notewipe").setAttribute("aria-label","Wis alle aantekeningen");$("#notewipe").setAttribute("title","Wis alle aantekeningen");
 const checkFeedback=document.createElement("div");checkFeedback.id="checkfeedback";document.body.append(checkFeedback);
 
 // Dezelfde standknoppen voor Binair, Star Battle en Murdoku.
-const inputModes=document.createElement("div");inputModes.id="inputmode";inputModes.style.display="none";inputModes.setAttribute("aria-label","Invulstand");
+const inputModes=document.createElement("div");inputModes.id="inputmode";inputModes.style.display="none";inputModes.setAttribute("role","group");inputModes.setAttribute("aria-label","Invulstand");
 for(let n=0;n<2;n++){const b=document.createElement("button");b.type="button";b.onclick=()=>{if(S.type==="mur"){S.mxm=!!n;murLastTap=null;paintMur()}else{S.inputAlt=!!n;binLastTap={t:0,i:-1};starLastTap={t:0,i:-1}}ub();flashMode()};inputModes.append(b)}
-$("#pbot .modes")?$("#pbot .modes").prepend(inputModes):$("#pbot").insertBefore(inputModes,$("#potb"));
+$("#pbot .modes").prepend(inputModes);
 function syncInputModes(){const type=S.type,on=["bin","star","mur"].includes(type),alt=type==="mur"?!!S.mxm:!!S.inputAlt;
- inputModes.style.display=on?"":"none";const labels=type==="bin"?["✕ Kruisje","○ Rondje"]:type==="star"?["× Kruisje","★ Ster"]:["● Namen","× Kruisje"];
- [...inputModes.children].forEach((b,n)=>{b.textContent=PHONE?(type==="bin"?["✕","○"]:type==="star"?["×","★"]:["●","×"])[n]:labels[n];b.setAttribute("aria-label",labels[n]);b.title=labels[n];b.classList.toggle("on",alt===!!n);b.setAttribute("aria-pressed",String(alt===!!n));b.disabled=!!S.done});
+ inputModes.style.display=on?"":"none";const standen=type==="bin"?[["kruis","Kruisje"],["rondje","Rondje"]]:type==="star"?[["kruis","Kruisje"],["ster","Ster"]]:[["persoon","Namen"],["kruis","Kruisje"]];
+ [...inputModes.children].forEach((b,n)=>{RAND.stand(b,...standen[n]);b.classList.toggle("on",alt===!!n);b.setAttribute("aria-pressed",String(alt===!!n));b.disabled=!!S.done});
  document.body.dataset.inputMode=twoMode()?(type==="mur"?S.mxm:type==="bin"||type==="star"? !S.inputAlt:type==="plus"?plusMode==="x":type==="nono"?nonoMode==="x":hexMode==="z")?"cross":"fill":"";
  const modeColor=type==="nono"&&S.nv==="color"&&nonoMode!=="x"?getComputedStyle(document.documentElement).getPropertyValue("--nc"+nonoColorMode).trim():type==="mur"&&!S.mxm&&S.ms>=0?`hsl(${MHUE[S.ms]},62%,${isDark()?"50%":"45%"})`:"";
  if(modeColor){document.body.style.setProperty("--mode-tint",modeColor);document.body.style.setProperty("--mode-button",modeColor);document.body.style.setProperty("--mode-edge",modeColor)}else{document.body.style.removeProperty("--mode-tint");document.body.style.removeProperty("--mode-button");document.body.style.removeProperty("--mode-edge")}
@@ -2126,23 +1908,12 @@ function controlsOf(t){const common=[["Toetsenbord","Tab naar het bord, pijltjes
  common.push(["⌘/Ctrl Z",t==="hex"?"eigen markering ongedaan":"ongedaan"],["⇧⌘/Ctrl Z","opnieuw"]);
  common.push(["?","uitleg"],["Esc","sluiten"]);
  return{rows,keys:common}}
-function showControls(){if(!S||!S.type)return;const t=S.type,m=$("#cm"),d=controlsOf(t);$("#cmt").textContent="Bediening · "+TYPES[t];
- $("#cmp").innerHTML='<div class="csec"><h3>'+(PHONE?'Tikken en slepen':'Touch en muis')+'</h3><div class="clist">'+d.rows.filter(x=>!PHONE||!/muis/i.test(x[0])).map(x=>'<div class="crow"><b>'+(PHONE?x[0].replace(/ \/ [a-z]*klik/,""):x[0])+'</b><span>'+x[1]+'</span></div>').join("")+'</div></div>'+(PHONE?'':'<div class="csec"><h3>Sneltoetsen</h3><div class="ckeys">'+d.keys.map(x=>'<span><kbd>'+x[0]+'</kbd> '+x[1]+'</span>').join("")+'</div></div>');m.hidden=false}
 $("#autocross").onclick=toggleAutoCross;
-$("#ctrlb").onclick=showControls;$("#cmx").onclick=()=>{$("#cm").hidden=true};
-$("#cm").addEventListener("pointerdown",e=>{if(e.target===$("#cm"))$("#cm").hidden=true});
-
-/* ---- Uitleg per puzzel ---- */
-function showHelp(){const t=S.type,m=$("#hm");$("#hmt").textContent="Zo werkt "+TYPES[t];const ul=$("#hmp");ul.innerHTML="";
- if(t==="mur"&&S.murLeg){const li=document.createElement("li");li.className="mhelpleg";li.innerHTML=S.murLeg;ul.append(li)}helpOf(t).split(/(?<=[.!?])\s+/).filter(Boolean).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});
- const tp=$("#hmtips");tp.innerHTML="";const tl=tipsOf(t);$("#hmth").hidden=!tl.length;tl.forEach(x=>{const li=document.createElement("li");li.textContent=x;tp.append(li)});m.hidden=false;requestAnimationFrame(()=>{const hc=m.querySelector(".hc");if(hc)hc.scrollTop=0})}
-$("#helpb").onclick=showHelp;$("#hmx").onclick=()=>{$("#hm").hidden=true};
-$("#hm").addEventListener("pointerdown",e=>{if(e.target===$("#hm"))$("#hm").hidden=true});
-addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("newpick")){showHome();return}$("#hm").hidden=true;$("#cm").hidden=true}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("newpick"))showHome()});
 
 /* Sneltoetsen: handig op desktop en op een iPad met toetsenbord. */
-function closeOverlays(){clearHint();const f=$("#fin");if(f)f.hidden=true;const sd=$("#side");if(sd)sd.classList.remove("open");const ap=$("#archp");if(ap)ap.classList.remove("open");const pm=$("#pmp");if(pm)pm.classList.remove("open");$("#hm").hidden=true;$("#cm").hidden=true}
-function overlayOpen(){const f=$("#fin"),h=$("#hint");return document.body.classList.contains("newpick")||!$("#hm").hidden||!$("#cm").hidden||(f&&!f.hidden)||(h&&getComputedStyle(h).display!=="none")||$("#side").classList.contains("open")||($("#archp")&&$("#archp").classList.contains("open"))||($("#pmp")&&$("#pmp").classList.contains("open"))}
+function closeOverlays(){clearHint();$("#fin").hidden=true;RAND.menu(false);$("#uxDialog")?.setAttribute("hidden","")}
+function overlayOpen(){const h=$("#hint"),d=$("#uxDialog");return document.body.classList.contains("newpick")||!!(d&&!d.hidden)||!$("#fin").hidden||(h&&getComputedStyle(h).display!=="none")||$("#more").classList.contains("open")}
 addEventListener("keydown",e=>{const a=document.activeElement,tag=(a&&a.tagName)||"",typing=/INPUT|TEXTAREA|SELECT/.test(tag)||(a&&a.isContentEditable);if(typing||document.body.classList.contains("home"))return;if(e.key===" "&&a&&a.closest("button,a,summary"))return;if(document.body.classList.contains("newpick")){if(e.key==="Escape"){e.preventDefault();showHome()}return}const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -2153,13 +1924,13 @@ addEventListener("keydown",e=>{const a=document.activeElement,tag=(a&&a.tagName)
  if(k==="c"&&$("#chk").style.display!=="none"&&!$("#chk").disabled){e.preventDefault();doCheck();return}
  /* A = aantekening. P blijft bewust als stille alias werken voor wie eraan gewend is. */
  if((k==="a"||k==="p")&&NOTET.includes(S.type)&&!S.done){e.preventDefault();setPotlood(!potlood);pulseEl($("#potb"));return}
- if(e.key==="?"){e.preventDefault();showHelp();return}
+ if(e.key==="?"){e.preventDefault();RAND.uitleg();return}
  if((e.key==="Enter"||e.key===" ")&&e.target===$("#time")){e.preventDefault();$("#time").click()}
 });
 
 /* Houd aria-statussen synchroon met de bestaande visuele .on-statussen. */
 const A11Y_IDS=["nf","nc1","nc2","nc3","nc4","nx","pxb","pob","mb","mz","potb","today","prac"];
-function syncA11y(){A11Y_IDS.forEach(id=>{const b=$("#"+id);if(b)b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false")});document.querySelectorAll("#tabs button").forEach(b=>{if(b.classList.contains("on"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});const pb=$("#potb");if(pb)pb.setAttribute("aria-keyshortcuts","A");for(const id of["nf","nc1","nc2","nc3","nc4","nx","pxb","pob","mb","mz"]){const b=$("#"+id);if(b)b.setAttribute("aria-keyshortcuts","Space")}}
+function syncA11y(){A11Y_IDS.forEach(id=>{const b=$("#"+id);if(b)b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false")});const pb=$("#potb");if(pb)pb.setAttribute("aria-keyshortcuts","A");for(const id of["nf","nc1","nc2","nc3","nc4","nx","pxb","pob","mb","mz"]){const b=$("#"+id);if(b)b.setAttribute("aria-keyshortcuts","Space")}}
 syncA11y();
 UX.init();
 
@@ -2169,7 +1940,7 @@ UX.init();
  let active=null,opener=null;const inertBefore=new Map();
  const visible=e=>e.isConnected&&!e.closest('[hidden]')&&e.getClientRects().length>0;
  const items=()=>active?[...active.querySelectorAll(tabbable)].filter(e=>!e.disabled&&e.tabIndex>=0&&!e.closest('[inert]')&&visible(e)):[];
- const focusFirst=()=>{const first=items()[0];if(first)first.focus();else if(active){active.tabIndex=-1;active.focus()}};
+ const focusFirst=()=>{const first=items()[0];if(first)first.focus({preventScroll:true});else if(active){active.tabIndex=-1;active.focus()}};
  function sync(){
   const dialogs=[...document.querySelectorAll(selector)].filter(visible).sort((a,b)=>(parseInt(getComputedStyle(a).zIndex)||0)-(parseInt(getComputedStyle(b).zIndex)||0)),next=dialogs.at(-1)||null;
   for(const[e,value]of inertBefore)e.inert=value;inertBefore.clear();
@@ -2190,7 +1961,7 @@ UX.init();
    if(!list.length){e.preventDefault();focusFirst()}
    else if(e.shiftKey&&(i<=0)){e.preventDefault();list.at(-1).focus()}
    else if(!e.shiftKey&&(i<0||i===list.length-1)){e.preventDefault();list[0].focus()}}
-  if(e.key==='Escape'){const close={hm:'hmx',cm:'cmx',uxDialog:'uxClose'}[active.id];
+  if(e.key==='Escape'){const close=active.id==='uxDialog'&&'uxClose';
    if(close){e.preventDefault();document.getElementById(close)?.click()}}
  },true);
  sync();

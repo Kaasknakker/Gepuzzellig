@@ -2,10 +2,9 @@
 const UX={
  saves:new Map(),lastBoard:'',focusIndex:0,
  esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
- largeGroup(){const names=groupPlayers().map(playerName),longest=Math.max(8,...names.map(n=>n.length));return names.length>Math.max(2,Math.min(6,Math.floor((innerWidth-180)/(Math.min(longest,20)*7+36))))},
  dialog(title,build){
   let cover=document.getElementById('uxDialog');if(!cover){cover=document.createElement('div');cover.id='uxDialog';cover.className='uxcover';cover.hidden=true;cover.setAttribute('role','dialog');cover.setAttribute('aria-modal','true');cover.setAttribute('aria-labelledby','uxTitle');document.body.append(cover)}
-  cover.replaceChildren();const card=document.createElement('div');card.className='uxsheet';const head=document.createElement('div');head.className='uxhead';const h=document.createElement('h2');h.id='uxTitle';h.textContent=title;const close=document.createElement('button');close.id='uxClose';close.type='button';close.className='uxdone';close.textContent='Sluiten';close.onclick=()=>cover.hidden=true;head.append(h,close);const body=document.createElement('div');body.className='uxbody';card.append(head,body);build(body,()=>cover.hidden=true);cover.append(card);cover.hidden=false;cover.onpointerdown=e=>{if(e.target===cover)cover.hidden=true};if(document.body.classList.contains('phone'))this.swipeClose(card,()=>cover.hidden=true);return cover;
+  cover.replaceChildren();const card=document.createElement('div');card.className='uxsheet v-pagina v-los v-k';const head=document.createElement('div');head.className='v-bkop uxhead';const h=document.createElement('h2');h.className='v-kop';h.id='uxTitle';h.textContent=title;const close=document.createElement('button');close.id='uxClose';close.type='button';close.className='v-link';close.textContent='Sluiten';close.onclick=()=>cover.hidden=true;head.append(h,close);const body=document.createElement('div');body.className='v-kol uxbody';card.append(head,body);build(body,()=>cover.hidden=true);cover.append(card);cover.hidden=false;cover.onpointerdown=e=>{if(e.target===cover)cover.hidden=true};if(document.body.classList.contains('phone'))this.swipeClose(card,()=>cover.hidden=true);return cover;
  },
  /* Telefoon: het grijze balkje belooft vegen, dus naar beneden vegen sluit het menu. Alleen als de inhoud bovenaan staat, anders scrollt hij gewoon. */
  swipeClose(card,close){let y0=null,dy=0;const st=card.style;
@@ -13,12 +12,8 @@ const UX={
   card.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(!dy)return;e.preventDefault();st.animation='none';st.transition='none';st.transform=`translateY(${dy}px)`},{passive:false});
   card.addEventListener('touchend',()=>{if(y0===null)return;y0=null;st.transition='transform .2s cubic-bezier(.2,.8,.2,1)';if(dy>90){st.transform='translateY(100%)';setTimeout(close,190)}else st.transform=''});
  },
- text(parent,text,tag='p'){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el},
- members(title='Groepsleden',status,select,filter,variant=true){
-  this.dialog(title,card=>{if(status)this.text(card,variant?(PHONE?'Status voor de telefoonvariant.':'Status voor de groot-schermvariant.'):'Actieve groepsleden op alle apparaten.');else if(select)this.text(card,'Kies een naam voor het persoonlijke overzicht.');const label=document.createElement('label');label.textContent='Zoek een groepslid';const search=document.createElement('input');search.type='search';search.placeholder='Naam';label.append(search);const list=document.createElement('div');list.className='uxmembers';const empty=this.text(card,'Geen leden gevonden.');empty.hidden=true;card.append(label,list,empty);
-   const draw=()=>{list.replaceChildren();groupPlayers().filter(p=>!filter||filter(p)).filter(p=>playerName(p).toLocaleLowerCase().includes(search.value.toLocaleLowerCase())).forEach((p,index)=>{const row=document.createElement(select?'button':'div');row.className='uxmember';const same=groupPlayers().filter(x=>playerName(x).toLocaleLowerCase()===playerName(p).toLocaleLowerCase()).length>1;this.text(row,playerName(p)+(same?' · lid '+(groupPlayers().indexOf(p)+1):'')+(uidOf(p)===uid?' (jij)':''),'b');this.text(row,status?status(p):'Groepslid','span');if(select)row.onclick=()=>{document.getElementById('uxDialog').hidden=true;select(uidOf(p))};row.dataset.member=uidOf(p);list.append(row)});empty.hidden=!!list.children.length};search.oninput=draw;draw();
-  });
- },
+ text(parent,text,tag='p'){const el=document.createElement(tag);el.textContent=text;if(tag==='p')el.className='v-zacht';if(tag==='h3')el.className='v-naam';parent.append(el);return el},
+ knop(parent,text,klik,rustig){const b=document.createElement('button');b.type='button';b.className='v-knop'+(rustig?' rustig':'');b.textContent=text;b.onclick=()=>klik(b);parent.append(b);return b},
  storage(k,patch){const old=this.saves.get(k)||{};if(patch.at&&old.at&&patch.at<old.at)return;this.saves.set(k,{...old,...patch});this.paintStorage()},
  saveInfo(){
   const k=S&&S.p?progKey(S.type,S.practice,S.date,S.sf):'',state=this.saves.get(k)||(k?undefined:[...this.saves.values()].find(v=>v.local===false||v.remote==='failed')),exists=k&&progAll()[k];
@@ -28,12 +23,12 @@ const UX={
  /* De opslagstatus staat alleen nog in het menu. Gaat er iets mis, dan verschijnt er een klein icoon naast het menu (of rechtsboven op Home); een tik erop opent een venstertje met uitleg en "Opnieuw proberen". */
  paintStorage(){
   const{text,warning}=this.saveInfo();
-  document.querySelectorAll('[data-save-status]').forEach(el=>{el.hidden=!el.closest('#more,#pmp');const span=el.querySelector('span');if(span.textContent!==text)span.textContent=text;const retry=el.querySelector('button');retry.hidden=!warning;retry.onclick=()=>{persist(true);pullCloudProgress(true)}});
+  document.querySelectorAll('[data-save-status]').forEach(el=>{el.hidden=!el.closest('#more');const span=el.querySelector('span');if(span.textContent!==text)span.textContent=text;const retry=el.querySelector('button');retry.hidden=!warning;retry.onclick=()=>{persist(true);pullCloudProgress(true)}});
   this.placeSaveIcon(warning);
  },
  placeSaveIcon(warning){
   const b=this.saveBtn,pop=document.getElementById('savePop');if(!b)return;
-   const home=document.body.classList.contains('home'),anchor=home?document.querySelector('#home [data-save-anchor]'):(document.getElementById('tbMore')||document.getElementById('pm'));
+   const home=document.body.classList.contains('home'),anchor=home?document.querySelector('#home [data-save-anchor]'):document.getElementById('tbMore');
   /* In de puzzelkop houdt het icoon zijn plek ook zonder probleem (onzichtbaar), zodat de tijd en de rest van de balk niet verschuiven. */
   if(!warning){if(pop)pop.hidden=true;if(home||!anchor){b.hidden=true;return}b.hidden=false;b.classList.add('idle');if(b.nextElementSibling!==anchor)anchor.before(b);return}
   b.classList.remove('idle');
@@ -46,20 +41,19 @@ const UX={
  },
  savePop(){
   let pop=document.getElementById('savePop');if(pop&&!pop.hidden){pop.hidden=true;return}
-  if(!pop){pop=document.createElement('div');pop.id='savePop';pop.className='savepop';pop.setAttribute('role','status');pop.innerHTML='<p></p><button type="button">Opnieuw proberen</button>';document.body.append(pop);pop.querySelector('button').onclick=()=>{persist(true);pullCloudProgress(true);pop.hidden=true};document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#savePop,#saveWarn'))pop.hidden=true},true)}
+  if(!pop){pop=document.createElement('div');pop.id='savePop';pop.className='savepop v-pagina v-los v-k';pop.setAttribute('role','status');pop.innerHTML='<p></p><button class="v-knop rustig" type="button">Opnieuw proberen</button>';document.body.append(pop);pop.querySelector('button').onclick=()=>{persist(true);pullCloudProgress(true);pop.hidden=true};document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#savePop,#saveWarn'))pop.hidden=true},true)}
   pop.hidden=false;this.fillSavePop();
  },
- storageMarkup(){return '<div class="uxsave" data-save-status role="status" aria-live="polite"><span></span><button type="button" hidden>Opnieuw proberen</button></div>'},
+ storageMarkup(){return '<div class="v-klein uxsave" data-save-status role="status" aria-live="polite"><span></span><button class="v-link" type="button" hidden>Opnieuw proberen</button></div>'},
  randomSettings(not){
   let prefs;try{prefs=JSON.parse(lsGet('pdrandom')||'{}')}catch{prefs={}}
   this.dialog('Willekeurig puzzelen',(card,close)=>{
-   this.text(card,'Je krijgt steeds een andere soort. Je keuze blijft op dit apparaat bewaard.').className='mut';
-   let level=prefs.level==='all'?'all':'current';this.text(card,'Niveau','h3');const seg=document.createElement('div');seg.className='htheme';seg.setAttribute('role','group');seg.setAttribute('aria-label','Niveau');
-   const paint=()=>seg.querySelectorAll('button').forEach(x=>{const on=x.dataset.level===level;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
-   for(const [v,t]of [['current','Mijn niveaus'],['all','Elk niveau']]){const b=document.createElement('button');b.type='button';b.dataset.level=v;b.textContent=t;b.onclick=()=>{level=v;paint()};seg.append(b)}paint();card.append(seg);
-   this.text(card,'Soorten','h3');const list=document.createElement('div');list.className='uxlist';const checks=[];
-   for(const t of Object.keys(TYPES)){const l=document.createElement('label');l.className='uxrow';l.innerHTML=tIcon(t,false);const n=document.createElement('b');n.textContent=TYPES[t];const c=document.createElement('input');c.type='checkbox';c.setAttribute('role','switch');c.className='uxswitch';c.value=t;c.checked=!prefs.types||prefs.types.includes(t);checks.push(c);l.append(n,c);list.append(l)}card.append(list);
-   const error=this.text(card,'');error.setAttribute('role','status');const start=document.createElement('button');start.type='button';start.className='uxmain';start.textContent='Start willekeurig';start.onclick=()=>{const types=checks.filter(c=>c.checked).map(c=>c.value);if(!types.length){error.textContent='Kies minstens één puzzelsoort.';return}lsSet('pdrandom',JSON.stringify({level,types}));close();startRandomFree(not||'')};card.append(start);
+   let level=prefs.level==='all'?'all':'current';
+   card.innerHTML=`<p class="v-zacht">Je krijgt steeds een andere soort. Je keuze blijft op dit apparaat bewaard.</p>${V.keuze('Niveau','data-level',[['current','Jouw niveaus'],['all','Elk niveau']],level)}`
+    +V.lijst(Object.keys(TYPES).map(t=>`<label class="v-rij v-schakel">${V.puzzel(t,true)}<b class="v-naam v-rt">${TYPES[t]}</b><input type="checkbox" role="switch" value="${t}"${!prefs.types||prefs.types.includes(t)?' checked':''}></label>`));
+   card.querySelectorAll('[data-level]').forEach((b,i,alle)=>b.onclick=()=>{level=b.dataset.level;alle.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+   const error=this.text(card,'');error.setAttribute('role','status');error.className='v-fout';
+   this.knop(card,'Start',()=>{const types=[...card.querySelectorAll('input:checked')].map(c=>c.value);if(!types.length){error.textContent='Kies minstens één puzzel.';return}lsSet('pdrandom',JSON.stringify({level,types}));close();startRandomFree(not||'')});
   });
  },
  chooseRandom(not){let prefs;try{prefs=JSON.parse(lsGet('pdrandom')||'{}')}catch{prefs={}}const valid=(prefs.types||Object.keys(TYPES)).filter(t=>TYPES[t]),others=valid.filter(t=>t!==not),types=others.length?others:valid.length?valid:Object.keys(TYPES),t=types[Math.floor(Math.random()*types.length)],l=prefs.level==='all'?rndLevel(t):lvOf(t);return{t,l,nv:t==='nono'?nonoVariant:'classic'}},
@@ -70,16 +64,9 @@ const UX={
   if(['nono','plus'].includes(S.type))document.querySelectorAll('#grid [data-ln]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.dataset.uxClue=el.dataset.ln;el.setAttribute('aria-label',(el.dataset.ln.startsWith('r')?'Rij ':'Kolom ')+(+el.dataset.ln.slice(1)+1)+': '+el.textContent+', eigen markering wijzigen')});if(S.type==='hex')document.querySelectorAll('#hexsvg g[data-l]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');el.dataset.uxLine=el.dataset.l;el.setAttribute('aria-label','Lijnaanwijzing '+(+el.dataset.l+1)+', eigen markering wijzigen')});const width=S.p.W||S.p.N||1;nodes.forEach((el,i)=>{if(!el)return;el.setAttribute('role','button');el.tabIndex=i===Math.min(this.focusIndex,nodes.length-1)?0:-1;el.dataset.uxCell=i;let value=S.type==='hex'?(S.hx.rev.has(i)?'onthuld':'dicht'):S.type==='mur'?(S.cur[i]>=0?S.p.ppl[S.cur[i]]:S.cur[i]===-2?'kruis':'leeg'):(S.type==='bin'?S.cur[i]<0?'leeg':S.cur[i]===0?'kruis':'cirkel':S.type==='star'?S.cur[i]===2?'ster':S.cur[i]===1?'kruis':'leeg':S.type==='plus'?S.cur[i]===1?'omcirkeld':S.cur[i]===2?'weggestreept':'open':String((S.cur&&S.cur[i])??''));el.setAttribute('aria-label',(S.type==='hex'?'Vak '+(i+1):'Rij '+(Math.floor(i/width)+1)+', kolom '+(i%width+1))+': '+value+(noteVal(i)?', potloodnotitie'+(S.type==='mur'?': '+S.p.ppl.filter((name,j)=>noteVal(i)&(1<<j)).join(', '):''):''));});
   if(fresh)this.lastBoard=key;
  },
- home(){this.paintStorage();const h=document.getElementById('home');if(!h)return;
-  h.querySelectorAll('[data-ux-people]').forEach(b=>b.onclick=()=>{const t=b.dataset.uxPeople,td=dstr(),raw=allRows();this.members(TYPES[t]+' · groepsstatus',p=>{const u=uidOf(p),ty=dayTypeDevice(t,td,PHONE),other=dayTypeDevice(t,td,!PHONE),done=raw.some(r=>!isFree(r)&&r.uid===u&&r.date===td&&r.type===ty)||u===uid&&!!myDone(td,t),o=raw.some(r=>!isFree(r)&&r.uid===u&&r.date===td&&r.type===other);return(done?'Klaar':busyOf(u,td,ty)?'Bezig':'Nog niet klaar')+(o?' · '+(PHONE?'Groot scherm':'Telefoon')+' ook klaar':'')})});
-  h.querySelectorAll('[data-ux-members]').forEach(b=>b.onclick=()=>this.members('Alle groepsleden',null,u=>showScore(u)));
-  h.querySelectorAll('[data-ux-live]').forEach(b=>b.onclick=()=>this.members('Wie puzzelt er nu?',p=>{const st=liveOf(uidOf(p));return st?liveTitle(st)+' · '+(st.onlineLvl>3?'telefoon':'groot scherm'):'Nu niet online'},null,p=>!!liveOf(uidOf(p)),false));
-  const button=document.getElementById('hFree');if(button)button.onclick=()=>this.randomSettings('');
-  const score=h.querySelector('.sviews');if(score&&this.largeGroup()){const selected=score.querySelector('.on')?.textContent||'Overzicht';score.innerHTML='<button data-ux-overview>▦ Overzicht</button><button data-ux-select>'+this.esc(selected==='Overzicht'?'Kies groepslid':selected)+'</button>';score.querySelector('[data-ux-overview]').onclick=()=>showScore('all');score.querySelector('[data-ux-select]').onclick=()=>this.members('Kies een groepslid',null,u=>showScore(u));const heroes=SCOREWHO==='all'?h.querySelector('.soverheroes'):null;if(heroes){const details=document.createElement('details');details.className='uxcharts';const summary=document.createElement('summary');summary.textContent='Resultaten van alle '+groupPlayers().length+' leden';heroes.before(details);details.append(summary,heroes)}const charts=SCOREWHO==='all'?h.querySelector('.sh2'):null;if(charts){const details=document.createElement('details');details.className='uxcharts';const summary=document.createElement('summary');summary.textContent='Grafieken van alle '+groupPlayers().length+' leden';charts.before(details);details.append(summary,charts)}}
- },
+ home(){this.paintStorage()},
  init(){
-  const menu=document.getElementById('more');if(menu)menu.insertAdjacentHTML('beforeend',this.storageMarkup()+'<p class="uxexplain">Telefoonpuzzels blijven op dit apparaat. Groot-schermpuzzels worden tussen grote schermen gedeeld zodra je online bent. Opgeloste resultaten worden wel gedeeld.</p>');
-  const pmp=document.getElementById('pmp');if(pmp)pmp.insertAdjacentHTML('beforeend',this.storageMarkup());
+  const menu=document.getElementById('more');if(menu)menu.insertAdjacentHTML('beforeend',this.storageMarkup()+'<p class="v-klein">Telefoonpuzzels blijven op dit apparaat. Groot-schermpuzzels worden tussen grote schermen gedeeld zodra je online bent. Opgeloste resultaten worden wel gedeeld.</p>');
   const so=document.getElementById('pshowonline');if(so){so.checked=showOnlineOn();so.onchange=()=>{lsSet('pdshowonline',so.checked?'1':'0');if(so.checked)pingOnline(true);else clearOnline(true)}}
   const sb=document.createElement('button');sb.type='button';sb.id='saveWarn';sb.className='savewarn';sb.hidden=true;sb.title='Opslag';sb.setAttribute('aria-label','Opslag: aandacht nodig');sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></svg>';sb.onclick=e=>{e.stopPropagation();this.savePop()};this.saveBtn=sb;
   document.addEventListener('pointerup',e=>{if(!e.target.closest('#grid,#hexsvg,#mgrid,#mpal,#mclues'))return;requestAnimationFrame(()=>{if(!document.body.classList.contains('home'))this.board()})});

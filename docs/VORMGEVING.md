@@ -112,7 +112,7 @@ De iPhone-maten tellen niet als extra groottes. Cijfers in puzzelborden vallen b
 | 8 | Rij | Icoon of avatar, naam, één regel, rechts een teken. Op de iPhone ook voor puzzels. |
 | 9 | Moment | Rond icoon, zin, datum. |
 | 10 | Keuzebalk | Twee tot vier keuzes, gekozen is wit. |
-| 11 | Knoppen | Gevuld, rustig, tekst en terug. |
+| 11 | Knoppen | Gevuld, rustig, tekst en terug. Bij het bord is de gekozen stand gevuld in de kleur van de puzzel, met tekens uit één set (`RAND.IC`). |
 | 12 | Mensen | Avatar met letter. Volle ring: vandaag gepuzzeld of nu bezig. Eronder in woorden wat iemand doet. Geen aantallen. |
 | 13 | Puzzeliconen | De zes vaste tekeningen (`TGLYPH`). |
 | 14 | Status | Klaar, bezig, foutloos, fouten, hints. Altijd teken én woord. |
@@ -127,8 +127,8 @@ Kort, vriendelijk en in gewone woorden. Volg de woordenlijst in `BESLUITEN.md`. 
 
 ## Zo bouw je
 
-1. **Per scherm, één PR.** Volgorde: Groepen (klaar), Profiel (klaar, met de instellingen van jezelf en de groep), Home (klaar), Puzzelen (klaar, met Nieuwe puzzel), daarna de rand om de puzzelschermen.
-2. **Nieuw naast oud.** De bouwstenen staan in `css/vorm.css` (alle namen beginnen met `v-`) en worden getekend door `V` in `js/groep.js`. Een omgezet scherm gebruikt alleen die, en zijn oude CSS en HTML gaan in dezelfde PR weg.
+1. **Per scherm, één PR.** Volgorde: Groepen (klaar), Profiel (klaar, met de instellingen van jezelf en de groep), Home (klaar), Puzzelen (klaar, met Nieuwe puzzel), de rand om de puzzelschermen (klaar, met alle vensters). De hele app volgt nu deze regels; alleen de borden en het jaaroverzicht hebben hun eigen vormgeving.
+2. **Nieuw naast oud.** De bouwstenen staan in `css/vorm.css` (alle namen beginnen met `v-`) en worden getekend door `V` in `js/groep.js`. Een omgezet scherm gebruikt alleen die, en zijn oude CSS en HTML gaan in dezelfde PR weg. De bovenbalk, de knoppen bij het bord, het menu, de hint, de uitslag en de vensters staan in `css/rand.css` en `js/rand.js` (`RAND`); een venster open je met `UX.dialog` (`js/ux.js`).
 3. **Blijf af van** generatoren, hints, Firebase, historie, momenten en de borden zelf.
 4. **Haal oude CSS pas weg als geen enkel bestand hem nog gebruikt**, ook `js/ux.js` (de vensters) niet. De schermvergelijking bevat daarom ook de vensters (`venster-…`).
 5. **Klaar als:** geen `!important` op dit scherm, het codebudget daalt, `check-app` is groen, en je hebt het echte scherm bekeken op iPad en iPhone, in licht en donker, met grote tekst, met 2 en 8 groepsleden, een lege dag en lange namen.

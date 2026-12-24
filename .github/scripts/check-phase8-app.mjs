@@ -17,7 +17,7 @@ need(groep,'V.blok("Vandaag gemaakt"', "Vandaag gemaakt (per puzzel wie hem maak
 need(groep,'borden=new Set(dagp.map(r=>bordDag(r)+r.type))', "onderscheid tussen hetzelfde bord en een eigen niveau ontbreekt");
 need(groep,'hideT=(D,t,d)=>(d===D.today||featOf(d)===t)&&!zelfKlaar(D,t,d)', "tijden van anderen moeten verborgen blijven tot je de puzzel zelf hebt gemaakt");
 need(core,'diffGroup', "moeilijkheid ontbreekt in de statistieken");
-for(const p of ['["dag","Dag"]','["week","Week"]','["maand","Maand"]','["jaar","Jaar"]','["alles","Alles"]'])need(core,p,"periodefilter ontbreekt: "+p);
+for(const p of ['["week","Week"]','["maand","Maand"]','["jaar","Jaar"]','["alles","Alles"]'])need(groep,p,"periodefilter ontbreekt: "+p);
 need(rules,'match /groupActivity/{groupId}/items/{activityId}', "groupActivity rules ontbreken");
 need(rules,"completedAt >= get(membershipPath(groupId, request.resource.data.playerId)).data.joinedAt","joinedAt rule ontbreekt");
 need(rules,'match /groupDailyPlans/{groupId}/items/{planId}', "groupDailyPlans rules ontbreken");
