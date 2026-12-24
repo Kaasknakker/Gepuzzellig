@@ -23,12 +23,11 @@ const HOME=(()=>{"use strict";
 
  const bezigMet=u=>{const l=liveOf(u);return l&&l.onlineView!=="home"&&TYPES[l.onlineType]?l.onlineType:""};
  const tijd=r=>fmt(Math.round(r&&r.secs||0)),gelukt=r=>(r&&r.mist===0&&!r.hints?"Foutloos in ":"Klaar in ")+tijd(r);
- const opTelefoon=r=>+(String(r.type).split(".")[1]||0)>3;
 
- /* Uitslagen van een dagpuzzel die je zelf klaar hebt: jij en wie hem ook maakte, met niveau of apparaat erbij als dat anders is. */
+ /* Uitslagen van een dagpuzzel die je zelf klaar hebt: jij en wie hem ook maakte, met niveau of apparaat erbij in plaats van de tijd als dat een ander bord was. */
  function uitslagen(D,t,s){
-  const rij=(u,naam,r)=>{const n=[G.niveau(r)&&G.niveau(r)!==G.niveau(s.r)?G.niveau(r).toLowerCase():"",opTelefoon(r)!==opTelefoon(s.r)?opTelefoon(r)?"op de telefoon":"op een groot scherm":""].filter(Boolean).join(", ");
-   return`<div class="v-uitrij">${V.avatar(u,naam,{maat:"klein"})}<span class="v-rt"><b class="v-naam">${u===uid?"Jij":naam}</b>${n?`<span class="v-klein">${n}</span>`:""}</span><span class="v-tijd">${r.secs?tijd(r):"klaar"}</span><span class="v-uitslag">${G.resultaat({q:x=>x},r)}</span></div>`};
+  const rij=(u,naam,r)=>{const n=RAND.anderBord(r,s.r);
+   return`<div class="v-uitrij">${V.avatar(u,naam,{maat:"klein"})}<span class="v-rt"><b class="v-naam">${u===uid?"Jij":naam}</b>${n?`<span class="v-klein">${n}</span>`:""}</span><span class="v-tijd">${n?"":r.secs?tijd(r):"klaar"}</span><span class="v-uitslag">${G.resultaat({q:x=>x},r)}</span></div>`};
   return`<div class="v-uitin"><h3 class="v-naam" data-breed>${TYPES[t]}</h3>${rij(uid,playerName(uid),s.r)}${D.dag(t).map(r=>rij(r.uid,D.naam(r.uid),r)).join("")}<div class="v-knoppen">${s.hier?`<button class="v-link" type="button" data-begin="${t}">Bekijk de puzzel</button>`:`<button class="v-link" type="button" data-begin="${t}">Speel hem ook op ${PHONE?"de telefoon":"dit scherm"}</button>`}</div></div>`}
 
  function puzzelVanDeDag(D,mijn){
