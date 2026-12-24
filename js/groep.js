@@ -47,14 +47,15 @@ const GROEP=(()=>{"use strict";
  let OPEN="",DOEL="";const SCROL=[];
 
  /* Alles wat de pagina's nodig hebben, in één keer uit de geladen resultaten. */
- function gegevens(){
-  const raw=allRows(),all=statsRows(raw),rows=all.filter(r=>!isFree(r)),today=dstr(),maandag=addDays(today,-weekdag(today)),namen=new Map();
+ /* Met eigen tellen ook al jouw puzzels van buiten deze groep mee: voor je profiel. */
+ function gegevens(eigen){
+  const raw=allRows(eigen),all=statsRows(raw),rows=all.filter(r=>!isFree(r)),today=dstr(),maandag=addDays(today,-weekdag(today)),namen=new Map();
   groupPlayers().forEach(p=>namen.set(uidOf(p),playerName(p)));rows.forEach(r=>{if(!namen.has(r.uid))namen.set(r.uid,r.name)});if(SCOREWHO===uid&&!namen.has(uid))namen.set(uid,playerName(uid));
   const q=r=>{const x=r.uid===uid&&XS[(r.puzzleDate||r.date)+r.type];return x?Object.assign({},r,x):r};
   const st=[...namen].map(([u,nm])=>{const dagS=[...new Set(rows.filter(r=>r.uid===u).map(streakDay))].sort();let best=0,cur=0,vorig=null;dagS.forEach(x=>{cur=vorig&&addDays(vorig,1)===x?cur+1:1;best=Math.max(best,cur);vorig=x});return{u,nm,best,streak:streakOf(rows,u)}});
   const leden=new Set(st.map(x=>x.u)),alle=all.filter(r=>leden.has(r.uid)&&TYPES[baseT(r)]),perDag=new Map();
   alle.forEach(r=>{if(!perDag.has(r.date))perDag.set(r.date,[]);perDag.get(r.date).push(r)});
-  return{all,rows,today,maandag,st,alle,perDag,q,sleutel:"g:"+($("#group").value||"").trim().toLowerCase()}}
+  return{all,rows,today,maandag,st,alle,perDag,q,sleutel:(eigen?"p:":"g:")+($("#group").value||"").trim().toLowerCase()}}
  /* Dezelfde gegevens, maar alleen van jou. */
  const alleenIk=D=>{const alle=D.alle.filter(r=>r.uid===uid),perDag=new Map();alle.forEach(r=>{if(!perDag.has(r.date))perDag.set(r.date,[]);perDag.get(r.date).push(r)});return{...D,alle,perDag,st:D.st.filter(x=>x.u===uid),sleutel:"me"}};
  const periode=D=>OPER==="week"?d=>d>=D.maandag&&d<=addDays(D.maandag,6):OPER==="maand"?d=>d.slice(0,7)===D.today.slice(0,7):OPER==="jaar"?d=>d.slice(0,4)===D.today.slice(0,4):()=>true;

@@ -29,7 +29,7 @@ const PROFIEL=(()=>{"use strict";
    ${hoofd}<div class="v-twee v-profiel"><div class="v-kol">${puzzels}${samen}</div>${mom||kal?`<div class="v-kol">${mom}${kal}</div>`:""}</div><div class="v-kaart v-lijst" data-smal>${instel}</div>`}
 
  function render(h){
-  G.goedePeriode();const D=G.gegevens(),terug=PVSUB?V.terug("sBack","Profiel"):SCOREORIGIN==="profile"?"":V.terug("sBack",SCOREORIGIN==="group"?UX.esc(GROUP_NAME||"Groepen"):"Home"),jaar=PVSUB?null:jaaroverzicht(D);
+  G.goedePeriode();const D=G.gegevens(true),terug=PVSUB?V.terug("sBack","Profiel"):SCOREORIGIN==="profile"?"":V.terug("sBack",SCOREORIGIN==="group"?UX.esc(GROUP_NAME||"Groepen"):"Home"),jaar=PVSUB?null:jaaroverzicht(D);
   setHomeSkin(PROFILE_STYLE);
   h.innerHTML=G.pagina(V.persoon(uid),terug+(PVSUB==="cijfers"?G.puzzelaar(D,true):PVSUB==="dagen"?G.subkop("Alle dagen","Wat je maakte, per dag")+G.alleDagen(G.alleenIk(D)):PVSUB==="instellingen"?instellingen():overzicht(D,jaar)));
   G.koppel(h);koppelInstellingen(h);
