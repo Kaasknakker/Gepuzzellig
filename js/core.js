@@ -529,11 +529,11 @@ function finish(){const completedOn=dstr();S.secs=Math.max(1,Math.round(playMs()
  const fm=$("#msg");if(fm.classList){fm.classList.remove("warn");fm.classList.add("good")}fm.textContent="Klaar!";
  if(S.type!=="m24")render();
  celebrate();
- if(S.practice){const sid=String(S.seed).replace(/\W/g,"").slice(-8),row={name:$("#name").value.trim()||"Speler",group:$("#group").value.trim(),date:completedOn,type:"v~"+S.type+S.sf+"~"+sid,secs:S.secs,uid,mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals()};
-  const fl=freeLoc();fl.push({date:row.date,type:row.type,secs:row.secs,group:row.group,mist:row.mist,hints:row.hints,hintSteps:row.hintSteps});lsSet("pdfree",JSON.stringify(fl.slice(-400)));
+ if(S.practice){const sid=String(S.seed).replace(/\W/g,"").slice(-8),row={name:$("#name").value.trim()||"Speler",group:$("#group").value.trim(),date:completedOn,type:"v~"+S.type+S.sf+"~"+sid,secs:S.secs,uid,mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals(),completedAt:Date.now()};
+  const fl=freeLoc();fl.push({date:row.date,type:row.type,secs:row.secs,group:row.group,mist:row.mist,hints:row.hints,hintSteps:row.hintSteps,completedAt:row.completedAt});lsSet("pdfree",JSON.stringify(fl.slice(-400)));
   lastRows=lastRows.filter(r=>!(r.uid===uid&&r.type===row.type));lastRows.push(row);
   dbSave(row);setTimeout(()=>{if(S.done&&S.practice)RAND.klaar(S.type+S.sf)},900);return}
- {const sk=S.date+S.type+S.sf;store[sk]=S.secs;SG[sk]=$("#group").value.trim();save();saveSG();XS[sk]={mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals(),completedOn}}xsSave();
+ {const sk=S.date+S.type+S.sf;store[sk]=S.secs;SG[sk]=$("#group").value.trim();save();saveSG();XS[sk]={mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals(),completedOn,at:Date.now()}}xsSave();
  const row=myRow(S.date,S.type+S.sf);
  lastRows=lastRows.filter(r=>!(r.uid===uid&&r.date===row.date&&r.type===row.type));lastRows.push(row);board(lastRows);
  dbSave(row).catch(()=>{$("#msg").textContent+=" (scorebord niet bereikbaar)"});
@@ -1407,10 +1407,10 @@ const othersTxt=()=>{const o=groupPlayers().filter(p=>uidOf(p)!==uid).map(player
 const LAMP_SVG=RAND.teken("hint",18);
 function ownDayResult(date,t){const ty=t+sfx(dagLv(t,date)),sync=lastRows.find(x=>x.uid===uid&&x.date===date&&x.type===ty);let r=localDone(date+ty)?myRow(date,ty):sync?Object.assign({},sync):null;if(r&&sync){if(r.mist==null&&sync.mist!=null)r.mist=sync.mist;if(r.hints==null&&sync.hints!=null)r.hints=sync.hints;if(!r.hintSteps&&sync.hintSteps)r.hintSteps=sync.hintSteps;if(!r.secs&&sync.secs)r.secs=sync.secs}if(r){r.type=ty;r.secs=r.secs||store[date+ty]||0}return r}
 function myRow(date,type){const x=XS[date+type]||{},r={name:$("#name").value.trim()||"Speler",group:$("#group").value.trim(),date,type,secs:store[date+type]||1,uid};
- if(x.mist!=null)r.mist=x.mist;if(x.hints!=null)r.hints=x.hints;if(x.hintSteps)r.hintSteps=x.hintSteps;if(x.completedOn)r.completedOn=x.completedOn;return r}
+ if(x.mist!=null)r.mist=x.mist;if(x.hints!=null)r.hints=x.hints;if(x.hintSteps)r.hintSteps=x.hintSteps;if(x.completedOn)r.completedOn=x.completedOn;if(x.at)r.completedAt=x.at;return r}
 function dbSave(row){if(!window.PD_DB)return Promise.resolve();
  return window.PD_DB.save(row).catch(e=>{const compatible=Object.assign({},row);delete compatible.hintSteps;
- return window.PD_DB.save(compatible).catch(()=>{const b={};BASEF.forEach(k=>b[k]=row[k]);if(row.personalOnly)b.personalOnly=true;board(lastRows);return window.PD_DB.save(b)})})}
+ return window.PD_DB.save(compatible).catch(()=>{const b={};BASEF.forEach(k=>b[k]=row[k]);["personalOnly","completedAt"].forEach(k=>{if(row[k])b[k]=row[k]});board(lastRows);return window.PD_DB.save(b)})})}
 /* Puzzel van de dag: elke dag één vaste soort, voor iedereen dezelfde. De andere dagpuzzels kunnen, maar hoeven niet. */
 const FEATORD=["star","bin","mur","nono","plus","hex"];
 function featOf(ds){const L=FEATORD.filter(t=>TYPES[t]);const[y,m,d]=ds.split("-").map(Number),n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,0,5))/864e5);return L[((n%L.length)+L.length)%L.length]}
@@ -1495,11 +1495,13 @@ function pullMine(rows){let ch=false;
  });
  if(!ch)return;save();saveSG();try{xsSave()}catch(e){}
  if(S.p&&!S.practice&&!S.done&&localDone(S.date+S.type+S.sf)){progDel(progKey(S.type,false,S.date,S.sf));load(S.type,false,false,S.date)}}
-/* Tijden die nog niet op het scorebord staan (bijv. offline gespeeld) alsnog versturen. */
-function resync(rows){if(!window.PD_DB||resync.done)return;resync.done=true;const from=addDays(dstr(),-14);
+/* Tijden die nog niet op het scorebord staan (bijv. offline gespeeld) alsnog versturen, met het moment waarop je klaar was. De groep krijgt ze ook, als je
+   er toen al bij hoorde (zie save in firebase.js). Van oudere tijden zonder dat moment weten we dat niet: die blijven alleen van jezelf. */
+function resync(rows){if(!window.PD_DB||resync.done)return;resync.done=true;const from=addDays(dstr(),-14),
+  stuur=r=>dbSave(r).catch(e=>{if(r.personalOnly)throw e;return dbSave({...r,personalOnly:true})}).catch(()=>{resync.done=false});
  Object.keys(store).forEach(k=>{const d=k.slice(0,10),t=k.slice(10);if((XS[k]?.completedOn||d)<from||!/^\d{4}-\d\d-\d\d$/.test(d)||!t)return;
-  if(!rows.some(r=>r.uid===uid&&r.date===d&&r.type===t))dbSave({...myRow(d,t),group:scoreGroup(k),personalOnly:true}).catch(()=>{resync.done=false})});
- freeLoc().forEach(r=>{if(!/^\d{4}-\d\d-\d\d$/.test(r.date)||r.date<from||!String(r.type).startsWith("v~")||!(r.secs>0))return;if(!rows.some(x=>x.uid===uid&&x.date===r.date&&x.type===r.type))dbSave({...r,name:$("#name").value.trim()||"Speler",uid,personalOnly:true}).catch(()=>{resync.done=false})})}
+  if(!rows.some(r=>r.uid===uid&&r.date===d&&r.type===t))stuur({...myRow(d,t),group:scoreGroup(k),personalOnly:!XS[k]?.at})});
+ freeLoc().forEach(r=>{if(!/^\d{4}-\d\d-\d\d$/.test(r.date)||r.date<from||!String(r.type).startsWith("v~")||!(r.secs>0))return;if(!rows.some(x=>x.uid===uid&&x.date===r.date&&x.type===r.type))stuur({...r,name:$("#name").value.trim()||"Speler",uid,personalOnly:!r.completedAt})})}
 addEventListener("pdready",startBoard);addEventListener("pdready",()=>setTimeout(()=>pullCloudProgress(true),300));
 if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
  /* iOS kan een beginscherm-app lang in het geheugen houden. Controleer daarom ook bij terugkeer naar de app op een nieuwe worker. */

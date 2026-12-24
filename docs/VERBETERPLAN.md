@@ -21,8 +21,8 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 | ID | Wat | Bewijs | Klaar als |
 | --- | --- | --- | --- |
 | K1 | *Klaar (#260).* **Een oud bord overschrijft nieuwere zetten.** Na `showHome` blijft `S` het oude bord vasthouden en `persist()` (elke 3 s, en bij wegleggen) schrijft dat over de nieuwere stand uit de cloud heen, met een nieuwe `at`. Ook op main. | Nagespeeld: 12 zetten werden er 3 | Opslaan schrijft alleen het bord dat open is, en nooit over een nieuwere stand heen. Test met twee apparaten in CI. |
-| K2 | **Twee accounts op één apparaat lopen door elkaar.** `store`, `XS` en de voortgang zijn niet per account; `resync` stuurt ze daarna onder het nieuwe account op. | Nagespeeld (37 resultaten), in de code bevestigd | Lokale gegevens staan per speler. Bestaande gegevens blijven bij het account dat nu is ingelogd. |
-| K3 | **Offline afgemaakt en app gesloten: de groep ziet het nooit.** `resync` stuurt met `personalOnly`. | Nagespeeld, in de code bevestigd | Het resultaat komt later ook bij de groep, met de dag waarop het gemaakt is. |
+| K2 | *Klaar (#261).* **Twee accounts op één apparaat lopen door elkaar.** `store`, `XS` en de voortgang zijn niet per account; `resync` stuurt ze daarna onder het nieuwe account op. | Nagespeeld (37 resultaten), in de code bevestigd | Lokale gegevens staan per speler. Bestaande gegevens blijven bij het account dat nu is ingelogd. |
+| K3 | *In PR.* **Offline afgemaakt en app gesloten: de groep ziet het nooit.** `resync` stuurt met `personalOnly`. | Nagespeeld, in de code bevestigd | Het resultaat komt later ook bij de groep, met de dag waarop het gemaakt is. |
 | K4 | **Profiel telt alleen de huidige groep.** Na toelating tot een groep staat er weer "Tijd voor je eerste puzzel". | Nagespeeld | Profiel en Alle cijfers tellen al je eigen puzzels. |
 
 ### Fase 2 — Wat de app zegt, klopt

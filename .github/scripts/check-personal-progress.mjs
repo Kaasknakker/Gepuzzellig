@@ -10,6 +10,11 @@ c.currentMemberships=[{groupId:'old',status:'approved',joinedAt:1},{groupId:'oth
 vm.runInContext('window.PD_DB.save='+line(fb,'save:').slice('save:'.length).replace(/,$/,''),c);
 await api.save({uid:'me',date:'2026-10-25',type:'bin.3',secs:42,personalOnly:true});assert.equal([...docs.keys()].some(k=>k.startsWith('groupActivity/')),false,'offline replay does not retroactively share in current groups');
 await api.save({uid:'me',date:'2026-10-26',type:'bin.3',secs:42});assert.equal([...docs.keys()].filter(k=>k.startsWith('groupActivity/')).length,2,'new completion still shares with approved groups');
+// K3: een offline afgemaakte puzzel gaat later alsnog naar de groepen waar je toen al in zat, op het moment van toen.
+{const oud=c.currentMemberships,acts=()=>[...docs.keys()].filter(k=>k.startsWith('groupActivity/')&&k.includes('2026-10-27'));c.currentMemberships=[{groupId:'old',status:'approved',joinedAt:1},{groupId:'other',status:'approved',joinedAt:5000}];
+ await api.save({uid:'me',date:'2026-10-27',type:'star.2',secs:30,completedOn:'2026-10-27',completedAt:3000});assert.equal(acts().length,1,'niet naar een groep waar je pas later bij kwam');assert.ok(acts()[0].startsWith('groupActivity/old/'));
+ const g=docs.get(acts()[0]);assert.equal(g.completedAt,3000);assert.equal(g.completedOn,'2026-10-27');await api.save({uid:'me',date:'2026-10-27',type:'star.2',secs:30,completedAt:3000});assert.equal(acts().length,1,'nog eens versturen geeft geen dubbele');
+ await api.save({uid:'me',date:'2026-10-28',type:'bin.2',secs:30,completedAt:Date.now()+9e9});assert.ok(docs.get([...docs.keys()].find(k=>k.startsWith('groupActivity/old')&&k.includes('2026-10-28'))).completedAt<=Date.now(),'een klok die voorloopt telt als nu');c.currentMemberships=oud}
 vm.runInContext(line(fb,'const shareDailyPlan='),c);await vm.runInContext('shareDailyPlan({date:"2026-10-26",favoritePuzzleTypes:["bin"],difficulties:{bin:"normal"},createdAt:1})',c);assert.equal([...docs.keys()].filter(k=>k.startsWith('groupDailyPlans/')).length,2);
 assert.equal((await api.getProgress(group,'me'))[ck].seed,'legacy-board','legacy progress follows person, not selected group');
 await api.clearProgress({uid:'me',ck,at:200});
