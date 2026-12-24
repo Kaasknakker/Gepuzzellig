@@ -117,9 +117,6 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const fmtDuration=s=>{s=Math.max(0,Math.round(+s||0));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h?`${h} u ${m} min`:`${m} min`};
 const GEN={bin:genBin,star:genStar,nono:genNono,kak:genKak,hex:genHex,plus:genPlus,mur:genMur,m24:gen24};
 let S={},store={},cache={},loadId=0,lastRows=[],CS=40,SG={};
-try{const _r=JSON.parse(localStorage.getItem("pdrows")||"[]");if(Array.isArray(_r))lastRows=_r}catch(e){}
-try{store=JSON.parse(localStorage.getItem("pd2")||"{}")}catch(e){}
-try{SG=JSON.parse(localStorage.getItem("pdscoregroups")||"{}")}catch(e){SG={}}
 const save=()=>{try{localStorage.setItem("pd2",JSON.stringify(store))}catch(e){}};
 const saveSG=()=>{try{localStorage.setItem("pdscoregroups",JSON.stringify(SG))}catch(e){}};
 const legacyGroup=()=>window.PD_SETUP&&window.PD_SETUP.group||"";
@@ -127,6 +124,22 @@ const scoreGroup=k=>SG[k]||legacyGroup();
 const localDone=k=>!!store[k];
 let uid="x";
 const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const lsLees=(k,leeg)=>{try{return JSON.parse(lsGet(k))||leeg}catch(e){return leeg}};
+/* ---- Van wie is wat op dit apparaat ----
+   De gewone sleutels horen bij de speler in "pdspeler". Logt er een ander in, dan gaan ze opzij onder "van:<speler>|" en komen die van de nieuwe speler terug.
+   Zo ziet niemand de vinkjes, halve puzzels of raadsels van een ander, en gaan die ook niet mee naar diens account. Wat er al stond zonder naam erbij
+   hoort bij wie er nu is ingelogd. Resultaten van de groep (pdrows) komen vanzelf opnieuw uit de cloud. */
+let XS={},SPELER=lsGet("pdspeler");
+const vanSpeler=k=>["pd2","pdscoregroups","pdx","pdfree",PKEY,"pdmomenten","pdshowonline","pdraad-progress","pdraad-last-free"].includes(k)||k.startsWith("klad|");
+function leesSpeler(){const r=lsLees("pdrows",[]);lastRows=Array.isArray(r)?r:[];store=lsLees("pd2",{});SG=lsLees("pdscoregroups",{});XS=lsLees("pdx",{})}
+leesSpeler();
+function wisselSpeler(id){if(!id||SPELER===id)return false;
+ const nu=lsGet("pdspeler"),eerste=!SPELER&&(!nu||nu===id);
+ if(nu&&nu!==id){if(nu===SPELER)pauseAndPersistActive();
+  try{localStorage.removeItem("pdrows");const zet=(van,naar)=>{const v=localStorage.getItem(van);localStorage.removeItem(van);localStorage.setItem(naar,v)},alle=Object.keys(localStorage),mijn="van:"+id+"|";
+   alle.filter(vanSpeler).forEach(k=>zet(k,"van:"+nu+"|"+k));alle.filter(k=>k.startsWith(mijn)).forEach(k=>zet(k,k.slice(mijn.length)))}catch(e){console.warn("Gegevens van de vorige speler opzij zetten mislukt",e)}}
+ SPELER=id;lsSet("pdspeler",id);if(eerste)return false;
+ leesSpeler();S={};loadId++;resync.done=false;cloudProgLast={};UX.saves.clear();UX.paintStorage();return true}
 const autoCrossPrefs=Object.fromEntries(["star","nono","mur"].map(t=>[t,lsGet("pdautocross:"+t)!=="off"]));
 const autoCrossOn=(t=S.type)=>autoCrossPrefs[t]!==false;
 function updateAutoCross(){const b=$("#autocross");if(!b)return;b.hidden=!["star","nono","mur"].includes(S.type);b.setAttribute("aria-checked",String(autoCrossOn()))}
@@ -1382,7 +1395,6 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
  const s=fix.findIndex(x=>x<0);return{kind:"set",cells:[p.sol[s]],cards:[s],set:s,text:`Dit is een lastige stap. ${nm(s)} staat op ${cell(p.sol[s])}.`,btn:`Zet ${nm(s)} hier voor me`}}
 /* ---- Foutloos en zonder hint; elkaars voortgang ---- */
 const MGV="m7",MUR6FROM="2026-12-10",MUR7FROM="2026-12-11",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
-let XS={};try{XS=JSON.parse(lsGet("pdx")||"{}")}catch(e){XS={}}
 const xsSave=()=>lsSet("pdx",JSON.stringify(XS));
 let PROFILE_NAMES={},GROUP_NAME=(window.PD_SETUP&&window.PD_SETUP.groupName)||"Puzzelsukkels",GROUP_MEMBERS=[],GROUP_MEMBERSHIPS=[],HOME_GROUPS=[],GROUP_INFO={},GROUP_PLANS=[];
 const uidOf=p=>{const v=String(p||"");if(GROUP_MEMBERS.some(x=>x&&x.playerId===v))return v;const m=GROUP_MEMBERS.find(x=>x&&x.displayName===v&&x.playerId);if(m)return m.playerId;if(/^u-[a-z0-9-]+$/i.test(v))return v;return"u-"+v.toLowerCase().replace(/[^a-z0-9]/g,"")};
@@ -1517,7 +1529,7 @@ setInterval(pollNu,45000);addEventListener("pdready",()=>setTimeout(pollNu,3000)
 let lastVis=Date.now();document.addEventListener("visibilitychange",()=>{if(document.hidden||!window.PD_DB)return;setTimeout(pollNu,800);/* Volledig opnieuw verbinden leest de hele geschiedenis opnieuw (telt als reads); de listeners herstellen zich zelf. Alleen bij een nieuwe dag of na lang wegzijn. */if(listenDate!==dstr()||Date.now()-lastVis>30*60000){lastVis=Date.now();startBoard(true)}});addEventListener("pageshow",e=>{if(e.persisted&&window.PD_DB)startBoard(true)});
 
 const SET=window.PD_SETUP||{players:["Speler"],group:"lokaal",groupName:"Groep"};$("#group").value=SET.group;
-function setMe(p,displayName){uid=uidOf(p);const nm=(displayName||playerName(p)||p).trim()||p;$("#name").value=nm;board(lastRows);setTimeout(()=>pullCloudProgress(true),0)}
+function setMe(p,displayName){uid="x";const ander=wisselSpeler(p);uid=uidOf(p);const nm=(displayName||playerName(p)||p).trim()||p;$("#name").value=nm;if(ander)showHomeNow();board(lastRows);setTimeout(()=>pullCloudProgress(true),0)}
 addEventListener("pdprofile",e=>{if(ADMIN_READONLY)return;const d=e.detail||{},pr=d.profile||{};PLAYER_PREFS=pr.preferences&&typeof pr.preferences==="object"?pr.preferences:{favoritePuzzleTypes:[],dailyDifficulty:{}};if(d.dailyPlan&&d.dailyPlan.date)DAILY_PLANS[d.dailyPlan.date]=d.dailyPlan;PROFILE_NAMES={};GROUP_MEMBERS=d.members||[];GROUP_MEMBERSHIPS=Array.isArray(d.memberships)?d.memberships:[];GROUP_INFO=d.group||{};(d.members||[]).forEach(x=>{if(x&&x.playerId&&x.displayName)PROFILE_NAMES[x.playerId]=x.displayName});if(pr.playerId&&pr.displayName)PROFILE_NAMES[pr.playerId]=pr.displayName;GROUP_NAME=d.groupName||SET.groupName||"Puzzelsukkels";{const fb=legacyPlayerStyle(pr.playerId);PROFILE_STYLE=cleanStyle(pr,fb.theme,fb.accent);GROUP_STYLE=cleanStyle(d.group||{},"shared","orange")}if($("#group").value!==String(pr.groupId||"")){try{clearOnline(true)}catch(e){}$("#group").value=String(pr.groupId||"");STAT=[];resync.done=false}if(pr.playerId){window.PD_PROFILE_LINKED=true;setMe(pr.playerId,pr.displayName);if(window.PD_DB)startBoard();if(document.body.classList.contains("home")&&typeof renderHome==="function"&&HVIEW!=="puzzles")renderHome()}});
 addEventListener("pdhomegroups",e=>{HOME_GROUPS=Array.isArray(e.detail&&e.detail.groups)?e.detail.groups:[];if(document.body.classList.contains("home")&&HVIEW==="")try{renderHome()}catch(_){}});
 addEventListener("pdfavoritesaved",()=>{if(document.body.classList.contains("home")&&HVIEW==="puzzles")renderHome()});
@@ -1567,7 +1579,7 @@ function mergeCloudProgress(mp){if(PHONE||!mp)return false;const a=progAll(),rem
  const now=Date.now();for(const[k,e0]of Object.entries(a)){if(!progressRelevant(k)||progressSolved(k,e0))continue;let e=e0;if(!e.at&&!remote[k]){e=Object.assign({},e,{at:now});a[k]=e;ch=true}const r=remote[k];if(!r||(e.at||0)>(r.at||0))cloudPushProgress(k,e,true)}
  if(ch&&!lsSet(PKEY,JSON.stringify(a))&&curk)UX.storage(curk,{local:false,remote:"saved"});if(reload&&S&&S.p&&!S.done){const t=S.type,pr=S.practice,d=S.date;S.start=0;if(pr)load(t,pr,false,d);else load(t,false,false,d,false,curk)}else if(document.body.classList.contains("home"))try{renderHome()}catch(e){}return ch}
 function pullCloudProgress(force){if(PHONE||!uid||uid==="x"||!window.PD_DB||!window.PD_DB.getProgress)return Promise.resolve(false);if(cloudProgPulling)return cloudProgPromise||Promise.resolve(false);const now=Date.now();if(!force&&now-cloudProgPullAt<15000)return Promise.resolve(false);cloudProgPullAt=now;cloudProgPulling=true;
- return cloudProgPromise=window.PD_DB.getProgress($("#group").value.trim(),uid).then(mergeCloudProgress).catch(()=>{if(S&&S.p)UX.storage(progKey(S.type,S.practice,S.date,S.sf),{remote:"failed"});return false}).finally(()=>{cloudProgPulling=false})}
+ const wie=uid;return cloudProgPromise=window.PD_DB.getProgress($("#group").value.trim(),uid).then(mp=>wie===uid&&mergeCloudProgress(mp)).catch(()=>{if(S&&S.p)UX.storage(progKey(S.type,S.practice,S.date,S.sf),{remote:"failed"});return false}).finally(()=>{cloudProgPulling=false})}
 /* De stand van het open bord zoals hij bewaard wordt (zonder at). */
 function boardEntry(){const e={seed:S.seed,gv:GV,mv:S.mv||MGV,pv:PGV,el:playMs(),pen:0,mist:S.mist||0,hints:S.hints||0,hintLedger:S.hintLedger||{},hintLegacy:S.hintLegacy||0,seenErrors:S.seenErrors||{},pc:progressPct(),group:$("#group").value.trim()};
  if(S.type==="nono")e.nv=S.nv;
