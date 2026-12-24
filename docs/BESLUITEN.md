@@ -40,6 +40,9 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 24 dec | K3 | Een **offline afgemaakte puzzel komt later alsnog bij de groep**, op de dag waarop hij gemaakt is. | Peter akkoord. Nu ziet de groep zo'n puzzel nooit. |
+| 24 dec | K12 | Star Battle op de iPhone gaat naar **9×9 (Normaal) en 10×10 (Moeilijk)**. Peter ziet eerst een voorbeeld, omdat de vakjes kleiner worden. | Op 8×8 met twee sterren bestaan maar twee oplossingen. |
+| 24 dec | Puzzels | **Kakuro en Maak 24 gaan helemaal weg** uit de code; bewaarde resultaten blijven leesbaar. | Ze stonden al uit; minder oude code om rekening mee te houden. |
 | 24 dec | Murdoku | Het bord krijgt een **rustiger uiterlijk**: zachte bruine lijnen in plaats van dik zwart, een eigen tint per kamer, meubels in die tint, kamernamen als labeltje en muren als één lijn. De rand om het bord blijft de kleur van de gekozen persoon. De puzzels zelf veranderen niet. | Peter vond Murdoku het minst mooi van alle puzzels en koos de proef. |
 | 24 dec | B13 | Alle cijfers: een puzzel klapt open met **hoe het gaat** (dagpuzzels en vrij, foutloos, zonder hint, langste foutloze reeks, tijd, en per niveau aantal, gemiddeld en beste) in plaats van een lijstje met de laatste zes. Ook op de pagina van een ander. | Peter vond de losse puzzels daar niet interessant; Laatst gespeeld staat er al naast. |
 | 24 dec | B13 | De uitslag verschijnt eerst **kort, op de plek van de knoppen**, zodat het bord in beeld blijft. **Verder** klapt de rest uit (hoe de anderen het deden, nog een puzzel); naast de kaart tikken klapt hem weer in. | De kaart bedekte op de iPhone bijna het hele bord, net als je klaar was. |
