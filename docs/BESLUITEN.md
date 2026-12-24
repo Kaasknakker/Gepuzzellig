@@ -40,6 +40,8 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 24 dec | K7 | **Fouten en hints staan overal los van elkaar:** foutloos blijft foutloos, ook met een hint ("Foutloos · 1 hint"). | Home en de uitslag noemden een puzzel met een hint niet foutloos, Alle cijfers wel. |
+| 24 dec | K8 | **Reeksen staan niet onder een gekozen periode.** Je eigen reeks staat bij de kalender op Profiel, die van een ander onder zijn naam. | "Langste reeks 49 dagen" stond onder Deze maand. |
 | 24 dec | K3 | Een **offline afgemaakte puzzel komt later alsnog bij de groep**, op de dag waarop hij gemaakt is. | Peter akkoord. Nu ziet de groep zo'n puzzel nooit. |
 | 24 dec | K12 | Star Battle op de iPhone gaat naar **9×9 (Normaal) en 10×10 (Moeilijk)**. Peter ziet eerst een voorbeeld, omdat de vakjes kleiner worden. | Op 8×8 met twee sterren bestaan maar twee oplossingen. |
 | 24 dec | Puzzels | **Kakuro en Maak 24 gaan helemaal weg** uit de code; bewaarde resultaten blijven leesbaar. | Ze stonden al uit; minder oude code om rekening mee te houden. |

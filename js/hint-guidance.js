@@ -200,11 +200,11 @@ function compactGuidance(move,guide){
    if(single&&area){
     const noun=q.kind==='r'?'rij':'kolom',same='In deze '+noun+' '+(K===1?'moet':'moeten')+' '+hintCount(K,'ster','sterren')+' komen. In het hele vlak '+(K===1?'moet':'moeten')+' er ook '+K+' komen. Het gaat dus om dezelfde '+(K===1?'ster':'sterren')+'.';
     const steps=rule==='linesInRegions'?[
-     'Alle vrije vakjes in '+lines+' liggen in hetzelfde gekleurde vlak: '+regions+'.',
+     'Alle lege vakjes in '+lines+' liggen in hetzelfde gekleurde vlak: '+regions+'.',
      same,
      'Alle lege vakjes van dat vlak buiten deze '+noun+' kun je daarom wegkruisen.'
     ]:[
-     'Alle vrije vakjes van '+regions+' liggen in '+lines+'.',
+     'Alle lege vakjes van '+regions+' liggen in '+lines+'.',
      same,
      'Alle lege vakjes van deze '+noun+' buiten dat vlak kun je daarom wegkruisen.'
     ];
@@ -224,9 +224,9 @@ function compactGuidance(move,guide){
   if(rule==='trial')return result('Kijk naar de gemarkeerde vrije plekken. Wat gebeurt er als je daar een ster probeert?','Stel dat je een ster op een van die plekken zet. In de vakjes eromheen mag dan geen ster meer komen, ook niet schuin ernaast.','Voor '+name+' zijn daarna nog '+hintCount(q.need,'ster','sterren')+' nodig. '+(q.available?'Maar de '+hintCount(q.available,'overgebleven plek','overgebleven plekken')+' '+(q.available===1?'biedt':'bieden')+' samen ruimte voor hooguit één ster.':'Maar er is dan geen vrije plek meer over.'),'Dat kan dus niet. Een plek die dit probleem veroorzaakt, kun je wegkruisen.');
   if(u){const which=u.kind==='g'?'dit vlak':u.kind==='r'?'deze rij':'deze kolom',need=K-q.stars;
    if(rule==='complete')return result('Kijk naar '+name+' en tel de sterren.','In '+which+' '+(K===1?'moet':'moeten')+' '+hintCount(K,'ster','sterren')+' staan. '+(K===1?'Die staat er al.':'Die staan er al.'),'Er mag dus geen ster meer bij. Je kunt de andere lege vakjes in '+which+' wegkruisen.');
-   if(rule==='remaining')return result('Kijk naar de lege vakjes in '+name+'.',(q.stars===0?'In '+which+' staat nog geen ster.':'In '+which+' '+(q.stars===1?'staat':'staan')+' al '+hintCount(q.stars,'ster','sterren')+'.')+' Er '+(need===1?'moet':'moeten')+' nog '+hintCount(need,'ster','sterren')+' bij.',q.open===1?'Er is nog maar één vrij vakje. Dat vakje heb je dus nodig voor de ontbrekende ster.':'Er zijn nog maar '+q.open+' vrije vakjes. Je hebt ze dus allemaal nodig voor de ontbrekende sterren.');
+   if(rule==='remaining')return result('Kijk naar de lege vakjes in '+name+'.',(q.stars===0?'In '+which+' staat nog geen ster.':'In '+which+' '+(q.stars===1?'staat':'staan')+' al '+hintCount(q.stars,'ster','sterren')+'.')+' Er '+(need===1?'moet':'moeten')+' nog '+hintCount(need,'ster','sterren')+' bij.',q.open===1?'Er is nog maar één leeg vakje. Dat vakje heb je dus nodig voor de ontbrekende ster.':'Er zijn nog maar '+q.open+' lege vakjes. Je hebt ze dus allemaal nodig voor de ontbrekende sterren.');
    if(rule==='ends')return result(name[0].toUpperCase()+name.slice(1)+' heeft nog twee sterren nodig, en er zijn nog maar drie lege vakjes op een rij. Waar passen twee sterren die elkaar niet raken?','Een ster in het middelste vakje raakt de twee andere vakjes, ook als het schuin is. Dan kan de tweede ster nergens meer.','Dus komen de sterren op de twee buitenste vakjes.');
-   if(rule==='separate')return result(name[0].toUpperCase()+name.slice(1)+' heeft nog twee sterren nodig. Zie je daar een groepje lege vakjes dat elkaar allemaal raakt?','Er moeten nog twee sterren in '+which+' komen. Ze mogen elkaar niet raken, ook niet schuin.','Laat in gedachten een vrij vakje weg. Raken alle andere vrije vakjes elkaar? Dan past daar maar één ster. De tweede ster moet dus in het vakje komen dat je wegliet.');
+   if(rule==='separate')return result(name[0].toUpperCase()+name.slice(1)+' heeft nog twee sterren nodig. Zie je daar een groepje lege vakjes dat elkaar allemaal raakt?','Er moeten nog twee sterren in '+which+' komen. Ze mogen elkaar niet raken, ook niet schuin.','Laat in gedachten een leeg vakje weg. Raken alle andere lege vakjes elkaar? Dan past daar maar één ster. De tweede ster moet dus in het vakje komen dat je wegliet.');
   }
   if(rule==='chain')return result('Probeer in gedachten een ster in het gemarkeerde vlak.','Kruis de buurvakjes in gedachten weg. Kijk daarna waar er nog sterren kunnen komen.','Dan loop je vast: “'+q.conflict+'”. Dat betekent dat de keuze die je probeerde niet kan.');
   return fallback();
@@ -273,9 +273,9 @@ function thoughtGuidance(move,guide){
   }
   const cells=q.unit?q.unit.cells.filter(i=>disp(i)===0):move.cells;
   if(rule==='complete')return result(cells,'Er '+(K===1?'staat al één ster':'staan al '+K+' sterren')+' in deze rij, kolom of dit vlak. Wat gebeurt er met het aantal als je in een van deze vakjes nog een ster zet?');
-  if(rule==='remaining')return result(cells,'Er '+(K-q.stars===1?'moet nog één ster':'moeten nog '+(K-q.stars)+' sterren')+' bij. Wat gebeurt er als je een van deze vrije vakjes wegkruist? Houd je dan genoeg plekken over?');
+  if(rule==='remaining')return result(cells,'Er '+(K-q.stars===1?'moet nog één ster':'moeten nog '+(K-q.stars)+' sterren')+' bij. Wat gebeurt er als je een van deze lege vakjes wegkruist? Houd je dan genoeg plekken over?');
   if(rule==='ends')return result(cells,'Er moeten nog twee sterren in drie vakjes op een rij. Wat gebeurt er met de andere twee als je de ster in het middelste vakje zet?');
-  if(rule==='separate')return result(cells,'Er moeten nog twee sterren komen die elkaar niet raken. Laat in gedachten één vrij vakje weg. Passen beide sterren dan nog op de andere vrije plekken?');
+  if(rule==='separate')return result(cells,'Er moeten nog twee sterren komen die elkaar niet raken. Laat in gedachten één leeg vakje weg. Passen beide sterren dan nog op de andere vrije plekken?');
   return result(move.cells,'Probeer in deze vakjes in gedachten een ster. Kruis de buurvakjes eromheen weg, ook schuin.','Kijk waar de overige sterren dan nog kunnen komen. Blijft er voor elke rij, kolom en elk vlak genoeg ruimte over?');
  }
  if(S.type==='nono'){

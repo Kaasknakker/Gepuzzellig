@@ -23,18 +23,18 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 | K1 | *Klaar (#260).* **Een oud bord overschrijft nieuwere zetten.** Na `showHome` blijft `S` het oude bord vasthouden en `persist()` (elke 3 s, en bij wegleggen) schrijft dat over de nieuwere stand uit de cloud heen, met een nieuwe `at`. Ook op main. | Nagespeeld: 12 zetten werden er 3 | Opslaan schrijft alleen het bord dat open is, en nooit over een nieuwere stand heen. Test met twee apparaten in CI. |
 | K2 | *Klaar (#261).* **Twee accounts op één apparaat lopen door elkaar.** `store`, `XS` en de voortgang zijn niet per account; `resync` stuurt ze daarna onder het nieuwe account op. | Nagespeeld (37 resultaten), in de code bevestigd | Lokale gegevens staan per speler. Bestaande gegevens blijven bij het account dat nu is ingelogd. |
 | K3 | *Klaar (#262).* **Offline afgemaakt en app gesloten: de groep ziet het nooit.** `resync` stuurt met `personalOnly`. | Nagespeeld, in de code bevestigd | Het resultaat komt later ook bij de groep, met de dag waarop het gemaakt is. |
-| K4 | *In PR.* **Profiel telt alleen de huidige groep.** Na toelating tot een groep staat er weer "Tijd voor je eerste puzzel". | Nagespeeld | Profiel en Alle cijfers tellen al je eigen puzzels. |
+| K4 | *Klaar (#263).* **Profiel telt alleen de huidige groep.** Na toelating tot een groep staat er weer "Tijd voor je eerste puzzel". | Nagespeeld | Profiel en Alle cijfers tellen al je eigen puzzels. |
 
 ### Fase 2 — Wat de app zegt, klopt
 
 | ID | Wat |
 | --- | --- |
-| K5 | **Eén telling voor "klaar":** de uitslag telt puzzels van je andere apparaat niet mee (iPhone "nog 5", iPad "nog 3"). |
-| K6 | **Tijden alleen naast elkaar bij hetzelfde bord** (B11, B12). Anders: "Aart maakte hem ook · Makkelijk". Geldt voor de uitslag en voor Home. |
-| K7 | **Fouten en hints overal apart:** "Foutloos · 1 hint". Nu telt een puzzel met een hint in Alle cijfers wel als foutloos en op Home niet. |
-| K8 | **Alle cijfers:** de langste reeks en de lopende reeks horen niet onder een gekozen periode; ze staan al bij de kalender op Profiel. |
-| K9 | **Kleine teksten:** knop "Verder" op de uitslag wordt "Uitslag"; één zin op Puzzelen over wat voor je reeks telt; "Kleur vakjes tot een plaatje", "Foutmoment", "vrije vakjes" en "Vandaag puzzelde Peter" (op je eigen pagina) verbeteren; de gekleurde strook op Profiel weg. |
-| K10 | **Hexcells op een staande iPad:** titel, tellers, tijd en online schuiven over elkaar (nagemeten op 820 en 744 breed). Murdoku met 130% en 150% tekst nalopen. |
+| K5 | *Klaar (#264).* **Eén telling voor "klaar":** de uitslag telt puzzels van je andere apparaat niet mee (iPhone "nog 5", iPad "nog 3"). |
+| K6 | *Klaar (#264).* **Tijden alleen naast elkaar bij hetzelfde bord** (B11, B12). Anders: "Aart maakte hem ook · Makkelijk". Geldt voor de uitslag en voor Home. |
+| K7 | *Klaar.* **Fouten en hints overal apart:** "Foutloos · 1 hint". Nu telt een puzzel met een hint in Alle cijfers wel als foutloos en op Home niet. |
+| K8 | *Klaar.* **Alle cijfers:** de langste reeks en de lopende reeks horen niet onder een gekozen periode; ze staan al bij de kalender op Profiel. |
+| K9 | *Klaar.* **Kleine teksten:** knop "Verder" op de uitslag wordt "Uitslag"; één zin op Puzzelen over wat voor je reeks telt; "Kleur vakjes tot een plaatje", "Foutmoment", "vrije vakjes" en "Vandaag puzzelde Peter" (op je eigen pagina) verbeteren; de gekleurde strook op Profiel weg. |
+| K10 | *In PR.* **Hexcells op een staande iPad:** titel, tellers, tijd en online schuiven over elkaar (nagemeten op 820 en 744 breed). Murdoku met 130% en 150% tekst nalopen. |
 
 ### Fase 3 — Samen dezelfde puzzel
 

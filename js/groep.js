@@ -76,8 +76,9 @@ const GROEP=(()=>{"use strict";
  const zelfKlaar=(D,t,d)=>D.rows.some(r=>r.uid===uid&&baseT(r)===t&&bordDag(r)===d)||(d===D.today&&!!myDone(d,t));
  const hideT=(D,t,d)=>(d===D.today||featOf(d)===t)&&!zelfKlaar(D,t,d);
  const verborgen=(D,r)=>r.uid!==uid&&!isFree(r)&&hideT(D,baseT(r),bordDag(r));
+ /* Fouten en hints staan overal los van elkaar: foutloos blijft foutloos, ook met een hint. */
  const resultaat=(D,r)=>{const z=D.q(r),t=baseT(r),h=HINTT.includes(t)&&z.hints>0?keer(z.hints,"hint","hints"):"";
-  return z.mist>0?`<span class="v-fout">${keer(z.mist,"fout","fouten")}${h?", "+h:""}</span>`:h?`<span class="v-hint">${h}</span>`:z.mist===0?'<span class="v-goed">foutloos</span>':""};
+  return[z.mist>0?`<span class="v-fout">${keer(z.mist,"fout","fouten")}</span>`:z.mist===0?'<span class="v-goed">foutloos</span>':"",h?`<span class="v-hint">${h}</span>`:""].filter(Boolean).join(", ")};
  const niveau=r=>{const t=baseT(r);if(isFree(r))return LVN[t]?LVL[diffGroup(freeLvl(r))]||"":"";const s=String(r.type).split(".")[1];return!s&&!(LVN[t]||[]).length?"":LVL[diffGroup(+(s||2))]||""};
  const bijzonder=r=>[isFree(r)?"vrij":"",niveau(r)==="Normaal"?"":niveau(r).toLowerCase(),!isFree(r)&&bordDag(r)!==r.date?"puzzel van "+datum(bordDag(r)):""].filter(Boolean).join(", ");
  const kort=(D,r)=>[secs(r)?fmt(secs(r)):"Klaar",bijzonder(r),resultaat(D,r)].filter(Boolean).join(", ");
@@ -136,13 +137,15 @@ const GROEP=(()=>{"use strict";
 
  /* ---- Alle cijfers ---- */
  function alleCijfers(D){
-  const inP=periode(D),rs=D.alle.filter(r=>inP(r.date)),t=telling(D,rs),reeks=samenOpRij(D),mensen=opNaam(D).map(x=>({x,t:telling(D,rs.filter(r=>r.uid===x.u)),lief:perSoort(rs.filter(r=>r.uid===x.u))[0]})).filter(m=>m.t.n);
-  return`<section class="v-hoofd v-cijfers"><div><p class="v-groot">${t.n?`${keer(t.n,"puzzel","puzzels")} ${IN[OPER]}`:"Hier is nog ruimte voor puzzels"}</p>${soort(t)?`<p class="v-zin">${soort(t)}</p>`:""}</div>${V.keuze("Periode","data-periode",PERIODES,OPER)}${V.feiten([...cijfers(t),...(reeks>1?[[reeks+" dagen","op rij met z’n allen"]]:[])])}</section>`+
+  const inP=periode(D),rs=D.alle.filter(r=>inP(r.date)),t=telling(D,rs),mensen=opNaam(D).map(x=>({x,t:telling(D,rs.filter(r=>r.uid===x.u)),lief:perSoort(rs.filter(r=>r.uid===x.u))[0]})).filter(m=>m.t.n);
+  return`<section class="v-hoofd v-cijfers"><div><p class="v-groot">${t.n?`${keer(t.n,"puzzel","puzzels")} ${IN[OPER]}`:"Hier is nog ruimte voor puzzels"}</p>${soort(t)?`<p class="v-zin">${soort(t)}</p>`:""}</div>${V.keuze("Periode","data-periode",PERIODES,OPER)}${V.feiten(cijfers(t))}</section>`+
    (t.n?`<div class="v-twee">${V.blok("Per puzzelsoort",V.balken(perSoort(rs)))}${V.blok("Per puzzelaar",V.lijst(mensen.map(({x,t,lief})=>`<button class="v-rij v-persoon" type="button" data-group-person="${x.u}">${V.avatar(x.u,x.nm)}<span class="v-rt"><b class="v-naam">${x.u===uid?"Jij":UX.esc(x.nm)}</b><span class="v-zacht">${keer(t.n,"puzzel","puzzels")}${lief&&t.n>1?", het liefst "+TYPES[lief[0]]:""}</span>${V.feiten(cijfers(t).slice(0,2))}</span><span class="v-ga">${V.lijnen(V.IC.rechts,18)}</span></button>`)))}</div>`:"")}
  /* Dagen op rij waarop iedereen die die week meedeed minstens één dagpuzzel maakte (minstens twee mensen). */
  function samenOpRij(D){const PL=new Set(D.rows.map(r=>r.uid+"|"+bordDag(r))),deed=(u,d)=>PL.has(u+"|"+d)||(u===uid&&d===D.today&&deedVandaag(D,u)),
    mee=d=>D.st.map(x=>x.u).filter(u=>[0,1,2,3,4,5,6].some(i=>PL.has(u+"|"+addDays(d,-i)))),samen=d=>{const a=mee(d);return a.length>1&&a.every(u=>deed(u,d))};
   let n=0,d=samen(D.today)?D.today:addDays(D.today,-1);while(n<400&&samen(d)){n++;d=addDays(d,-1)}return n}
+
+ const samenReeks=D=>{const n=samenOpRij(D);return n>1?`. Nu ${n} dagen op rij met z’n allen.`:""};
 
  /* ---- Alle dagen: een week tegelijk, zo ver terug als er resultaten zijn ---- */
  function alleDagen(D){
@@ -173,9 +176,10 @@ const GROEP=(()=>{"use strict";
    return V.uitklap("p"+s,OPEN==="p"+s,V.puzzel(s)+V.tekst(TYPES[s],tijden.length>1?`Gemiddeld ${fmt(Math.round(tijden.reduce((a,b)=>a+b,0)/tijden.length))}`:tijden.length?`In ${fmt(tijden[0])}`:"")+`<span class="v-zacht">${V.getal(n)} keer</span>`,
     perPuzzel(D,deze,zicht,c),V.kleur(TCOL[s]))};
   const laatst=alle.slice().sort(nieuwst).slice(0,5).map(r=>{const v=verborgen(D,r);return`<div class="v-rij">${V.puzzel(baseT(r))}<span class="v-rt"><b class="v-naam">${TYPES[baseT(r)]}</b><span class="v-zacht">${v?"Klaar":kort(D,r)}</span></span><span class="v-zacht">${wanneer(D,r.date)}</span></div>`});
-  const feit=[...(x.streak>1?[[x.streak+" dagen","nu op rij"]]:[]),...(x.best>1&&x.best>x.streak?[[x.best+" dagen","langste reeks"]]:[]),...cijfers(t)].slice(0,4),wie=UX.esc(x.nm);
-  return`<div class="v-pkop">${V.avatar(x.u,x.nm,{maat:"groot"})}<div><h1 class="v-titel">${eigen?"Alle cijfers":wie}</h1><p class="v-zacht">${eigen?"Van al je puzzels":M.character||UX.esc(GROUP_NAME||"Solo")}</p></div></div>
-   <section class="v-hoofd v-cijfers"><div><p class="v-groot">${t.n?`${keer(t.n,"puzzel","puzzels")} ${IN[OPER]}`:alle.length?"Kijk eens wat verder terug":"Nog geen puzzels gemaakt"}</p>${soort(t)?`<p class="v-zin">${soort(t)}</p>`:""}</div>${V.keuze("Periode","data-periode",PERIODES,OPER)}${t.n?V.feiten(feit):""}</section>
+  /* Reeksen gaan over alle tijd en staan dus niet onder de gekozen periode. Die van jezelf staan bij de kalender op je profiel. */
+  const reeks=eigen?"":[x.streak>1?`Nu ${x.streak} dagen op rij.`:"",x.best>1&&x.best>x.streak?`De langste reeks was ${x.best} dagen.`:""].filter(Boolean).join(" "),wie=UX.esc(x.nm);
+  return`<div class="v-pkop">${V.avatar(x.u,x.nm,{maat:"groot"})}<div><h1 class="v-titel">${eigen?"Alle cijfers":wie}</h1><p class="v-zacht">${eigen?"Van al je puzzels":M.character||UX.esc(GROUP_NAME||"Solo")}</p>${reeks?`<p class="v-zacht">${reeks}</p>`:""}</div></div>
+   <section class="v-hoofd v-cijfers"><div><p class="v-groot">${t.n?`${keer(t.n,"puzzel","puzzels")} ${IN[OPER]}`:alle.length?"Kijk eens wat verder terug":"Nog geen puzzels gemaakt"}</p>${soort(t)?`<p class="v-zin">${soort(t)}</p>`:""}</div>${V.keuze("Periode","data-periode",PERIODES,OPER)}${t.n?V.feiten(cijfers(t)):""}</section>
    <div class="v-twee">${t.n?V.blok("Per puzzel",V.lijst(perSoort(rs).map(rij))):""}<div class="v-kol">${M.moment?V.blok(M.moment.kind==="trend"?"Valt op":"Mooi moment",V.lijst([V.moment(M.moment.icon,M.moment.text,M.moment.kind==="trend"?"":hoofdletter(wanneer(D,M.moment.day)))])):""}${laatst.length?V.blok("Laatst gespeeld",V.lijst(laatst)):""}</div></div>`}
 
  /* ---- Kop, knoppen en navigatie ---- */
@@ -192,7 +196,7 @@ const GROEP=(()=>{"use strict";
   const groep=SCOREWHO==="all";setHomeSkin(groep?GROUP_STYLE:styleForPlayer(SCOREWHO));
   const k=groep?STYLE_ACCENTS[cleanStyle(GROUP_STYLE,"shared","orange").accent]:V.persoon(SCOREWHO),gnaam=UX.esc(GROUP_NAME||"Groepen"),bovenliggend=SCOREORIGIN==="maatje"?"Profiel":GSUB==="dagen"?"Alle dagen":GSUB==="cijfers"?"Alle cijfers":gnaam;
   const terug=!groep?V.terug("sBack",ADMIN_READONLY&&SCOREORIGIN!=="group"?"Beheer":bovenliggend):GSUB?V.terug("gBack",gnaam):ADMIN_READONLY?V.terug("sBack","Beheer"):"";
-  const inhoud=!groep?puzzelaar(D,false):GSUB==="dagen"?subkop("Alle dagen","Wie wat maakte, per dag")+alleDagen(D):GSUB==="cijfers"?subkop("Alle cijfers",D.st.length>1?"Van jullie samen en van iedereen apart":"Van al je puzzels in deze groep")+alleCijfers(D):kop(D)+overzicht(D);
+  const inhoud=!groep?puzzelaar(D,false):GSUB==="dagen"?subkop("Alle dagen","Wie wat maakte, per dag")+alleDagen(D):GSUB==="cijfers"?subkop("Alle cijfers",(D.st.length>1?"Van jullie samen en van iedereen apart":"Van al je puzzels in deze groep")+samenReeks(D))+alleCijfers(D):kop(D)+overzicht(D);
   h.innerHTML=pagina(k,terug+inhoud);koppel(h)}
 
  function koppel(h){
