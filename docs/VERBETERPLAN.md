@@ -2,11 +2,77 @@
 
 > **Operatie Bezemwagen**: de bezemwagen rijdt achteraan en veegt op wat is blijven liggen. Geen nieuwe functies, wel alles nalopen, opruimen en afmaken wat in de haast van de afgelopen weken is achtergebleven. Gebruik deze naam in branches, PR's en commits van dit plan, bijvoorbeeld `chatgpt/bezemwagen-D1-lettergroottes` of “Bezemwagen D1: vaste lettergroottes”.
 
-Status: plan, opgesteld 27 oktober 2026 op basis van `develop` v228.
+Status: plan van 27 oktober 2026, bijgewerkt op 24 december 2026. **De actuele stand en volgorde staan in hoofdstuk 0.**
 Eigenaar: Peter. Uitvoering: ChatGPT, Claude of allebei, stap voor stap.
 Eerst de app goed maken; pas daarna de App Store of nieuwe puzzels overwegen (hoofdstuk 13).
 
 Dit plan (Operatie Bezemwagen) bundelt alle bevindingen uit de review van 26–27 oktober: opmaak, kleur, iconen, bediening, Murdoku, hints, teksten, toegankelijkheid, snelheid en privacy. Voor het opruimen van de CSS verwijst het naar `docs/OPRUIMPLAN-VORMGEVING.md`; dat document blijft de gedetailleerde werkwijze voor die stappen.
+
+---
+
+## 0. Stand en volgorde vanaf 24 december 2026
+
+**Lees dit hoofdstuk eerst; het gaat vóór hoofdstuk 3.** Het visuele herontwerp (#249–#258) is klaar op `develop`. Daarna hebben drie controles naar de hele app gekeken: Claude, ChatGPT en een onafhankelijke Claude-chat (24 dec, develop `6d2fa0ca`). De punten hieronder zijn de samenvoeging. *Nagespeeld* of *nagerekend* betekent: door een tweede controle bevestigd.
+
+Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 dec). Eén stap per PR. Een andere maat of moeilijkheid van dagpuzzels gaat pas in op een datum minstens twee dagen na de release.
+
+### Fase 1 — Niets kwijtraken
+
+| ID | Wat | Bewijs | Klaar als |
+| --- | --- | --- | --- |
+| K1 | **Een oud bord overschrijft nieuwere zetten.** Na `showHome` blijft `S` het oude bord vasthouden en `persist()` (elke 3 s, en bij wegleggen) schrijft dat over de nieuwere stand uit de cloud heen, met een nieuwe `at`. Ook op main. | Nagespeeld: 12 zetten werden er 3 | Opslaan schrijft alleen het bord dat open is, en nooit over een nieuwere stand heen. Test met twee apparaten in CI. |
+| K2 | **Twee accounts op één apparaat lopen door elkaar.** `store`, `XS` en de voortgang zijn niet per account; `resync` stuurt ze daarna onder het nieuwe account op. | Nagespeeld (37 resultaten), in de code bevestigd | Lokale gegevens staan per speler. Bestaande gegevens blijven bij het account dat nu is ingelogd. |
+| K3 | **Offline afgemaakt en app gesloten: de groep ziet het nooit.** `resync` stuurt met `personalOnly`. | Nagespeeld, in de code bevestigd | Het resultaat komt later ook bij de groep, met de dag waarop het gemaakt is. |
+| K4 | **Profiel telt alleen de huidige groep.** Na toelating tot een groep staat er weer "Tijd voor je eerste puzzel". | Nagespeeld | Profiel en Alle cijfers tellen al je eigen puzzels. |
+
+### Fase 2 — Wat de app zegt, klopt
+
+| ID | Wat |
+| --- | --- |
+| K5 | **Eén telling voor "klaar":** de uitslag telt puzzels van je andere apparaat niet mee (iPhone "nog 5", iPad "nog 3"). |
+| K6 | **Tijden alleen naast elkaar bij hetzelfde bord** (B11, B12). Anders: "Aart maakte hem ook · Makkelijk". Geldt voor de uitslag en voor Home. |
+| K7 | **Fouten en hints overal apart:** "Foutloos · 1 hint". Nu telt een puzzel met een hint in Alle cijfers wel als foutloos en op Home niet. |
+| K8 | **Alle cijfers:** de langste reeks en de lopende reeks horen niet onder een gekozen periode; ze staan al bij de kalender op Profiel. |
+| K9 | **Kleine teksten:** knop "Verder" op de uitslag wordt "Uitslag"; één zin op Puzzelen over wat voor je reeks telt; "Kleur vakjes tot een plaatje", "Foutmoment", "vrije vakjes" en "Vandaag puzzelde Peter" (op je eigen pagina) verbeteren; de gekleurde strook op Profiel weg. |
+| K10 | **Hexcells op een staande iPad:** titel, tellers, tijd en online schuiven over elkaar (nagemeten op 820 en 744 breed). Murdoku met 130% en 150% tekst nalopen. |
+
+### Fase 3 — Samen dezelfde puzzel
+
+| ID | Wat |
+| --- | --- |
+| K11 | **Puzzel van de dag voor iedereen echt gelijk (B11):** altijd Normaal en op iPhone en iPad hetzelfde bord, in een maat die op beide past. Je andere dagpuzzels houden je eigen niveau en maat. Vervangt B1-O. |
+| K12 | **Star Battle op de iPhone:** op 8×8 met twee sterren bestaan maar twee oplossingen (nagerekend; 9×9 heeft er 664, 10×10 ruim 146.000). Normaal wordt 9×9, Moeilijk 10×10. Te makkelijke puzzels afkeuren. Vervangt S38. |
+| K13 | **Binair Normaal pittiger:** nu 40–42% ingevuld en op de iPhone gemiddeld 2 slimme stappen; naar ongeveer 30%, en puzzels die met alleen basisstappen lukken afkeuren. |
+| K14 | **Puzzels maken op de achtergrond:** Star Battle en Hexcells kunnen de app 1 tot 3 seconden laten stilstaan. |
+
+### Fase 4 — Aanschuiven
+
+| ID | Wat |
+| --- | --- |
+| K15 | **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. Tot die tijd klopt de tekst bij Uitnodigen niet; die gaat in fase 2 mee. |
+| K16 | **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. |
+| K17 | **Korte uitleg bij de eerste keer** van elke puzzel; nu heeft alleen Binair die. |
+| K18 | **Privacyverklaring (Q1)**, vóór er nieuwe families bij komen. |
+
+### Fase 5 — Laatste afwerking
+
+| ID | Wat |
+| --- | --- |
+| K19 | **Groepspagina:** het bijzonderste moment van vandaag wordt de kop; wie er was staat eronder. |
+| K20 | **Oude stijl weg** op `raadsels.html`, `verhaal.html` en het jaaroverzicht (Hexcells-icoon is daar zwart). Beheer leest nog oude resultaten. |
+
+### Daarna: spelen, dan de release
+
+1. Peter en Aart spelen twee weken op de testsite zonder nieuwe schermwijzigingen (E1).
+2. Release van alles in één keer. De naamregel van S43 en de regels van K15 gaan mee.
+
+### Na de release
+
+- **Murdoku Expert** met grotere borden en eigen regels per plek. Moeilijk is nu een sprong: bij 77% loop je met gewone stappen vast en moet je gaan uitproberen.
+- **Databaseverbruik** (#111): alleen nieuwe resultaten lezen, ongebruikte dagplannen niet meer ophalen. Ook nagaan hoe vol de opslag op het toestel wordt.
+- **Kleine wensen:** lijn om de vijf vakjes bij Nonogram (S37), terugvegen vanaf de rand (S20), vlaggetje "nog nodig" bij Murdoku (S10), cijfertoetsen voor kleuren (D6).
+- **Opruimen:** opslaan losmaken van het scherm in `core.js` (P4), Kakuro en Maak 24, Nonogram-plaatjes, `proef-layout.html`, ongebruikte CSS (O1).
+- **Hints** van Hexcells en de andere puzzels nalopen (T4, T5) en de uitleg inkorten (T2).
 
 ---
 
@@ -102,27 +168,27 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | G2 | Screenshots van het vangnet uit de hoofdgeschiedenis (eigen branch) | GitHub | – | vervallen: er zijn geen vastgelegde screenshots meer (zie F1) | |
 | S0 | Twee weken stabiliseren en verzamelen | proces | livegang | open | |
 | F0 | CSS-ratchet in Check Gepuzzellig: `!important`, herhaalde selectors, lettergroottes en kleuren kunnen alleen omlaag (eerste stap na de livegang, samen met #24) | techniek | livegang | gebouwd, live in v257, praktijkcontrole open | #28 |
-| F1 | Vangnet: schermvergelijking met `develop` (`test/visual/`), zonder vastgelegde screenshots; vervangt PR #21 | techniek | S0 | PR open | |
+| F1 | Vangnet: schermvergelijking met `develop` (`test/visual/`), zonder vastgelegde screenshots; vervangt PR #21 | techniek | S0 | **klaar: draait bij elke PR mee** (24 dec) | – |
 | F2 | Seed-script: typeformaat dagresultaten | techniek | F1 | open | |
 | F3 | Vóór de livegang: Klaar-icoon, hint-lampje iPhone, “Reeks: 1 dag”, terugknop hint “← Stap 2”, groepsteksten (v229) | zichtbaar | – | samengevoegd 27 okt, test Peter | #22 |
 | B1–B7 | Productbesluiten — zie `docs/BESLUITEN.md` | besluit (Peter) | – | klaar (27 okt) | |
-| B1-O | Onderzoek: één dagpuzzel voor telefoon en groot scherm? | onderzoek | B1 | open | |
+| B1-O | Onderzoek: één dagpuzzel voor telefoon en groot scherm? | onderzoek | B1 | **vervangen door K11** (24 dec) | – |
 | O1 | Dode CSS-regels weg | onzichtbaar | F1 | open | |
-| O2 | Dubbele CSS-regels samenvoegen, per onderdeel | onzichtbaar | O1 | open | |
-| O3 | CSS splitsen per onderdeel | onzichtbaar | O2 | open | |
-| D1 | Vaste lettergroottes, werkt goed bij zoomen ★ | zichtbaar | O3 | open | |
-| D2 | Kleuren en persoonlijke kleur ★ | zichtbaar | O3, B4 | open | |
-| D3 | Eén icoonset, emoji vervangen | zichtbaar | D2, B3 | open | |
-| D4 | Knoppen en bediening gelijktrekken | zichtbaar | D1, D2 | open | |
-| D5 | `!important` afbouwen | onzichtbaar | D4 | open | |
+| O2 | Dubbele CSS-regels samenvoegen, per onderdeel | onzichtbaar | O1 | **grotendeels klaar met het herontwerp (303 → 56 dubbele regels)** (24 dec) | #250–#258 |
+| O3 | CSS splitsen per onderdeel | onzichtbaar | O2 | **klaar: `app`, `vorm`, `rand`, `layout`** (24 dec) | #250–#254 |
+| D1 | Vaste lettergroottes, werkt goed bij zoomen ★ | zichtbaar | O3 | **klaar: zes lettergroottes, zie `VORMGEVING.md`** (24 dec) | #249–#254 |
+| D2 | Kleuren en persoonlijke kleur ★ | zichtbaar | O3, B4 | **klaar** (24 dec) | #249–#254 |
+| D3 | Eén icoonset, emoji vervangen | zichtbaar | D2, B3 | **klaar** (24 dec) | #249–#254 |
+| D4 | Knoppen en bediening gelijktrekken | zichtbaar | D1, D2 | **klaar** (24 dec) | #254, #255 |
+| D5 | `!important` afbouwen | onzichtbaar | D4 | **bezig: 359 → 52, de rest zit in de borden** (24 dec) | #250–#258 |
 | D6 | Sneltoetsen kleurennonogram: cijfers 1 t/m 4 kiezen de kleur (volgorde van de knoppen), zichtbaar op de knoppen; eerst nakijken welke toetsen al in gebruik zijn (Spatie wisselt stand, Kakuro 0–9). Vooral voor toetsenbord/muis; laag in de rij | nieuw (klein) | D4 | open (Peter 3 nov) | |
-| S1 | Home (zie ook S36: zelfde rij per puzzeltype, groepskaart als voorproefje van de puzzeltafel) | zichtbaar | D1–D4 | open | |
-| S2 | Groepspagina (iPhone eerst) ★ — gebouwd als puzzeltafel: Vandaag · Terugkijken · Puzzelaars (3 dec) | zichtbaar | D1–D4, B5 | gebouwd, praktijkcontrole open | #152, #153, #154 |
-| S3 | Klaar-kaart (zie ook S36: wie deed dezelfde puzzel, doorlink naar de puzzeltafel) | zichtbaar | D1–D4 | open | |
-| S4 | Murdoku-bord | zichtbaar | D1–D4 | open | |
-| S5 | Puzzelen-pagina | zichtbaar | D1–D4 | deels: eigen “← Home”-knop weg, kop gelijk aan Home | #67 |
-| S6 | Hexcells-bediening en tellers | zichtbaar | D4 | open | |
-| S7 | Puzzelmenu en hintpaneel | zichtbaar | D4 | open | |
+| S1 | Home (zie ook S36: zelfde rij per puzzeltype, groepskaart als voorproefje van de puzzeltafel) | zichtbaar | D1–D4 | **klaar** (24 dec) | #252, #257 |
+| S2 | Groepspagina (iPhone eerst) ★ — gebouwd als puzzeltafel: Vandaag · Terugkijken · Puzzelaars (3 dec) | zichtbaar | D1–D4, B5 | **klaar: opnieuw opgebouwd zonder tabs** (24 dec) | #250 |
+| S3 | Klaar-kaart (zie ook S36: wie deed dezelfde puzzel, doorlink naar de puzzeltafel) | zichtbaar | D1–D4 | **klaar; K5–K7 volgen** (24 dec) | #254, #255 |
+| S4 | Murdoku-bord | zichtbaar | D1–D4 | **klaar** (24 dec) | #258 |
+| S5 | Puzzelen-pagina | zichtbaar | D1–D4 | **klaar** (24 dec) | #253 |
+| S6 | Hexcells-bediening en tellers | zichtbaar | D4 | **klaar; staande iPad volgt in K10** (24 dec) | #254, #255 |
+| S7 | Puzzelmenu en hintpaneel | zichtbaar | D4 | **klaar** (24 dec) | #254 |
 | S8 | Navigatie (B2 = onderaan op iPhone) ★ **uitgebreid (Peter 4 nov):** de navigatiebalk blijft altijd zichtbaar op de hoofdschermen Home, Groepen en Profiel (nu verdwijnt hij bij Groepen en Profiel; vermoedelijk omdat die als scherm over de rest heen openen, eerst nakijken). iPhone onderaan, iPad bijvoorbeeld in de zijbalk (bestaat al in de breed-indeling). Samen met een **vaste paginastijl** (kop, marges, kaarten) zodat Groepen, Profiel en Home constanter ogen. Tijdens het puzzelen mag de balk weg (keuze Peter, nog open). Eerst schets | zichtbaar | D1–D4 | gebouwd (10 dec): één vaste balk `#appnav` voor Home, Puzzelen, Groepen en Profiel; iPhone onderaan, groot scherm bovenaan, overal dezelfde plek; weg tijdens het puzzelen | |
 | S9 | Foutmarkering: de rode vulling van een fout vakje lijkt op de rode kleur in het kleurennonogram en overschrijft wat je had ingevuld. Nu: de eigen kleur blijft, met arcering, rode rand en “!” (Peter 3 nov: eerder een ontwerpprobleem dan een bug) | ux | – | gebouwd, live in v257, praktijkcontrole open | #63 |
 | S10 | Murdoku: kaartje markeren als “nog nodig” volgens **B8** (27 okt): vlaggetje rechts op elk kaartje zet “nog nodig” aan of uit; tikken blijft afstrepen; afgestreept en nog nodig sluiten elkaar uit. Aanleiding (Peter 3 nov): een kaartje waarmee je al een persoon hebt geplaatst, maar dat je nog nodig hebt voor een andere (vlag in plaats van wegkruizen). Open bij het ontwerp: of Peter ook **deels afstrepen per aanwijzing** wil (dat is méér dan B8). Alleen op het eigen apparaat per puzzel bewaard, geen Firestore-wijziging. Eerst meten of een tik op een kaartje al iets doet. Samen met T3 | nieuw (klein) | D3, T3 | open (na de livegang) | |
@@ -131,7 +197,7 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S13 | iPhone-web-app: bovenrand Home (en volgens Peter 2 nov ook alle menupagina's) vervaagt (in Safari goed, als web-app niet; main wel goed). #29 (statusbalk-regel weg) loste het in de web-app níet op. Volgende verdachte: `#home` als eigen scrollcontainer van `100dvh` bovenop de veilige marge, waardoor de pagina zelf net te hoog wordt en iOS zijn vervaging toont | bug | – (na de livegang) | open | #29 (deel) |
 | S14 | Binair slepen: een sleep over een rij met groene (afgeronde) vakjes selecteert nu alleen de open vakjes; de hele rij moet geselecteerd worden en groen worden | bug/aanpassing | – | gebouwd, live in v257, praktijkcontrole open | #47 |
 | S15 | Opslagstatus (“Op dit apparaat bewaard”, “nog niet gedeeld”, “Opnieuw proberen”): niet meer als vaste regel in de kop; knop veroorzaakt een te hoge kop die over de puzzel valt. Besluit B9 | ux (besluit Peter) | B9 | gebouwd, live in v257, praktijkcontrole open (B9 = b) | #62 |
-| S16 | Profiel: vreemde balk over de volle breedte bovenaan (ook op iPad) | bug | – | open | |
+| S16 | Profiel: vreemde balk over de volle breedte bovenaan (ook op iPad) | bug | – | **vervallen: Profiel is opnieuw gebouwd** (24 dec) | #251, #255 |
 | S17 | Online-status tijdens het puzzelen: bij 1 persoon online de naam en de puzzelsoort, vanaf 2 personen “2 online” | nieuw (klein) | Q2 | gebouwd, live in v257, praktijkcontrole open | #68 |
 | S19 | Controleer: oordeel niet meer als banner over het bord; duidelijke groene of rode rand om het bord (±1,5 s), kleine melding met aantal (“Geen fouten tot nu toe ✓” / “3 fouten”), foute vakjes herkenbaar (S9) | ux | S9 | gebouwd, live in v257 en v258 (pil en rand), praktijkcontrole open (iPad staand: pil valt terug op over de titel) | #64 |
 | S18 | Binair: tekens schuiven een halve punt bij elke handeling in Safari (opgemeten in opname 2 nov); pop nu alleen op het teken (#49). Bevestigen op iPad; zo niet: kleur-overgang op alle vakjes | bug | – | #49 hielp niet: Peter ziet op iPad bij elke tik nog bewegende tekens (5 nov). Plan B gebouwd: geen schaal-pop meer in Binair, alleen doorzichtigheid; praktijkcontrole op iPad open | #49, PR 5 nov |
@@ -152,9 +218,9 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S32 | Favoriet-knop op Puzzels: na het opslaan gaf de afhandeling een ReferenceError (`h` niet gedefinieerd), dus knop en ster werden niet bijgewerkt. Gevonden met een no-undef-scan over alle scripts (verder schoon). Nu `$("#home")`. | Open (PR klaar) |
 | S33 | Vaste CI-check tegen verwijzingen naar niet-gedefinieerde variabelen (eslint no-undef over alle scripts in laadvolgorde + firebase.js). Had S30 (SCOREORIGIN) en S32 (`h`) automatisch gevonden. Vindt alleen dit soort fouten, geen fouten in bediening of synchronisatie. | Open (PR klaar) |
 | S35 | iPhone: bij een hoog bord (grote Hexcells) bleef er geen ruimte onder het bord voor de hinttekst en toonde de kaart alleen titel en knop (Peter 1 dec). Nu wordt het bord tijdelijk tot 60% kleiner zodat de tekst past (alleen niet-Murdoku). | Open (PR klaar) |
-| S36 | Puzzeltafel-stijl doortrekken naar persoonlijke pagina, Home, Klaar-kaart, Instellingen en nieuw-lid-flow (B12). Eerst gedeelde onderdelen, dan per pagina; zie §10 S36 | zichtbaar | S2, D1–D4, S28b | open (na de release; ontwerpkeuzes genomen 6 dec) | |
+| S36 | Puzzeltafel-stijl doortrekken naar persoonlijke pagina, Home, Klaar-kaart, Instellingen en nieuw-lid-flow (B12). Eerst gedeelde onderdelen, dan per pagina; zie §10 S36 | zichtbaar | S2, D1–D4, S28b | **klaar, op de nieuw-lid-flow na (K15, K16)** (24 dec) | #250–#257 |
 | S37 | Nonogram: om de 5 vakjes een duidelijkere lijn in het bord (en bij de aanwijzingen), zodat tellen makkelijker gaat (idee Peter 9 dec). Eerst bekijken wat de bestaande groepering (`dg0`–`dg4` in `js/core.js`) al doet. | zichtbaar | — | open (na release) | |
-| S38 | Star Battle 8×8 is soms te makkelijk: na één rijtje van 4 kruisjes aan de rand valt de helft van het bord weg (Peter 9 dec). Idee: de generator meet de moeilijkheid met de hint-technieken en verwerpt puzzels die bijna alleen met eenvoudige stappen op te lossen zijn of één grote "lawine" hebben. | zichtbaar | — | open (na release) | |
+| S38 | Star Battle 8×8 is soms te makkelijk: na één rijtje van 4 kruisjes aan de rand valt de helft van het bord weg (Peter 9 dec). Idee: de generator meet de moeilijkheid met de hint-technieken en verwerpt puzzels die bijna alleen met eenvoudige stappen op te lossen zijn of één grote "lawine" hebben. | zichtbaar | — | **vervangen door K12** (24 dec) | – |
 | S39 | Murdoku-hint rekende met mensen die nog niet op het bord stonden ("de rijen en kolommen van … zijn al bezet", melding Peter 10 dec). Opgelost: alleen geplaatste personen blokkeren een rij en kolom in de uitleg; "Dat is al X" bij een algemene aanwijzing zegt nu waarom. Tegelijk nieuwe regel m7 (vanaf 11 dec): wie óp een bank of bed zit, zit er niet naast; staat ook in de uitleg onder het bord. Vervolg: hintteksten korter (per persoon één reden, geen vakjes tellen) | zichtbaar | | gebouwd | |
 | S40 | Murdoku-hints korter en volgbaar (Peter 10 dec): duwtje is één vraag; uitleg hooguit drie regels, elk één reden ("dit, dus dat") met het aantal plekken dat overblijft, zonder tellen per ruimte; eigen kaartjes eerst, dan rijen/kolommen van geplaatste personen ("Rij 7 is al van Yara"), dan de rest; volledige hint alleen de conclusie in woorden; "Meer uitleg" weg bij Murdoku. Kiest bij meer dan drie stappen eerst iemand anders. Lange stel-dat-uitleg en paren ingekort | zichtbaar | S39 | gebouwd | |
 | S41a | Thema uit één kleur (B13): CSS-variabelen afgeleid van de persoonlijke kleur, licht zacht / donker getint, contrastcontrole, oranje met donkere knoptekst; groepsthema op groepsschermen; puzzelschermen met achtergrond van de puzzelsoort | zichtbaar | S8 | gebouwd (10 dec): beige/gele overschrijvingen en vaste kleurverlopen weg; achtergrond uit de themakleur (licht 7 %, donker 14 %), witte kaarten in licht, puzzelschermen 11 %/16 % in de kleur van de soort; Start-knoppen op Home in je eigen kleur met berekende knop- en tekstkleur (oranje donkere tekst). Knoppen op de puzzelschermen volgen in S41f | |
@@ -163,31 +229,31 @@ Status: *open* · *bezig* · *in review* · *klaar* · *geschrapt (reden)*
 | S41d | Groep · Vandaag-banner: samen gespeeld, Puzzel van de dag met vinkjes, Moment van de dag (B13) | zichtbaar | S41a | gebouwd | Ook: Recent (laatste 5 puzzels) op de persoonlijke pagina |
 | S41e | Home (opbouw gelijk, vaste kolommen, groepskaart + "Nog voor jou") in de nieuwe stijl (B13) | zichtbaar | S41a | gebouwd | Oude Home-CSS opgeruimd (−81 `!important`, −79 herhaalde blokken) |
 | S41e2 | Puzzelen (vaste rij per puzzel, Start rechts; dagniveau naar Profiel › Puzzelvoorkeuren) in de nieuwe stijl (B13) | zichtbaar | S41e | gebouwd | Tabs vervallen: favorieten + meer puzzels in één lijst; dagniveau in een eigen venster onder Profiel |
-| S41f | Puzzelschermen: bovenbalk, gereedschap, hintkaart en Klaar-kaart in de nieuwe stijl; bord ongewijzigd (B13) | zichtbaar | S41a | in PR (ontwerp goedgekeurd 12 dec) | Kop plat met “‹ Home”, puzzelicoon, naam en niveau; op de iPhone de tijd achter het niveau (tik op de titel = tijd tonen/verbergen, keuze blijft onthouden). Gereedschap plat; actieve stand houdt de puzzelkleur (kruisje donker), achtergrond kleurt mee met de inktstand. Hintkaart en Klaar-kaart in de kaartstijl van de panelen; Klaar-kaart met tijd (alleen als je de tijd toont), groep in vaste kolommen en alleen de open dagpuzzels. |
+| S41f | Puzzelschermen: bovenbalk, gereedschap, hintkaart en Klaar-kaart in de nieuwe stijl; bord ongewijzigd (B13) | zichtbaar | S41a | **klaar: vervangen door het herontwerp** (24 dec) | #254 |
 | S42 | Vervagende bovenrand terug op de iPad na een venster (bijv. Willekeurig puzzelen). Oorzaak: `#statusfill` lag op de laagste laag; het halfdoorzichtige venster en de halfdoorzichtige navigatiebalk lagen erboven, dus iOS zag iets doorzichtigs bovenaan. | zichtbaar | — | gebouwd | `#statusfill` op de hoogste laag, vensters één lager; navigatiebalk egaal en het vlak erboven in dezelfde kleur. Peter controleert in de web-app. |
 | S43 | Naam wijzigen: andere leden zagen de oude naam. Oorzaak: alleen `profiles` werd bijgewerkt; andere leden lezen de naam uit `groups/{g}/members/{p}`, en de regels lieten een speler daar zijn naam niet wijzigen. | zichtbaar | — | gebouwd | Regel: eigen lidmaatschap alleen `displayName`/`updatedAt`; naam opslaan schrijft profiel, speler en alle lidmaatschappen in één batch. Regel gaat met de release naar productie. |
-| S41g | Ontwerp aanvullen: instellingenpanelen (Naam, Mijn stijl, Account, Groepsinstellingen) en één uitklapvorm voor de hele app | zichtbaar | — | open | Eerst laten zien, dan bouwen |
+| S41g | Ontwerp aanvullen: instellingenpanelen (Naam, Mijn stijl, Account, Groepsinstellingen) en één uitklapvorm voor de hele app | zichtbaar | — | **klaar** (24 dec) | #251, #254 |
 | S41h | Instellingen op de plek zelf (paneel van onderen of in de regel); oude schermen Profiel en Groepsinstellingen weg; alle vensters (o.a. Willekeurig puzzelen) in de nieuwe vorm | zichtbaar | S41g | gebouwd | Deel 1 gebouwd: één paneelvorm voor alle vensters (iPhone van onderen, groot scherm midden), Willekeurig puzzelen en Puzzelvoorkeuren in de nieuwe vorm. Deel 2 gebouwd: Naam in de regel, Online zichtbaar als schakelaar, Mijn stijl en Account als paneel, Uitloggen direct; oud scherm Profiel (`#authaccount`) weg, `firebase.js` geeft `PD_AUTH.saveName/saveStyle/account`. Deel 3 gebouwd: Groepsinstellingen als pagina (alleen beheerders), groep kiezen/deelnemen/nieuwe groep als paneel voor iedereen; oud scherm `#groupaccount` weg, `firebase.js` geeft `PD_GROUP`. |
 | S41i | Persoonlijke pagina naar het ontwerp: vlak in de kleur van de persoon, periode via "deze maand ⌄", Per puzzel met laatste keren, Recent | zichtbaar | S41g | gebouwd | Tabs Dag/Week/… vervangen door keuzeknop; Per puzzel toont de laatste keren in de nieuwe uitklapvorm; oude statistiekkaarten en 11 kB CSS weg |
 | S41j | Groepspagina naar het ontwerp: Vandaag (banner in kleur, Iedereen vandaag, Puzzel van de dag, Net opgelost), Terugkijken, Puzzelaars | zichtbaar | S41g | klaar na deel 3 (Puzzelaars) | Puzzelaars: vlak met periode, groepsreeks en foutloos van de groep; puzzelaars als lijst (aantal, foutloos, zonder hint, reeks, meest gespeeld); mooie momenten (snelste tijd bij gelijke soort en niveau, foutloos op rij, voor het eerst een soort). Terugkijken: vlak met deze/vorige week en staafjes in de groepskleur, dagen als lijsten met de uitklapvorm, samen gespeeld per dag; persoonsknoppen weg, groepsreeks alleen nog bij Puzzelaars. Kop: groepsnaam ⌄, aantal puzzelaars, tandwiel. Vandaag: vlak in de groepskleur, Iedereen vandaag met vaste kolommen en de uitklapvorm, Puzzel van de dag en Net opgelost als lijst, iPad in twee gelijke kolommen. Oude CSS opgeruimd (ook de vierkante terugknop op de persoonlijke pagina). |
-| S41k | Uitklapper op Home (dagpuzzels) in de nieuwe uitklapvorm | zichtbaar | S41g | in PR | ⓘ vervangen door de uitklappijl (draait en kleurt mee als hij open is). Het vlak toont wie hem deed met vaste kolommen (naam, tijd, fouten/hints/foutloos) en wie nog niet; geen pijl als er niemand anders is. Rij aantikken start nog steeds de puzzel. Oude dagdetail-CSS weg; markeringen gedeeld via markHtml. |
+| S41k | Uitklapper op Home (dagpuzzels) in de nieuwe uitklapvorm | zichtbaar | S41g | **klaar: vervangen door het herontwerp** (24 dec) | #252 |
 | S29 | iPhone: de uitslag van Controleren ("Tot nu toe goed") liep over de Home-knop als er iemand online was, omdat de bovenbalk dan te weinig ruimte had (minimumbreedte 80 px). Nu kiest placeCheckMsg de langste tekstvariant die past (volledig, "✓ Goed" of alleen "✓"/"⚠ n"). Gecontroleerd op iPhone-breedtes in de testomgeving; echte iPhone nog door Peter te bekijken. | Open (PR klaar) |
 | S31 | Nieuwe gebruikers zien de app bij het eerste openen ingezoomd en kunnen moeilijk uitzoomen (melding Peter 9 nov). Eerste hypothese (invoervelden < 16 px) gemeten en onjuist: login/onboarding-velden zijn al 16 px, alleen het uitnodigingsveld is 11 px (PR #104 gesloten). Eerst gegevens verzamelen: Safari of beginscherm, welke pagina, screenshot, iOS-versie. | zichtbaar | – | open (onderzoek) | |
-| N1 | Nieuw-lid-proces en groepsdeel herontwerpen. Nu: uitnodigen → inloggen → daarna goedkeuring door Peter of groepsbeheerder (Peter 9 nov: te veel stappen, "een beetje overdreven"). Ontwerpvragen: vervalt de goedkeuring als iemand een uitnodiging/code heeft? Wat doet een uitnodiging precies (link, code, e-mail)? Wie mag uitnodigen? Wat als een uitnodiging uitlekt (intrekken, verloopt, max. gebruik)? Wat ziet iemand direct na het inloggen? Hoort daar ook het groepsdeel (groepspagina, beheer, Murdoku-cast door alle leden, concurrent spelen) bij? Raakt Firestore-rules en Functions: alleen na ontwerpbesluit en Peters akkoord per productiestap; niet tijdens het stabiliseren. Ontwerprichting sinds 6 dec: “aanschuiven bij de tafel” (zie S36). | besluit + bouw | B-besluit, E1 | idee | |
-| T1 | Woordenlijst doorvoeren, jargon weg | tekst | B1-O, S1–S7 | open | |
+| N1 | Nieuw-lid-proces en groepsdeel herontwerpen. Nu: uitnodigen → inloggen → daarna goedkeuring door Peter of groepsbeheerder (Peter 9 nov: te veel stappen, "een beetje overdreven"). Ontwerpvragen: vervalt de goedkeuring als iemand een uitnodiging/code heeft? Wat doet een uitnodiging precies (link, code, e-mail)? Wie mag uitnodigen? Wat als een uitnodiging uitlekt (intrekken, verloopt, max. gebruik)? Wat ziet iemand direct na het inloggen? Hoort daar ook het groepsdeel (groepspagina, beheer, Murdoku-cast door alle leden, concurrent spelen) bij? Raakt Firestore-rules en Functions: alleen na ontwerpbesluit en Peters akkoord per productiestap; niet tijdens het stabiliseren. Ontwerprichting sinds 6 dec: “aanschuiven bij de tafel” (zie S36). | besluit + bouw | B-besluit, E1 | **wordt K15 en K16** (24 dec) | – |
+| T1 | Woordenlijst doorvoeren, jargon weg | tekst | B1-O, S1–S7 | **bezig: 20 plekken over; deel in K9** (24 dec) | – |
 | T2 | Uitleg per puzzel inkorten | tekst | T1 | open | |
-| T3 | Hints Murdoku herschrijven ★ | tekst | T1 | open | |
+| T3 | Hints Murdoku herschrijven ★ | tekst | T1 | **klaar met S40** (24 dec) | – |
 | T4 | Hints Hexcells herschrijven | tekst | T3 | open | |
 | T5 | Hints overige puzzels en herhaling korter | tekst | T3 | open | |
 | P1 | Alleen actieve puzzels laden | techniek | O3 | open | |
-| P2 | Snelheid op trage telefoon | techniek | P1 | open | |
+| P2 | Snelheid op trage telefoon | techniek | P1 | **wordt K14** (24 dec) | – |
 | P3 | Visuele controle sneller in GitHub | techniek | F1 | open | |
 | P4 | `core.js` opsplitsen bij aanraking | techniek | doorlopend | open | |
 | G3 | `proef-layout.html` niet meer committen | GitHub | F1 | open | |
 | G4 | Documentatie: archief, overzicht en README | GitHub | F1 | open | |
 | G5 | Workflows bijwerken (Node 24-acties, vaste Ubuntu-versie) | GitHub | F1 | open | |
 | G6 | Versienummer niet meer per PR ophogen: testdeploy stempelt `vN-bBOUW`, `scripts/bump-version.mjs` verhoogt het bronnummer bij een release | GitHub | – | gebouwd, live in v257, praktijkcontrole open | #66 |
-| Q1 | Privacyverklaring | tekst | – | open | |
+| Q1 | Privacyverklaring | tekst | – | **wordt K18** (24 dec) | – |
 | Q2 | Online-status uit te zetten | zichtbaar | D4 | gebouwd, live in v257, praktijkcontrole open (per apparaat bewaard) | #68 |
 | Q3 | Namen en merken op een rij | besluit | – | open | |
 | R1 | Rekenraadsels: kilometerteller gevarieerder (nu bijna altijd 100 km; vaker een 9 in het midden of zes cijfers) | rekenraadsels | – (na de livegang, los van Bezemwagen: alleen `raadsels.html`) | gebouwd, wacht op Peters merge en test op iPad/iPhone | |
@@ -684,7 +750,7 @@ Dit zijn oplossingen die werken en gemeten zijn, maar de oorzaak niet helemaal w
 | Plek van de Controleer-melding uitrekenen met JavaScript (`placeCheckMsg`, S19c, #69) | `js/core.js` | Meet de balk en valt op smalle iPad terug op over de titel; eigenlijk een ontwerpkwestie. | S5 en D4 (puzzelkop met vaste plek voor meldingen) |
 | Ring en foutmarkering omzeilen `!important` (outline i.p.v. box-shadow; hatch met `!important`) | `css/app.css` (`.c.bad`, ring-keyframes) | Bestaande `!important`-regels vergen een omweg. | D5 (`!important` afbouwen) |
 | Open vraag, geen pleister: hele Star Battle-puzzel verdwijnt in één keer na undo (opname 3 nov) | – | Niet nagebootst; mogelijk dezelfde oorzaak als S21, niet bewezen. | Opname + meting op een toestel, daarna beslissen |
-| Onderzoeksvraag uit onafhankelijke review (4 nov), nog niet aangetoond: `persist()` (elke 3 s) bewaart ook de speeltijd (`el`), waardoor de stand steeds als gewijzigd telt en een nieuwere opslagtijd krijgt, ook zonder zet. Bij dezelfde puzzel op twee apparaten kan een stil apparaat mogelijk voortgang van het spelende apparaat overschrijven | `persist`, `cloudPushProgress` in `js/core.js` | Gerichte test op twee apparaten in de testomgeving (alleen meten, productiegegevens ongemoeid); pas bij een aangetoond probleem een reparatie-PR: een echte bordwijziging onderscheiden van het verstrijken van de speeltijd | Eerste test na v258, vóór nieuwe functies |
+| **Aangetoond op 24 dec, zie K1** (de oorzaak bleek het oude bord dat op Home open blijft). Oorspronkelijke vraag (4 nov): `persist()` (elke 3 s) bewaart ook de speeltijd (`el`), waardoor de stand steeds als gewijzigd telt en een nieuwere opslagtijd krijgt, ook zonder zet. Bij dezelfde puzzel op twee apparaten kan een stil apparaat mogelijk voortgang van het spelende apparaat overschrijven | `persist`, `cloudPushProgress` in `js/core.js` | Gerichte test op twee apparaten in de testomgeving (alleen meten, productiegegevens ongemoeid); pas bij een aangetoond probleem een reparatie-PR: een echte bordwijziging onderscheiden van het verstrijken van de speeltijd | Eerste test na v258, vóór nieuwe functies |
 | Reads groeien mee met de geschiedenis: luisteraars voor persoonlijke en groepsresultaten zonder beperking tot recent; `loadGroupPlans` haalt alle gedeelde dagplannen op; `pollNu` elke 45 s | `js/firebase.js`, `js/core.js` | Eerst meten (v258 over meerdere dagen, automatische leestest: opstarten, tien minuten niets doen, wisselen tussen apparaten, groeiende historie); dan beslissen over reads stap 2 | Na meting; bij Home/Groepen-ontwerp (S1/S2) rond recente resultaten ontwerpen |
 
 ---
