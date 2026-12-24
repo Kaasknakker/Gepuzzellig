@@ -1158,33 +1158,46 @@ const solCur=p=>{const c=Array(p.N*p.N).fill(-1);p.sol.forEach((cell,s)=>{c[cell
 const murM=p=>({N:p.N,V:p.V,reg:p.reg,obj:p.obj.map(t=>t?{t}:null),gc:p.gc,sx:p.gen,fl:p.fl,gr:p.gr,oid:p.nx?murOid(p.N,p.mo||{}):null});
 const murTok=(p,s,dark)=>s===p.V?`<span class="tok vt">${murTag(p,s)}</span>`:`<span class="tok" style="background:hsl(${MHUE[s]},62%,${dark?"50%":"45%"})">${murTag(p,s)}</span>`;
 const murBlocked=(p,i)=>!!p.obj[i]&&!MOBJ[p.obj[i]].seat;
+/* Vloerkleuren van het bord [tint, verzadiging]: buiten vast (gras is groen, zand is geel), binnen steeds een andere rustige tint.
+   Een kamer krijgt de tint die het meest verschilt van zijn buren en nog niet gebruikt is. Alleen uiterlijk: de puzzel verandert er niet door. */
+const MBUITENKLEUR={Meertje:[165,26],Vijver:[170,26],Kampeerveld:[100,30],Kampvuurplek:[90,28],Grasveld:[100,30],Tuin:[104,30],Bos:[118,26],Beeldentuin:[108,28],Strandje:[42,52],Speeltuin:[42,52],Parkeerplaats:[215,10],Perron:[34,20]},
+ MBINNENKLEUR=[[34,46],[205,38],[340,34],[150,28],[265,30],[16,50],[60,38],[185,30]];
+function murKleuren(p){const N=p.N,K=p.rooms.length,buur=Array.from({length:K},()=>new Set()),uit=p.rooms.map(r=>MBUITENKLEUR[r]);
+ p.reg.forEach((k,i)=>{for(const j of[i%N<N-1?i+1:-1,i+N])if(j>=0&&j<N*N&&p.reg[j]!==k){buur[k].add(p.reg[j]);buur[p.reg[j]].add(k)}});
+ const ver=(a,b)=>{const d=Math.abs(a[0]-b[0]);return Math.min(d,360-d)};
+ for(let k=0;k<K;k++)if(!uit[k])uit[k]=MBINNENKLEUR.map((c,n)=>[Math.min(60,...[...buur[k]].filter(b=>uit[b]).map(b=>ver(c,uit[b])))-(uit.includes(c)?100:0)-n/10,c]).sort((a,b)=>b[0]-a[0])[0][1];
+ return uit}
+/* De muren als één doorlopende lijn over het bord, zonder inkepingen op de kruispunten. */
+function murMuren(p,ms){const N=p.N;let d="";p.reg.forEach((k,i)=>{const r=i/N|0,c=i%N;if(c<N-1&&p.reg[i+1]!==k)d+=`M${(c+1)*ms} ${r*ms}v${ms}`;if(r<N-1&&p.reg[i+N]!==k)d+=`M${c*ms} ${(r+1)*ms}h${ms}`});
+ return`<svg class="muren" viewBox="0 0 ${N*ms} ${N*ms}" aria-hidden="true"><path d="${d}" stroke-width="${Math.max(3.5,ms*.055).toFixed(1)}"/></svg>`}
 let MURFIX=0,MURMS=0,murLastTap=null;
 function rMur(){if(S._murMS){MURFIX=0;MURMS=S._murMS;rMur0();return}MURFIX=0;MURMS=0;rMur0();if(!PHONE&&$("#stage").clientWidth>=640){const ov=$("#mur").getBoundingClientRect().bottom-(innerHeight-12);if(ov>2){MURFIX=Math.ceil(ov/S.p.N)+1;MURMS=0;rMur0()}}S._murMS=MURMS}
 function rMur0(){const p=S.p,N=p.N,m=$("#mur");m.innerHTML="";S.mcells=[];const dark=isDark();
  const top=m.getBoundingClientRect().top+(window.scrollY||0),sw=$("#stage").clientWidth,wide=sw>=640;
  const pbh=$("#pbot")?$("#pbot").offsetHeight:0,availH=innerHeight-(m.getBoundingClientRect().top)-pbh-HINTPAD;
  const ms=MURMS|| (PHONE?Math.max(HINTPAD?20:30,Math.min(Math.floor((sw-8)/N),Math.floor(HINTPAD?(availH-14)/N:availH*.55/N))):Math.max(40,Math.min(100,wide?Math.min(Math.floor((availBot()+14-top-165)/N)-MURFIX,Math.floor((sw-330)/N)):Math.floor((sw-8)/N))));MURMS=ms;
- const main=document.createElement("div");main.id="mmain";const g=document.createElement("div");g.id="mgrid";g.style.gridTemplateColumns=`repeat(${N},${ms}px)`;g.style.setProperty("--ms",ms+"px");g.style.setProperty("--th",p.th!=null?p.th:215);
+ const main=document.createElement("div");main.id="mmain";const g=document.createElement("div");g.id="mgrid";g.style.gridTemplateColumns=`repeat(${N},${ms}px)`;g.style.setProperty("--ms",ms+"px");
  const first=[],vert=[];{/* Naam van de ruimte op een plek waar hij past: het eerste vakje met genoeg ruimte naar rechts (anders het breedste stuk). */
-  const fs=Math.max(10,ms*.16),runOf=i=>{let n=1;while(i%N+n<N&&p.reg[i+n]===p.reg[i])n++;return n},best=[];
-  p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.75+10)/ms),run=runOf(i),sc=Math.min(run,need);if(best[k]===undefined||sc>best[k]){best[k]=sc;first[k]=i}});
+  const fs=Math.max(11,ms*.15),runOf=i=>{let n=1;while(i%N+n<N&&p.reg[i+n]===p.reg[i])n++;return n},best=[];
+  p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.62+22)/ms),run=runOf(i),sc=Math.min(run,need);if(best[k]===undefined||sc>best[k]){best[k]=sc;first[k]=i}});
   /* Past de naam nergens naast elkaar (smalle strook), zet hem dan rechtop langs de strook. */
-  const dn=i=>{let n=1;while(i+n*N<N*N&&p.reg[i+n*N]===p.reg[i])n++;return n};p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.75+10)/ms);if(best[k]<need&&dn(i)>Math.max(best[k],vert[k]||0)){vert[k]=dn(i);first[k]=i}})}
- const thick=(p.scene?"4px":"2.5px")+" solid var(--fg)",thin="1px solid color-mix(in srgb,var(--fg) "+(p.scene?26:16)+"%,transparent)",edge=(i,j)=>p.reg[j]!==p.reg[i]?thick:thin;
+  const dn=i=>{let n=1;while(i+n*N<N*N&&p.reg[i+n*N]===p.reg[i])n++;return n};p.reg.forEach((k,i)=>{const need=Math.ceil((p.rooms[k].length*fs*.62+22)/ms);if(best[k]<need&&dn(i)>Math.max(best[k],vert[k]||0)){vert[k]=dn(i);first[k]=i}})}
+ const kleur=murKleuren(p);
  const murCont=new Set();if(p.mo)for(const s in p.mo){const[dr,ln]=p.mo[s];for(let a=1;a<ln;a++)murCont.add(+s+a*(dr==="v"?N:1))}
  for(let i=0;i<N*N;i++){const k=p.reg[i],r=i/N|0,c=i%N,d=document.createElement("div");d.className="mc";d.dataset.i=i;
-  d.style.backgroundColor=`hsl(${p.hues?p.hues[k]:HUES[k]},${dark?Math.min(30,p.sats&&p.sats[k]!=null?p.sats[k]:30)+"%,30%":(p.sats&&p.sats[k]!=null?p.sats[k]:50)+"%,87%"})`;if(p.scene)d.classList.add("tx-"+murTex(p.rooms[k]));
-  {const gt=p.obj[i]==="water"||p.obj[i]==="boot"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=["","hsl(28,22%,","hsl(45,60%,","hsl(200,55%,"][gt]+(dark?["","36%)","30%)","30%)"][gt]:["","62%)","80%)","70%)"][gt])}}
+  d.style.backgroundColor=`hsl(${kleur[k][0]} ${dark?Math.round(kleur[k][1]*.6)+"% 25%":kleur[k][1]+"% 89%"})`;d.style.setProperty("--th",kleur[k][0]);if(p.scene)d.classList.add("tx-"+murTex(p.rooms[k]));
+  {const gt=p.obj[i]==="water"||p.obj[i]==="boot"?3:p.gr?p.gr[i]:0;if(gt){d.classList.remove("tx-"+murTex(p.rooms[k]));d.classList.add(["","tx-pad","tx-zand","tx-water"][gt]);d.style.backgroundColor=(dark?["","hsl(30 10% 34%)","hsl(42 26% 30%)","hsl(203 38% 32%)"]:["","hsl(34 24% 76%)","hsl(42 50% 82%)","hsl(200 52% 76%)"])[gt]}}
   if(p.fl&&p.fl[i]){const id=p.fl[i];d.classList.add("rug");/* Eén kleed over alle vakjes, getekend vanuit het vakje linksboven. */
    if(!(r>0&&p.fl[i-N]===id)&&!(c>0&&p.fl[i-1]===id)){let w=1,h=1;while(c+w<N&&p.fl[i+w]===id)w++;while(r+h<N&&p.fl[i+h*N]===id)h++;const g=document.createElement("span");g.className="rugo"+(h>w?" vr":"");g.style.setProperty("--rw",w);g.style.setProperty("--rh",h);d.append(g)}}
   /* Geen eigen buitenmuur: de gekleurde rand om het bord is de buitenkant (zoals bij alle puzzels). */
-  d.style.borderTop=r===0?"0":edge(i,i-N);d.style.borderBottom=r===N-1?"0":edge(i,i+N);d.style.borderLeft=c===0?"0":edge(i,i-1);d.style.borderRight=c===N-1?"0":edge(i,i+1);
+  if(r)d.classList.add("lb");if(c)d.classList.add("ll");
   if(first[k]===i){const l=document.createElement("span");l.className="rl";l.textContent=p.rooms[k];l.title=p.rooms[k];if(vert[k]){l.classList.add("vv");l.style.maxHeight=(vert[k]*ms-8)+"px"}else{let run=1;while(c+run<N&&p.reg[i+run]===k)run++;l.style.maxWidth=(run*ms-8)+"px"}l.style.overflow="hidden";d.append(l)}
   const t=p.obj[i];if(t&&MOBJ[t].ground){d.classList.add("blk")}else if(t){if(p.scene&&!MOBJ[t].seat)d.classList.add("oc");if(!MOBJ[t].seat)d.classList.add("blk");if(!murCont.has(i)){const e=document.createElement("span"),lo=p.mo&&p.mo[i];const vt=lo&&lo[0]==="v"&&t==="tafel";e.className="ob ot-"+t+(MOBJ[t].seat?" seat":" blk")+(lo?" long"+(vt?" vt":lo[0]==="v"?" v":"")+(lo[2]?" f":""):"");if(lo){e.style.setProperty("--ln",lo[1]);e.innerHTML=murLongIcon(t,lo[1],["gras","zand","steen"].includes(murTex(p.rooms[k])),vt)}else e.innerHTML=murIcon(t,p.scene);e.title=MOBJ[t].n;d.append(e)}}
   const x=document.createElement("span");x.className="mx";x.textContent="×";d.append(x);
   const sl=document.createElement("span");sl.className="slot";d.append(sl);S.mcells[i]=d;g.append(d)}
- main.append(g);const pal=document.createElement("div");pal.id="mpal";
- p.ppl.forEach((nm,s)=>{const b=document.createElement("button");b.className="pb";b.dataset.s=s;b.innerHTML=`${murTok(p,s,dark)}<b>${nm}</b>${s===p.V?uic("slachtoffer"):""}`;pal.append(b)});
+ [[0,"TopLeft"],[N-1,"TopRight"],[N*N-N,"BottomLeft"],[N*N-1,"BottomRight"]].forEach(([i,h])=>{S.mcells[i].style["border"+h+"Radius"]="14px"});
+ g.insertAdjacentHTML("beforeend",murMuren(p,ms));main.append(g);const pal=document.createElement("div");pal.id="mpal";
+ p.ppl.forEach((nm,s)=>{const b=document.createElement("button");b.className="pb";b.dataset.s=s;b.style.setProperty("--pk",s===p.V?"#4a4a52":`hsl(${MHUE[s]} 62% 36%)`);b.innerHTML=`${murTok(p,s,dark)}<b>${nm}</b>${s===p.V?uic("slachtoffer"):""}`;pal.append(b)});
 
  pal.style.maxWidth=Math.max(ms*N,300)+"px";main.append(pal);
  const used=[...new Set(p.obj.filter(Boolean))],st=used.filter(t=>MOBJ[t].seat),bl=used.filter(t=>!MOBJ[t].seat);
