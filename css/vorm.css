@@ -77,6 +77,7 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
 .v-vandedag .pvdart{width:148px;height:148px}
 .v-pagina .v-vandedag .v-uit{flex-basis:100%}
 .v-vandedag .v-uitin{margin:0;background:var(--card)}
+.v-vandedag .v-uitin>.v-naam{display:none}
 .v-actie{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
 .v-ook{display:flex;align-items:center;gap:8px;min-width:0}
 .v-ook .v-stapel .v-av{border-color:var(--k-vlak)}
@@ -123,16 +124,20 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
 
 /* Home */
 .v-home{--p-tekst:var(--k-tekst)}
-.v-homevlak{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.v-homevlak{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+.v-homevlak:has(.v-knop[aria-expanded=true]){align-items:start}
+.v-homeonder:empty{display:none}
 [data-save-anchor]{display:none}
-@media(max-width:1000px){.v-homevlak{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.v-dag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.v-dag{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .v-logo{display:none;align-items:center;gap:8px;font-size:17px;line-height:22px;font-weight:800}
 .v-pil{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 16px;border:1px solid var(--v-lijn);border-radius:999px;background:var(--card);font-weight:800}
 .v-pil svg{color:var(--k-tekst)}
 .v-hsamen{display:flex;flex-direction:column;gap:12px}
 .v-hsamen .v-rij{padding:8px 0}
 .v-hsamen .v-knop{align-self:flex-start}
+.v-laatst{display:flex;flex-direction:column}
 .v-iconen{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;flex:none;max-width:64px}
+.v-laatst .v-iconen{max-width:none}
 .v-rest{display:flex;flex-wrap:wrap;gap:8px}
 .v-rest.vaag{padding-top:12px;border-top:1px solid var(--v-lijn)}
 .v-rest.vaag .v-av{opacity:.45}
@@ -267,7 +272,7 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
  .v-pagina .v-niveaus button{flex-direction:row;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px}
  .v-kies .v-keuze{align-self:stretch}
  .v-hoofd .v-knoppen{flex-direction:row-reverse;justify-content:flex-end}
- .v-homevlak,.v-homevlak>.v-kol{display:contents}
+ .v-homevlak,.v-homeonder{display:contents}
  .v-hsamen{order:1}.v-hverder{order:2}.v-hraadsel{order:3}
  .v-homekop{flex-wrap:wrap;gap:12px}.v-homekop>div{flex-basis:100%;order:1}
  .v-logo{display:flex;flex:1}
