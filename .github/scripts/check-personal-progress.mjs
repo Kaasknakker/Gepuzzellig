@@ -66,4 +66,5 @@ x.baseT=r=>r.type.split('.')[0];vm.runInContext(section(core,'function allRows('
  assert.ok(n<fullN,'tweede ronde leest niet alles opnieuw ('+n+' van '+fullN+')');assert.ok(before>=20,'volledig overzicht blijft beschikbaar');
  await api.saveProgress({uid:'me',ck:'nieuw',entry:{k:'p:star.2',at:Date.now(),pc:20,seed:'z'}});n=0;const after=await api.getProgress(group,'me');
  assert.equal(after.nieuw&&after.nieuw.seed,'z','nieuwe voortgang komt binnen via de bijgewerkte documenten');assert.ok(n<fullN,'ook dan geen volledige ronde');f.getDocsFromServer=real}
+assert.match(fs.readFileSync('js/profiel.js','utf8'),/D=G\.gegevens\(true\)/,'Profiel telt ook puzzels van buiten de huidige groep (K4)');
 console.log('OK: deletion/reload/legacy, stale save, newer restart, offline retry, account-scoped markers, group/solo progress and completion, result deduplication and bounded social view.');
