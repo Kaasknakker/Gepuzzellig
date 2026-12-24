@@ -40,6 +40,7 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 24 dec | B13 | Alle cijfers: een puzzel klapt open met **hoe het gaat** (dagpuzzels en vrij, foutloos, zonder hint, langste foutloze reeks, tijd, en per niveau aantal, gemiddeld en beste) in plaats van een lijstje met de laatste zes. Ook op de pagina van een ander. | Peter vond de losse puzzels daar niet interessant; Laatst gespeeld staat er al naast. |
 | 24 dec | B13 | De uitslag verschijnt eerst **kort, op de plek van de knoppen**, zodat het bord in beeld blijft. **Verder** klapt de rest uit (hoe de anderen het deden, nog een puzzel); naast de kaart tikken klapt hem weer in. | De kaart bedekte op de iPhone bijna het hele bord, net als je klaar was. |
 | 24 dec | B13 | De gekozen knop bij het bord **kleurt mee met wat je invult** (vervangt: overal de kleur van de puzzel). | Peter: bij Hexcells wissel je tussen zwart en blauw, dan is meekleuren handiger. |
 | 24 dec | B13 | "De puzzels liggen klaar" is overal weg. Is er nog niemand geweest, dan staat er **Wie begint er vandaag?** met wat er de laatste keer gemaakt is. | Peter vond de zin niet leuk; zo staat er iets wat over de groep gaat. |

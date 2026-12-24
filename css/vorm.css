@@ -161,8 +161,6 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
 .v-tijd{flex:none;font-variant-numeric:tabular-nums}
 .v-uitslag{flex:none;min-width:64px;margin-left:auto;text-align:right}
 @media(min-width:901px){.v-uitslag{min-width:128px}}
-.v-heel{white-space:nowrap}
-@media(max-width:360px){.v-heel{white-space:normal}}
 
 /* Mensen en puzzels: rond is een mens, een afgerond vierkant is een puzzel */
 .v-av{display:block;flex:none;border-radius:50%}
@@ -194,6 +192,17 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
 .v-feiten>span{display:flex;flex-direction:column}
 .v-persoon .v-feiten{gap:4px 24px;margin-top:8px}
 .v-hoofd .v-klein,.v-hoofd .v-zacht{color:color-mix(in srgb,var(--fg) 80%,var(--k-vlak))}
+.v-perpuzzel{display:flex;flex-direction:column;gap:16px;padding:12px 0}
+.v-delen{display:flex;flex-direction:column;gap:8px}
+.v-delen>div{display:flex;align-items:center;gap:12px}
+.v-delen .v-tekst{flex:0 0 88px}
+.v-delen .v-balk{flex:1}
+.v-delen .v-zacht{flex:none;min-width:80px;text-align:right}
+@media(max-width:360px){.v-delen .v-balk{display:none}.v-delen .v-tekst{flex:1}}
+.v-tabel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.v-tabel :is(th,td){padding:8px 0;border-top:1px solid var(--v-lijn);text-align:right;font-weight:600}
+.v-tabel thead th{padding-top:0;border:0;color:var(--v-zacht);font-size:13px;line-height:18px}
+.v-tabel th:first-child{text-align:left}.v-tabel tbody th{font-weight:800}
 .v-balken{display:flex;flex-direction:column;gap:4px}
 .v-balken>div{display:flex;align-items:center;gap:12px;min-height:38px}
 .v-balken .v-tekst{flex:1 0 80px}

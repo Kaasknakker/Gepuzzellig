@@ -155,12 +155,22 @@ const GROEP=(()=>{"use strict";
    `<div class="v-twee v-dagen">${week.slice().reverse().filter(d=>d<=D.today&&(D.perDag.get(d)||[]).length).map(d=>{const n=dagen(D.today,d);return V.blok(n===0?"Vandaag":n===1?"Gisteren":DAGEN[weekdag(d)],V.lijst(dagLijst(D,d)),`<span class="v-zacht">${datum(d)}</span>`,"",` data-gday="${d}"`)}).join("")}</div>`}
 
  /* ---- Een puzzelaar (en je eigen cijfers achter Profiel) ---- */
+ /* Uitgeklapt per puzzel: hoe het gaat, geen lijst met losse puzzels. Fouten en hints zijn alleen van dagpuzzels bekend, vandaar "van". Wat er niet is, staat er niet. */
+ function perPuzzel(D,alle,rs,c){
+  if(alle.length===1)return`<div class="v-perpuzzel"><p class="v-tekst">${rs.length?kort(D,rs[0]):"Klaar"}, ${wanneer(D,alle[0].date)}</p></div>`;
+  const gem=ts=>Math.round(ts.reduce((a,b)=>a+b,0)/ts.length),oud=rs.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.completedAt||0)-(b.completedAt||0));
+  let rij=0,reeks=0;oud.forEach(r=>{const m=isFree(r)?null:D.q(r).mist;if(m!=null){rij=m===0?rij+1:0;reeks=Math.max(reeks,rij)}});
+  const deel=(naam,n,van)=>n&&van>1?`<div><span class="v-tekst">${naam}</span><span class="v-balk" aria-hidden="true"><i style="width:${Math.max(3,Math.round(100*n/van))}%"></i></span><span class="v-zacht">${V.getal(n)} van ${V.getal(van)}</span></div>`:"";
+  const delen=deel("Foutloos",c.fl,c.km)+deel("Zonder hint",c.nh,c.kh),snel=oud.filter(secs).reduce((m,r)=>!m||secs(r)<secs(m)?r:m,null);
+  const feit=[reeks>2?[V.getal(reeks)+" op rij","foutloos, langste reeks"]:0,c.tijd>=60?[duur(c.tijd),"gepuzzeld"]:0,snel?[fmt(secs(snel)),"beste tijd, "+wanneer(D,snel.date)]:0].filter(Boolean);
+  const niv=["Makkelijk","Normaal","Moeilijk"].map(l=>[l,alle.filter(r=>niveau(r)===l)]).filter(x=>x[1].length),tabel=niv.length>1?`<table class="v-tabel"><thead><tr><th scope="col">Niveau</th><th scope="col">Gemaakt</th><th scope="col">Gemiddeld</th><th scope="col">Beste</th></tr></thead><tbody>${niv.map(([l,x])=>{const ts=x.filter(r=>rs.includes(r)).map(secs).filter(Boolean);return`<tr><th scope="row">${l}</th><td>${V.getal(x.length)}</td><td>${ts.length?fmt(gem(ts)):""}</td><td>${ts.length?fmt(Math.min(...ts)):""}</td></tr>`}).join("")}</tbody></table>`:"";
+  return`<div class="v-perpuzzel">${soort(telling(D,alle))?`<p class="v-tekst">${soort(telling(D,alle))}</p>`:""}${delen?`<div class="v-delen">${delen}</div>`:""}${V.feiten(feit)}${tabel}</div>`}
  function puzzelaar(D,eigen){
   const x=D.st.find(v=>v.u===SCOREWHO)||{u:SCOREWHO,nm:playerNameUid(SCOREWHO),streak:0,best:0},inP=periode(D),alle=D.all.filter(r=>r.uid===x.u&&TYPES[baseT(r)]),rs=alle.filter(r=>inP(r.date)),t=telling(D,rs),
    nieuwst=(a,b)=>(b.completedAt||0)-(a.completedAt||0)||String(b.date).localeCompare(String(a.date)),M=!eigen&&D.st.some(v=>v.u===x.u)?motor(D).person(x.u):{};
-  const rij=([s,n])=>{const deze=rs.filter(r=>baseT(r)===s).sort(nieuwst),zicht=deze.filter(r=>!verborgen(D,r)),tijden=zicht.map(secs).filter(Boolean),c=telling(D,zicht);
-   return V.uitklap("p"+s,OPEN==="p"+s,V.puzzel(s)+V.tekst(TYPES[s],tijden.length>1?`<span class="v-heel">Gemiddeld ${fmt(Math.round(tijden.reduce((a,b)=>a+b,0)/tijden.length))},</span> <span class="v-heel">beste ${fmt(Math.min(...tijden))}</span>`:tijden.length?`In ${fmt(tijden[0])}`:"")+`<span class="v-zacht">${V.getal(n)} keer</span>`,
-    (c.fl?`<p class="v-klein">${V.getal(c.fl)} van ${V.getal(c.km)} foutloos</p>`:"")+deze.slice(0,6).map(r=>{const v=verborgen(D,r),b=bijzonder(r);return`<div class="v-uitrij"><span class="v-rt"><b class="v-tekst">${hoofdletter(wanneer(D,r.date))}</b>${b?`<span class="v-klein">${b}</span>`:""}</span><span class="v-tijd">${v||!secs(r)?"klaar":fmt(secs(r))}</span>${v?"":`<span class="v-uitslag">${resultaat(D,r)}</span>`}</div>`}).join("")+(n>6?`<p class="v-klein">En nog ${keer(n-6,"keer","keer")} ${IN[OPER]}.</p>`:""),V.kleur(TCOL[s]))};
+  const rij=([s,n])=>{const deze=rs.filter(r=>baseT(r)===s),zicht=deze.filter(r=>!verborgen(D,r)),tijden=zicht.map(secs).filter(Boolean),c=telling(D,zicht);
+   return V.uitklap("p"+s,OPEN==="p"+s,V.puzzel(s)+V.tekst(TYPES[s],tijden.length>1?`Gemiddeld ${fmt(Math.round(tijden.reduce((a,b)=>a+b,0)/tijden.length))}`:tijden.length?`In ${fmt(tijden[0])}`:"")+`<span class="v-zacht">${V.getal(n)} keer</span>`,
+    perPuzzel(D,deze,zicht,c),V.kleur(TCOL[s]))};
   const laatst=alle.slice().sort(nieuwst).slice(0,5).map(r=>{const v=verborgen(D,r);return`<div class="v-rij">${V.puzzel(baseT(r))}<span class="v-rt"><b class="v-naam">${TYPES[baseT(r)]}</b><span class="v-zacht">${v?"Klaar":kort(D,r)}</span></span><span class="v-zacht">${wanneer(D,r.date)}</span></div>`});
   const feit=[...(x.streak>1?[[x.streak+" dagen","nu op rij"]]:[]),...(x.best>1&&x.best>x.streak?[[x.best+" dagen","langste reeks"]]:[]),...cijfers(t)].slice(0,4),wie=UX.esc(x.nm);
   return`<div class="v-pkop">${V.avatar(x.u,x.nm,{maat:"groot"})}<div><h1 class="v-titel">${eigen?"Alle cijfers":wie}</h1><p class="v-zacht">${eigen?"Van al je puzzels":M.character||UX.esc(GROUP_NAME||"Solo")}</p></div></div>
