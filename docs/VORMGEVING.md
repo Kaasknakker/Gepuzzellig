@@ -118,6 +118,8 @@ De iPhone-maten tellen niet als extra groottes. Cijfers in puzzelborden vallen b
 | 14 | Status | Klaar, bezig, foutloos, fouten, hints. Altijd teken én woord. |
 | 15 | Kalender | Drie standen: niets, gepuzzeld, met meer mensen. Elk getal leesbaar. Bij eerdere dagpuzzels: vol is klaar, een rand is nog bezig. In de uitleg staat nooit "donker" of "licht": dat draait om in de donkere weergave. |
 
+**Tekeningen op het Murdoku-bord:** lijnen in `--mlijn` (nooit zwart), dikte ongeveer 1 op een raster van 24, zitmeubels in de tint van hun kamer (`--th`), vloeren hooguit een zweem van een patroon.
+
 Past iets hier niet in, dan is dat eerst een vraag aan Peter en pas daarna een nieuwe bouwsteen.
 
 ## Taal
