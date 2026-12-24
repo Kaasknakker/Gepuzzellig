@@ -31,7 +31,7 @@ for(const phone of [false,true])for(const type of types)for(const level of [1,2,
   genCached:(...args)=>{generated=args;return{W:2,H:2,N:2,giv:[-1,-1,-1,-1],sol:[0,1,0,1],rev0:[],zs:[],cells:[{},{},{},{}]}},
   LVN:Object.fromEntries(types.map(t=>[t,[1,2,3,4,5,6]])),setFreePreferences(){},clearFreeProgressType(){},PKEY:'pdprog4',UX:{saves:new Map(),storage(){},paintStorage(){}},cloudPushProgress(){},cloudClearProgress(){}});
  c.window.dispatchEvent=()=>{};
- for(const code of [line('function progKey('),section('function progressMeta(','const nonoMetaVariant'),line('const nonoMetaVariant='),section('function dailyResumeMeta(','function load('),section('function murVersion(','function genCached('),section('function load(','const LANDQ='),line('function resumeProgress('),section('function progressPct(','function cloudPushProgress('),section('function persist(','setInterval(persist')])vm.runInContext(code,c);
+ for(const code of [line('function progKey('),section('function progressMeta(','const nonoMetaVariant'),line('const nonoMetaVariant='),section('function dailyResumeMeta(','function load('),section('function murVersion(','function genCached('),section('function load(','const LANDQ='),line('function resumeProgress('),section('function progressPct(','function cloudPushProgress('),section('function boardEntry(','setInterval(persist')])vm.runInContext(code,c);
  c.resumeProgress(key);
  assert.equal(c.S.lvl,level);assert.equal(c.S.sf,sf);assert.equal(c.S.seed,seed);assert.equal(generated[2],level);assert.equal(c.S.resumed,true,`${type}/${level}/${phone}`);assert.equal(c.S.mist,2);assert.equal(c.S.hist.length,1);assert.equal(c.S.nt[0],2);
  if(type==='hex')assert(c.S.hx.rev.has(1));else assert.deepEqual(Array.from(c.S.cur),[1,0,1,0]);

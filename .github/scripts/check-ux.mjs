@@ -28,7 +28,7 @@ const context={progressDeletedAt:()=>0,rememberProgressDeletion:()=>0,S:null,GV:
  cloudPushProgress:(...args)=>pushes.push(args),cloudClearProgress:k=>clears.push(k),$:()=>({value:'groep'}),
  UX:{saves:new Map(),storage(){},paintStorage(){}},tijd:n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
 vm.createContext(context);
-for(const [a,b]of [['function progKey(','const cloudProgKey'],['function progressPct(','function cloudPushProgress('],['function persist(','setInterval(persist'],['function progressMeta(','const nonoMetaVariant']])vm.runInContext(section(core,a,b),context);
+for(const [a,b]of [['function progKey(','const cloudProgKey'],['function progressPct(','function cloudPushProgress('],['function boardEntry(','setInterval(persist'],['function progressMeta(','const nonoMetaVariant']])vm.runInContext(section(core,a,b),context);
 vm.runInContext(section(raad,'function raadCheck(','function raadMaak('),context);
 for(const type of ['bin','star','nono','hex','plus','mur'])for(const level of [1,2,3,4,5,6])for(const practice of [false,true]){
  const key=(practice?'p:'+type:'d:2026-10-23:'+type)+(level===2?'':'.'+level),m=context.progressMeta(key,{});

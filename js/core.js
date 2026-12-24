@@ -221,7 +221,7 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
    if(sv0.cur&&S.cur&&sv0.cur.length===S.cur.length)S.cur=sv0.cur.slice();
    if(sv0.rev&&S.hx)S.hx.rev=new Set(sv0.rev);if(sv0.cs&&S.hx)S.cs=sv0.cs;
    if(type==="m24"&&sv0.r){S.r=sv0.r;setRound()}
-   if(sv0.str&&S.str)S.str=new Set(sv0.str);if(sv0.sstr&&S.str)S.sstr=new Set(sv0.sstr);if(sv0.nt)S.nt=Object.assign({},sv0.nt);if(type!=="m24"){S.hist=Array.isArray(sv0.hist)?sv0.hist.slice(-60):[];S.redo=Array.isArray(sv0.redo)?sv0.redo.slice(-30):[]}S.pen=0;S.mist=sv0.mist||0;S.hints=sv0.hints||0;restoreHintUsage(sv0);S._saveAt=sv0.at||0;{const oldEl=+sv0.el||0,safeEl=oldEl>=0&&oldEl<=MAX_REASONABLE_MS?oldEl:0;S.start=Date.now()-safeEl}S.pauseAt=0;S.resumed=true}catch(e){}}
+   if(sv0.str&&S.str)S.str=new Set(sv0.str);if(sv0.sstr&&S.str)S.sstr=new Set(sv0.sstr);if(sv0.nt)S.nt=Object.assign({},sv0.nt);if(type!=="m24"){S.hist=Array.isArray(sv0.hist)?sv0.hist.slice(-60):[];S.redo=Array.isArray(sv0.redo)?sv0.redo.slice(-30):[]}S.pen=0;S.mist=sv0.mist||0;S.hints=sv0.hints||0;restoreHintUsage(sv0);S._saveAt=sv0.at||0;{const oldEl=+sv0.el||0,safeEl=oldEl>=0&&oldEl<=MAX_REASONABLE_MS?oldEl:0;S.start=Date.now()-safeEl}S.pauseAt=0;S.resumed=true;S._bord=boardText(boardEntry())}catch(e){}}
   $("#msg").textContent=S.done?(S.arch?"Al klaar in ":"Vandaag al klaar in ")+fmt(S.secs):!practice&&type===featOf(S.date)?"Puzzel van de dag":S.hard?"Weekendpuzzel: wat pittiger":"";setT(S.resumed?fmt(Math.round(playMs()/1000)):fmt(S.secs));
   render();ub();window.dispatchEvent(new CustomEvent("pdpuzzleloaded",{detail:{type,practice:!!practice,date:S.date}}));setTimeout(()=>pingOnline(true),0)},30)}
 
@@ -1568,21 +1568,28 @@ function mergeCloudProgress(mp){if(PHONE||!mp)return false;const a=progAll(),rem
  if(ch&&!lsSet(PKEY,JSON.stringify(a))&&curk)UX.storage(curk,{local:false,remote:"saved"});if(reload&&S&&S.p&&!S.done){const t=S.type,pr=S.practice,d=S.date;S.start=0;if(pr)load(t,pr,false,d);else load(t,false,false,d,false,curk)}else if(document.body.classList.contains("home"))try{renderHome()}catch(e){}return ch}
 function pullCloudProgress(force){if(PHONE||!uid||uid==="x"||!window.PD_DB||!window.PD_DB.getProgress)return Promise.resolve(false);if(cloudProgPulling)return cloudProgPromise||Promise.resolve(false);const now=Date.now();if(!force&&now-cloudProgPullAt<15000)return Promise.resolve(false);cloudProgPullAt=now;cloudProgPulling=true;
  return cloudProgPromise=window.PD_DB.getProgress($("#group").value.trim(),uid).then(mergeCloudProgress).catch(()=>{if(S&&S.p)UX.storage(progKey(S.type,S.practice,S.date,S.sf),{remote:"failed"});return false}).finally(()=>{cloudProgPulling=false})}
-function persist(forceCloud){if(S.discarded||!S.p||S.done||!S.start||!S.seed)return;const a=progAll();let pruned=false;
- const k=progKey(S.type,S.practice,S.date,S.sf),pc=progressPct();
- /* Alleen bordinvoer of eigen aantekeningen maken dit een lopende puzzel; hints bekijken en controleren niet. */
- if(pc<=0&&!(S.nt&&Object.values(S.nt).some(Boolean))&&!(S.cs&&Object.values(S.cs).some(Boolean))&&!(S.str&&S.str.size)&&!(S.sstr&&S.sstr.size)){if(k in a){rememberProgressDeletion(k,Math.max(Date.now(),Number(a[k].at)||0));delete a[k];pruned=true;cloudClearProgress(k)}if(pruned)lsSet(PKEY,JSON.stringify(a));S._saveAt=0;UX.saves.delete(k);UX.paintStorage();return}
- const e={seed:S.seed,gv:GV,mv:S.mv||MGV,pv:PGV,el:playMs(),pen:0,mist:S.mist||0,hints:S.hints||0,hintLedger:S.hintLedger||{},hintLegacy:S.hintLegacy||0,seenErrors:S.seenErrors||{},pc,group:$("#group").value.trim()};
+/* De stand van het open bord zoals hij bewaard wordt (zonder at). */
+function boardEntry(){const e={seed:S.seed,gv:GV,mv:S.mv||MGV,pv:PGV,el:playMs(),pen:0,mist:S.mist||0,hints:S.hints||0,hintLedger:S.hintLedger||{},hintLegacy:S.hintLegacy||0,seenErrors:S.seenErrors||{},pc:progressPct(),group:$("#group").value.trim()};
  if(S.type==="nono")e.nv=S.nv;
  if(S.type==="bin")e.bv=S.bv||BGV;if(S.type==="hex")e.hv=S.hv||HGV;
  if(S.hx){e.rev=[...S.hx.rev];e.cs=S.cs||{}}else if(S.type==="m24")e.r=S.r;else if(S.cur)e.cur=S.cur;if(S.str)e.str=[...S.str];if(S.sstr&&S.sstr.size)e.sstr=[...S.sstr];if(S.nt&&Object.keys(S.nt).length)e.nt=S.nt;
  /* Hervatten moet ook echt hervatten: bewaar een begrensde undo/redo-geschiedenis.
     Maak 24 heeft een eigen ronde-state en laten we hier bewust buiten. */
  if(S.type!=="m24"){if(S.hist&&S.hist.length)e.hist=S.hist.slice(-60);if(S.redo&&S.redo.length)e.redo=S.redo.slice(-30)}
- /* Alleen een echte wijziging (zet, notitie, undo/redo, reset) geeft een nieuwe at. Verstreken speeltijd (el) niet: anders wint een oud bord op een stil apparaat van nieuwere zetten van een ander apparaat. */
- const prev=a[k],META=["el","mist","hints","hintLedger","hintLegacy","seenErrors","group"],strip=(x,drop)=>{if(!x)return"";const q=Object.assign({},x);delete q.at;for(const m of drop)delete q[m];return JSON.stringify(q)},plain=x=>strip(x,["el"]),boardOf=x=>strip(x,META),changed=!prev||plain(prev)!==plain(e),boardChanged=!prev||boardOf(prev)!==boardOf(e);
- /* at hoort bij het bord: alleen bord/notitie/undo/redo/reset verhoogt hem. Hints en fouten worden wel bewaard en gepusht, maar met de oude at; de cloud voegt ze dan samen met een nieuwer bord. */
- e.at=boardChanged?Math.max(Date.now(),progressDeletedAt(k)+1):(prev.at||Date.now());a[k]=e;S._saveAt=e.at;const local=lsSet(PKEY,JSON.stringify(a));UX.storage(k,{at:e.at,local,remote:changed?"local":(UX.saves.get(k)||{}).remote});if(changed||forceCloud)cloudPushProgress(k,e,!!forceCloud||(changed&&!boardChanged))}
+ return e}
+const entryText=(x,drop)=>{if(!x)return"";const q=Object.assign({},x);delete q.at;for(const m of drop)delete q[m];return JSON.stringify(q)};
+/* Alleen het bord zelf: speeltijd, hints, fouten en groep horen daar niet bij. */
+const boardText=e=>entryText(e,["el","mist","hints","hintLedger","hintLegacy","seenErrors","group"]);
+/* S._bord is het bord zoals het hier het laatst is geopend of bewaard, S._saveAt de tijd die daarbij hoort. Is er sindsdien hier niets veranderd en is
+   de bewaarde stand nieuwer of gewist (ander apparaat, ander tabblad), dan is dit een oud bord, bijvoorbeeld achter Home. Dat schrijft niets meer. */
+function persist(forceCloud){if(S.discarded||!S.p||S.done||!S.start||!S.seed)return;const a=progAll(),k=progKey(S.type,S.practice,S.date,S.sf),prev=a[k],e=boardEntry(),bord=boardText(e),own=S._bord!==bord,saved=S._saveAt||0;
+ if(!own&&(prev?(Number(prev.at)||0)>saved:progressDeletedAt(k)>=saved))return;
+ /* Alleen bordinvoer of eigen aantekeningen maken dit een lopende puzzel; hints bekijken en controleren niet. */
+ if(e.pc<=0&&!(S.nt&&Object.values(S.nt).some(Boolean))&&!(S.cs&&Object.values(S.cs).some(Boolean))&&!(S.str&&S.str.size)&&!(S.sstr&&S.sstr.size)){if(prev){rememberProgressDeletion(k,Math.max(Date.now(),Number(prev.at)||0));delete a[k];cloudClearProgress(k);lsSet(PKEY,JSON.stringify(a))}S._saveAt=0;S._bord=bord;UX.saves.delete(k);UX.paintStorage();return}
+ /* Alleen een echte wijziging van het bord (zet, notitie, undo/redo, reset) geeft een nieuwe at. Speeltijd, hints en fouten niet: anders wint een oud bord op een stil apparaat.
+    Hints en fouten worden wel bewaard en gepusht, met de oude at; de cloud voegt ze dan samen met een nieuwer bord. */
+ const changed=!prev||entryText(prev,["el"])!==entryText(e,["el"]),boardChanged=own||!prev;
+ e.at=boardChanged?Math.max(Date.now(),progressDeletedAt(k)+1):(prev.at||Date.now());a[k]=e;S._saveAt=e.at;const local=lsSet(PKEY,JSON.stringify(a));if(local)S._bord=bord;UX.storage(k,{at:e.at,local,remote:changed?"local":(UX.saves.get(k)||{}).remote});if(changed||forceCloud)cloudPushProgress(k,e,!!forceCloud||(changed&&!boardChanged))}
 setInterval(persist,3000);
 /* Desktop: de klik waarmee een inactief Gepuzzellig-venster weer focus krijgt mag geen puzzelactie zijn.
    Dit geldt voor het hele speelvlak, dus ook lege achtergrond die normaal de invulstand wisselt.
