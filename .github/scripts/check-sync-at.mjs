@@ -5,11 +5,11 @@ let now=1000,store={},pushes=[];
 const clock=class extends Date{static now(){return now}};
 const x=vm.createContext({console,Date:clock,PKEY:'pdprog4',GV:1,MGV:1,PGV:1,BGV:1,HGV:1,
  S:{},progAll:()=>JSON.parse(JSON.stringify(store)),progKey:()=>'d:2026-11-04:bin.3',progressPct:()=>x.pct,pct:40,
- progressDeletedAt:()=>0,rememberProgressDeletion:()=>0,cloudClearProgress:()=>{},
+ progressDeletedAt:()=>x.gewist,gewist:0,rememberProgressDeletion:()=>0,cloudClearProgress:()=>{},
  cloudPushProgress:(k,e,force)=>pushes.push({k,at:e.at,force:!!force,cur:(e.cur||[]).join('')}),
  lsSet:(k,v)=>{store=JSON.parse(v);return true},UX:{saves:new Map(),paintStorage(){},storage(){}},
  $:()=>({value:'g'}),playMs:()=>now-x.S.start});
-vm.runInContext(section(core,'function persist(','setInterval(persist'),x);
+vm.runInContext(section(core,'function boardEntry(','setInterval(persist'),x);
 const reset=cur=>{x.pct=40;x.S={p:{},start:now,seed:'s',type:'bin',cur:cur.split(''),mist:0,hints:0};store={};pushes=[]};
 const key='d:2026-11-04:bin.3';
 
@@ -68,4 +68,17 @@ await save({at:100,pc:20,cur:['1'],hints:5});assert.equal(docs.get(doc).state.hi
 const l2={at:1,hints:1,hintLedger:{}},r2={at:1,hints:4};assert.equal(m.mergeMetaInto(l2,r2),true);assert.equal(l2.hints,4,'teller alleen wordt lokaal samengevoegd');
 // 12. Groepswissel (group) maakt het bord niet nieuwer, maar wordt wel gepusht.
 reset('0101');x.persist();const g0=store[key].at;pushes=[];now+=1000;x.$=()=>({value:'andere-groep'});x.persist();assert.equal(store[key].at,g0,'groepswissel verandert at niet');assert.equal(store[key].group,'andere-groep');assert.equal(pushes.length,1);assert.equal(pushes[0].at,g0);
+x.$=()=>({value:'g'});
+// 13. Een oud bord achter Home overschrijft een nieuwere stand van een ander apparaat niet, ook niet bij wegleggen (K1).
+const nieuwer=(cur,extra)=>{store[key]={...store[key],cur:cur.split(''),at:now+=5000,...extra}};
+reset('0101');x.persist();nieuwer('1111');const n0=JSON.stringify(store);pushes=[];now+=9000;x.persist();x.persist(true);
+assert.equal(JSON.stringify(store),n0,'oud bord laat de nieuwere stand staan');assert.equal(pushes.length,0,'oud bord gaat ook niet naar de cloud');
+// 14. Doe je hier daarna wél een zet, dan telt die als nieuwste.
+now+=1000;x.S.cur=['0','1','0','0'];x.persist();assert.equal(store[key].cur.join(''),'0100');assert.equal(store[key].at,now);
+// 15. Een hier leeggemaakt oud bord wist de nieuwere stand van een ander apparaat niet.
+reset('0101');x.persist();x.S.cur=['.','.','.','.'];x.pct=0;x.persist();assert.equal(store[key],undefined);x.pct=0;store[key]={cur:['1','1'],at:now+=5000};now+=3000;x.persist(true);assert.deepEqual(store[key].cur,['1','1'],'leeg oud bord wist niets');
+// 16. Elders gewist of klaar: het oude bord komt niet terug.
+reset('0101');x.persist();delete store[key];x.gewist=now+=1000;now+=3000;x.persist(true);assert.equal(store[key],undefined,'gewiste puzzel blijft weg');x.gewist=0;
+// 17. Lukt bewaren op het apparaat niet, dan probeert hij het opnieuw.
+reset('0101');const echt=x.lsSet;x.lsSet=()=>false;x.persist();x.lsSet=echt;now+=3000;x.persist();assert.equal(store[key].cur.join(''),'0101','na een mislukte opslag alsnog bewaard');
 console.log('OK: speeltijd, hints en fouten maken een oud bord niet nieuwer; de cloud voegt hints samen zonder een nieuwer bord te overschrijven.');

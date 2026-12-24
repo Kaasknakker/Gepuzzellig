@@ -222,7 +222,7 @@ const home=vm.createContext({progressDeletedAt:()=>0,rememberProgressDeletion:()
 });
 for(const [a,b]of [
  ['function progKey(','const cloudProgKey'],['function progressPct(','/* Firestore kan'],
- ['function cloudProgressHistory(','function cloudClearProgress('],['function persist(','setInterval(persist'],
+ ['function cloudProgressHistory(','function cloudClearProgress('],['function boardEntry(','setInterval(persist'],
  ['function pausePlay(','function resumePlay('],['function pauseAndPersistActive(','function setFreePreferences('],
  ['function showHome(','const dayLvDevice=']
 ])vm.runInContext(section(a,b),home);
