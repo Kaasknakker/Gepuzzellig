@@ -12,7 +12,8 @@ html[data-ui-pending],html[data-auth-pending]{overflow:hidden}
 /* S27: op iPad (vensterstand) is de veilige zone 0 px, het element had dan hoogte 0 en iOS blurde de bovenrand. iOS leest alleen een vast element van minstens 6 px hoog. */
 html[data-standalone] #statusfill{display:block;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),6px);background:var(--page-tone,var(--bg));z-index:2147483647;pointer-events:none}
 /* S42: het vlak moet altijd bovenop liggen; een doorzichtig venster of een doorzichtige balk erboven zet de iOS-vervaging weer aan. Op groot scherm volgt het de navigatiebalk. */
-html[data-standalone] body.hasnav:not(.phone) #statusfill{background:var(--card)}
+/* Staat er een balk bovenaan (groot scherm, of een puzzel), dan loopt die door tot achter de statusbalk. */
+html[data-standalone] body:not(.phone.home) #statusfill{background:var(--card)}
 html[data-ui-pending] #bootveil,html[data-auth-pending] #bootveil{display:grid}
 #bootveil .bootinner{display:flex;align-items:center;gap:5px}
 #bootveil .bootinner i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.28;animation:bootPulse 1s ease-in-out infinite}
@@ -317,7 +318,6 @@ body.potlood #grid{outline-color:#d99600;outline-style:solid}
 
 #home{display:none}
 body.nieuw.home #home{display:block}
-body.nieuw.phone.home{overflow:visible;overscroll-behavior:auto}
 body.nieuw.home main{display:none!important}
 
 /* Speelweergave op de iPad */
@@ -410,7 +410,7 @@ body.home{--page-pattern:var(--pp-l,none)}
 :is(body.home,.stylepreview).skin-season.season-summer{--pp-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M4 15C7 6 25 6 28 15z'/%3E%3Cpath d='M16 9v19M4 15c2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0M10 28h12'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Cpath d='M16 27 5 14a11 11 0 0 1 22 0z'/%3E%3Cpath d='M16 27 11 8M16 27V5M16 27l5-19M16 27 7 11M16 27l9-16'/%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Cpath d='M10 15l6 14 6-14'/%3E%3Cpath d='M9 15a7 7 0 0 1 14 0z'/%3E%3Cpath d='M12 19h8M13 22l5-5'/%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3'/%3E%3C/g%3E%3Cg id='e' transform='translate(-16 -16)'%3E%3Cpath d='M3 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0'/%3E%3C/g%3E%3Cg id='f' transform='translate(-16 -16)'%3E%3Cpath d='M3 13h26M7 13c0 5 1 7 4 7s4-2 4-7M17 13c0 5 1 7 4 7s4-2 4-7'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23c2771e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.1'%3E%3Cuse href='%23a' transform='translate(112 101) rotate(-3) scale(1.25)'/%3E%3Cuse href='%23b' transform='translate(71 333) rotate(2) scale(1.05)'/%3E%3Cuse href='%23c' transform='translate(240 219) rotate(-16) scale(1.17)'/%3E%3Cuse href='%23a' transform='translate(224 -27) rotate(11) scale(1.28)'/%3E%3Cuse href='%23a' transform='translate(224 373) rotate(11) scale(1.28)'/%3E%3Cuse href='%23d' transform='translate(349 102) rotate(17) scale(0.97)'/%3E%3Cuse href='%23e' transform='translate(-17 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(383 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(93 228) rotate(-12) scale(1.26)'/%3E%3Cuse href='%23f' transform='translate(359 350) rotate(-22) scale(1.08)'/%3E%3Cuse href='%23c' transform='translate(234 80) rotate(13) scale(1.03)'/%3E%3C/g%3E%3C/svg%3E");--pp-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cdefs%3E%3Cg id='a' transform='translate(-16 -16)'%3E%3Cpath d='M4 15C7 6 25 6 28 15z'/%3E%3Cpath d='M16 9v19M4 15c2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0 2 2 4 2 6 0M10 28h12'/%3E%3C/g%3E%3Cg id='b' transform='translate(-16 -16)'%3E%3Cpath d='M16 27 5 14a11 11 0 0 1 22 0z'/%3E%3Cpath d='M16 27 11 8M16 27V5M16 27l5-19M16 27 7 11M16 27l9-16'/%3E%3C/g%3E%3Cg id='c' transform='translate(-16 -16)'%3E%3Cpath d='M10 15l6 14 6-14'/%3E%3Cpath d='M9 15a7 7 0 0 1 14 0z'/%3E%3Cpath d='M12 19h8M13 22l5-5'/%3E%3C/g%3E%3Cg id='d' transform='translate(-16 -16)'%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3Cpath d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3'/%3E%3C/g%3E%3Cg id='e' transform='translate(-16 -16)'%3E%3Cpath d='M3 13c3-3 6-3 9 0s6 3 9 0 6-3 8 0M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0'/%3E%3C/g%3E%3Cg id='f' transform='translate(-16 -16)'%3E%3Cpath d='M3 13h26M7 13c0 5 1 7 4 7s4-2 4-7M17 13c0 5 1 7 4 7s4-2 4-7'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23f3d3a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cuse href='%23a' transform='translate(112 101) rotate(-3) scale(1.25)'/%3E%3Cuse href='%23b' transform='translate(71 333) rotate(2) scale(1.05)'/%3E%3Cuse href='%23c' transform='translate(240 219) rotate(-16) scale(1.17)'/%3E%3Cuse href='%23a' transform='translate(224 -27) rotate(11) scale(1.28)'/%3E%3Cuse href='%23a' transform='translate(224 373) rotate(11) scale(1.28)'/%3E%3Cuse href='%23d' transform='translate(349 102) rotate(17) scale(0.97)'/%3E%3Cuse href='%23e' transform='translate(-17 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(383 241) rotate(-10) scale(1.30)'/%3E%3Cuse href='%23e' transform='translate(93 228) rotate(-12) scale(1.26)'/%3E%3Cuse href='%23f' transform='translate(359 350) rotate(-22) scale(1.08)'/%3E%3Cuse href='%23c' transform='translate(234 80) rotate(13) scale(1.03)'/%3E%3C/g%3E%3C/svg%3E");--page-tone:color-mix(in srgb,#efb23f 8%,var(--bg))}
 
 @keyframes gpPopup{from{opacity:0;transform:translateY(-4px) scale(.99)}to{opacity:1;transform:none}}
-body.tablet.nieuw:not(.home):not(.newpick){height:100dvh;overflow:hidden}body.tablet.nieuw:not(.home):not(.newpick) main{height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain;padding-bottom:10px}body.tablet.newpick{height:100dvh;overflow:hidden}body.tablet.newpick main{height:calc(100dvh - 62px);overflow:auto;padding-bottom:0}body.tablet.newpick #stage{min-height:0}
+body.tablet.nieuw:not(.home):not(.newpick){height:100dvh;overflow:hidden}body.tablet.nieuw:not(.home):not(.newpick) main{height:calc(100dvh - 62px);overflow:auto;overscroll-behavior:contain;padding-bottom:10px}body.tablet.newpick #stage{min-height:0}
 /* Pagina's die daadwerkelijk in het iPad-venster passen hoeven niet te rubber-banden/scrollen. */
 html.pagefit,body.pagefit{height:100dvh;overflow:hidden!important;overscroll-behavior:none}
 
@@ -474,9 +474,6 @@ body.tablet[data-t=hex] #hexw{padding:8px 0}
 body.phone #grid>.nsize{font-size:10px;padding-right:3px;padding-bottom:3px}
 /* Gedeelde invulstanden: het bord blijft rustig; modus zit in omgeving, rand en knop. */
 
-body[data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
-body[data-input-mode=cross]{--mode-tint:#626b77;--mode-button:#505965}
-body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srgb,var(--mode-tint) 7%,var(--bg))}
 
 #grid .cnt span.full{color:color-mix(in srgb,var(--fg) 32%,var(--bg));font-weight:500}
 #grid .cnt span:not(.full):not(.over){font-weight:850}
@@ -485,8 +482,6 @@ body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srg
 body.phone #grid>.nsize{font-size:13px;padding:0 4px 5px 0}
 
 /* Eén vriendelijke modustaal: symbool + geselecteerde knop + duidelijke rand, zonder gekleurd speelveld. */
-body[data-t=hex][data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc}
-body[data-t=hex][data-input-mode=cross]{--mode-tint:#626b77;--mode-button:#505965}
 
 /* Vaststaande Binair-vakjes zijn herkenbaar, met een rustiger grijstint. */
 body[data-t=bin] #grid .c.g:not([class*=dg]){background:color-mix(in srgb,var(--line) 22%,var(--card))}
@@ -509,16 +504,16 @@ body[data-t=bin] #grid .c.g.dup{background:color-mix(in srgb,var(--dup) 65%,colo
 /* Moduskleuren volgen de markeringen van iedere puzzel.
    Negatieve actie is wit; plaatsen/invullen gebruikt de eigen puzzelkleur.
    Hexcells behoudt zijn eigen blauw/donker-combinatie. */
-body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#e2d8c4;--mode-button:color-mix(in srgb,var(--fg) 75%,var(--bg));--mode-ring:var(--fg);--mode-fg:var(--bg);--mode-edge:color-mix(in srgb,var(--fg) 75%,var(--bg))}
-:root[data-theme=dark] body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0;--mode-button:var(--fg);--mode-edge:var(--fg)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0;--mode-button:var(--fg);--mode-edge:var(--fg)}}
-body[data-t=bin][data-input-mode=fill]{--mode-tint:#7a52d6;--mode-button:#7a52d6;--mode-fg:#fff;--mode-edge:#7a52d6}
-body[data-t=star][data-input-mode=fill]{--mode-tint:#c97a00;--mode-button:#c97a00;--mode-fg:#fff;--mode-edge:#c97a00}
-body[data-t=nono][data-input-mode=fill]{--mode-tint:#0f9d8c;--mode-button:#0f9d8c;--mode-fg:#fff;--mode-edge:#0f9d8c}
-body[data-t=plus][data-input-mode=fill]{--mode-tint:#2b7bd6;--mode-button:#2b7bd6;--mode-fg:#fff;--mode-edge:#2b7bd6}
-body[data-t=mur][data-input-mode=fill]{--mode-tint:#b5483a;--mode-button:#b5483a;--mode-fg:#fff;--mode-edge:#b5483a}
-body[data-t=hex][data-input-mode=fill]{--mode-tint:#3d9bd4;--mode-button:#2f86bc;--mode-fg:#fff;--mode-edge:#2f86bc}
-body[data-t=hex][data-input-mode=cross]{--mode-tint:#35363b;--mode-button:#35363b;--mode-fg:#fff;--mode-edge:#35363b}
+body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#e2d8c4;--mode-knop:var(--mode-button);--mode-button:color-mix(in srgb,var(--fg) 75%,var(--bg));--mode-ring:var(--fg);--mode-fg:var(--bg)}
+:root[data-theme=dark] body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0;--mode-button:var(--fg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body[data-input-mode=cross]:not([data-t=hex]){--mode-tint:#f2f2f0;--mode-button:var(--fg)}}
+body[data-t=bin][data-input-mode=fill]{--mode-tint:#7a52d6;--mode-button:#7a52d6;--mode-fg:#fff}
+body[data-t=star][data-input-mode=fill]{--mode-tint:#c97a00;--mode-button:#c97a00;--mode-fg:#fff}
+body[data-t=nono][data-input-mode=fill]{--mode-tint:#0f9d8c;--mode-button:#0f9d8c;--mode-fg:#fff}
+body[data-t=plus][data-input-mode=fill]{--mode-tint:#2b7bd6;--mode-button:#2b7bd6;--mode-fg:#fff}
+body[data-t=mur][data-input-mode=fill]{--mode-tint:#b5483a;--mode-button:#b5483a;--mode-fg:#fff}
+body[data-t=hex][data-input-mode=fill]{--mode-knop:#2a7aab;--mode-tint:#3d9bd4;--mode-button:#2f86bc;--mode-fg:#fff}
+body[data-t=hex][data-input-mode=cross]{--mode-knop:#35363b;--mode-tint:#35363b;--mode-button:#35363b;--mode-fg:#fff}
 
 body:not(.home):not(.newpick)[data-input-mode]{background-color:color-mix(in srgb,var(--mode-tint) 7%,var(--bg))}
 /* Speelvelden blijven rustig: modus zit in rand + subtiele pagina.
@@ -571,7 +566,7 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 @keyframes gpCoverIn{from{opacity:0}to{opacity:1}}
 @keyframes gpDialogIn{from{opacity:.2;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes gpPanelIn{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes gpFinIn{from{opacity:.2;transform:translate(-50%,7px) scale(.985)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes gpFinIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){
  .pagein,body.newpick #npm{animation:none!important}
 }
@@ -598,13 +593,14 @@ body.newpick #npm{animation:gpPanelIn var(--motion-ui) var(--motion-ease) both}
 /* Actieve hoofdnavigatie is een duidelijke bestemming, niet alleen een klein bolletje. */
 
 /* Niet-puzzelweergaven houden overal een natuurlijk verticaal iOS-scrolloppervlak. */
-body.home #home{overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-body.home #home{min-height:calc(100dvh + 2px)}
 body:not(.home) #stage{overscroll-behavior:none}
 /* v203: touchzones onzichtbaar, chevrons lucht, echte scrolloppervlakken en stabiele reveals. */
 /* Alle app-/menu-/overzichtspagina's zijn echte verticale scrollers; het puzzelbord blijft vast. */
-body.home{overflow:hidden}
-body.home #home{height:calc(100dvh - var(--safe-top));min-height:calc(100dvh - var(--safe-top));overflow-y:scroll!important;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:max(2px,env(safe-area-inset-bottom))}
+/* Het scherm is precies één venster hoog: de balk erboven telt mee en #home krijgt de rest. Anders valt de onderkant weg en veert de pagina terug. */
+body.nieuw{box-sizing:border-box}
+body.nieuw:is(.home,.newpick){display:flex;flex-direction:column;height:100dvh;padding-bottom:0;overflow:hidden}
+body.newpick main{flex:1;min-height:0;box-sizing:border-box;width:100%;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+body.home #home{flex:1;min-height:0;overflow-y:scroll;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:env(safe-area-inset-bottom)}
 
 body:not(.home):not(.newpick){overflow:hidden}
 body:not(.home):not(.newpick) #stage{overscroll-behavior:none}

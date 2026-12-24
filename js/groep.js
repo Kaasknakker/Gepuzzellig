@@ -101,7 +101,7 @@ const GROEP=(()=>{"use strict";
  const weekkop=["ma","di","wo","do","vr","za","zo"].map(x=>`<span class="v-klein">${x}</span>`).join("");
  function kalender(D,uitleg=""){const eerste=D.today.slice(0,8)+"01",n=new Date(+D.today.slice(0,4),+D.today.slice(5,7),0).getDate(),alle=[...Array(n)].map((_,i)=>addDays(eerste,i)),
    veel=alle.some(d=>new Set((D.perDag.get(d)||[]).map(r=>r.uid)).size>=samenVanaf(D));
-  return`<div class="v-kaart"><div class="v-kal">${weekkop}${"<i></i>".repeat(weekdag(eerste))}${alle.map(d=>dagvak(D,d)).join("")}</div>${uitleg||veel?`<p class="v-zacht">${uitleg||(D.st.length===2?"Donker: jullie puzzelden allebei die dag.":"Donker: drie of meer van jullie puzzelden die dag.")}</p>`:""}</div>`}
+  return`<div class="v-kaart"><div class="v-kal">${weekkop}${"<i></i>".repeat(weekdag(eerste))}${alle.map(d=>dagvak(D,d)).join("")}</div>${uitleg||veel?`<p class="v-zacht">${uitleg||(D.st.length===2?"Vol gekleurd: jullie puzzelden allebei die dag.":"Vol gekleurd: drie of meer van jullie puzzelden die dag.")}</p>`:""}</div>`}
 
  const maandnaam=D=>hoofdletter(MND[+D.today.slice(5,7)-1]);
 
@@ -110,9 +110,11 @@ const GROEP=(()=>{"use strict";
   const seen=PD_MOMENTS.loadSeen(),MT=motor(D,seen).today();if(MT.moments.some(m=>seen[m.key]!==D.today))PD_MOMENTS.saveSeen(PD_MOMENTS.remember(seen,MT.moments,D.today));
   const klaar=D.st.map(x=>x.u).filter(u=>deedVandaag(D,u)),volgorde=[...MT.who.filter(u=>u!==uid),...klaar.filter(u=>!MT.who.includes(u)&&u!==uid),...klaar.filter(u=>u===uid)];
   const nu=u=>{const l=u!==uid&&liveOf(u);return!!l&&l.onlineView!=="home"},vol=u=>klaar.includes(u)||nu(u),rest=opNaam(D).map(x=>x.u).filter(u=>!volgorde.includes(u)).sort((a,b)=>nu(b)-nu(a));
-  const zin=!volgorde.length?"De puzzels van vandaag liggen klaar":volgorde.length===1&&volgorde[0]===uid?"Je hebt vandaag al gepuzzeld":volgorde.length===1?`${naam(D,volgorde[0])} puzzelde al`:`${hoofdletter(opsomming(volgorde.map(u=>roep(D,u))))} puzzelden al`;
+  const zin=!volgorde.length?rest.some(nu)?"Er wordt al gepuzzeld":D.st.length>1?"Wie begint er vandaag?":"Zin in een puzzel?":volgorde.length===1&&volgorde[0]===uid?"Je hebt vandaag al gepuzzeld":volgorde.length===1?`${naam(D,volgorde[0])} puzzelde al`:`${hoofdletter(opsomming(volgorde.map(u=>roep(D,u))))} puzzelden al`;
   const iemand=volgorde.length||rest.some(nu);
-  return`<section class="v-hoofd"><div><span class="v-label">Vandaag</span><p class="v-groot">${zin}</p>${MT.moments.length?`<p class="v-zin">${MT.moments.map(m=>m.text).join(" ")}</p>`:""}<p class="v-live" data-live-line hidden><i></i><span></span></p></div>${D.st.length>1?`<div class="v-mensen">${[...volgorde,...rest].map(u=>`<button type="button" data-group-person="${u}"${iemand&&!vol(u)?' class="vaag"':""} aria-label="${naam(D,u)}${klaar.includes(u)?", heeft vandaag gepuzzeld":nu(u)?", is nu bezig":""}">${V.avatar(u,naam(D,u),{ring:vol(u)})}</button>`).join("")}</div>`:""}</section>`}
+  /* Nog niemand geweest: dan staat hier wat er de laatste keer gemaakt is. */
+  const vorige=volgorde.length?"":[...D.perDag.keys()].filter(d=>d<D.today).sort().pop(),vr=vorige?D.perDag.get(vorige):[],vw=[...new Set(vr.map(r=>r.uid))],toen=vorige?`${hoofdletter(wanneer(D,vorige))} ${vw.length>1?"maakten":"maakte"} ${vw.length>3?"jullie":opsomming(vw.sort((a,b)=>(a===uid)-(b===uid)).map(u=>roep(D,u)))} ${vw.length>1?"samen ":""}${keer(vr.length,"puzzel","puzzels")}.`:"";
+  return`<section class="v-hoofd"><div><span class="v-label">Vandaag</span><p class="v-groot">${zin}</p>${MT.moments.length||toen?`<p class="v-zin">${MT.moments.map(m=>m.text).join(" ")||toen}</p>`:""}<p class="v-live" data-live-line hidden><i></i><span></span></p></div>${D.st.length>1?`<div class="v-mensen">${[...volgorde,...rest].map(u=>`<button type="button" data-group-person="${u}"${iemand&&!vol(u)?' class="vaag"':""} aria-label="${naam(D,u)}${klaar.includes(u)?", heeft vandaag gepuzzeld":nu(u)?", is nu bezig":""}">${V.avatar(u,naam(D,u),{ring:vol(u)})}</button>`).join("")}</div>`:""}</section>`}
  /* Mooie momenten: deze week, het nieuwste van een puzzelaar, uit de oude doos en wat jullie samen kenmerkt. Wat vandaag gebeurde staat in het hoofdvlak. */
  function momenten(D){const M=motor(D),W=M.week(0),uit=W.moments.map(m=>[m.icon,zonderPunt(m.text),hoofdletter(wanneer(D,m.day))]);
   D.st.forEach(x=>{const m=M.person(x.u).moment;if(m&&m.kind!=="trend"&&!W.moments.some(w=>w.day===m.day&&w.kind===m.kind))uit.push([m.icon,`${UX.esc(x.nm)}: ${m.text.charAt(0).toLowerCase()+m.text.slice(1)}`,hoofdletter(wanneer(D,m.day))])});
@@ -127,7 +129,7 @@ const GROEP=(()=>{"use strict";
   const boven=links?links+(mooi||samen?`<div class="v-kol">${mooi}${samen}</div>`:""):mooi+samen;
   return hoofd(D)+(boven?`<div class="v-twee v-boven">${boven}</div>`:"")+
    (solo?`<section class="v-kaart v-uitnodig"><div><h2 class="v-kop">Puzzelen is leuker met z’n tweeën</h2><p class="v-zacht">Deel de groepscode of stuur een uitnodiging.</p></div><button class="v-knop" id="gInvite" type="button">Iemand uitnodigen</button></section>`
-    :V.blok("De puzzelaars",`<div class="v-puzzelaars">${opNaam(D).map(kaart).join("")}</div>`))+
+    :V.blok("De puzzelaars",`<div class="v-puzzelaars${D.st.length===2?" duo":""}">${opNaam(D).map(kaart).join("")}</div>`))+
    (t.n?`<div class="v-twee v-onder">${V.blok(maandnaam(D),kalender(D),V.link("Alle dagen",'data-sub="dagen"'))}${V.blok(solo?"Wat je het liefst speelt":"Wat jullie het liefst spelen",V.balken(perSoort(D.alle).slice(0,6)),"",""," data-breed")}</div>`:"")+
    (isRekensukkels()&&!ADMIN_READONLY?'<a class="v-link v-voet" href="verhaal.html">Hoe Gepuzzellig ontstond</a>':"")}
 
@@ -162,7 +164,7 @@ const GROEP=(()=>{"use strict";
   const laatst=alle.slice().sort(nieuwst).slice(0,5).map(r=>{const v=verborgen(D,r);return`<div class="v-rij">${V.puzzel(baseT(r))}<span class="v-rt"><b class="v-naam">${TYPES[baseT(r)]}</b><span class="v-zacht">${v?"Klaar":kort(D,r)}</span></span><span class="v-zacht">${wanneer(D,r.date)}</span></div>`});
   const feit=[...(x.streak>1?[[x.streak+" dagen","nu op rij"]]:[]),...(x.best>1&&x.best>x.streak?[[x.best+" dagen","langste reeks"]]:[]),...cijfers(t)].slice(0,4),wie=UX.esc(x.nm);
   return`<div class="v-pkop">${V.avatar(x.u,x.nm,{maat:"groot"})}<div><h1 class="v-titel">${eigen?"Alle cijfers":wie}</h1><p class="v-zacht">${eigen?"Van al je puzzels":M.character||UX.esc(GROUP_NAME||"Solo")}</p></div></div>
-   <section class="v-hoofd v-cijfers"><div><p class="v-groot">${t.n?`${keer(t.n,"puzzel","puzzels")} ${IN[OPER]}`:alle.length?"Kijk eens wat verder terug":"De eerste puzzel ligt klaar"}</p>${soort(t)?`<p class="v-zin">${soort(t)}</p>`:""}</div>${V.keuze("Periode","data-periode",PERIODES,OPER)}${t.n?V.feiten(feit):""}</section>
+   <section class="v-hoofd v-cijfers"><div><p class="v-groot">${t.n?`${keer(t.n,"puzzel","puzzels")} ${IN[OPER]}`:alle.length?"Kijk eens wat verder terug":"Nog geen puzzels gemaakt"}</p>${soort(t)?`<p class="v-zin">${soort(t)}</p>`:""}</div>${V.keuze("Periode","data-periode",PERIODES,OPER)}${t.n?V.feiten(feit):""}</section>
    <div class="v-twee">${t.n?V.blok("Per puzzel",V.lijst(perSoort(rs).map(rij))):""}<div class="v-kol">${M.moment?V.blok(M.moment.kind==="trend"?"Valt op":"Mooi moment",V.lijst([V.moment(M.moment.icon,M.moment.text,M.moment.kind==="trend"?"":hoofdletter(wanneer(D,M.moment.day)))])):""}${laatst.length?V.blok("Laatst gespeeld",V.lijst(laatst)):""}</div></div>`}
 
  /* ---- Kop, knoppen en navigatie ---- */

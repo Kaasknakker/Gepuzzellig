@@ -1390,7 +1390,7 @@ function dbSave(row){if(!window.PD_DB)return Promise.resolve();
 const FEATORD=["star","bin","mur","nono","plus","hex"];
 function featOf(ds){const L=FEATORD.filter(t=>TYPES[t]);const[y,m,d]=ds.split("-").map(Number),n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,0,5))/864e5);return L[((n%L.length)+L.length)%L.length]}
 const XS_FREE=()=>({mist:S.mist||0,hints:S.hints||0,hintSteps:hintTotals()});
-document.addEventListener("pointerdown",e=>{const f=$("#fin");if(f&&!f.hidden&&!e.target.closest("#fin")){f.hidden=true}},true);
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#fin"))RAND.inklap()},true);
 /* ---- Reeksen en weekstand ---- */
 const addDays=(ds,n)=>{const[y,m,d]=ds.split("-").map(Number);return new Date(y,m-1,d+n).toLocaleDateString("sv")};
 const dnl=ds=>{const[y,m,d]=ds.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"}).replace(".","")};
@@ -1887,7 +1887,7 @@ function syncInputModes(){const type=S.type,on=["bin","star","mur"].includes(typ
  [...inputModes.children].forEach((b,n)=>{RAND.stand(b,...standen[n]);b.classList.toggle("on",alt===!!n);b.setAttribute("aria-pressed",String(alt===!!n));b.disabled=!!S.done});
  document.body.dataset.inputMode=twoMode()?(type==="mur"?S.mxm:type==="bin"||type==="star"? !S.inputAlt:type==="plus"?plusMode==="x":type==="nono"?nonoMode==="x":hexMode==="z")?"cross":"fill":"";
  const modeColor=type==="nono"&&S.nv==="color"&&nonoMode!=="x"?getComputedStyle(document.documentElement).getPropertyValue("--nc"+nonoColorMode).trim():type==="mur"&&!S.mxm&&S.ms>=0?`hsl(${MHUE[S.ms]},62%,${isDark()?"50%":"45%"})`:"";
- if(modeColor){document.body.style.setProperty("--mode-tint",modeColor);document.body.style.setProperty("--mode-button",modeColor);document.body.style.setProperty("--mode-edge",modeColor)}else{document.body.style.removeProperty("--mode-tint");document.body.style.removeProperty("--mode-button");document.body.style.removeProperty("--mode-edge")}
+ if(modeColor){document.body.style.setProperty("--mode-tint",modeColor);document.body.style.setProperty("--mode-button",modeColor);document.body.style.setProperty("--mode-knop",type==="mur"?`hsl(${MHUE[S.ms]},62%,36%)`:modeColor)}else ["--mode-tint","--mode-button","--mode-knop"].forEach(k=>document.body.style.removeProperty(k))
 }
 
 /* ---- Bediening per puzzel ---- */
@@ -1912,8 +1912,8 @@ $("#autocross").onclick=toggleAutoCross;
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("newpick"))showHome()});
 
 /* Sneltoetsen: handig op desktop en op een iPad met toetsenbord. */
-function closeOverlays(){clearHint();$("#fin").hidden=true;RAND.menu(false);$("#uxDialog")?.setAttribute("hidden","")}
-function overlayOpen(){const h=$("#hint"),d=$("#uxDialog");return document.body.classList.contains("newpick")||!!(d&&!d.hidden)||!$("#fin").hidden||(h&&getComputedStyle(h).display!=="none")||$("#more").classList.contains("open")}
+function closeOverlays(){clearHint();RAND.inklap();RAND.menu(false);$("#uxDialog")?.setAttribute("hidden","")}
+function overlayOpen(){const h=$("#hint"),d=$("#uxDialog");return document.body.classList.contains("newpick")||!!(d&&!d.hidden)||$("#fin").classList.contains("open")||(h&&getComputedStyle(h).display!=="none")||$("#more").classList.contains("open")}
 addEventListener("keydown",e=>{const a=document.activeElement,tag=(a&&a.tagName)||"",typing=/INPUT|TEXTAREA|SELECT/.test(tag)||(a&&a.isContentEditable);if(typing||document.body.classList.contains("home"))return;if(e.key===" "&&a&&a.closest("button,a,summary"))return;if(document.body.classList.contains("newpick")){if(e.key==="Escape"){e.preventDefault();showHome()}return}const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;

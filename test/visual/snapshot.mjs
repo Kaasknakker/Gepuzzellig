@@ -74,6 +74,7 @@ const SCREENS = {
   "bin-controleer": { pages: 1, themes: ["light"], go: start("bin", async p => { for (const c of await legeVakken(p, 6)) await c.click(); await tik(p, "#chk", 1000); }) },
   "bin-menu": { pages: 1, go: start("bin", p => tik(p, "#tbMore, #pm", 900)) },
   "bin-uitslag": { pages: 1, themes: ["light"], go: start("bin", async p => { await p.evaluate(() => { S.cur = S.p.sol.slice(); finish(); }); await p.waitForTimeout(3500); }) },
+  "bin-uitslag-open": { pages: 1, themes: ["light"], go: start("bin", async p => { await p.evaluate(() => { S.cur = S.p.sol.slice(); finish(); }); await p.waitForTimeout(3500); await tik(p, "[data-verder]", 700); }) },
   "bin-uitleg": { pages: 1, themes: ["light"], go: start("bin", async p => { await tik(p, "#tbMore, #pm", 700); await tik(p, "#helpb", 900); }) },
   "bin-bediening": { pages: 1, themes: ["light"], go: start("bin", async p => { await tik(p, "#tbMore, #pm", 700); await tik(p, "#ctrlb", 900); }) },
   "mur-geplaatst": { pages: 1, themes: ["light"], go: start("mur", async p => {
