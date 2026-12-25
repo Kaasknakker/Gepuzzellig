@@ -43,7 +43,7 @@ function binHuman(g,W,H,o){g=g.slice();const L=[];for(let r=0;r<H;r++){const ci=
  return g}
 const BINSZ={1:[14,10,.5],2:[18,14,.4],3:[22,16,.3],4:[6,8,.5],5:[8,10,.42],6:[10,14,.32]};
 const BLC={};const binLinesC=n=>BLC[n]||(BLC[n]=binLines(n));
-function genBin0(R,lv,hard,trimAll){const[W,H,fr0]=BINSZ[lv||2],fr=hard?fr0*.8:fr0,LW=binLinesC(W),LH=binLinesC(H),out=[];
+function genBin0(R,lv,hard,trimAll,deel){const[W,H,fr0]=BINSZ[lv||2],fr=deel||(hard?fr0*.8:fr0),LW=binLinesC(W),LH=binLinesC(H),out=[];
  while(!out.length)binSolve(Array(W*H).fill(-1),W,H,LW,LH,R,out,{n:300});const sol=out[0],g=sol.slice();let giv=W*H;
  for(const i of shuf([...Array(W*H).keys()],R)){if(!trimAll&&giv<=Math.round(W*H*fr))break;
   const t=g.slice();t[i]=-1;const u=binHuman(t,W,H);if(u&&!u.includes(-1)){g[i]=-1;giv--}}
@@ -51,10 +51,16 @@ function genBin0(R,lv,hard,trimAll){const[W,H,fr0]=BINSZ[lv||2],fr=hard?fr0*.8:f
 
 /* Moeilijk: haal verder weg zolang dezelfde menselijke technieken de puzzel oplossen.
    Beoordeel daarna alleen gevorderde stappen die ná uitputting van de basis nodig zijn.
-   Oude puzzels en Makkelijk/Normaal volgen exact de oude generator. */
+   Oude puzzels en Makkelijk volgen exact de oude generator. */
 function binDifficulty(p){const stats={different:0,balanceConflict:0},g=binHuman(p.giv,p.W,p.H,{stats}),basic=binHuman(p.giv,p.W,p.H,{basicOnly:true});
  return{solved:!!g&&!g.includes(-1),basicSolved:!!basic&&!basic.includes(-1),advanced:stats.different+stats.balanceConflict,...stats}}
-function genBin(R,lv,hard,enhanced=true){lv=lv||2;if(!enhanced||(lv!==3&&lv!==6))return genBin0(R,lv,hard,false);
+/* Normaal vanaf b3: minder ingevuld (30% in plaats van ruim 40%) en altijd een minimum aan stappen waarvoor de basis niet genoeg is.
+   Zo zit het tussen Makkelijk en Moeilijk in. Lukt het minimum niet, dan geldt de poging met de meeste slimme stappen. */
+const BINNORMAAL={2:12,5:4};
+function genBinNormaal(R,lv){let best=null,top=-1;
+ for(let n=0;n<10;n++){const p=genBin0(R,lv,false,false,.3),d=binDifficulty(p),slim=d.basicSolved?0:d.advanced;if(slim>top){best=p;top=slim}if(top>=BINNORMAAL[lv])break}
+ return best}
+function genBin(R,lv,hard,enhanced=true,pittig=false){lv=lv||2;if(pittig&&BINNORMAAL[lv]&&!hard)return genBinNormaal(R,lv);if(!enhanced||(lv!==3&&lv!==6))return genBin0(R,lv,hard,false);
  const enough=p=>{const d=binDifficulty(p);return d.solved&&!d.basicSolved&&d.advanced>=(lv===3?6:4)};
  for(let attempt=0;attempt<6;attempt++){const p=genBin0(R,lv,hard,true);if(enough(p))return p}
  /* Begrens herpogingen, ook op een telefoon. Deze vaste reserve wordt in CI gecontroleerd. */

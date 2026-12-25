@@ -8,12 +8,12 @@ vm.runInContext('let S={};',c);
 for(const file of ['shared','binair','maken'])vm.runInContext(fs.readFileSync('js/puzzles/'+file+'.js','utf8'),c);
 const core=fs.readFileSync('js/core.js','utf8');
 vm.runInContext(core.slice(core.indexOf('const BLc='),core.indexOf('/* ---- Nonogram-hint')),c);
-vm.runInContext('const GV="g17",MGV="m5",PGV="p2",BGV="b2",GEN={bin:genBin},nonoMixOn=()=>false;let savedGen={};const lsGet=k=>savedGen[k],lsSet=(k,v)=>savedGen[k]=v;',c);
+vm.runInContext('const GV="g17",MGV="m5",PGV="p2",BGV="b3",nieuwBord=d=>d>="2026-12-27",GEN={bin:genBin},nonoMixOn=()=>false;let savedGen={};const lsGet=k=>savedGen[k],lsSet=(k,v)=>savedGen[k]=v;',c);
 vm.runInContext(core.slice(core.indexOf('function binVersion('),core.indexOf('/* Weekend (zaterdag')),c);
 vm.runInContext(`
 assert.equal(binVersion('bin2026-10-23.3'),'b1');assert.equal(binVersion('bin2026-10-24.3'),'b2');
 assert.equal(binVersion('qold',{seed:'qold'}),'b1');assert.equal(binVersion('qold',{seed:'qold',bv:'b1'}),'b1');
-assert.equal(binVersion('qnew',{seed:'qold'}),'b2');assert.equal(binVersion('qnew',{seed:'qnew',bv:'b2'}),'b2');
+assert.equal(binVersion('qnew',{seed:'qold'}),'b3');assert.equal(binVersion('bin2026-12-26'),'b2');assert.equal(binVersion('bin2026-12-27'),'b3');assert.equal(binVersion('bin2026-12-27',{seed:'bin2026-12-27',bv:'b2'}),'b2');assert.equal(binVersion('qnew',{seed:'qnew',bv:'b2'}),'b2');
 savedGen.pdgen=JSON.stringify({'g17|bin|qold|3':JSON.stringify({oldBoard:true})});
 assert.ok(genCached('bin','qold',3,false,'classic',null,'b1').oldBoard);
 assert.ok(!genCached('bin','qold',3,false,'classic',null,'b2').oldBoard);
@@ -68,5 +68,11 @@ for(const lv of[3,6]){let oldSum=0,newSum=0,oldTotal=0,newTotal=0,maxMs=0,minAdv
  let calls=0;const original=genBin0;genBin0=(...args)=>{calls++;return calls<=6?{W:4,H:4,giv:[0,0,1,1,0,1,0,1,1,0,1,0,1,1,0,0],sol:[]}:original(...args)};
  try{const p=genBin(rng(hash('force-fallback')),lv,false);assert.equal(calls,7);assert.deepEqual(p,reserve)}finally{genBin0=original}
 }
+// K13: Normaal vanaf b3 is pittiger, uniek en met de hints op te lossen; Makkelijk en Moeilijk blijven precies gelijk aan b2.
+for(const lv of[2,5]){let oud=0,nieuw=0,vol=0;for(let n=0;n<14;n++){const seed='bin2027-01-'+String(1+n).padStart(2,'0')+(lv===5?'.5':''),b2=genBin(rng(hash(seed)),lv,false,true),p=genBin(rng(hash(seed)),lv,false,true,true),d=binDifficulty(p);
+  assert.ok(d.solved&&!d.basicSolved,'niet met alleen de basis '+seed);assert.ok(d.advanced>=(lv===2?12:4),'genoeg slimme stappen '+seed);assert.equal(countSolutions(p),1,'één oplossing '+seed);
+  oud+=hintProfile(b2).advanced;nieuw+=hintProfile(p).advanced;vol+=p.giv.filter(x=>x>=0).length/p.giv.length/14}
+ assert.ok(nieuw>oud*1.3);assert.ok(vol<.33);console.log('Normaal',lv,'slimme hints',oud,'->',nieuw,'ingevuld',Math.round(vol*100)+'%')}
+for(const lv of[1,4,6]){const s='gelijk-'+lv;assert.deepEqual(genBin(rng(hash(s)),lv,false,true,true),genBin(rng(hash(s)),lv,false,true))}
 console.log('OK: 32 nieuwe Binair-puzzels uniek, zonder gokken via echte hints oplosbaar; twee reserves gecontroleerd');console.log(JSON.stringify(report));
 `,c,{timeout:120000});
