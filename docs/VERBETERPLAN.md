@@ -40,9 +40,9 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 
 | ID | Wat |
 | --- | --- |
-| K11 | **Puzzel van de dag voor iedereen echt gelijk (B11):** altijd Normaal en op iPhone en iPad hetzelfde bord, in een maat die op beide past. Je andere dagpuzzels houden je eigen niveau en maat. Vervangt B1-O. |
+| K11 | *In PR.* **Puzzel van de dag voor iedereen echt gelijk (B11):** altijd Normaal en op iPhone en iPad hetzelfde bord, op de iPhone een kwartslag gedraaid. Je andere dagpuzzels houden je eigen niveau en maat. Vervangt B1-O. |
 | K12 | *Klaar (#268): zelfde bord als de iPad; te makkelijke puzzels zijn daar al zeldzaam (6%), dus de generator is niet veranderd.* **Star Battle op de iPhone:** op 8×8 met twee sterren bestaan maar twee oplossingen (nagerekend; 9×9 heeft er 664, 10×10 ruim 146.000). Normaal wordt 9×9, Moeilijk 10×10. Te makkelijke puzzels afkeuren. Vervangt S38. |
-| K13 | *In PR.* **Binair Normaal pittiger:** nu 40–42% ingevuld en op de iPhone gemiddeld 2 slimme stappen; naar ongeveer 30%, en puzzels die met alleen basisstappen lukken afkeuren. |
+| K13 | *Klaar (#270).* **Binair Normaal pittiger:** nu 40–42% ingevuld en op de iPhone gemiddeld 2 slimme stappen; naar ongeveer 30%, en puzzels die met alleen basisstappen lukken afkeuren. |
 | K14 | *Klaar (#269).* **Puzzels maken op de achtergrond:** Star Battle en Hexcells kunnen de app 1 tot 3 seconden laten stilstaan. |
 
 ### Fase 4 — Aanschuiven
@@ -64,7 +64,7 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 ### Daarna: spelen, dan de release
 
 1. Peter en Aart spelen twee weken op de testsite zonder nieuwe schermwijzigingen (E1).
-2. Release van alles in één keer. Vul dan in `js/config.js` de datum `newBoardsFrom` in, minstens twee dagen later (K12, K13). De naamregel van S43 en de regels van K15 gaan mee.
+2. Release van alles in één keer. Vul dan in `js/config.js` de datum `newBoardsFrom` in, minstens twee dagen later (K11–K13). De naamregel van S43 en de regels van K15 gaan mee.
 
 ### Na de release
 

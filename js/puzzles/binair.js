@@ -41,7 +41,7 @@ function binHuman(g,W,H,o){g=g.slice();const L=[];for(let r=0;r<H;r++){const ci=
    if(ch)break}
   if(!ch)break}
  return g}
-const BINSZ={1:[14,10,.5],2:[18,14,.4],3:[22,16,.3],4:[6,8,.5],5:[8,10,.42],6:[10,14,.32]};
+const BINSZ={1:[14,10,.5],2:[18,14,.4],3:[22,16,.3],4:[6,8,.5],5:[8,10,.42],6:[10,14,.32],7:[14,10,.42]};
 const BLC={};const binLinesC=n=>BLC[n]||(BLC[n]=binLines(n));
 function genBin0(R,lv,hard,trimAll,deel){const[W,H,fr0]=BINSZ[lv||2],fr=deel||(hard?fr0*.8:fr0),LW=binLinesC(W),LH=binLinesC(H),out=[];
  while(!out.length)binSolve(Array(W*H).fill(-1),W,H,LW,LH,R,out,{n:300});const sol=out[0],g=sol.slice();let giv=W*H;
@@ -56,7 +56,7 @@ function binDifficulty(p){const stats={different:0,balanceConflict:0},g=binHuman
  return{solved:!!g&&!g.includes(-1),basicSolved:!!basic&&!basic.includes(-1),advanced:stats.different+stats.balanceConflict,...stats}}
 /* Normaal vanaf b3: minder ingevuld (30% in plaats van ruim 40%) en altijd een minimum aan stappen waarvoor de basis niet genoeg is.
    Zo zit het tussen Makkelijk en Moeilijk in. Lukt het minimum niet, dan geldt de poging met de meeste slimme stappen. */
-const BINNORMAAL={2:12,5:4};
+const BINNORMAAL={2:12,5:4,7:8};
 function genBinNormaal(R,lv){let best=null,top=-1;
  for(let n=0;n<10;n++){const p=genBin0(R,lv,false,false,.3),d=binDifficulty(p),slim=d.basicSolved?0:d.advanced;if(slim>top){best=p;top=slim}if(top>=BINNORMAAL[lv])break}
  return best}

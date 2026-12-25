@@ -5,8 +5,9 @@ const core=fs.readFileSync('js/core.js','utf8');
 const section=(a,b)=>{const i=core.indexOf(a),j=core.indexOf(b,i);assert(i>=0&&j>i);return core.slice(i,j)};
 const line=a=>core.split('\n').find(s=>s.startsWith(a));
 const types=['bin','star','nono','hex','plus','mur'];
+const FEAT={'2026-12-28':'bin','2026-12-29':'nono','2026-12-30':'star','2026-12-31':'hex','2026-12-24':'bin'};
 function context(phone=false,cutover='',gelijk=''){
- const c=vm.createContext({PHONE:phone,window:{PD_SETUP:{dailyPreferencesFrom:cutover,newBoardsFrom:gelijk}},Date,console,lvOf:()=>phone?5:2,ACTIVE:types,TYPES:Object.fromEntries(types.map(t=>[t,t]))});
+ const c=vm.createContext({PHONE:phone,window:{PD_SETUP:{dailyPreferencesFrom:cutover,newBoardsFrom:gelijk}},Date,console,featOf:d=>FEAT[d]||'',lvOf:()=>phone?5:2,ACTIVE:types,TYPES:Object.fromEntries(types.map(t=>[t,t]))});
  vm.runInContext(fs.readFileSync('js/puzzle-registry.js','utf8'),c);
  vm.runInContext(section('const DAGVANAF=','/* Nonogram-dagvariant:'),c);return c;
 }
@@ -25,6 +26,13 @@ for(const phone of [false,true]){
   assert.equal(lv(tel,'star','2026-12-26'),l+3,'de dag ervoor houdt het telefoonbord');assert.equal(lv(tel,'star','2026-12-27'),l);assert.equal(lv(groot,'star','2026-12-27'),l);
   for(const t of types.filter(x=>x!=='star')){assert.equal(lv(tel,t,'2026-12-27'),l+3);assert.equal(lv(groot,t,'2026-12-27'),l)}}
  assert.equal(lv(context(true,'2026-10-25'),'star','2027-06-01'),5,'zonder datum verandert er niets aan dagpuzzels')}
+// K11: de Puzzel van de dag is vanaf die datum voor iedereen hetzelfde niveau en bord, wat je zelf ook koos. De andere soorten houden je eigen keuze.
+{const lv=(c,t,d)=>vm.runInContext(`dagLv('${t}','${d}')`,c);for(const keuze of ['easy','hard'])for(const phone of [false,true]){const c=context(phone,'2026-10-25','2026-12-27');vm.runInContext(`for(const t of ACTIVE)PLAYER_PREFS.dailyDifficulty[t]="${keuze}"`,c);
+  assert.equal(lv(c,'bin','2026-12-28'),7);for(const [t,d]of [['nono','2026-12-29'],['star','2026-12-30'],['hex','2026-12-31']])assert.equal(lv(c,t,d),2,t);
+  assert.equal(lv(c,'nono','2026-12-28'),(keuze==='easy'?1:3)+(phone?3:0));assert.equal(lv(c,'bin','2026-12-24'),(keuze==='easy'?1:3)+(phone?3:0),'eerdere dagen veranderen niet')}
+ // Gedraaid op de telefoon: dezelfde puzzel met rijen en kolommen gewisseld; twee keer draaien geeft het origineel.
+ const c=context(true);vm.runInContext(section('function draaiBord(','function load('),c);const p={W:3,H:2,N:3,sol:[1,2,3,4,5,6],giv:[-1,0,1,-1,0,1],rc:['r0','r1'],cc:['k0','k1','k2']},q=vm.runInContext('draaiBord',c)(p);
+ assert.deepEqual(Array.from(q.sol),[1,4,2,5,3,6]);assert.deepEqual([q.W,q.H,q.N],[2,3,2]);assert.deepEqual(q.rc,p.cc);const r=vm.runInContext('draaiBord',c)(q);assert.deepEqual({...r,sol:Array.from(r.sol),giv:Array.from(r.giv)},p)}
 // Execute the actual load/resume/persist path with isolated DOM, storage and generator boundaries.
 let count=0;
 for(const phone of [false,true])for(const type of types)for(const level of [1,2,3,4,5,6]){
