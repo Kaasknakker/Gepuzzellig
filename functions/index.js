@@ -104,20 +104,22 @@ exports.sendInviteEmail = onCall({
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new HttpsError("invalid-argument", "Ongeldig e-mailadres.");
 
   const inviter = esc(invite.createdByName || profile.displayName || "Een puzzelaar");
-  const group = esc(invite.suggestedGroupName || "de groep van je uitnodiger");
+  const groupName = groupId ? String(invite.suggestedGroupName || "zijn of haar groep") : "";
   const link = env.url + "?invite=" + encodeURIComponent(code);
   const subject = inviter + " nodigt je uit voor Gepuzzellig";
-  const textBody = inviter + " heeft je uitgenodigd voor Gepuzzellig.\n\n" +
-    "Je kunt na registratie meedoen met " + (invite.suggestedGroupName || "de groep van je uitnodiger") +
-    ", een andere groep kiezen of zelf een groep maken.\n\nOpen je persoonlijke uitnodiging: " + link +
-    "\n\nDeze uitnodiging is 7 dagen geldig.";
+  const met = groupName ? " met " + groupName : "";
+  const login = "Log in met het Google-account van dit e-mailadres (" + to + ").";
+  const geldig = "Deze uitnodiging is een week geldig en werkt één keer.";
+  const textBody = (invite.createdByName || profile.displayName || "Een puzzelaar") + " nodigt je uit om mee te puzzelen" + met + ".\n\n" +
+    "Open je uitnodiging: " + link + "\n\n" + login + " " + geldig;
 
-  const htmlBody = `<!doctype html><html><body style="margin:0;background:#f6f4ef;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1f2430">
-  <div style="padding:32px 14px"><div style="max-width:560px;margin:auto;background:#fff;border:1px solid #ddd6cb;border-radius:22px;overflow:hidden">
-    <div style="padding:24px 28px;background:linear-gradient(135deg,#7354d8,#9477e8);color:#fff"><strong>GEPUZZELLIG</strong><h1>Je bent uitgenodigd!</h1></div>
-    <div style="padding:28px"><p><strong>${inviter}</strong> heeft je uitgenodigd om mee te puzzelen.</p>
-    <div style="padding:14px 16px;border-radius:14px;background:#f5f1ff"><strong>Voorgestelde groep:</strong><br>${group}</div>
-    <p><a href="${link}">Open mijn uitnodiging →</a></p></div></div></div></body></html>`;
+  const htmlBody = `<!doctype html><html lang="nl"><body style="margin:0;background:#f7f2ec;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#26231f">
+  <div style="padding:32px 14px"><div style="max-width:480px;margin:auto;background:#fffefb;border:1px solid #e2d9cc;border-radius:20px;padding:28px">
+    <p style="margin:0 0 16px;font-weight:700;color:#6b6358">Gepuzzellig</p>
+    <h1 style="margin:0 0 12px;font-size:26px;line-height:32px">${inviter} nodigt je uit</h1>
+    <p style="margin:0 0 24px;font-size:16px;line-height:24px">Puzzel elke dag mee${esc(met)}.</p>
+    <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;padding:14px 24px;border-radius:14px;background:#2f6fed;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none">Uitnodiging openen</a></p>
+    <p style="margin:0;font-size:14px;line-height:21px;color:#6b6358">${esc(login)} ${geldig}</p></div></div></body></html>`;
 
   const delivery = await deliverInvite({ to, subject, textBody, htmlBody });
   await inviteSnap.ref.update({

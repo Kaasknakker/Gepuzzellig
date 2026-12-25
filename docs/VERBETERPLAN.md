@@ -49,8 +49,8 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 
 | ID | Wat |
 | --- | --- |
-| K15 | *In PR.* **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. |
-| K16 | **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. |
+| K15 | *Klaar (#272).* **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. |
+| K16 | *In PR.* **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. Ook voor wie al puzzelt en een uitnodiging opent. |
 | K17 | **Korte uitleg bij de eerste keer** van elke puzzel; nu heeft alleen Binair die. |
 | K18 | **Privacyverklaring (Q1)**, vóór er nieuwe families bij komen. |
 
@@ -64,7 +64,7 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 ### Daarna: spelen, dan de release
 
 1. Peter en Aart spelen twee weken op de testsite zonder nieuwe schermwijzigingen (E1).
-2. Release van alles in één keer. Vul dan in `js/config.js` de datum `newBoardsFrom` in, minstens twee dagen later (K11–K13). De naamregel van S43 en de regels van K15 gaan mee.
+2. Release van alles in één keer. Vul dan in `js/config.js` de datum `newBoardsFrom` in, minstens twee dagen later (K11–K13). De naamregel van S43 en de regels van K15 gaan mee. De tekst van de uitnodigingsmail (K16) staat in `functions/` en gaat pas mee als *Deploy Firebase Functions* met de hand wordt gestart.
 
 ### Na de release
 
