@@ -123,4 +123,5 @@ try{
 }finally{await env.cleanup()}
 
 await import('./check-security-boundaries.mjs');
+await import('./check-invite-rules.mjs');
 await import('./check-migration-emulator.mjs');

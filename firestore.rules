@@ -51,11 +51,11 @@ service cloud.firestore {
       return /databases/$(database)/documents/playerMemberships/$(playerId)/groups/$(groupId);
     }
     function indexAfterMatches(groupId, playerId) {
-      return existsAfter(membershipIndexPath(groupId, playerId))
-        && getAfter(membershipIndexPath(groupId, playerId)).data.groupId == groupId
-        && getAfter(membershipIndexPath(groupId, playerId)).data.role == request.resource.data.role
-        && getAfter(membershipIndexPath(groupId, playerId)).data.status == request.resource.data.status
-        && getAfter(membershipIndexPath(groupId, playerId)).data.joinedAt == request.resource.data.get('joinedAt',0);
+      let index = getAfter(membershipIndexPath(groupId, playerId)).data;
+      return index.groupId == groupId
+        && index.role == request.resource.data.role
+        && index.status == request.resource.data.status
+        && index.joinedAt == request.resource.data.get('joinedAt',0);
     }
     function approvedMember(groupId, playerId) {
       return exists(membershipPath(groupId, playerId))
@@ -66,20 +66,47 @@ service cloud.firestore {
         && get(membershipPath(groupId, playerId)).data.role == 'admin';
     }
     function validMembership(playerId) {
-      return request.resource.data.keys().hasOnly([
-          'playerId','displayName','role','status','requestedAt','approvedAt','joinedAt','approvedByPlayerId','updatedAt'
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'playerId','displayName','role','status','requestedAt','approvedAt','joinedAt','approvedByPlayerId','updatedAt','inviteCode'
         ])
-        && request.resource.data.keys().hasAll(['playerId','role','status','requestedAt','updatedAt'])
-        && request.resource.data.playerId == playerId
-        && request.resource.data.get('displayName','') is string
-        && request.resource.data.get('displayName','').size() <= 30
-        && request.resource.data.role in ['member','admin']
-        && request.resource.data.status in ['pending','approved','rejected','left']
-        && request.resource.data.requestedAt is int && request.resource.data.requestedAt >= 0
-        && request.resource.data.updatedAt is int && request.resource.data.updatedAt >= request.resource.data.requestedAt
-        && request.resource.data.get('approvedAt', 0) is int && request.resource.data.get('approvedAt', 0) >= 0
-        && request.resource.data.get('joinedAt', 0) is int && request.resource.data.get('joinedAt', 0) >= 0
-        && request.resource.data.get('approvedByPlayerId', '') is string;
+        && d.keys().hasAll(['playerId','role','status','requestedAt','updatedAt'])
+        && d.playerId == playerId
+        && d.get('displayName','') is string
+        && d.get('displayName','').size() <= 30
+        && d.role in ['member','admin']
+        && d.status in ['pending','approved','rejected','left']
+        && d.requestedAt is int && d.requestedAt >= 0
+        && d.updatedAt is int && d.updatedAt >= d.requestedAt
+        && d.get('approvedAt', 0) is int && d.get('approvedAt', 0) >= 0
+        && d.get('joinedAt', 0) is int && d.get('joinedAt', 0) >= 0
+        && d.get('approvedByPlayerId', '') is string
+        && d.get('inviteCode', '') is string
+        && d.get('inviteCode', '').size() <= 12;
+    }
+    // K15: een uitnodiging van een groepsbeheerder is meteen de goedkeuring. De uitnodiging staat op naam
+    // (het Google-adres), geldt één keer (hij wordt in dezelfde batch als gebruikt gemarkeerd), verloopt en is
+    // in te trekken. De uitnodiger moet op dit moment nog beheerder zijn. Het lidmaatschap kan niet eerder
+    // beginnen dan de uitnodiging, zodat niemand oudere groepsactiviteit kan lezen.
+    function invitePath(code) {
+      return /databases/$(database)/documents/accessInvites/$(code);
+    }
+    function invitedByGroupAdmin(groupId) {
+      let d = request.resource.data;
+      let invite = get(invitePath(d.inviteCode)).data;
+      let inviter = get(membershipPath(groupId, invite.createdByPlayerId)).data;
+      return d.role == 'member'
+        && d.approvedByPlayerId == invite.createdByPlayerId
+        && d.joinedAt >= invite.createdAt
+        && request.auth.token.email_verified == true
+        && invite.email == request.auth.token.email
+        && invite.suggestedGroupId == groupId
+        && invite.usedByAuthUid == ''
+        && invite.revoked == false
+        && invite.expiresAt > request.time
+        && getAfter(invitePath(d.inviteCode)).data.usedByAuthUid == request.auth.uid
+        && inviter.status == 'approved'
+        && inviter.role == 'admin';
     }
 
     function validResult(id) {
@@ -326,10 +353,10 @@ service cloud.firestore {
         && request.resource.data.updatedAt is int && request.resource.data.updatedAt >= 0;
     }
     function indexMatchesMembership(groupId, playerId) {
-      return existsAfter(membershipPath(groupId, playerId))
-        && getAfter(membershipPath(groupId, playerId)).data.role == request.resource.data.role
-        && getAfter(membershipPath(groupId, playerId)).data.status == request.resource.data.status
-        && getAfter(membershipPath(groupId, playerId)).data.get('joinedAt',0) == request.resource.data.joinedAt;
+      let member = getAfter(membershipPath(groupId, playerId)).data;
+      return member.role == request.resource.data.role
+        && member.status == request.resource.data.status
+        && member.get('joinedAt',0) == request.resource.data.joinedAt;
     }
     match /playerMemberships/{playerId}/groups/{groupId} {
       allow read: if ownsPlayer(playerId);
@@ -516,47 +543,68 @@ service cloud.firestore {
         || (hasProfile() && ownsPlayer(myPlayer()) && approvedMember(groupId, myPlayer()));
       allow list: if hasProfile() && ownsPlayer(myPlayer())
         && (approvedMember(groupId, myPlayer()) || groupAdmin(groupId, myPlayer()));
-      // Een speler kan zelf alleen pending aanvragen. Bij het aanmaken van een nieuwe groep mag
-      // de maker in dezelfde batch de eerste approved admin worden.
-      allow create: if validMembership(playerId)
+      // Een speler kan zelf alleen pending aanvragen, of met een uitnodiging van een beheerder meteen
+      // lid worden (K15). Bij het aanmaken van een nieuwe groep mag de maker in dezelfde batch de
+      // eerste approved admin worden.
+      allow create: if ownsPlayer(playerId)
+        && validMembership(playerId)
         && indexAfterMatches(groupId, playerId)
         && (
-          (ownsPlayer(playerId)
-            && groupExists(groupId)
-            && request.resource.data.status == 'pending'
+          (request.resource.data.status == 'pending'
             && request.resource.data.role == 'member'
+            && groupExists(groupId)
             && request.resource.data.get('approvedAt', 0) == 0
             && request.resource.data.get('joinedAt', 0) == 0
             && request.resource.data.get('approvedByPlayerId', '') == '')
           ||
-          (ownsPlayer(playerId)
-            && !exists(/databases/$(database)/documents/groups/$(groupId))
-            && request.resource.data.status == 'approved'
+          (request.resource.data.status == 'approved'
             && request.resource.data.role == 'admin'
             && request.resource.data.get('joinedAt',0) > 0
+            && !exists(/databases/$(database)/documents/groups/$(groupId))
             && getAfter(/databases/$(database)/documents/groups/$(groupId)).data.ownerAuthUid == request.auth.uid)
+          ||
+          (request.resource.data.status == 'approved'
+            && request.resource.data.role == 'member'
+            && invitedByGroupAdmin(groupId))
         );
-      // Iedere approved admin mag aanvragen goedkeuren en leden promoveren/demoveren.
-      // Een admin kan zijn eigen approved-adminstatus niet verlagen of verwijderen. Daardoor
-      // kan de laatste admin nooit verdwijnen; bij meerdere admins kan een andere admin dit doen.
-      allow update: if validMembership(playerId)
-        && indexAfterMatches(groupId, playerId)
-        && hasProfile() && ownsPlayer(myPlayer()) && groupAdmin(groupId, myPlayer())
-        && request.resource.data.playerId == resource.data.playerId
-        && request.resource.data.get('displayName','') == resource.data.get('displayName','')
-        && request.resource.data.requestedAt == resource.data.requestedAt
-        && (resource.data.status != 'approved' || request.resource.data.status != 'approved'
-          || request.resource.data.joinedAt == resource.data.joinedAt)
-        && (playerId != myPlayer()
-          || (resource.data.status == 'approved' && resource.data.role == 'admin'
-            && request.resource.data.status == 'approved' && request.resource.data.role == 'admin'));
-      // S43: een speler mag in zijn eigen lidmaatschap alleen zijn weergavenaam bijwerken,
-      // zodat andere leden een gewijzigde naam zien. Rol, status en data blijven ongemoeid.
-      allow update: if validMembership(playerId)
-        && ownsPlayer(playerId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','updatedAt'])
-        && request.resource.data.get('displayName','').size() > 0
-        && request.resource.data.updatedAt >= resource.data.updatedAt;
+      // Drie soorten wijzigingen, elk met de goedkoopste voorwaarde vooraan: Firestore stopt na 1000 stappen
+      // per verzoek en weigert dan ook wat wel mag.
+      allow update: if validMembership(playerId) && (
+        (
+          // S43: een speler mag in zijn eigen lidmaatschap alleen zijn weergavenaam bijwerken,
+          // zodat andere leden een gewijzigde naam zien. Rol, status en data blijven ongemoeid.
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','updatedAt'])
+          && request.resource.data.get('displayName','').size() > 0
+          && request.resource.data.updatedAt >= resource.data.updatedAt
+          && ownsPlayer(playerId)
+        ) || (
+          // K15: wie al een aanvraag had lopen, of eerder lid was, kan met een uitnodiging ook meteen
+          // meedoen. Na een afwijzing of vertrek telt alleen een uitnodiging van daarna.
+          resource.data.status != 'approved'
+          && request.resource.data.status == 'approved'
+          && request.resource.data.get('inviteCode','') != resource.data.get('inviteCode','')
+          && request.resource.data.requestedAt == resource.data.requestedAt
+          && ownsPlayer(playerId)
+          && indexAfterMatches(groupId, playerId)
+          && invitedByGroupAdmin(groupId)
+          && (resource.data.status == 'pending'
+            || get(invitePath(request.resource.data.inviteCode)).data.createdAt > resource.data.updatedAt)
+        ) || (
+          // Iedere approved admin mag aanvragen goedkeuren en leden promoveren/demoveren.
+          // Een admin kan zijn eigen approved-adminstatus niet verlagen of verwijderen. Daardoor
+          // kan de laatste admin nooit verdwijnen; bij meerdere admins kan een andere admin dit doen.
+          request.resource.data.get('inviteCode','') == resource.data.get('inviteCode','')
+          && request.resource.data.get('displayName','') == resource.data.get('displayName','')
+          && request.resource.data.requestedAt == resource.data.requestedAt
+          && (resource.data.status != 'approved' || request.resource.data.status != 'approved'
+            || request.resource.data.joinedAt == resource.data.joinedAt)
+          && ownsPlayer(myPlayer()) && groupAdmin(groupId, myPlayer())
+          && indexAfterMatches(groupId, playerId)
+          && (playerId != myPlayer()
+            || (resource.data.role == 'admin' && resource.data.status == 'approved'
+              && request.resource.data.status == 'approved' && request.resource.data.role == 'admin'))
+        )
+      );
       allow delete: if hasProfile() && ownsPlayer(myPlayer())
         && groupAdmin(groupId, myPlayer()) && playerId != myPlayer()
         && !existsAfter(membershipIndexPath(groupId, playerId));
@@ -642,7 +690,8 @@ service cloud.firestore {
     // Uitnodigingen die toegang geven tot Gepuzzellig zelf.
     match /accessInvites/{code} {
       allow get: if signedIn();
-      allow list: if isAdmin();
+      // Je eigen uitnodigingen mag je terugzien, zodat je ze kunt intrekken (K15).
+      allow list: if isAdmin() || (hasProfile() && resource.data.createdByAuthUid == request.auth.uid);
 
       allow create: if hasProfile()
         && request.resource.data.suggestedGroupId is string
