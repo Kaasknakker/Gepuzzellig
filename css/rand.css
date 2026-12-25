@@ -18,7 +18,9 @@ body.newpick #tbMore{display:none}
 .tbtime,#time,#hexstat b{font-variant-numeric:tabular-nums}
 #tbMid{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;min-width:0}
 #hexstat{display:flex;gap:8px}
-body[data-t=hex] #tbMid{flex-shrink:0}
+.tablet[data-t=hex] #tbMid{flex:1 0 auto}
+/* Staande iPad: korter, zodat titel, tellers, tijd en wie er online is naast elkaar passen. Past het nog niet, dan wordt de titel ingekort. */
+@media(max-width:900px){.tablet[data-t=hex] :is(.v-lang,.peerlive .v-woord){display:none}.tablet[data-t=hex] .peerlive span{display:block;max-width:80px;overflow:hidden;text-overflow:ellipsis}}
 #msg:not(:empty),#time,#hexstat>span,#topbar .peerlive{position:relative;display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;min-height:36px;padding:0 16px;border-radius:999px;background:var(--v-vlak);font-size:13px;line-height:18px;font-weight:800;white-space:nowrap}
 #msg:not(:empty){display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:36px;background:var(--k-vlak);color:var(--k-tekst)}
 #msg.good:not(:empty){color:var(--v-goed)}#msg.warn:not(:empty){color:var(--v-fout)}
