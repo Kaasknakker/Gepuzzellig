@@ -150,7 +150,7 @@ let nonoVariant=lsGet("pdnvar")==="color"?"color":"classic";
 /* De nieuwe indeling (Vandaag-scherm) is nu standaard. Met ?oud=1 krijg je nog de oude indeling. */
 const PHONE=(()=>{const q=new URLSearchParams(location.search).get("tel");if(q==="1")return true;if(q==="0")return false;
  return /iPhone|iPod/.test(navigator.userAgent)||(Math.min(screen.width,screen.height)<500&&matchMedia("(pointer:coarse)").matches)})();
-const LVN=Object.fromEntries(ACTIVE.map(t=>[t,(PUZZLE_REGISTRY[t].levels||{})[PHONE?"phone":"wide"]||[]])),LVL={1:"Makkelijk",2:"Normaal",3:"Moeilijk",4:"Makkelijk",5:"Normaal",6:"Moeilijk"};
+const LVN=Object.fromEntries(ACTIVE.map(t=>[t,(PUZZLE_REGISTRY[t].levels||{})[PHONE?"phone":"wide"]||[]])),LVL={1:"Makkelijk",2:"Normaal",3:"Moeilijk",4:"Makkelijk",5:"Normaal",6:"Moeilijk",7:"Normaal"};
 const LVS=Object.fromEntries(ACTIVE.map(t=>[t,PUZZLE_REGISTRY[t].sizes||{}]));
 let LV={};try{LV=JSON.parse(lsGet("pdlvl")||"{}")}catch(e){}
 /* Voorkeursniveau voor vrije puzzels; dagpuzzels kiezen hun niveau op basis van dag en apparaat. */
@@ -167,11 +167,13 @@ const favoriteTypes=()=>{const a=Array.isArray(PLAYER_PREFS.favoritePuzzleTypes)
 const PREF_DAILY_VANAF=(typeof window!=="undefined"&&window.PD_SETUP?.dailyPreferencesFrom)||"";
 const dailyDifficultyFor=(t,ds)=>{if(!PREF_DAILY_VANAF||ds<PREF_DAILY_VANAF){const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6?"hard":"normal"}const p=DAILY_PLANS[ds],fromPlan=p&&p.difficulties&&p.difficulties[t];return validDailyDifficulty(fromPlan||PLAYER_PREFS.dailyDifficulty?.[t])};
 const semanticLevel=(t,diff,phone=PHONE)=>{const m=PUZZLE_REGISTRY[t]?.dailyLevels?.[diff];return m?.[phone?"phone":"wide"]||((phone?{easy:4,normal:5,hard:6}:{easy:1,normal:2,hard:3})[diff]||lvOf(t))};
-/* Vanaf deze datum gelden de nieuwe dagborden: de telefoon krijgt bij soorten met gelijkBord het bord van het grote scherm, en Binair Normaal is pittiger.
+/* Vanaf deze datum gelden de nieuwe dagborden: de Puzzel van de dag is voor iedereen hetzelfde bord op Normaal,
+   de telefoon krijgt bij soorten met gelijkBord altijd het bord van het grote scherm, en Binair Normaal is pittiger.
    Leeg: nog niet. Oudere dagen houden precies hun eigen bord. */
 const NIEUWEBORDEN=(typeof window!=="undefined"&&window.PD_SETUP?.newBoardsFrom)||"",nieuwBord=ds=>!!NIEUWEBORDEN&&ds>=NIEUWEBORDEN;
 const telefoonBord=(t,ds,phone)=>phone&&!(nieuwBord(ds)&&PUZZLE_REGISTRY[t]?.gelijkBord);
-const dagLv=(t,ds)=>{if(!dagVast(ds))return lvOf(t);return semanticLevel(t,dailyDifficultyFor(t,ds),telefoonBord(t,ds,PHONE))};
+const dagNiveau=(t,ds,phone)=>nieuwBord(ds)&&t===featOf(ds)?PUZZLE_REGISTRY[t].samen||2:semanticLevel(t,dailyDifficultyFor(t,ds),telefoonBord(t,ds,phone));
+const dagLv=(t,ds)=>dagVast(ds)?dagNiveau(t,ds,PHONE):lvOf(t);
 /* Nonogram-dagvariant: vanaf 23 oktober 2026 datum-gebaseerd willekeurig.
    Dezelfde datum geeft voor iedereen en op ieder apparaat dezelfde variant; nooit meer dan twee keer dezelfde achter elkaar.
    Oudere dagen behouden hun bestaande Klassiek/Kleur-keuze, zodat reeds gemaakte archiefpuzzels niet veranderen. */
@@ -219,11 +221,13 @@ function startRandomPick(p,confirmed){if(!p||!TYPES[p.t])return;pauseAndPersistA
 function startRandomFree(not){startRandomPick(randomPick(not||""))}
 const MAX_OPEN_DAILY=50;
 const MAX_DAY_PROGRESS=50;
-function dailyResumeMeta(type,date,key){const e=key&&progAll()[key],m=e&&progressMeta(key,e);return m&&!m.practice&&m.type===type&&m.date===date&&[1,2,3,4,5,6].includes(m.lvl)?m:null}
+function dailyResumeMeta(type,date,key){const e=key&&progAll()[key],m=e&&progressMeta(key,e);return m&&!m.practice&&m.type===type&&m.date===date&&m.lvl>=1&&m.lvl<=7?m:null}
 function dayProgressLimitReached(type,date,key){
  const dd=date||dstr(),m=dailyResumeMeta(type,dd,key),lvl=m?m.lvl:dagLv(type,dd),sf=sfx(lvl),targetKey="d:"+dd+":"+type+sf;
  return !progAll()[targetKey]&&progressList({practice:false}).length>=MAX_DAY_PROGRESS
 }
+/* Een liggend bord op de telefoon: rijen en kolommen wisselen, het blijft dezelfde puzzel. Hexcells doet dit zelf bij het tekenen. */
+function draaiBord(p){const{W,H}=p,om=a=>Array.from({length:W*H},(_,i)=>a[(i%H)*W+(i/H|0)]),q={...p,W:H,H:W,sol:om(p.sol)};if(p.giv)q.giv=om(p.giv);if(p.rc){q.rc=p.cc;q.cc=p.rc;q.N=H}return q}
 function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily=!practice&&!fresh?dailyResumeMeta(type,date||dstr(),resumeKey):null;if(!practice&&dayProgressLimitReached(type,date,resumedDaily?.k)){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels opgeslagen. Rond er eerst één af of wis er één voordat je een nieuwe dagpuzzel begint.");UX.knop(card,"Begrepen",close)});return}const targetDate=!practice&&date?date:dstr(),targetKey=!practice?"d:"+targetDate+":"+type+sfx(resumedDaily?resumedDaily.lvl:dagLv(type,targetDate)):"";if(!practice&&targetKey&&!progAll()[targetKey]&&!myDone(targetDate,type)&&progressList({practice:false}).length>=MAX_OPEN_DAILY){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels bewaard. Rond er eerst één af of wis er één bij Verder puzzelen voordat je een nieuwe dagpuzzel begint.");UX.knop(card,"Begrepen",close)});return}if($("#checkfeedback"))$("#checkfeedback").textContent="";clearHomeSkinAccent();document.documentElement.classList.remove("pagefit");document.body.classList.remove("pagefit");try{if(!skipPersist)pauseAndPersistActive(true)}catch(e){console.warn("Vorige puzzel opslaan mislukt; nieuwe puzzel wordt toch geopend",e)}if(!practice)RANDOM=false;if(HOMEREADY){if(document.body.classList.contains("home")||document.body.classList.contains("newpick"))window.scrollTo(0,0);document.body.classList.remove("home","newpick");const np=$("#npm");if(np)np.hidden=true}
  const dd=!practice&&date?date:dstr(),id=++loadId,lvl0=practice?(!fresh&&resumeKey&&progressMeta(resumeKey)?.lvl||lvOf(type)):(resumedDaily?resumedDaily.lvl:dagLv(type,dd)),sf0=sfx(lvl0);lsSet("pdtab",type);{const fn=$("#fin");if(fn)fn.hidden=true}potlood=false;S={nt:{},type,practice,date:dd,hard:!practice&&isWk(dd)&&!dagVast(dd),arch:dd!==dstr(),start:0,done:false,secs:0,sel:-1,id,hist:[],redo:[],pen:0,mist:0,hints:0,flash:-1,hl:-1,lvl:lvl0,sf:sf0,nv:type==="nono"?(practice?nonoVariant:(resumedDaily?nonoMetaVariant(resumedDaily):nonoDayVariant(dd))):"classic"};hideHint();ub();
  const pk0=progKey(type,practice,S.date,sf0),sv0=fresh?null:progAll()[pk0];if(fresh)progDel(pk0);
@@ -235,7 +239,7 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
   const ckh=ck+(S.hard?"|w":""),zet=p=>{cache[ckh]=p;
   /* Ondertussen een andere puzzel gekozen of terug naar Home: bewaard is hij, maar openen hoeft niet meer. */
   if(id!==loadId)return;document.body.classList.remove("maakt");if(["home","newpick"].some(c=>document.body.classList.contains(c)))return;
-  S.p=p;if(type==="star")STK=p.K||2;
+  S.p=p=PHONE&&["bin","nono"].includes(type)&&p.W>p.H?draaiBord(p):p;if(type==="star")STK=p.K||2;
   const N=p.N||0;
   if(type==="bin")S.cur=p.giv.slice();else if(type==="kak")S.cur=Array(p.W*p.H).fill(0);else if(type==="m24"){S.r=0;setRound()}else if(type==="hex"){S.hx={rev:new Set([...p.rev0,...(p.zs||[])])};S.cs={}}else if(type==="mur"){S.cur=Array(N*N).fill(-1);S.ms=0;S.mxm=false;S.str=new Set();S.sstr=new Set()}else if(type==="plus"){S.cur=Array(p.W*p.H).fill(0);S.str=new Set()}else S.cur=Array(type==="nono"||type==="plus"?p.W*p.H:N*N).fill(0);
   const key=S.date+type+sf0;
@@ -1446,13 +1450,13 @@ function streakOf(rows,u){const ds=new Set(rows.filter(r=>r.uid===u).map(streakD
 const TCOL=Object.fromEntries(Object.entries(PUZZLE_REGISTRY).map(([t,p])=>[t,p.color]));
 let OPER=lsGet("pdper")||"maand";
 const baseT=r=>isFree(r)?r.type.split("~")[1].split(".")[0]:r.type.split(".")[0];
-const dayForm=r=>{const l=+(String(r.type).split(".")[1]||2);return l>3?"phone":"large"};
+const dayForm=r=>{const l=+(String(r.type).split(".")[1]||2);return l>3&&l<7?"phone":"large"};
 function collapseDaily(rows){const m=new Map();rows.forEach(r=>{const k=r.uid+"|"+r.date+"|"+baseT(r),old=m.get(k);/* Groot scherm is de vaste primaire statistiek als beide varianten zijn gemaakt. */if(!old||dayForm(old)==="phone"&&dayForm(r)==="large")m.set(k,r)});return[...m.values()]}
 // Alleen overzichtsregels gebruiken de afrondingsdag als datum. De echte
 // resultaatidentiteit blijft de oorspronkelijke puzzeldag + variant.
 const statsRows=all=>[...collapseDaily(all.filter(r=>!isFree(r))),...all.filter(isFree)].map(r=>({...r,puzzleDate:r.date,date:r.completedOn||r.date}));
 const freeLvl=r=>{if(!isFree(r))return 0;const p=(r.type.split("~")[1]||"").split("."),l=+(p[1]||2);return l};
-const diffGroup=l=>l===1||l===4?1:l===2||l===5?2:l===3||l===6?3:0;
+const diffGroup=l=>l===1||l===4?1:l===2||l===5||l===7?2:l===3||l===6?3:0;
 /* ---- Scorebord ---- */
 /* Nieuwe data (statussen, plannen, resultaten) tekent de pagina opnieuw. De scrollpositie blijft staan; wat openstaat onthouden de pagina's zelf. */
 function stilRender(){const h=$("#home");if(!h)return;const y=h.scrollTop,wy=scrollY;renderHome();h.scrollTop=y;if(scrollY!==wy)scrollTo(0,wy)}
@@ -1737,7 +1741,7 @@ function navGo(n){$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){sh
 {const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const lg=n.querySelector("[data-nav-logo]");if(lg)lg.onclick=()=>navGo("home");const tb=n.querySelector("[data-nav-theme]");if(tb)tb.onclick=e=>{e.stopPropagation();toggleNavTheme(tb)};const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",syncNav)}}
 function showHome(){if(HOMEREADY&&!document.body.classList.contains("home")){soft(showHomeNow);return}showHomeNow()}
 function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();PUZZELEN.dicht();clearHint();RAND.menu(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
-const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),telefoonBord(t,ds,phone))};
+const dayLvDevice=(t,ds,phone)=>dagVast(ds)?dagNiveau(t,ds,phone):null;
 const dayTypeDevice=(t,ds,phone)=>{const l=dayLvDevice(t,ds,phone);return t+sfx(l||dagLv(t,ds))};
 function myDone(td,t){if(!dagVast(td)){const re=new RegExp("^"+td+t+"(\\.\\d)?$");return Object.keys(store).find(k=>re.test(k))||""}const ty=dayTypeDevice(t,td,PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
 function myDoneOther(td,t){if(!dagVast(td))return"";const ty=dayTypeDevice(t,td,!PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
@@ -1861,7 +1865,7 @@ function settingsGo(k){
  if(k==="prefs"){UX.dialog("Puzzelvoorkeuren",card=>{
   card.innerHTML='<p class="v-zacht">Kies per puzzel het niveau van je dagpuzzel. Een wijziging geldt vanaf morgen; de dagpuzzel van vandaag blijft hetzelfde.</p>'
    +V.lijst(favoriteTypes().filter(t=>TYPES[t]).map(t=>`<div class="v-rij v-wikkel" data-soort="${t}">${V.puzzel(t,true)}<b class="v-naam v-rt">${TYPES[t]}</b>${V.keuze("Dagniveau "+TYPES[t],"data-daily-diff",[["easy","Makkelijk"],["normal","Normaal"],["hard","Moeilijk"]],validDailyDifficulty(PLAYER_PREFS.dailyDifficulty?.[t]))}</div>`))
-   +'<p class="v-zacht">Welke puzzels op Home staan, kies je bij Puzzelen.</p><p id="prefstatus" class="v-fout" role="status"></p>';
+   +`<p class="v-zacht">Welke puzzels op Home staan, kies je bij Puzzelen.${nieuwBord(dstr())?" De Puzzel van de dag is voor iedereen Normaal.":""}</p><p id="prefstatus" class="v-fout" role="status"></p>`;
   card.querySelectorAll("[data-soort]").forEach(row=>{const t=row.dataset.soort,alle=row.querySelectorAll("[data-daily-diff]");alle.forEach(b=>b.onclick=()=>{const v=b.dataset.dailyDiff;PLAYER_PREFS.dailyDifficulty=Object.assign({},PLAYER_PREFS.dailyDifficulty,{[t]:v});alle.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#prefstatus").textContent="";window.dispatchEvent(new CustomEvent("pdupdatedailydifficulty",{detail:{type:t,difficulty:v}}))})})});return}
  if(k==="style"){styleSheet("profile");return}
  if(k==="account"){accountSheet();return}

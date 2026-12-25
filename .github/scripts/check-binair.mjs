@@ -69,8 +69,8 @@ for(const lv of[3,6]){let oldSum=0,newSum=0,oldTotal=0,newTotal=0,maxMs=0,minAdv
  try{const p=genBin(rng(hash('force-fallback')),lv,false);assert.equal(calls,7);assert.deepEqual(p,reserve)}finally{genBin0=original}
 }
 // K13: Normaal vanaf b3 is pittiger, uniek en met de hints op te lossen; Makkelijk en Moeilijk blijven precies gelijk aan b2.
-for(const lv of[2,5]){let oud=0,nieuw=0,vol=0;for(let n=0;n<14;n++){const seed='bin2027-01-'+String(1+n).padStart(2,'0')+(lv===5?'.5':''),b2=genBin(rng(hash(seed)),lv,false,true),p=genBin(rng(hash(seed)),lv,false,true,true),d=binDifficulty(p);
-  assert.ok(d.solved&&!d.basicSolved,'niet met alleen de basis '+seed);assert.ok(d.advanced>=(lv===2?12:4),'genoeg slimme stappen '+seed);assert.equal(countSolutions(p),1,'één oplossing '+seed);
+for(const lv of[2,5,7]){let oud=0,nieuw=0,vol=0;for(let n=0;n<14;n++){const seed='bin2027-01-'+String(1+n).padStart(2,'0')+({5:".5",7:".7"}[lv]||""),b2=genBin(rng(hash(seed)),lv,false,true),p=genBin(rng(hash(seed)),lv,false,true,true),d=binDifficulty(p);
+  assert.ok(d.solved&&!d.basicSolved,'niet met alleen de basis '+seed);assert.ok(d.advanced>={2:12,5:4,7:8}[lv],'genoeg slimme stappen '+seed);assert.equal(countSolutions(p),1,'één oplossing '+seed);
   oud+=hintProfile(b2).advanced;nieuw+=hintProfile(p).advanced;vol+=p.giv.filter(x=>x>=0).length/p.giv.length/14}
  assert.ok(nieuw>oud*1.3);assert.ok(vol<.33);console.log('Normaal',lv,'slimme hints',oud,'->',nieuw,'ingevuld',Math.round(vol*100)+'%')}
 for(const lv of[1,4,6]){const s='gelijk-'+lv;assert.deepEqual(genBin(rng(hash(s)),lv,false,true,true),genBin(rng(hash(s)),lv,false,true))}

@@ -61,7 +61,7 @@ const RAND=(()=>{"use strict";
    ${secs||hoe||plaatje?`<div class="v-hoofd v-uitkomst">${secs?`<b class="v-groot">${fmt(secs)}</b>`:""}<span class="v-tekst">${[hoe,plaatje?"Het plaatje: "+plaatje:""].filter(Boolean).join("<br>")}</span></div>`:""}${rest}</div></div>`;
   f.querySelector("[data-verder]").onclick=()=>{klap(true);f.querySelector("[data-fin]")?.focus({preventScroll:true})};f.querySelector("[data-dicht]").onclick=inklap;klap(false);return f}
  /* Wat er anders is aan iemands bord: het niveau, of het apparaat (telefoon en groot scherm hebben elk een eigen bord). Leeg bij hetzelfde bord. */
- const opTelefoon=r=>+(String(r.type).split(".")[1]||0)>3;
+ const opTelefoon=r=>dayForm(r)==="phone";
  const anderBord=(r,mijn)=>r.type===mijn.type?"":[G.niveau(r)!==G.niveau(mijn)?G.niveau(r).toLowerCase():"",opTelefoon(r)!==opTelefoon(mijn)?opTelefoon(r)?"op de telefoon":"op een groot scherm":""].filter(Boolean).join(", ")||"een ander bord";
  /* Tijden staan alleen naast elkaar bij hetzelfde bord. Maakte iemand hem op een ander niveau of een ander soort scherm, dan staat dat erbij in plaats van de tijd. */
  function anderen(date,type){const t=type.split(".")[0];const g=$("#group").value.trim().toLowerCase(),wie=groupPlayers().filter(p=>uidOf(p)!==uid).map(p=>({u:uidOf(p),nm:playerName(p),r:lastRows.filter(r=>r.uid===uidOf(p)&&(r.group||"").toLowerCase()===g&&r.date===date&&String(r.type||"").split(".")[0]===t).sort((a,b)=>(b.type===type)-(a.type===type))[0]})).filter(x=>x.r);
