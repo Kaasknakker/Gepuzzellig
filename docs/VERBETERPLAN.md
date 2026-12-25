@@ -40,7 +40,7 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 
 | ID | Wat |
 | --- | --- |
-| K11 | *In PR.* **Puzzel van de dag voor iedereen echt gelijk (B11):** altijd Normaal en op iPhone en iPad hetzelfde bord, op de iPhone een kwartslag gedraaid. Je andere dagpuzzels houden je eigen niveau en maat. Vervangt B1-O. |
+| K11 | *Klaar (#271).* **Puzzel van de dag voor iedereen echt gelijk (B11):** altijd Normaal en op iPhone en iPad hetzelfde bord, op de iPhone een kwartslag gedraaid. Je andere dagpuzzels houden je eigen niveau en maat. Vervangt B1-O. |
 | K12 | *Klaar (#268): zelfde bord als de iPad; te makkelijke puzzels zijn daar al zeldzaam (6%), dus de generator is niet veranderd.* **Star Battle op de iPhone:** op 8×8 met twee sterren bestaan maar twee oplossingen (nagerekend; 9×9 heeft er 664, 10×10 ruim 146.000). Normaal wordt 9×9, Moeilijk 10×10. Te makkelijke puzzels afkeuren. Vervangt S38. |
 | K13 | *Klaar (#270).* **Binair Normaal pittiger:** nu 40–42% ingevuld en op de iPhone gemiddeld 2 slimme stappen; naar ongeveer 30%, en puzzels die met alleen basisstappen lukken afkeuren. |
 | K14 | *Klaar (#269).* **Puzzels maken op de achtergrond:** Star Battle en Hexcells kunnen de app 1 tot 3 seconden laten stilstaan. |
@@ -49,7 +49,7 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 
 | ID | Wat |
 | --- | --- |
-| K15 | **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. Tot die tijd klopt de tekst bij Uitnodigen niet; die gaat in fase 2 mee. |
+| K15 | *In PR.* **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. |
 | K16 | **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. |
 | K17 | **Korte uitleg bij de eerste keer** van elke puzzel; nu heeft alleen Binair die. |
 | K18 | **Privacyverklaring (Q1)**, vóór er nieuwe families bij komen. |
