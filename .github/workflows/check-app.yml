@@ -86,6 +86,8 @@ jobs:
         run: node .github/scripts/check-sync-at.mjs
       - name: Twee spelers op één apparaat blijven gescheiden
         run: node .github/scripts/check-accounts.mjs
+      - name: Puzzels maken op de achtergrond geeft dezelfde puzzels
+        run: node .github/scripts/check-maken.mjs
       - name: Synchronisatie - openen gebruikt de nieuwste voortgang
         run: node .github/scripts/check-open-fresh.mjs
       - name: Groepslidmaatschappen in de profielcache

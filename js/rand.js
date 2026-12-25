@@ -18,7 +18,7 @@ const RAND=(()=>{"use strict";
 
  function titel(t,nv,regel){kleur(TCOL[t]);$("#tbTitle").innerHTML=V.puzzel(t,PHONE)+`<span class="v-rt"><b class="v-naam">${FREE_NAME(t,nv)}</b><span class="v-klein">${regel}</span></span>`}
  /* iPhone: soort, niveau en (als je hem aan hebt staan) de tijd; op een groot scherm ook de maat. */
- function kop(){if(!S||!S.p)return;const t=S.type,W=S.p.W||S.p.N||0,H=S.p.H||S.p.N||0;
+ function kop(){if(!S||!S.type)return;const t=S.type,{N=0,W=N,H=N}=S.p||{};
   document.querySelectorAll("#pbot .pgrp").forEach(g=>g.classList.toggle("leeg",![...g.children].some(x=>getComputedStyle(x).display!=="none")));document.documentElement.style.setProperty("--tc",TCOL[t]);
   const soort=S.practice?(PHONE?"Vrij":"Vrij puzzelen"):S.arch?(PHONE?dnl(S.date).replace(/^\S+ /,""):"Dagpuzzel van "+dnl(S.date)):PHONE&&LVN[t]?"":"Dagpuzzel",kleurnono=t==="nono"&&!S.practice?(S.nv==="color"?"Kleur":PHONE?"":"Klassiek"):"";
   titel(t,t==="nono"&&S.practice?S.nv:"",[soort,kleurnono,LVN[t]?LVL[S.lvl]:"",!PHONE&&W&&H?`${W}×${H}`:"",PHONE?`<span class="tbtime">${TSHOW?lastT:""}</span>`:""].filter(x=>x&&!x.includes("></span>")).join(" · "));updatePeerLive()}

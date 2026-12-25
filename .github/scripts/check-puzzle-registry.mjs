@@ -17,9 +17,9 @@ for(const t of active){
 
 assert.deepEqual(active.filter(t=>reg[t].gelijkBord),["star"],"soorten met hetzelfde bord op telefoon en groot scherm");
 
-const core=fs.readFileSync("js/core.js","utf8"),rules=fs.readFileSync("firestore.rules","utf8");
+const maken=fs.readFileSync("js/puzzles/maken.js","utf8"),core=fs.readFileSync("js/core.js","utf8"),rules=fs.readFileSync("firestore.rules","utf8");
 for(const t of active){
- assert.match(core,new RegExp("\\b"+t+":gen[A-Z]"),t+": generator ontbreekt in GEN");
+ assert.match(maken,new RegExp('case"'+t+'":return'),t+": generator ontbreekt in maakPuzzel");
  assert.ok(core.includes(t+':"')||core.includes(t+":'")||core.includes(" "+t+":"),t+": puzzelspecifieke metadata ontbreekt in core");
  assert.match(rules,new RegExp("['\"]"+t+"['\"]"),t+": ontbreekt in Firestore onlineType-allowlist");
 }

@@ -115,7 +115,6 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="d
 const dstr=()=>new Date().toLocaleDateString("sv");
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const fmtDuration=s=>{s=Math.max(0,Math.round(+s||0));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h?`${h} u ${m} min`:`${m} min`};
-const GEN={bin:genBin,star:genStar,nono:genNono,kak:genKak,hex:genHex,plus:genPlus,mur:genMur,m24:gen24};
 let S={},store={},cache={},loadId=0,lastRows=[],CS=40,SG={};
 const save=()=>{try{localStorage.setItem("pd2",JSON.stringify(store))}catch(e){}};
 const saveSG=()=>{try{localStorage.setItem("pdscoregroups",JSON.stringify(SG))}catch(e){}};
@@ -201,10 +200,14 @@ function murVersion(seed,saved){if(saved&&saved.seed===seed&&["m4","m5","m6",MGV
 function binVersion(seed,saved){if(saved&&saved.seed===seed)return saved.bv||"b1";const day=String(seed).match(/^bin(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"b1":BGV):BGV}
 /* Pittige Hexcells: nieuwe selectie vanaf 24 oktober, oudere borden behouden. */
 function hexVersion(seed,saved){if(saved&&saved.seed===seed)return saved.hv||"h1";const day=String(seed).match(/^hex(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"h1":HGV):HGV}
-function genCached(type,seed,lv,hard,nv,mv,bv,hv){const cmix=type==="nono"&&nv==="color"&&nonoMixOn(seed),vk=(type==="nono"&&nv==="color"?"|color"+(cmix?"|m2":""):"")+(type==="mur"?"|cast"+hash(murCastSig()).toString(36):"");const k=GV+(type==="mur"?(mv||MGV):type==="bin"?(bv==="b1"?"":BGV):type==="hex"?(hv==="h1"?"":HGV):type==="plus"?PGV:"")+"|"+type+"|"+seed+"|"+lv+(hard?"|w":"")+vk;let all={};try{all=JSON.parse(lsGet("pdgen")||"{}")}catch(e){all={}}
- if(all[k])try{return JSON.parse(all[k])}catch(e){}
- const p=type==="nono"&&nv==="color"?genColorNono(rng(hash(seed+"|color")),lv,!!hard,cmix):type==="mur"?genMur(rng(hash(seed)),lv,!!hard,mv!=="m4",mv==="m6"||mv==="m7",mv==="m7"):type==="bin"?genBin(rng(hash(seed)),lv,!!hard,bv!=="b1"):type==="hex"?genHex(rng(hash(seed)),lv,!!hard,hv!=="h1"):GEN[type](rng(hash(seed)),lv,!!hard);try{all[k]=JSON.stringify(p);const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all))}catch(e){}
- return p}
+/* puzzelHaal geeft een bewaarde puzzel meteen, en laat een nieuwe op de achtergrond maken (js/puzzles/maken.js). genCached doet hetzelfde zonder te wachten. */
+const genAlle=()=>{try{return JSON.parse(lsGet("pdgen")||"{}")}catch(e){return{}}};
+function genVraag(type,seed,lv,hard,nv,mv,bv,hv){const kleur=type==="nono"&&nv==="color",mix=kleur&&nonoMixOn(seed);
+ return{a:{type,seed,lv,hard:!!hard,kleur,mix,mv,bv,hv},k:GV+(type==="mur"?(mv||MGV):type==="bin"?(bv==="b1"?"":BGV):type==="hex"?(hv==="h1"?"":HGV):type==="plus"?PGV:"")+"|"+type+"|"+seed+"|"+lv+(hard?"|w":"")+(kleur?"|color"+(mix?"|m2":""):"")+(type==="mur"?"|cast"+hash(murCastSig()).toString(36):"")}}
+function genBewaard(k){const t=genAlle()[k];if(t)try{return JSON.parse(t)}catch(e){}return null}
+function genBewaar(k,tekst){const all=genAlle();all[k]=tekst;const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all));return JSON.parse(tekst)}
+function genCached(...x){const{a,k}=genVraag(...x);return genBewaard(k)||genBewaar(k,JSON.stringify(maakPuzzel(a)))}
+function puzzelHaal(x,klaar){const{a,k}=genVraag(...x),oud=genBewaard(k);if(oud){klaar(oud);return}if(a.type==="mur")a.namen=murNamePool();MAKER.haal(k,a,t=>klaar(genBewaar(k,t)))}
 /* Weekend (zaterdag en zondag): de dagpuzzel is wat pittiger. Het archief: dagpuzzels van de afgelopen week alsnog doen. */
 const isWk=ds=>{const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6};
 /* Willekeurig puzzelen: na elke vrije puzzel komt een andere, willekeurige soort. Stopt zodra je zelf een dagpuzzel kiest. */
@@ -225,10 +228,13 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
  const pk0=progKey(type,practice,S.date,sf0),sv0=fresh?null:progAll()[pk0];if(fresh)progDel(pk0);
  document.body.dataset.t=type;pageIn($("#stage"));
  $("#grid").innerHTML="";$("#m24").innerHTML="";$("#mur").innerHTML="";$("#hexsvg").innerHTML="";$("#pad").style.display="none";$("#m24").style.display="none";
- $("#msg").textContent="Puzzel maken...";setT("0:00");$("#grid").classList.remove("nfin");
+ $("#msg").textContent="";setT("0:00");$("#grid").classList.remove("nfin");
  setTimeout(()=>{if(id!==loadId)return;
   const seed=practice?(sv0&&sv0.seed?sv0.seed:"q"+Math.random()):type+S.date+sf0,mv=type==="mur"?murVersion(seed,sv0):null,bv=type==="bin"?binVersion(seed,sv0):null,hv=type==="hex"?hexVersion(seed,sv0):null,ck=type+seed+(type==="nono"?"|"+S.nv:"")+(mv?"|"+mv:"")+(bv?"|"+bv:"")+(hv?"|"+hv:"");S.seed=seed;if(mv)S.mv=mv;if(bv)S.bv=bv;if(hv)S.hv=hv;
-  const p=cache[ck+(S.hard?"|w":"")]||(cache[ck+(S.hard?"|w":"")]=genCached(type,seed,lvl0,S.hard,S.nv,mv,bv,hv));S.p=p;if(type==="star")STK=p.K||2;
+  const ckh=ck+(S.hard?"|w":""),zet=p=>{cache[ckh]=p;
+  /* Ondertussen een andere puzzel gekozen of terug naar Home: bewaard is hij, maar openen hoeft niet meer. */
+  if(id!==loadId)return;document.body.classList.remove("maakt");if(["home","newpick"].some(c=>document.body.classList.contains(c)))return;
+  S.p=p;if(type==="star")STK=p.K||2;
   const N=p.N||0;
   if(type==="bin")S.cur=p.giv.slice();else if(type==="kak")S.cur=Array(p.W*p.H).fill(0);else if(type==="m24"){S.r=0;setRound()}else if(type==="hex"){S.hx={rev:new Set([...p.rev0,...(p.zs||[])])};S.cs={}}else if(type==="mur"){S.cur=Array(N*N).fill(-1);S.ms=0;S.mxm=false;S.str=new Set();S.sstr=new Set()}else if(type==="plus"){S.cur=Array(p.W*p.H).fill(0);S.str=new Set()}else S.cur=Array(type==="nono"||type==="plus"?p.W*p.H:N*N).fill(0);
   const key=S.date+type+sf0;
@@ -240,7 +246,11 @@ function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily
    if(type==="m24"&&sv0.r){S.r=sv0.r;setRound()}
    if(sv0.str&&S.str)S.str=new Set(sv0.str);if(sv0.sstr&&S.str)S.sstr=new Set(sv0.sstr);if(sv0.nt)S.nt=Object.assign({},sv0.nt);if(type!=="m24"){S.hist=Array.isArray(sv0.hist)?sv0.hist.slice(-60):[];S.redo=Array.isArray(sv0.redo)?sv0.redo.slice(-30):[]}S.pen=0;S.mist=sv0.mist||0;S.hints=sv0.hints||0;restoreHintUsage(sv0);S._saveAt=sv0.at||0;{const oldEl=+sv0.el||0,safeEl=oldEl>=0&&oldEl<=MAX_REASONABLE_MS?oldEl:0;S.start=Date.now()-safeEl}S.pauseAt=0;S.resumed=true;S._bord=boardText(boardEntry())}catch(e){}}
   $("#msg").textContent=S.done?(S.arch?"Al klaar in ":"Vandaag al klaar in ")+fmt(S.secs):!practice&&type===featOf(S.date)?"Puzzel van de dag":S.hard?"Weekendpuzzel: wat pittiger":"";setT(S.resumed?fmt(Math.round(playMs()/1000)):fmt(S.secs));
-  render();ub();window.dispatchEvent(new CustomEvent("pdpuzzleloaded",{detail:{type,practice:!!practice,date:S.date}}));setTimeout(()=>pingOnline(true),0)},30)}
+  render();ub();window.dispatchEvent(new CustomEvent("pdpuzzleloaded",{detail:{type,practice:!!practice,date:S.date}}));setTimeout(()=>pingOnline(true),0)};
+  if(cache[ckh]){zet(cache[ckh]);return}
+  /* Tot de puzzel er is: naam en niveau in de balk, en onder het maken een rustig teken van leven. */
+  document.body.classList.add("maakt");RAND.kop();$("#maak").innerHTML=V.puzzel(type)+"<span>Puzzel maken</span>";
+  puzzelHaal([type,seed,lvl0,S.hard,S.nv,mv,bv,hv],zet)},30)}
 
 const LANDQ=matchMedia("(orientation:landscape) and (min-aspect-ratio:23/20)");
 const availBot=()=>{const b=$("#pbot");if(b&&!PHONE&&document.body.classList.contains("tablet")&&(document.body.classList.contains("layout-rail")||LANDQ.matches)&&!window.LAYOUT_BOTTOM)return innerHeight+(window.scrollY||0)-14-HINTPAD;return b?b.getBoundingClientRect().top+(window.scrollY||0)-(PHONE?8:18)-HINTPAD:innerHeight-14};
@@ -254,7 +264,7 @@ function celebrate(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)r
    dat aanrakingen op de pagina geen scrollen of zoomen zijn (net als in het Hexcells-veld). Alleen als de pagina niet hoeft te scrollen. */
 function tapMode(){const de=document.documentElement,on=["bin","star","nono","plus","hex","mur"].includes(S.type);de.classList.remove("tap");if(document.body.classList.contains("home"))return;if(on&&(PHONE||(de.scrollHeight<=innerHeight+60&&de.scrollWidth<=innerWidth+20)))de.classList.add("tap")}
 addEventListener("resize",()=>{setTimeout(tapMode,60);setTimeout(fitHomePage,80)});
-function render(){render0();paintNotes();updateAutoCross();RAND.kop();UX.board()}
+function render(){if(!S.p)return;render0();paintNotes();updateAutoCross();RAND.kop();UX.board()}
 function render0(){const t=S.type;ub();setTimeout(tapMode,0);if(!S.p)return;
  const pk=S.id+t,prev=S.pk===pk?[...document.querySelectorAll("#grid .c")].map(d=>d.classList.contains("gx")?"":d.textContent):null;S.pk=pk;
  $("#hexw").style.display=t==="hex"?"flex":"none";
@@ -1952,7 +1962,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.cont
 /* Sneltoetsen: handig op desktop en op een iPad met toetsenbord. */
 function closeOverlays(){clearHint();RAND.inklap();RAND.menu(false);$("#uxDialog")?.setAttribute("hidden","")}
 function overlayOpen(){const h=$("#hint"),d=$("#uxDialog");return document.body.classList.contains("newpick")||!!(d&&!d.hidden)||$("#fin").classList.contains("open")||(h&&getComputedStyle(h).display!=="none")||$("#more").classList.contains("open")}
-addEventListener("keydown",e=>{const a=document.activeElement,tag=(a&&a.tagName)||"",typing=/INPUT|TEXTAREA|SELECT/.test(tag)||(a&&a.isContentEditable);if(typing||document.body.classList.contains("home"))return;if(e.key===" "&&a&&a.closest("button,a,summary"))return;if(document.body.classList.contains("newpick")){if(e.key==="Escape"){e.preventDefault();showHome()}return}const k=e.key.toLowerCase();
+addEventListener("keydown",e=>{const a=document.activeElement,tag=(a&&a.tagName)||"",typing=/INPUT|TEXTAREA|SELECT/.test(tag)||(a&&a.isContentEditable);if(typing||["home","maakt"].some(c=>document.body.classList.contains(c)))return;if(e.key===" "&&a&&a.closest("button,a,summary"))return;if(document.body.classList.contains("newpick")){if(e.key==="Escape"){e.preventDefault();showHome()}return}const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo();return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==="Escape"){closeOverlays();return}

@@ -65,6 +65,7 @@ rMur=function(){
 };
 const testBaseRender=render;
 render=function(){
+ if(!S.p)return;
  testFrame();testBaseRender();testRefit();testArrange();if(S.p&&$('#testSize'))$('#testSize').value=String((S.lvl-1)%3+1);
  if(!testOriginal&&!testRenderPass&&S.p&&testFrameId!==S.id){testFrameId=S.id;requestAnimationFrame(()=>{testRenderPass=true;testFrame();resetPuzzleFit();testBaseRender();testRefit();testArrange();testRenderPass=false;if(S.hint)testHintPosition(S.hint)})}
 };
