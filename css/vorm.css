@@ -302,3 +302,24 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
  [data-smal]{display:block;order:4}
 }
 @media(max-width:360px){.v-dagtegel .v-stapel{display:none}}
+
+/* Plaatjes bij de uitleg (js/tutorials.js) */
+.v-voorbeelden .v-rij{align-items:center;gap:16px;padding:12px 0}
+.v-plaat{flex:none;width:112px;display:grid;place-items:center}
+.v-vb{max-width:100%;height:auto;display:block}
+.v-vb :is(rect,polygon){fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.v-vb text{fill:var(--fg);font-size:13px;font-weight:800;text-anchor:middle}
+.v-vb .lijn{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.v-vb .accent{stroke:var(--k-tekst)}
+.v-vb path.zacht{stroke:var(--v-zacht);stroke-width:1.6}
+.v-vb text.zacht{fill:var(--v-zacht)}
+.v-vb .vol,.v-vb rect.gevuld{fill:var(--k-tekst)}
+.v-vb rect.nieuw{fill:var(--k-vlak);stroke:var(--k-rand)}
+.v-vb .vlaka{fill:color-mix(in srgb,var(--nc4) 26%,var(--card))}
+.v-vb .vlakb{fill:color-mix(in srgb,var(--nc1) 22%,var(--card))}
+.v-vb rect.rood,.v-vb .k1{fill:var(--nc1)}
+.v-vb rect.blauw,.v-vb polygon.blauw,.v-vb .k2{fill:var(--nc2)}
+.v-vb .k3{fill:var(--nc4)}
+.v-vb polygon{stroke:var(--card)}
+.v-vb polygon.zwart,.v-vb .k5{fill:#35363b}
+.v-vb text.opkop{fill:#fff;font-size:12px}

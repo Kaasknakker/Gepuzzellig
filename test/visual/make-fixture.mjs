@@ -13,7 +13,9 @@ globalThis.Date = class extends RealDate {
   static now() { return fixed; }
 };
 const { store } = await import("./admin-shim/firestore.mjs");
-store["profiles/" + AUTH_UID] = { authUid: AUTH_UID, playerId: "p_" + AUTH_UID, displayName: "Peter", groupId: "g_testrekensukkels", role: "admin", createdAt: fixed - 30 * 864e5, theme: "", accent: "" };
+// Peter kent elke puzzel al; anders staat de korte uitleg van de eerste keer (js/tutorials.js) over het bord.
+const SOORTEN = ["star", "nono", "bin", "hex", "plus", "mur"], elk = v => Object.fromEntries(SOORTEN.map(t => [t, v]));
+store["profiles/" + AUTH_UID] = { authUid: AUTH_UID, playerId: "p_" + AUTH_UID, displayName: "Peter", groupId: "g_testrekensukkels", role: "admin", createdAt: fixed - 30 * 864e5, theme: "", accent: "", preferences: { favoritePuzzleTypes: SOORTEN, dailyDifficulty: elk("normal"), tutorials: elk("completed") } };
 process.env.GOOGLE_CLOUD_PROJECT = "gepuzzellig-test"; // vereist door het seed-script; er wordt niets verstuurd
 await import(pathToFileURL(fileURLToPath(new URL("../../scripts/seed-test-groups.mjs", import.meta.url))).href);
 // Correctie: scripts/seed-test-groups.mjs schrijft dagresultaten als "bin.normal", maar de app schrijft

@@ -50,8 +50,8 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 | ID | Wat |
 | --- | --- |
 | K15 | *Klaar (#272).* **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. |
-| K16 | *In PR.* **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. Ook voor wie al puzzelt en een uitnodiging opent. |
-| K17 | **Korte uitleg bij de eerste keer** van elke puzzel; nu heeft alleen Binair die. |
+| K16 | *Klaar (#273).* **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. Ook voor wie al puzzelt en een uitnodiging opent. |
+| K17 | *In PR.* **Korte uitleg bij de eerste keer** van elke puzzel, met plaatjes. Dezelfde plaatjes staan bovenaan bij Uitleg van deze puzzel. |
 | K18 | **Privacyverklaring (Q1)**, vóór er nieuwe families bij komen. |
 
 ### Fase 5 — Laatste afwerking
