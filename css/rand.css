@@ -152,7 +152,7 @@ body.tablet #pbot{left:var(--rail-x,8px);top:var(--rail-y,var(--layout-top));fle
 .v-pagina.authcard{box-sizing:border-box;width:min(420px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:24px;border:1px solid var(--v-lijn);border-radius:20px;background:var(--card);touch-action:pan-y}
 .authcard .authlogo{align-self:center}
 #authgate .authcard{text-align:center}
-.authcard .v-bewerk{display:flex}
+.authcard .v-bewerk:not([hidden]){display:flex}
 .v-of{display:flex;align-items:center;gap:12px;color:var(--v-zacht)}
 .v-of::before,.v-of::after{content:"";flex:1;height:1px;background:var(--v-lijn)}
 .authwho{display:flex;align-items:center;gap:12px}
