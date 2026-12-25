@@ -167,9 +167,10 @@ const favoriteTypes=()=>{const a=Array.isArray(PLAYER_PREFS.favoritePuzzleTypes)
 const PREF_DAILY_VANAF=(typeof window!=="undefined"&&window.PD_SETUP?.dailyPreferencesFrom)||"";
 const dailyDifficultyFor=(t,ds)=>{if(!PREF_DAILY_VANAF||ds<PREF_DAILY_VANAF){const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6?"hard":"normal"}const p=DAILY_PLANS[ds],fromPlan=p&&p.difficulties&&p.difficulties[t];return validDailyDifficulty(fromPlan||PLAYER_PREFS.dailyDifficulty?.[t])};
 const semanticLevel=(t,diff,phone=PHONE)=>{const m=PUZZLE_REGISTRY[t]?.dailyLevels?.[diff];return m?.[phone?"phone":"wide"]||((phone?{easy:4,normal:5,hard:6}:{easy:1,normal:2,hard:3})[diff]||lvOf(t))};
-/* Vanaf deze datum krijgt de telefoon bij soorten met gelijkBord de dagpuzzel van het grote scherm. Leeg: nog niet. Oudere dagen houden hun eigen telefoonbord. */
-const GELIJKVANAF=(typeof window!=="undefined"&&window.PD_SETUP?.sameBoardFrom)||"";
-const telefoonBord=(t,ds,phone)=>phone&&!(GELIJKVANAF&&ds>=GELIJKVANAF&&PUZZLE_REGISTRY[t]?.gelijkBord);
+/* Vanaf deze datum gelden de nieuwe dagborden: de telefoon krijgt bij soorten met gelijkBord het bord van het grote scherm, en Binair Normaal is pittiger.
+   Leeg: nog niet. Oudere dagen houden precies hun eigen bord. */
+const NIEUWEBORDEN=(typeof window!=="undefined"&&window.PD_SETUP?.newBoardsFrom)||"",nieuwBord=ds=>!!NIEUWEBORDEN&&ds>=NIEUWEBORDEN;
+const telefoonBord=(t,ds,phone)=>phone&&!(nieuwBord(ds)&&PUZZLE_REGISTRY[t]?.gelijkBord);
 const dagLv=(t,ds)=>{if(!dagVast(ds))return lvOf(t);return semanticLevel(t,dailyDifficultyFor(t,ds),telefoonBord(t,ds,PHONE))};
 /* Nonogram-dagvariant: vanaf 23 oktober 2026 datum-gebaseerd willekeurig.
    Dezelfde datum geeft voor iedereen en op ieder apparaat dezelfde variant; nooit meer dan twee keer dezelfde achter elkaar.
@@ -196,14 +197,14 @@ const GV="g17";
 const nonoMixOn=seed=>{seed=String(seed);if(seed[0]==="q")return true;const m=seed.match(/^nono(\d{4}-\d{2}-\d{2})/);return!!m&&m[1]>="2026-10-24"};
 /* Oude dagpuzzels en lopende vrije Murdoku's behouden hun generator en bord. */
 function murVersion(seed,saved){if(saved&&saved.seed===seed&&["m4","m5","m6",MGV].includes(saved.mv))return saved.mv;const day=String(seed).match(/^mur(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"m4":day[1]<MUR6FROM?"m5":day[1]<MUR7FROM?"m6":MGV):MGV}
-/* Nieuwe Moeilijk-Binair vanaf 24 oktober; eerdere borden en vrije voortgang blijven gelijk. */
-function binVersion(seed,saved){if(saved&&saved.seed===seed)return saved.bv||"b1";const day=String(seed).match(/^bin(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"b1":BGV):BGV}
+/* b2: nieuwe Moeilijk vanaf 24 oktober. b3: pittiger Normaal, voor dagpuzzels vanaf NIEUWEBORDEN. Eerdere borden en vrije voortgang blijven gelijk. */
+function binVersion(seed,saved){if(saved&&saved.seed===seed)return saved.bv||"b1";const day=String(seed).match(/^bin(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"b1":nieuwBord(day[1])?BGV:"b2"):BGV}
 /* Pittige Hexcells: nieuwe selectie vanaf 24 oktober, oudere borden behouden. */
 function hexVersion(seed,saved){if(saved&&saved.seed===seed)return saved.hv||"h1";const day=String(seed).match(/^hex(\d{4}-\d{2}-\d{2})/);return day?(day[1]<"2026-10-24"?"h1":HGV):HGV}
 /* puzzelHaal geeft een bewaarde puzzel meteen, en laat een nieuwe op de achtergrond maken (js/puzzles/maken.js). genCached doet hetzelfde zonder te wachten. */
 const genAlle=()=>{try{return JSON.parse(lsGet("pdgen")||"{}")}catch(e){return{}}};
 function genVraag(type,seed,lv,hard,nv,mv,bv,hv){const kleur=type==="nono"&&nv==="color",mix=kleur&&nonoMixOn(seed);
- return{a:{type,seed,lv,hard:!!hard,kleur,mix,mv,bv,hv},k:GV+(type==="mur"?(mv||MGV):type==="bin"?(bv==="b1"?"":BGV):type==="hex"?(hv==="h1"?"":HGV):type==="plus"?PGV:"")+"|"+type+"|"+seed+"|"+lv+(hard?"|w":"")+(kleur?"|color"+(mix?"|m2":""):"")+(type==="mur"?"|cast"+hash(murCastSig()).toString(36):"")}}
+ return{a:{type,seed,lv,hard:!!hard,kleur,mix,mv,bv,hv},k:GV+(type==="mur"?(mv||MGV):type==="bin"?(bv==="b1"?"":bv||BGV):type==="hex"?(hv==="h1"?"":HGV):type==="plus"?PGV:"")+"|"+type+"|"+seed+"|"+lv+(hard?"|w":"")+(kleur?"|color"+(mix?"|m2":""):"")+(type==="mur"?"|cast"+hash(murCastSig()).toString(36):"")}}
 function genBewaard(k){const t=genAlle()[k];if(t)try{return JSON.parse(t)}catch(e){}return null}
 function genBewaar(k,tekst){const all=genAlle();all[k]=tekst;const ks=Object.keys(all);for(const x of ks.slice(0,Math.max(0,ks.length-16)))delete all[x];lsSet("pdgen",JSON.stringify(all));return JSON.parse(tekst)}
 function genCached(...x){const{a,k}=genVraag(...x);return genBewaard(k)||genBewaar(k,JSON.stringify(maakPuzzel(a)))}
@@ -1408,7 +1409,7 @@ function murHint(){const p=S.p,N=p.N,V=p.V,M=murM(p),nm=s=>p.ppl[s],cell=i=>`rij
   let best=null;for(const h of ranked.slice(0,4)){const m=mk(h);if(!best||m.steps.length<best.steps.length)best=m;if(best.steps.length<=3)break}return best}
  const s=fix.findIndex(x=>x<0);return{kind:"set",cells:[p.sol[s]],cards:[s],set:s,text:`Dit is een lastige stap. ${nm(s)} staat op ${cell(p.sol[s])}.`,btn:`Zet ${nm(s)} hier voor me`}}
 /* ---- Foutloos en zonder hint; elkaars voortgang ---- */
-const MGV="m7",MUR6FROM="2026-12-10",MUR7FROM="2026-12-11",PGV="p2",BGV="b2",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
+const MGV="m7",MUR6FROM="2026-12-10",MUR7FROM="2026-12-11",PGV="p2",BGV="b3",HGV="h2";const HINTT=["star","bin","nono","hex","plus","mur"],BASEF=["name","group","date","type","secs","uid"];
 const xsSave=()=>lsSet("pdx",JSON.stringify(XS));
 let PROFILE_NAMES={},GROUP_NAME=(window.PD_SETUP&&window.PD_SETUP.groupName)||"Puzzelsukkels",GROUP_MEMBERS=[],GROUP_MEMBERSHIPS=[],HOME_GROUPS=[],GROUP_INFO={},GROUP_PLANS=[];
 const uidOf=p=>{const v=String(p||"");if(GROUP_MEMBERS.some(x=>x&&x.playerId===v))return v;const m=GROUP_MEMBERS.find(x=>x&&x.displayName===v&&x.playerId);if(m)return m.playerId;if(/^u-[a-z0-9-]+$/i.test(v))return v;return"u-"+v.toLowerCase().replace(/[^a-z0-9]/g,"")};

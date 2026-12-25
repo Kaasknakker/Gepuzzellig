@@ -10,7 +10,7 @@ function maakPuzzel(a){const{type,seed,lv,mv}=a,hard=!!a.hard,R=rng(hash(a.kleur
  switch(type){
   case"nono":return a.kleur?genColorNono(R,lv,hard,a.mix):genNono(R,lv,hard);
   case"mur":return genMur(R,lv,hard,mv!=="m4",mv==="m6"||mv==="m7",mv==="m7");
-  case"bin":return genBin(R,lv,hard,a.bv!=="b1");
+  case"bin":return genBin(R,lv,hard,a.bv!=="b1",a.bv==="b3");
   case"hex":return genHex(R,lv,hard,a.hv!=="h1");
   case"star":return genStar(R,lv,hard);
   case"plus":return genPlus(R,lv,hard)}

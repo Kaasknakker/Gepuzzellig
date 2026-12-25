@@ -6,7 +6,7 @@ const section=(a,b)=>{const i=core.indexOf(a),j=core.indexOf(b,i);assert(i>=0&&j
 const line=a=>core.split('\n').find(s=>s.startsWith(a));
 const types=['bin','star','nono','hex','plus','mur'];
 function context(phone=false,cutover='',gelijk=''){
- const c=vm.createContext({PHONE:phone,window:{PD_SETUP:{dailyPreferencesFrom:cutover,sameBoardFrom:gelijk}},Date,console,lvOf:()=>phone?5:2,ACTIVE:types,TYPES:Object.fromEntries(types.map(t=>[t,t]))});
+ const c=vm.createContext({PHONE:phone,window:{PD_SETUP:{dailyPreferencesFrom:cutover,newBoardsFrom:gelijk}},Date,console,lvOf:()=>phone?5:2,ACTIVE:types,TYPES:Object.fromEntries(types.map(t=>[t,t]))});
  vm.runInContext(fs.readFileSync('js/puzzle-registry.js','utf8'),c);
  vm.runInContext(section('const DAGVANAF=','/* Nonogram-dagvariant:'),c);return c;
 }
@@ -19,7 +19,7 @@ for(const phone of [false,true]){
  vm.runInContext('DAILY_PLANS["2026-10-27"]={difficulties:{bin:"easy"}}',next);
  assert.equal(vm.runInContext('dagLv("bin","2026-10-27")',next),phone?4:1);
 }
-// K12: vanaf sameBoardFrom krijgt de telefoon bij Star Battle het bord van het grote scherm; eerdere dagen en andere soorten veranderen niet.
+// K12: vanaf newBoardsFrom krijgt de telefoon bij Star Battle het bord van het grote scherm; eerdere dagen en andere soorten veranderen niet.
 {const tel=context(true,'2026-10-25','2026-12-27'),groot=context(false,'2026-10-25','2026-12-27'),lv=(c,t,d)=>vm.runInContext(`dagLv('${t}','${d}')`,c);
  for(const [keuze,l]of [['easy',1],['normal',2],['hard',3]]){for(const c of [tel,groot])vm.runInContext(`for(const t of ACTIVE)PLAYER_PREFS.dailyDifficulty[t]="${keuze}"`,c);
   assert.equal(lv(tel,'star','2026-12-26'),l+3,'de dag ervoor houdt het telefoonbord');assert.equal(lv(tel,'star','2026-12-27'),l);assert.equal(lv(groot,'star','2026-12-27'),l);
