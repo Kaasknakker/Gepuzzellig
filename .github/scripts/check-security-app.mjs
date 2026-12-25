@@ -21,3 +21,8 @@ data.delete(path);data.set('accessInvites/'+code,{...invite,mailSentAt:1});await
 data.set('accessInvites/'+code,{...invite,suggestedGroupId:''});assert.equal((await send(request)).mode,'sink','solo invitation remains valid');
 await assert.rejects(send({data:{code}}),e=>e.code==='unauthenticated');await assert.rejects(send({auth:{uid:'other'},data:{code}}),e=>e.code==='permission-denied');
 console.log('OK: live membership demotion/removal/switch, no legacy-owner fallback, invitation callable denies removed/pending users before mail and preserves approved/solo sink behavior.');
+/* K18: de privacypagina is overal te vinden, werkt offline en draait op dezelfde opmaakversie als de app. */
+{const lees=p=>fs.readFileSync(p,'utf8'),pagina=lees('privacy.html'),start=lees('index.html'),versie=h=>[...new Set([...h.matchAll(/\?v=(\d+)/g)].map(m=>m[1]))].join();
+assert.equal(versie(pagina),versie(start),'privacy.html en index.html gebruiken een andere versie');assert.equal((start.match(/href="privacy\.html"/g)||[]).length,2,'privacy staat niet bij het eerste scherm en bij het account maken');
+assert.ok(lees('js/profiel.js').includes('location.assign("privacy.html")')&&lees('sw.js').includes('"privacy.html"'),'privacy ontbreekt bij Instellingen of offline');assert.ok(pagina.includes('mailto:info@gepuzzellig.nl'));
+console.log('OK: privacypagina bereikbaar vóór en na het inloggen.')}

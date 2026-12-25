@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Welke gegevens Gepuzzellig bewaart, waarvoor, en wie ze ziet.">
+<script>try{var s=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches,t=localStorage.getItem("pdtheme");if(s)document.documentElement.dataset.standalone="";if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){console.warn("Weergave laden lukt niet",e)}</script>
+<title>Privacy bij Gepuzzellig</title>
+<link rel="stylesheet" href="css/app.css?v=261">
+<link rel="stylesheet" href="css/vorm.css?v=261">
+</head><body><div id="statusfill" aria-hidden="true"></div>
+<!-- K18. Klopt met wat de app echt doet: verandert er iets aan opslag of zichtbaarheid (firestore.rules, functions/), pas dan ook deze tekst en de datum onderaan aan. -->
+<main class="v-pagina v-k v-lees">
+<a class="v-terug" id="terug" href="./">‹ Terug</a>
+<div class="v-pkop"><div><h1 class="v-titel">Privacy</h1><p class="v-zacht">Wat we bewaren, waarvoor, en wie het ziet</p></div></div>
+
+<p>Gepuzzellig bewaart alleen wat nodig is om te puzzelen, alleen of samen. Er is geen reclame, niemand volgt wat je op andere sites doet, en je gegevens worden niet verkocht.</p>
+
+<section class="v-blok"><h2 class="v-kop">Wat we bewaren</h2><div class="v-kaart v-kol">
+<p><b>Je naam.</b> De naam die je zelf kiest.</p>
+<p><b>Je Google-account, als je daarmee inlogt.</b> Van Google krijgen we je e‑mailadres, je naam en je profielfoto. De foto gebruiken we niet, en je wachtwoord krijgen we niet te zien.</p>
+<p><b>Je puzzels.</b> Welke je maakte, wanneer, hoelang je erover deed en hoeveel fouten en hints je had. Ook de stand van puzzels die nog niet af zijn.</p>
+<p><b>Je groepen en je keuzes.</b> Van welke groepen je lid bent, je kleuren en het niveau van je dagpuzzels.</p>
+<p><b>Of je online bent.</b> Terwijl je puzzelt, en met welke puzzel.</p>
+<p><b>Uitnodigingen.</b> Het e‑mailadres dat iemand invult om een ander uit te nodigen.</p>
+</div><p class="v-zacht">Speel je zonder Google-account, dan bewaren we je naam en je puzzels ook, maar zonder e‑mailadres.</p></section>
+
+<section class="v-blok"><h2 class="v-kop">Waarvoor</h2><p>Om je puzzels te bewaren, je verder te laten gaan op een ander apparaat, en samen puzzelen mogelijk te maken. Zonder deze gegevens werkt de app niet zoals jij hem wilt gebruiken. Dat je groep ziet dat je online bent, is voor de gezelligheid. Dat kun je uitzetten bij Profiel, onder Instellingen.</p></section>
+
+<section class="v-blok"><h2 class="v-kop">Wie wat ziet</h2><div class="v-kaart v-kol">
+<p><b>Je groep</b> ziet je naam, je uitslagen met tijd, fouten en hints, je gekozen dagpuzzels en of je online bent. Een nieuw lid ziet niets van vóór zijn uitnodiging of toelating. Je e‑mailadres zien ze niet. Alleen wie jou uitnodigde kent het adres, want die vulde het zelf in.</p>
+<p><b>Alleen jij</b> ziet puzzels die nog niet af zijn, en wat je maakte voordat je bij een groep kwam.</p>
+<p><b>De maker</b> kan bij alle gegevens, om de app te laten werken en je te helpen. Andere beheerders van Gepuzzellig zien namen, groepen, uitnodigingen, wie er online is en een deel van de oudere uitslagen.</p>
+<p><b>Drie bedrijven</b> helpen ons: Google (inloggen en opslag), GitHub (de website) en Postmark (de uitnodigingsmail). Zij zien ook technische gegevens zoals je IP-adres, en kunnen gegevens buiten Europa verwerken. Aan anderen geven we niets door, tenzij de wet dat verplicht.</p>
+</div></section>
+
+<section class="v-blok"><h2 class="v-kop">Op je eigen apparaat</h2><p>De app zet ook gegevens op je telefoon, tablet of computer, zodat je zonder internet kunt puzzelen en ingelogd blijft. Er staan geen cookies op om je te volgen.</p></section>
+
+<section class="v-blok"><h2 class="v-kop">Hoelang</h2><p>Zolang je meedoet, of tot je vraagt om alles te verwijderen. Een uitnodiging werkt een week. Het adres blijft daarna nog bewaard, maar ook dat halen we weg als je het vraagt.</p></section>
+
+<section class="v-blok"><h2 class="v-kop">Jonger dan 16?</h2><p>Vraag dan eerst aan je vader, moeder of verzorger of je mee mag doen.</p></section>
+
+<section class="v-blok"><h2 class="v-kop">Vragen, of iets laten verwijderen</h2><p>Gepuzzellig is een hobbyproject van Peter. Je kunt vragen wat we van je bewaren, een kopie krijgen, iets laten verbeteren, bezwaar maken of alles laten verwijderen. Mail naar <a href="mailto:info@gepuzzellig.nl">info@gepuzzellig.nl</a>, het liefst vanaf het adres waarmee je inlogt. Speel je zonder Google-account, zet dan je spelersnaam erbij. Je krijgt binnen een maand antwoord.</p>
+<p>Kom je er met ons niet uit, dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a>.</p></section>
+
+<p class="v-klein">Laatst aangepast op 25 december 2026</p>
+</main>
+<script>document.getElementById("terug").onclick=function(e){if(document.referrer.indexOf(location.origin)===0&&history.length>1){e.preventDefault();history.back()}}</script>
+</body></html>

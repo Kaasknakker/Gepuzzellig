@@ -6,7 +6,7 @@
    Oude Gepuzzellig-caches worden bij activatie opgeruimd; andere caches op hetzelfde domein laten we met rust. */
 const PREFIX="gepuzzellig-";
 const C=PREFIX+"v261";
-const PAGES=["./","raadsels.html","admin.html","verhaal.html"];
+const PAGES=["./","raadsels.html","admin.html","verhaal.html","privacy.html"];
 
 /* Pagina's: sleutel zonder ?zoekdeel (en index.html = ./). Versiebestanden: de volledige url, inclusief ?v=. */
 const isPage=u=>u.pathname.endsWith("/")||u.pathname.endsWith(".html");
