@@ -156,7 +156,8 @@ const LVS=Object.fromEntries(ACTIVE.map(t=>[t,PUZZLE_REGISTRY[t].sizes||{}]));
 let LV={};try{LV=JSON.parse(lsGet("pdlvl")||"{}")}catch(e){}
 /* Voorkeursniveau voor vrije puzzels; dagpuzzels kiezen hun niveau op basis van dag en apparaat. */
 
-const lvOf=t=>LVN[t]&&LVN[t].includes(LV[t])?LV[t]:(PHONE&&LVN[t]&&LVN[t].includes(5)?5:2),sfx=l=>l===2?"":"."+l;
+/* Een voorkeur voor een telefoonniveau (4-6) schuift mee als die soort geen eigen telefoonborden meer heeft. */
+const lvOf=t=>LVN[t]&&LVN[t].includes(LV[t])?LV[t]:LVN[t]&&LVN[t].includes(LV[t]-3)?LV[t]-3:(PHONE&&LVN[t]&&LVN[t].includes(5)?5:2),sfx=l=>l===2?"":"."+l;
 /* Vanaf 22 oktober 2026: per soort één dagpuzzel, doordeweeks Normaal en in het weekend Moeilijk. Andere niveaus blijven bij Vrij puzzelen. */
 const DAGVANAF="2026-10-21",dagVast=ds=>ds>=DAGVANAF;
 let PLAYER_PREFS={favoritePuzzleTypes:[],dailyDifficulty:{}},DAILY_PLANS={};
@@ -167,7 +168,10 @@ const favoriteTypes=()=>{const a=Array.isArray(PLAYER_PREFS.favoritePuzzleTypes)
 const PREF_DAILY_VANAF=(typeof window!=="undefined"&&window.PD_SETUP?.dailyPreferencesFrom)||"";
 const dailyDifficultyFor=(t,ds)=>{if(!PREF_DAILY_VANAF||ds<PREF_DAILY_VANAF){const[y,m,d]=ds.split("-").map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6?"hard":"normal"}const p=DAILY_PLANS[ds],fromPlan=p&&p.difficulties&&p.difficulties[t];return validDailyDifficulty(fromPlan||PLAYER_PREFS.dailyDifficulty?.[t])};
 const semanticLevel=(t,diff,phone=PHONE)=>{const m=PUZZLE_REGISTRY[t]?.dailyLevels?.[diff];return m?.[phone?"phone":"wide"]||((phone?{easy:4,normal:5,hard:6}:{easy:1,normal:2,hard:3})[diff]||lvOf(t))};
-const dagLv=(t,ds)=>{if(!dagVast(ds))return lvOf(t);return semanticLevel(t,dailyDifficultyFor(t,ds),PHONE)};
+/* Vanaf deze datum krijgt de telefoon bij soorten met gelijkBord de dagpuzzel van het grote scherm. Leeg: nog niet. Oudere dagen houden hun eigen telefoonbord. */
+const GELIJKVANAF=(typeof window!=="undefined"&&window.PD_SETUP?.sameBoardFrom)||"";
+const telefoonBord=(t,ds,phone)=>phone&&!(GELIJKVANAF&&ds>=GELIJKVANAF&&PUZZLE_REGISTRY[t]?.gelijkBord);
+const dagLv=(t,ds)=>{if(!dagVast(ds))return lvOf(t);return semanticLevel(t,dailyDifficultyFor(t,ds),telefoonBord(t,ds,PHONE))};
 /* Nonogram-dagvariant: vanaf 23 oktober 2026 datum-gebaseerd willekeurig.
    Dezelfde datum geeft voor iedereen en op ieder apparaat dezelfde variant; nooit meer dan twee keer dezelfde achter elkaar.
    Oudere dagen behouden hun bestaande Klassiek/Kleur-keuze, zodat reeds gemaakte archiefpuzzels niet veranderen. */
@@ -217,7 +221,7 @@ function dayProgressLimitReached(type,date,key){
  return !progAll()[targetKey]&&progressList({practice:false}).length>=MAX_DAY_PROGRESS
 }
 function load(type,practice,fresh,date,skipPersist,resumeKey){const resumedDaily=!practice&&!fresh?dailyResumeMeta(type,date||dstr(),resumeKey):null;if(!practice&&dayProgressLimitReached(type,date,resumedDaily?.k)){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels opgeslagen. Rond er eerst één af of wis er één voordat je een nieuwe dagpuzzel begint.");UX.knop(card,"Begrepen",close)});return}const targetDate=!practice&&date?date:dstr(),targetKey=!practice?"d:"+targetDate+":"+type+sfx(resumedDaily?resumedDaily.lvl:dagLv(type,targetDate)):"";if(!practice&&targetKey&&!progAll()[targetKey]&&!myDone(targetDate,type)&&progressList({practice:false}).length>=MAX_OPEN_DAILY){UX.dialog("Veel dagpuzzels open",(card,close)=>{UX.text(card,"Je hebt 50 onafgemaakte dagpuzzels bewaard. Rond er eerst één af of wis er één bij Verder puzzelen voordat je een nieuwe dagpuzzel begint.");UX.knop(card,"Begrepen",close)});return}if($("#checkfeedback"))$("#checkfeedback").textContent="";clearHomeSkinAccent();document.documentElement.classList.remove("pagefit");document.body.classList.remove("pagefit");try{if(!skipPersist)pauseAndPersistActive(true)}catch(e){console.warn("Vorige puzzel opslaan mislukt; nieuwe puzzel wordt toch geopend",e)}if(!practice)RANDOM=false;if(HOMEREADY){if(document.body.classList.contains("home")||document.body.classList.contains("newpick"))window.scrollTo(0,0);document.body.classList.remove("home","newpick");const np=$("#npm");if(np)np.hidden=true}
- const dd=!practice&&date?date:dstr(),id=++loadId,lvl0=practice?lvOf(type):(resumedDaily?resumedDaily.lvl:dagLv(type,dd)),sf0=sfx(lvl0);lsSet("pdtab",type);{const fn=$("#fin");if(fn)fn.hidden=true}potlood=false;S={nt:{},type,practice,date:dd,hard:!practice&&isWk(dd)&&!dagVast(dd),arch:dd!==dstr(),start:0,done:false,secs:0,sel:-1,id,hist:[],redo:[],pen:0,mist:0,hints:0,flash:-1,hl:-1,lvl:lvl0,sf:sf0,nv:type==="nono"?(practice?nonoVariant:(resumedDaily?nonoMetaVariant(resumedDaily):nonoDayVariant(dd))):"classic"};hideHint();ub();
+ const dd=!practice&&date?date:dstr(),id=++loadId,lvl0=practice?(!fresh&&resumeKey&&progressMeta(resumeKey)?.lvl||lvOf(type)):(resumedDaily?resumedDaily.lvl:dagLv(type,dd)),sf0=sfx(lvl0);lsSet("pdtab",type);{const fn=$("#fin");if(fn)fn.hidden=true}potlood=false;S={nt:{},type,practice,date:dd,hard:!practice&&isWk(dd)&&!dagVast(dd),arch:dd!==dstr(),start:0,done:false,secs:0,sel:-1,id,hist:[],redo:[],pen:0,mist:0,hints:0,flash:-1,hl:-1,lvl:lvl0,sf:sf0,nv:type==="nono"?(practice?nonoVariant:(resumedDaily?nonoMetaVariant(resumedDaily):nonoDayVariant(dd))):"classic"};hideHint();ub();
  const pk0=progKey(type,practice,S.date,sf0),sv0=fresh?null:progAll()[pk0];if(fresh)progDel(pk0);
  document.body.dataset.t=type;pageIn($("#stage"));
  $("#grid").innerHTML="";$("#m24").innerHTML="";$("#mur").innerHTML="";$("#hexsvg").innerHTML="";$("#pad").style.display="none";$("#m24").style.display="none";
@@ -1722,7 +1726,7 @@ function navGo(n){$("#uxDialog")?.setAttribute("hidden","");if(n==="profile"){sh
 {const n=$("#appnav");if(n){n.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>navGo(b.dataset.nav));const lg=n.querySelector("[data-nav-logo]");if(lg)lg.onclick=()=>navGo("home");const tb=n.querySelector("[data-nav-theme]");if(tb)tb.onclick=e=>{e.stopPropagation();toggleNavTheme(tb)};const o=new MutationObserver(syncNav);o.observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",syncNav)}}
 function showHome(){if(HOMEREADY&&!document.body.classList.contains("home")){soft(showHomeNow);return}showHomeNow()}
 function showHomeNow(){if($("#checkfeedback"))$("#checkfeedback").textContent="";document.body.classList.remove("layout-wide","layout-rail","layout-bottom");window.LAYOUT_BOTTOM=false;RANDOM=false;if(HOMEREADY)pauseAndPersistActive(true);HVIEW="";HOME.dicht();PUZZELEN.dicht();clearHint();RAND.menu(false);document.body.classList.remove("newpick");document.body.classList.add("home");if(window.PD_APPLY_SW_UPDATE&&window.PD_APPLY_SW_UPDATE())return;const np=$("#npm");if(np)np.hidden=true;tapMode();renderHome();if(HOMEREADY)pageIn($("#home"));window.PD_MENU_PAGE_TOP?.();pingOnline(true)}
-const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),phone)};
+const dayLvDevice=(t,ds,phone)=>{if(!dagVast(ds))return null;return semanticLevel(t,dailyDifficultyFor(t,ds),telefoonBord(t,ds,phone))};
 const dayTypeDevice=(t,ds,phone)=>{const l=dayLvDevice(t,ds,phone);return t+sfx(l||dagLv(t,ds))};
 function myDone(td,t){if(!dagVast(td)){const re=new RegExp("^"+td+t+"(\\.\\d)?$");return Object.keys(store).find(k=>re.test(k))||""}const ty=dayTypeDevice(t,td,PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
 function myDoneOther(td,t){if(!dagVast(td))return"";const ty=dayTypeDevice(t,td,!PHONE),k=td+ty;return localDone(k)||lastRows.some(r=>r.uid===uid&&r.date===td&&r.type===ty)?k:""}
@@ -1748,7 +1752,7 @@ function discardProgress(k){
   };
  });
 }
-function resumeProgress(k){const e=progAll()[k],m=progressMeta(k,e);if(!m)return;if(!m.practice){load(m.type,false,false,m.date,false,m.k);return}clearFreeProgressType(m.type,k,m.type==="nono"?nonoMetaVariant(m):null);RANDOM=false;setFreePreferences(m.type,m.lvl,nonoMetaVariant(m));load(m.type,true,false)}
+function resumeProgress(k){const e=progAll()[k],m=progressMeta(k,e);if(!m)return;if(!m.practice){load(m.type,false,false,m.date,false,m.k);return}clearFreeProgressType(m.type,k,m.type==="nono"?nonoMetaVariant(m):null);RANDOM=false;setFreePreferences(m.type,m.lvl,nonoMetaVariant(m));load(m.type,true,false,undefined,false,k)}
 function startChosenFree(t,l,nv,random,replace){pauseAndPersistActive(true);if(replace)clearFreeProgressType(t,null,t==="nono"?nv:null);setFreePreferences(t,l,nv);RANDOM=!!random;$("#npm").hidden=true;document.body.classList.remove("newpick");load(t,true,true,undefined,true)}
 /* Nieuwe vrije puzzel: één flow voor alle puzzeltypes.
    De Nonogramvariant komt van de gekozen Home-tegel of de huidige puzzel; nooit wisselen tijdens het spelen.

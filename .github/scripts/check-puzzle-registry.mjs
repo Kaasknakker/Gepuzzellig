@@ -11,9 +11,11 @@ for(const t of active){
  const p=reg[t];
  assert.ok(p.name&&p.color, t+": naam/kleur ontbreekt");
  assert.equal((p.levels?.wide||[]).join(","),"1,2,3",t+": groot-schermniveaus");
- assert.equal((p.levels?.phone||[]).join(","),"4,5,6",t+": telefoonniveaus");
+ assert.equal((p.levels?.phone||[]).join(","),p.gelijkBord?"1,2,3":"4,5,6",t+": telefoonniveaus");
  for(const lv of [1,2,3,4,5,6])assert.ok(p.sizes?.[lv],t+": formaat niveau "+lv+" ontbreekt");
 }
+
+assert.deepEqual(active.filter(t=>reg[t].gelijkBord),["star"],"soorten met hetzelfde bord op telefoon en groot scherm");
 
 const core=fs.readFileSync("js/core.js","utf8"),rules=fs.readFileSync("firestore.rules","utf8");
 for(const t of active){
