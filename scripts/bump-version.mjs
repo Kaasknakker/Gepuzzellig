@@ -6,8 +6,8 @@
 import fs from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
-// Alleen index.html: admin.html en de proefpagina hebben een eigen, losse versie.
-const pages = ["index.html"];
+// Alleen de pagina's met de gewone opmaak: admin.html en de proefpagina hebben een eigen, losse versie.
+const pages = ["index.html", "privacy.html"];
 if (!/\?v=\d+/.test(fs.readFileSync(root + "index.html", "utf8"))) throw new Error("index.html met ?v= niet gevonden");
 
 const current = +fs.readFileSync(root + "index.html", "utf8").match(/\?v=(\d+)/)[1];

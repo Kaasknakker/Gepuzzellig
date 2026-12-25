@@ -323,3 +323,10 @@ body{--k:#2f6fed;--k-knop:#2f6eeb;--k-licht:#2e62c8;--k-donker:#6b99f2}
 .v-vb polygon{stroke:var(--card)}
 .v-vb polygon.zwart,.v-vb .k5{fill:#35363b}
 .v-vb text.opkop{fill:#fff;font-size:12px}
+
+/* Leespagina (privacy.html) */
+.v-pagina.v-lees{max-width:720px;-webkit-user-select:text;user-select:text}
+.v-lees .v-kaart{gap:16px}
+.v-lees b{font-weight:800}
+.v-lees .v-terug{text-decoration:none}
+.v-lees a:not(.v-terug),.authcard p a{color:var(--k-tekst);font-weight:800}
