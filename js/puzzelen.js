@@ -38,7 +38,7 @@ const PUZZELEN=(()=>{"use strict";
   if(DAGEN){const t=DAGEN;h.innerHTML=`<div class="v-pagina v-k" style="${mijn}">${V.terug("pzTerug","Puzzelen")}<div class="v-pkop">${V.puzzel(t)}<div><h1 class="v-titel">Eerdere dagpuzzels</h1><p class="v-zacht">${TYPES[t]}</p></div></div><section class="v-kaart v-k v-maand" style="${V.kleur(TCOL[t])}">${kalender(t)}</section></div>`;
    h.querySelector("#pzTerug").onclick=()=>G.naar(()=>{DAGEN="";MAAND=""},false);koppelKalender(h,t,renderHome);UX.home();updatePeerLive();fitHomePage();return}
   const favs=[...new Set(favoriteTypes())].filter(t=>TYPES[t]),rest=Object.keys(TYPES).filter(t=>!favs.includes(t)),lijst=ts=>`<div class="v-dag v-ruim">${ts.map(tegel).join("")}</div>`;
-  h.innerHTML=`<div class="v-pagina v-k v-home" style="${mijn}"><div class="v-pkop"><div><h1 class="v-titel">Puzzelen</h1><p class="v-zacht">Waar heb je zin in?</p></div></div>${verras()}
+  h.innerHTML=`<div class="v-pagina v-k v-home" style="${mijn}"><div class="v-pkop"><div><h1 class="v-titel">Puzzelen</h1><p class="v-zacht">Speel zo vaak je wilt. Voor je reeks telt een dagpuzzel.</p></div></div>${verras()}
    <p id="puzzlefavstatus" class="v-fout" role="status" aria-live="polite"></p>
    ${V.blok("Jouw puzzels",lijst(favs),'<span class="v-zacht">Staan op Home</span>')}${rest.length?V.blok("Meer puzzels",lijst(rest)):""}
    <button class="v-link v-voet" type="button" data-dagniveau>Het niveau van je dagpuzzels aanpassen</button></div>`;

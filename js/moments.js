@@ -40,7 +40,9 @@ const PD_MOMENTS=(()=>{"use strict";
 
  function build(inp){const t0=performance.now();
   const people=(inp.people||[]).filter(p=>p&&p.uid),me=inp.me,today=inp.today,names=inp.names||{},seen=inp.seen||{},groupFull=!!inp.groupFull;
-  const I=index(inp.rows,people,inp.names),nm=u=>esc((I.pmap.get(u)||{}).name||"Iemand"),soort=b=>esc(names[b]||b),alone=people.length===1;
+  const I=index(inp.rows,people,inp.names),nm=u=>esc((I.pmap.get(u)||{}).name||"Iemand"),soort=b=>esc(names[b]||b),alone=people.length===1,
+   /* Midden in een zin: op je eigen pagina "je" in plaats van je naam. */
+   jij=u=>alone&&u===me?"je":nm(u);
   const memo=new Map(),keep=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
   const F=u=>keep("f:"+u,()=>feiten(I.by.get(u)||[])),P=u=>I.pmap.get(u)||{},full=u=>!!P(u).full;
   const zichtVanaf=u=>P(u).full?null:(P(u).since||null);
@@ -85,11 +87,11 @@ const PD_MOMENTS=(()=>{"use strict";
   const week=(off=0)=>keep("w:"+off,()=>{const start=add(today,-wd(today)+7*off),dagen=[];for(let i=0;i<7;i++){const d=add(start,i);if(d<=today)dagen.push(d)}
    const telt=dagen.map(d=>(I.days.get(d)||[]).length),gespeeld=dagen.filter((d,i)=>telt[i]>0),nu=off===0,lines=[];
    if(!gespeeld.length)lines.push(nu&&wd(today)<=1?"De week is net begonnen.":nu?"Deze week werd er nog niet gepuzzeld.":"Deze week werd er niet gepuzzeld.");
-   else if(gespeeld.length<=2){lines.push(nu&&wd(today)<4?"De week is begonnen.":"Een rustige puzzelweek.");if(gespeeld.length===1){const d=gespeeld[0];const w=wie(d);lines.push(`${dagNaam(d,today)} puzzelde${w.length>1?"n":""} ${lijst(w.map(nm))}.`)}else lines.push(`${dagNaam(gespeeld[0],today)} en ${dagNaam(gespeeld[1],today).toLowerCase()} werd er gepuzzeld.`)}
+   else if(gespeeld.length<=2){lines.push(nu&&wd(today)<4?"De week is begonnen.":"Een rustige puzzelweek.");if(gespeeld.length===1){const d=gespeeld[0];const w=wie(d);lines.push(`${dagNaam(d,today)} puzzelde${w.length>1?"n":""} ${lijst(w.map(jij))}.`)}else lines.push(`${dagNaam(gespeeld[0],today)} en ${dagNaam(gespeeld[1],today).toLowerCase()} werd er gepuzzeld.`)}
    else{lines.push(gespeeld.length===7?"Elke dag werd er gepuzzeld.":`Op ${tal(gespeeld.length)} dagen werd er gepuzzeld.`);const mx=Math.max(...telt),i=telt.indexOf(mx);if(telt.filter(x=>x===mx).length===1&&mx>1)lines.push(`Op ${DAGEN[wd(dagen[i])]} werd er het meest gepuzzeld.`)}
    const c=[];for(const e of groep().ev)if(dagen.includes(e.day))c.push(mk("groep",e.n,`${dagNaam(e.day,today)} losten jullie samen de ${num(e.n)}e puzzel op.`,e.day));
-   for(const p of people){const rs=I.by.get(p.uid);if(begin(p.uid)&&rs.length&&dagen.includes(rs[0].day))c.push(mk("nieuw",p.uid,`${dagNaam(rs[0].day,today)} puzzelde ${nm(p.uid)} voor het eerst mee.`,rs[0].day));
-    if(full(p.uid))for(const e of F(p.uid).ev)if(e.k==="eerste"&&dagen.includes(e.day))c.push(mk("eerste",p.uid+"."+e.base,`${dagNaam(e.day,today)} speelde ${nm(p.uid)} voor het eerst ${soort(e.base)}.`,e.day))}
+   for(const p of people){const rs=I.by.get(p.uid);if(begin(p.uid)&&rs.length&&dagen.includes(rs[0].day))c.push(mk("nieuw",p.uid,`${dagNaam(rs[0].day,today)} puzzelde ${jij(p.uid)} voor het eerst mee.`,rs[0].day));
+    if(full(p.uid))for(const e of F(p.uid).ev)if(e.k==="eerste"&&dagen.includes(e.day))c.push(mk("eerste",p.uid+"."+e.base,`${dagNaam(e.day,today)} speelde ${jij(p.uid)} voor het eerst ${soort(e.base)}.`,e.day))}
    let sb=null;for(const d of dagen){const sm=samenOp(d);if(sm&&(!sb||sm.uids.length>=sb.sm.uids.length))sb={sm,d}}
    if(sb){const u=sb.sm.uids,T=soort(baseOf(sb.sm.type)),dn=dagNaam(sb.d,today);c.push(mk("samen",u.slice().sort().join("+"),u.length===2?`${dn} maakten ${nm(u[0])} en ${nm(u[1])} allebei de ${T}.`:u.length===3?`${dn} maakten ${lijst(u.map(nm))} alle drie de ${T}.`:`${dn} maakten ${tal(u.length)} puzzelaars de ${T}.`,sb.d))}
    /* Wat vandaag gebeurde staat op Vandaag; Terugkijken neemt het pas morgen over (elk moment één plek). */

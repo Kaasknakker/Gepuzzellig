@@ -22,7 +22,7 @@ const HOME=(()=>{"use strict";
   return{td,ft:featOf(td),raw,groepen,mensen,maakte,dag,pa,stand,naam:u=>UX.esc(mensen.get(u)||"")}}
 
  const bezigMet=u=>{const l=liveOf(u);return l&&l.onlineView!=="home"&&TYPES[l.onlineType]?l.onlineType:""};
- const tijd=r=>fmt(Math.round(r&&r.secs||0)),gelukt=r=>(r&&r.mist===0&&!r.hints?"Foutloos in ":"Klaar in ")+tijd(r);
+ const tijd=r=>fmt(Math.round(r&&r.secs||0)),gelukt=r=>r&&r.mist===0?"Foutloos in "+tijd(r)+(r.hints>0?`, ${r.hints}\u00a0${r.hints===1?"hint":"hints"}`:""):"Klaar in "+tijd(r);
 
  /* Uitslagen van een dagpuzzel die je zelf klaar hebt: jij en wie hem ook maakte, met niveau of apparaat erbij in plaats van de tijd als dat een ander bord was. */
  function uitslagen(D,t,s){
