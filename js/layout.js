@@ -42,22 +42,26 @@ function testArrange(){
  }
 }
 const testBaseRMur=rMur;
+/* Murdoku op de iPad. Liggend: knoppen, bord en kaartjes naast elkaar. Staand of smal: het bord bovenaan en de kaartjes in twee kolommen eronder.
+   De kaartjes scrollen in hun eigen vak als ze niet passen; ze maken het bord nooit kleiner dan nodig. */
+const MURKNOPPEN=148;
 rMur=function(){
- if(!PHONE&&!testOriginal&&innerWidth>=740){
-  const area=testAvailableRect(),clue=innerWidth<1000?220:300;
-  S._murMS=Math.max(28,Math.min(88,Math.floor((innerWidth-2*(clue+20))/S.p.N),Math.floor((area.height-130)/S.p.N)));
- }
- testBaseRMur();
- // Namen en uitleg kunnen anders afbreken door lettertype, tekstgrootte of schermbreedte.
- // Meet het hele blok; de rasterrand heeft rondom nog 8 px nodig.
- if(!PHONE&&!testOriginal&&innerWidth>=740){
-  const height=testAvailableRect().height-16;
-  for(let n=0;n<6;n++){
-   const overflow=testRect($('#playbox')).height-height;if(overflow<=0)break;
-   const ms=Math.max(24,S._murMS-Math.ceil(overflow/S.p.N)-1);if(ms>=S._murMS)break;
-   S._murMS=ms;testBaseRMur();
+ if(PHONE||testOriginal){testBaseRMur();return}
+ const N=S.p.N,staand=innerWidth<innerHeight||innerWidth<740,kaart=innerWidth<1000?220:300,hoog=testAvailableRect().height-16,
+  breed=Math.floor((($('#stage').clientWidth||innerWidth-16)-14-MURKNOPPEN-(staand?0:kaart+12))/N),minst=Math.max(24,Math.min(56,breed,Math.floor((hoog-100)/N)));
+ document.body.classList.toggle('mur-staand',staand);
+ /* Meet na het tekenen: namen en uitleg breken anders af door lettertype, tekstgrootte of schermbreedte. */
+ const pas=los=>{
+  S._murMS=Math.max(24,Math.min(88,breed,Math.floor((hoog-(los?100:130))/N)));
+  for(let n=0;n<7;n++){
+   testBaseRMur();if(los)$('#mclues').append($('#mleg'));if(staand)$('#mclues').style.maxHeight='none';
+   /* Staand mag alleen de uitleg over de voorwerpen, helemaal onderaan, onder de rand vallen. */
+   const over=testRect($(staand?'#playbox':'#mmain')).height-(staand?testRect($('#mleg')).height:0)-hoog,onder=staand?minst:24;if(over<=0||S._murMS<=onder)break;
+   S._murMS=Math.max(onder,S._murMS-Math.ceil(over/N)-(n?1:0));
   }
- }
+ };
+ /* De uitleg over de voorwerpen staat onder het bord, tenzij het bord er te klein van wordt. */
+ pas(staand);if(!staand&&S._murMS<Math.min(56,breed))pas(true);
 };
 const testBaseRender=render;
 render=function(){
@@ -160,10 +164,11 @@ function testChooseCard(h){
  if(!PHONE)for(const c of [make(board.right+14,board.top+5),make(board.left,board.bottom+14)])if(c.left>=area.left&&c.right<=innerWidth-6&&c.bottom<=innerHeight-10&&!needed.some(r=>testOverlap(c,r)))return c;
  const xs=[area.right-w-5,area.left+5,area.left+(area.width-w)/2],ys=[area.bottom-height-5,area.top+5,area.top+(area.height-height)/2];
  for(const top of ys)for(const left of xs){const c=make(left,top);if(height>=200&&!needed.some(r=>testOverlap(c,r)))return c}
+ /* Staat Murdoku met de kaartjes onder het bord, dan is er zelden een plek die alles vrijlaat. Daar telt daarna alleen wat deze stap van de hint aanwijst. */
  /* Past de kaart op volle grootte nergens zonder de gemarkeerde vakjes of kaartjes te bedekken (bijvoorbeeld Murdoku met alle kaartjes in beeld), zoek dan de grootste iets kleinere kaart die wel vrij past, rechtsonder eerst; de tekst scrolt in de kaart. Pas daarna wordt het smalle bedieningsvak overgenomen. */
- if(!PHONE)for(const [W,H] of [[330,290],[320,280],[310,280],[300,270],[300,250],[280,230],[280,210]].map(([a,b])=>[Math.min(a,w),Math.min(b,height)])){
-  if(H<200||(W===w&&H===height))continue;
-  for(let top=area.bottom-H-5;top>=area.top+5;top-=8)for(let left=innerWidth-W-6;left>=area.left+5;left-=8){const c={left,top,width:W,height:H,right:left+W,bottom:top+H,tray:false};if(!needed.some(r=>testOverlap(c,r)))return c}}
+ if(!PHONE)for(const vrij of document.body.classList.contains('mur-staand')?[needed,testHintElements(h)]:[needed])for(const [W,H] of [...(vrij===needed?[]:[[w,height]]),[330,290],[320,280],[310,280],[300,270],[300,250],[280,230],[280,210]].map(([a,b])=>[Math.min(a,w),Math.min(b,height)])){
+  if(H<200||(vrij===needed&&W===w&&H===height))continue;
+  for(let top=area.bottom-H-5;top>=area.top+5;top-=8)for(let left=innerWidth-W-6;left>=area.left+5;left-=8){const c={left,top,width:W,height:H,right:left+W,bottom:top+H,tray:false,ruim:vrij!==needed};if(!vrij.some(r=>testOverlap(c,r)))return c}}
  if(PHONE){const pb=testRect($('#pbot'));return {left:4,top:pb.top,width:innerWidth-8,height:innerHeight-pb.top,tray:true}}
  for(const c of [make(board.right+14,area.top+5),make(area.left+5,board.bottom+14)])if(c.right<=innerWidth-6&&c.bottom<=innerHeight-10&&!needed.some(r=>testOverlap(c,r)))return c;
  const pb=testRect($('#pbot'));
@@ -232,7 +237,7 @@ function testGrowCard(b,c,h){
  if(top+height>innerHeight-10)top=innerHeight-10-height;
  if(top<area.top)top=area.top;
  const g={...c,top,height,bottom:top+height};
- return testHintElements(h,true).some(r=>testOverlap(g,r))?c:g;
+ return testHintElements(h,!c.ruim).some(r=>testOverlap(g,r))?c:g;
 }
 /* Scrol het kaartje waar de hint over gaat in beeld, en niet onder de hint-kaart. */
 function testScrollClue(h){

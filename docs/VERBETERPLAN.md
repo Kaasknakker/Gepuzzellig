@@ -31,10 +31,10 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 | --- | --- |
 | K5 | *Klaar (#264).* **Eén telling voor "klaar":** de uitslag telt puzzels van je andere apparaat niet mee (iPhone "nog 5", iPad "nog 3"). |
 | K6 | *Klaar (#264).* **Tijden alleen naast elkaar bij hetzelfde bord** (B11, B12). Anders: "Aart maakte hem ook · Makkelijk". Geldt voor de uitslag en voor Home. |
-| K7 | *Klaar.* **Fouten en hints overal apart:** "Foutloos · 1 hint". Nu telt een puzzel met een hint in Alle cijfers wel als foutloos en op Home niet. |
-| K8 | *Klaar.* **Alle cijfers:** de langste reeks en de lopende reeks horen niet onder een gekozen periode; ze staan al bij de kalender op Profiel. |
-| K9 | *Klaar.* **Kleine teksten:** knop "Verder" op de uitslag wordt "Uitslag"; één zin op Puzzelen over wat voor je reeks telt; "Kleur vakjes tot een plaatje", "Foutmoment", "vrije vakjes" en "Vandaag puzzelde Peter" (op je eigen pagina) verbeteren; de gekleurde strook op Profiel weg. |
-| K10 | *In PR.* **Hexcells op een staande iPad:** titel, tellers, tijd en online schuiven over elkaar (nagemeten op 820 en 744 breed). Murdoku met 130% en 150% tekst nalopen. |
+| K7 | *Klaar (#265).* **Fouten en hints overal apart:** "Foutloos · 1 hint". Nu telt een puzzel met een hint in Alle cijfers wel als foutloos en op Home niet. |
+| K8 | *Klaar (#265).* **Alle cijfers:** de langste reeks en de lopende reeks horen niet onder een gekozen periode; ze staan al bij de kalender op Profiel. |
+| K9 | *Klaar (#265).* **Kleine teksten:** knop "Verder" op de uitslag wordt "Uitslag"; één zin op Puzzelen over wat voor je reeks telt; "Kleur vakjes tot een plaatje", "Foutmoment", "vrije vakjes" en "Vandaag puzzelde Peter" (op je eigen pagina) verbeteren; de gekleurde strook op Profiel weg. |
+| K10 | *Klaar (#266, en Murdoku in een eigen PR).* **Hexcells op een staande iPad:** titel, tellers, tijd en online schuiven over elkaar (nagemeten op 820 en 744 breed). Murdoku met 130% en 150% tekst nalopen. |
 
 ### Fase 3 — Samen dezelfde puzzel
 
