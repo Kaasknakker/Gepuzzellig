@@ -5,8 +5,8 @@ const core=fs.readFileSync('js/core.js','utf8');
 const section=(a,b)=>{const i=core.indexOf(a),j=core.indexOf(b,i);assert(i>=0&&j>i);return core.slice(i,j)};
 const line=a=>core.split('\n').find(s=>s.startsWith(a));
 const types=['bin','star','nono','hex','plus','mur'];
-function context(phone=false,cutover=''){
- const c=vm.createContext({PHONE:phone,window:{PD_SETUP:{dailyPreferencesFrom:cutover}},Date,console,lvOf:()=>phone?5:2,ACTIVE:types,TYPES:Object.fromEntries(types.map(t=>[t,t]))});
+function context(phone=false,cutover='',gelijk=''){
+ const c=vm.createContext({PHONE:phone,window:{PD_SETUP:{dailyPreferencesFrom:cutover,sameBoardFrom:gelijk}},Date,console,lvOf:()=>phone?5:2,ACTIVE:types,TYPES:Object.fromEntries(types.map(t=>[t,t]))});
  vm.runInContext(fs.readFileSync('js/puzzle-registry.js','utf8'),c);
  vm.runInContext(section('const DAGVANAF=','/* Nonogram-dagvariant:'),c);return c;
 }
@@ -19,6 +19,12 @@ for(const phone of [false,true]){
  vm.runInContext('DAILY_PLANS["2026-10-27"]={difficulties:{bin:"easy"}}',next);
  assert.equal(vm.runInContext('dagLv("bin","2026-10-27")',next),phone?4:1);
 }
+// K12: vanaf sameBoardFrom krijgt de telefoon bij Star Battle het bord van het grote scherm; eerdere dagen en andere soorten veranderen niet.
+{const tel=context(true,'2026-10-25','2026-12-27'),groot=context(false,'2026-10-25','2026-12-27'),lv=(c,t,d)=>vm.runInContext(`dagLv('${t}','${d}')`,c);
+ for(const [keuze,l]of [['easy',1],['normal',2],['hard',3]]){for(const c of [tel,groot])vm.runInContext(`for(const t of ACTIVE)PLAYER_PREFS.dailyDifficulty[t]="${keuze}"`,c);
+  assert.equal(lv(tel,'star','2026-12-26'),l+3,'de dag ervoor houdt het telefoonbord');assert.equal(lv(tel,'star','2026-12-27'),l);assert.equal(lv(groot,'star','2026-12-27'),l);
+  for(const t of types.filter(x=>x!=='star')){assert.equal(lv(tel,t,'2026-12-27'),l+3);assert.equal(lv(groot,t,'2026-12-27'),l)}}
+ assert.equal(lv(context(true,'2026-10-25'),'star','2027-06-01'),5,'zonder datum verandert er niets aan dagpuzzels')}
 // Execute the actual load/resume/persist path with isolated DOM, storage and generator boundaries.
 let count=0;
 for(const phone of [false,true])for(const type of types)for(const level of [1,2,3,4,5,6]){
@@ -38,6 +44,9 @@ for(const phone of [false,true])for(const type of types)for(const level of [1,2,
  if(type==='nono'){assert.equal(c.S.nv,'classic');assert.equal(generated[4],'classic')}
  if(type==='bin')assert.equal(c.S.bv,'b1');if(type==='hex')assert.equal(c.S.hv,'h1');if(type==='mur')assert.equal(c.S.mv,'m4');
  c.S.start=1;c.persist(true);assert(saved[key],key);assert.equal(saved[key].seed,seed);if(type==='nono')assert.equal(saved[key].nv,'classic');
+ // Een halve vrije puzzel houdt zijn eigen niveau en bord, ook als dat niveau niet meer te kiezen is (oude telefoonmaat van Star Battle).
+ if(type==='star'&&level>3){const vk=`p:star${sf}`,bewaard=saved,keuze=c.LVN.star;saved={[vk]:{seed:'q0.5',gv:'g17',cur:[2,0,0,0],el:100,at:1,pc:25}};c.LVN.star=[1,2,3];c.lvOf=()=>level-3;c.resumeProgress(vk);
+  assert.equal(c.S.lvl,level);assert.equal(c.S.seed,'q0.5');assert.equal(generated[2],level);assert.deepEqual(Array.from(c.S.cur),[2,0,0,0]);saved=bewaard;c.LVN.star=keuze;c.resumeProgress(key);c.S.start=1}
  // A saved key from a different date/type cannot override this request.
  assert.equal(c.dailyResumeMeta(type,'2026-10-26',key),null);
  if(!phone){c.progressRelevant=()=>true;c.progressSolved=()=>false;c.cloudProgressHistory=e=>e;

@@ -40,6 +40,7 @@ Iedere bouwer leest dit bestand vóór een stap uit het verbeterplan. Een beslui
 
 | Datum | Besluit | Wijziging | Reden |
 | --- | --- | --- | --- |
+| 25 dec | K12 | **Star Battle is op de iPhone hetzelfde bord als op de iPad:** Makkelijk 8×8 met 1 ster, Normaal 9×9 en Moeilijk 10×10 met 2 sterren. Vrije puzzels meteen; dagpuzzels vanaf `PD_SETUP.sameBoardFrom`. **In `js/config.js` staat die datum nog niet: vul hem bij de release in, minstens twee dagen later.** | Peter akkoord na het zien van de maten. Eén bord betekent ook één resultaat en eerlijk te vergelijken tijden. |
 | 24 dec | K7 | **Fouten en hints staan overal los van elkaar:** foutloos blijft foutloos, ook met een hint ("Foutloos · 1 hint"). | Home en de uitslag noemden een puzzel met een hint niet foutloos, Alle cijfers wel. |
 | 24 dec | K8 | **Reeksen staan niet onder een gekozen periode.** Je eigen reeks staat bij de kalender op Profiel, die van een ander onder zijn naam. | "Langste reeks 49 dagen" stond onder Deze maand. |
 | 24 dec | K3 | Een **offline afgemaakte puzzel komt later alsnog bij de groep**, op de dag waarop hij gemaakt is. | Peter akkoord. Nu ziet de groep zo'n puzzel nooit. |
