@@ -45,8 +45,8 @@ const RAND=(()=>{"use strict";
 
  /* ---- Uitleg en bediening ---- */
  const zinnen=xs=>`<ul class="v-punten">${xs.map(x=>`<li>${UX.esc(x)}</li>`).join("")}</ul>`;
- function uitleg(){const t=S.type,tips=tipsOf(t);UX.dialog("Zo werkt "+TYPES[t],card=>{card.innerHTML=(t==="mur"&&S.murLeg?`<div class="v-kaart mhelpleg">${S.murLeg}</div>`:"")+zinnen(helpOf(t).split(/(?<=[.!?])\s+/).filter(Boolean))
-  +(tips.length?`<h3 class="v-naam">Zo los je het op</h3><p class="v-zacht">Gokken is nooit nodig.</p>${zinnen(tips)}`:"");if(window.PD_TUTORIAL?.heeft(t))UX.knop(card,"Uitleg stap voor stap",()=>{$("#uxDialog").hidden=true;window.PD_TUTORIAL.open(t)},true)})}
+ function uitleg(){const t=S.type,tips=tipsOf(t);UX.dialog("Zo werkt "+TYPES[t],card=>{card.innerHTML=(window.PD_TUTORIAL?.heeft(t)?window.PD_TUTORIAL.html(t)+'<h3 class="v-naam">Alles op een rij</h3>':"")+(t==="mur"&&S.murLeg?`<div class="v-kaart mhelpleg">${S.murLeg}</div>`:"")+zinnen(helpOf(t).split(/(?<=[.!?])\s+/).filter(Boolean))
+  +(tips.length?`<h3 class="v-naam">Zo los je het op</h3><p class="v-zacht">Gokken is nooit nodig.</p>${zinnen(tips)}`:"");})}
  function bediening(){if(!S||!S.type)return;const d=controlsOf(S.type),rij=(a,b)=>`<div class="v-rij v-uitlegrij"><b class="v-tekst">${a}</b><span class="v-zacht">${b}</span></div>`;
   UX.dialog("Bediening van "+TYPES[S.type],card=>{card.innerHTML=V.lijst(d.rows.filter(x=>!PHONE||!/muis/i.test(x[0])).map(x=>rij(PHONE?x[0].replace(/ \/ [a-z]*klik/,""):x[0],x[1])))
    +(PHONE?"":`<h3 class="v-naam">Sneltoetsen</h3>${V.lijst(d.keys.map(x=>rij(`<kbd>${x[0]}</kbd>`,x[1])))}`)})}
