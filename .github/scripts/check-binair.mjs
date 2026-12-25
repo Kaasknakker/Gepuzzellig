@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const c=vm.createContext({console,assert});
 vm.runInContext('let S={};',c);
-for(const file of ['shared','binair'])vm.runInContext(fs.readFileSync('js/puzzles/'+file+'.js','utf8'),c);
+for(const file of ['shared','binair','maken'])vm.runInContext(fs.readFileSync('js/puzzles/'+file+'.js','utf8'),c);
 const core=fs.readFileSync('js/core.js','utf8');
 vm.runInContext(core.slice(core.indexOf('const BLc='),core.indexOf('/* ---- Nonogram-hint')),c);
 vm.runInContext('const GV="g17",MGV="m5",PGV="p2",BGV="b2",GEN={bin:genBin},nonoMixOn=()=>false;let savedGen={};const lsGet=k=>savedGen[k],lsSet=(k,v)=>savedGen[k]=v;',c);

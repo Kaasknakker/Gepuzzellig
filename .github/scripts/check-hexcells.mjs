@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const c=vm.createContext({console,assert});
 vm.runInContext('let S={};const cap=s=>s[0].toUpperCase()+s.slice(1),lst=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" en "+a[a.length-1],nw=n=>["geen","één","twee","drie","vier"][n]||String(n);',c);
-for(const file of ['shared','hexcells'])vm.runInContext(fs.readFileSync('js/puzzles/'+file+'.js','utf8'),c);
+for(const file of ['shared','hexcells','maken'])vm.runInContext(fs.readFileSync('js/puzzles/'+file+'.js','utf8'),c);
 const core=fs.readFileSync('js/core.js','utf8');
 for(const[a,b]of[['const clueTxt=','function rHex('],['function hexHint(){','let hexLast=']])vm.runInContext(core.slice(core.indexOf(a),core.indexOf(b,core.indexOf(a))),c);
 vm.runInContext('const GV="g17",MGV="m5",PGV="p2",BGV="b2",HGV="h2",GEN={hex:genHex},nonoMixOn=()=>false;let savedGen={};const lsGet=k=>savedGen[k],lsSet=(k,v)=>savedGen[k]=v;',c);

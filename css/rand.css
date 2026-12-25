@@ -213,9 +213,19 @@ body:has(#fin:not([hidden])) #pbot{visibility:hidden}
 
 @media(max-width:360px){.v-volgende{grid-template-columns:minmax(0,1fr)}}
 
+/* Tijdens het maken van een puzzel. Komt pas na een kwart seconde in beeld, zodat een snelle puzzel niet flitst. */
+#maak{display:none}
+.maakt:not(.home,.newpick) #maak{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--v-zacht);animation:maakIn .2s .25s backwards}
+.maakt :is(#playbox,#time),.maakt.tablet #pbot{visibility:hidden}
+.maakt :is(#pbot,#tbMore){pointer-events:none}
+.maakt #pbot>*{opacity:.4}
+@keyframes maakIn{from{opacity:0}}
+
 @media(prefers-reduced-motion:no-preference){
+ .maakt #maak .v-pz{animation:maakAdem 1.6s ease-in-out infinite}
  .uxcover:not([hidden]),.authcover:not([hidden]){animation:gpCoverIn var(--motion-ui) var(--motion-ease) both}
  .uxcover:not([hidden])>.uxsheet{animation:gpDialogIn var(--motion-ui) var(--motion-ease) both}
  #fin:not([hidden]) .v-pagina,#fin.open .v-finvol{animation:gpFinIn var(--motion-ui) var(--motion-ease) both}
  #more.open,:is(.peerlivepop,.savepop,.navthemepop):not([hidden]){animation:gpPopup var(--motion-fast) var(--motion-ease) both}
 }
+@keyframes maakAdem{50%{transform:scale(1.12)}}
