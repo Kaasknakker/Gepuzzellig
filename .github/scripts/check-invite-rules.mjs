@@ -1,7 +1,10 @@
 /* K15: een uitnodiging van een groepsbeheerder is meteen de goedkeuring. Draait in de Firestore-emulator, via check-firestore-phase2.mjs. */
 import fs from 'node:fs';
-import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
+import assert from 'node:assert/strict';
+import { initializeTestEnvironment, assertSucceeds, assertFails as geweigerd } from '@firebase/rules-unit-testing';
 import { doc, getDoc, getDocs, collection, query, where, setDoc, updateDoc, writeBatch, Timestamp } from 'firebase/firestore';
+/* Weigeren telt alleen als de regel zelf nee zegt, niet als Firestore na 1000 stappen stopt. */
+const assertFails=async p=>{const e=await geweigerd(p);assert.doesNotMatch(String(e?.message),/maximum of 1000/,'regels te zwaar voor Firestore')};
 const env=await initializeTestEnvironment({projectId:'gepuzzellig-rules-test',firestore:{rules:fs.readFileSync('firestore.rules','utf8'),host:'127.0.0.1',port:8080}});
 const gid='g_invite01',ander='g_invite02',P=n=>({authUid:'inv-'+n,playerId:'p_inv-'+n,email:n+'@example.test'}),baas=P('baas'),lid=P('lid'),baas2=P('baas2');
 const player=p=>({playerId:p.playerId,authUid:p.authUid,displayName:p.authUid,createdAt:1,updatedAt:1});
