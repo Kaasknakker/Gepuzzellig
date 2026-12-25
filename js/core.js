@@ -139,6 +139,9 @@ function wisselSpeler(id){if(!id||SPELER===id)return false;
    alle.filter(vanSpeler).forEach(k=>zet(k,"van:"+nu+"|"+k));alle.filter(k=>k.startsWith(mijn)).forEach(k=>zet(k,k.slice(mijn.length)))}catch(e){console.warn("Gegevens van de vorige speler opzij zetten mislukt",e)}}
  SPELER=id;lsSet("pdspeler",id);if(eerste)return false;
  leesSpeler();S={};loadId++;resync.done=false;cloudProgLast={};UX.saves.clear();UX.paintStorage();return true}
+/* K18b: account verwijderd, dan ook alles van deze speler op dit apparaat. Andere spelers op dit apparaat houden hun gegevens. */
+function wisSpeler(id){try{Object.keys(localStorage).filter(k=>vanSpeler(k)||k.startsWith("van:"+id+"|")||k.startsWith("pdsync1|"+id+"|")||k.startsWith("pdlegacy1:"+id)||["pdrows","pdspeler","pdaccessinvite","pdactivegroup:"+id].includes(k)).forEach(k=>localStorage.removeItem(k))}catch(e){console.warn("Gegevens op dit apparaat wissen mislukt",e)}
+ S={};loadId++;/* Niemand: wie hierna inlogt op dit apparaat, krijgt zijn eigen gegevens terug. */lsSet("pdspeler",SPELER="weg");leesSpeler()}
 const autoCrossPrefs=Object.fromEntries(["star","nono","mur"].map(t=>[t,lsGet("pdautocross:"+t)!=="off"]));
 const autoCrossOn=(t=S.type)=>autoCrossPrefs[t]!==false;
 function updateAutoCross(){const b=$("#autocross");if(!b)return;b.hidden=!["star","nono","mur"].includes(S.type);b.setAttribute("aria-checked",String(autoCrossOn()))}
@@ -1501,9 +1504,12 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)clearOnline
 addEventListener("pagehide",clearOnline);
 /* S28: elke profielmelding (lidmaatschap, leden, groep) startte het scorebord opnieuw op en las de hele geschiedenis opnieuw (7x per koude start gemeten). Alleen opnieuw opstarten als speler/groep/lidmaatschapsdatum of de dag verandert, of als er expliciet om gevraagd wordt (startBoard(true)). */
 let boardKeyNow="";
+window.PD_WIS_SPELER=id=>{if(unsub){unsub();unsub=null}wisSpeler(id)};
 function startBoard(force){if(ADMIN_READONLY||!window.PD_DB||!window.PD_PROFILE_LINKED)return;const key=window.PD_DB.boardKey?window.PD_DB.boardKey():"";if(force!==true&&unsub&&key&&key===boardKeyNow&&listenDate===dstr())return;boardKeyNow=key;if(unsub)unsub();listenDate=dstr();startStatus();
- unsub=window.PD_DB.listenFrom(addDays(listenDate,-800),rows=>{startBoard.weg=false;lastRows=mergeRows(lastRows,rows);pullMine(lastRows);board(lastRows);resync(rows)},()=>{startBoard.weg=true;clearTimeout(startBoard.t);startBoard.t=setTimeout(()=>startBoard(true),30000)})}
+ unsub=window.PD_DB.listenFrom(addDays(listenDate,-800),(rows,heleGroep)=>{startBoard.weg=false;lastRows=mergeRows(heleGroep?zonderVertrokken(lastRows,rows,heleGroep):lastRows,rows);pullMine(lastRows);board(lastRows);resync(rows)},()=>{startBoard.weg=true;clearTimeout(startBoard.t);startBoard.t=setTimeout(()=>startBoard(true),30000)})}
 /* Scores worden nooit weggehaald: een (gedeeltelijke) momentopname uit de cache mag dus nooit regels laten verdwijnen. */
+/* Eén uitzondering (K18b): heeft de volledige lijst van de groep niets meer van iemand, dan heeft die zijn account verwijderd en vergeet dit apparaat zijn uitslagen ook. */
+const zonderVertrokken=(oud,rows,gid)=>{const er=new Set(rows.map(r=>r.uid));return oud.filter(r=>r.group!==gid||r.uid===uid||er.has(r.uid))};
 function mergeRows(oud,nieuw){const m=new Map();const k=r=>(r.group||"")+"|"+r.uid+"|"+r.date+"|"+r.type;oud.forEach(r=>m.set(k(r),r));nieuw.forEach(r=>m.set(k(r),r));return[...m.values()]}
 /* Andersom: dagpuzzels die volgens het scorebord al af zijn, maar die dit apparaat niet (meer) kent
    (bijv. andere browser, beginscherm-app tegenover Safari, gewiste gegevens), ook hier als klaar markeren. */

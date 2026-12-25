@@ -64,12 +64,15 @@ export class Timestamp { constructor(s, n) { this.seconds = s; this.nanoseconds 
 export const enableIndexedDbPersistence = async () => {}, persistentLocalCache = () => ({}), persistentMultipleTabManager = () => ({});
 // Auth
 const U = window.__USER;
-const auth = { currentUser: U, onAuthStateChanged: (cb) => { setTimeout(() => cb(U), 0); return () => {} } };
+const authCbs = new Set(), auth = { currentUser: U, onAuthStateChanged: (cb) => { authCbs.add(cb); setTimeout(() => cb(U), 0); return () => {} } };
 export const getAuth = () => auth;
-export const onAuthStateChanged = (a, cb) => { setTimeout(() => cb(U), 0); return () => {} };
+export const onAuthStateChanged = (a, cb) => { authCbs.add(cb); setTimeout(() => cb(U), 0); return () => {} };
 export const setPersistence = async () => {}, browserLocalPersistence = {}, indexedDBLocalPersistence = {};
 export class GoogleAuthProvider { setCustomParameters() {} addScope() {} }
 export const signInWithPopup = async () => ({ user: U }), signInWithRedirect = async () => {}, getRedirectResult = async () => null, signInAnonymously = async () => ({ user: U }), linkWithPopup = async () => ({ user: U }), signOut = async () => {};
 // Functions
 export const getFunctions = () => ({});
 export const httpsCallable = () => async d => { S.log.push(["callable", JSON.stringify(d)]); return { data: { ok: true, sink: true } } };
+// Account verwijderen (K18b): het nagebootste inlogaccount verdwijnt en de app krijgt dat te horen, net als bij Firebase.
+export const reauthenticateWithPopup = async u => ({ user: u });
+export const deleteUser = async () => { S.log.push(["deleteUser", auth.currentUser?.uid]); auth.currentUser = null; for (const cb of authCbs) setTimeout(() => cb(null), 0); };
