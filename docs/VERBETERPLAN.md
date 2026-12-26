@@ -52,8 +52,8 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 | K15 | *Klaar (#272).* **Uitnodiging geeft direct toegang (B12):** een uitnodiging van een beheerder is meteen de goedkeuring. Raakt de Firestore-regels: aparte PR, eerst op test, en in productie alleen met Peters akkoord. |
 | K16 | *Klaar (#273).* **Welkomstscherm voor wie uitgenodigd is:** één hoofdknop "Meedoen met …" in plaats van Start solo. Ook voor wie al puzzelt en een uitnodiging opent. |
 | K17 | *Klaar (#274).* **Korte uitleg bij de eerste keer** van elke puzzel, met plaatjes. Dezelfde plaatjes staan bovenaan bij Uitleg van deze puzzel. |
-| K18 | *In PR.* **Privacyverklaring (Q1)**: `privacy.html`, te vinden bij het eerste scherm, bij het account maken en bij Instellingen. Vóór de release moet info@gepuzzellig.nl werken. |
-| K18b | *Voorstel, wacht op Peter.* **Account verwijderen in de app.** De verwijderknop in `admin.html` haalt alleen het profiel, de uitnodigingen en de oude uitslagen weg, niet `players`, `playerResults`, `groupActivity`, `progress`, `presence`, `dailyPlans`, de lidmaatschappen en het inlogaccount. Tot dan gaat dat met de hand in Firebase. |
+| K18 | *Klaar (#275).* **Privacyverklaring (Q1)**: `privacy.html`, te vinden bij het eerste scherm, bij het account maken en bij Instellingen. Vóór de release moet info@gepuzzellig.nl werken. |
+| K18b | *In PR.* **Account verwijderen in de app:** Profiel, Instellingen, Account verwijderen. Wist alles van de speler in Firestore, het inlogaccount en de gegevens op het apparaat. |
 
 ### Fase 5 — Laatste afwerking
 
@@ -65,7 +65,7 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 ### Daarna: spelen, dan de release
 
 1. Peter en Aart spelen twee weken op de testsite zonder nieuwe schermwijzigingen (E1).
-2. Release van alles in één keer. Vul dan in `js/config.js` de datum `newBoardsFrom` in, minstens twee dagen later (K11–K13). De naamregel van S43 en de regels van K15 gaan mee. De tekst van de uitnodigingsmail (K16) staat in `functions/` en gaat pas mee als *Deploy Firebase Functions* met de hand wordt gestart.
+2. Release van alles in één keer. Vul dan in `js/config.js` de datum `newBoardsFrom` in, minstens twee dagen later (K11–K13). De naamregel van S43 en de regels van K15 en K18b gaan mee. De tekst van de uitnodigingsmail (K16) staat in `functions/` en gaat pas mee als *Deploy Firebase Functions* met de hand wordt gestart.
 
 ### Na de release
 

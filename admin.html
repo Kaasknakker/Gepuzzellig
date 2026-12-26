@@ -82,7 +82,7 @@ async function deleteDocs(docs){for(let i=0;i<docs.length;i+=400){const b=f.writ
 async function deleteUser(authUid){
  if(role!=="owner")return;const p=data.profiles.find(x=>x.authUid===authUid);if(!p||roleOf(p)==="owner")return;
  const owned=data.groups.filter(g=>g.ownerAuthUid===authUid);if(owned.length){alert((p.displayName||"Deze gebruiker")+" is eigenaar van "+owned.map(g=>g.name||"een groep").join(", ")+". Verwijder of draag die groep eerst over.");return}
- const nm=p.displayName||"deze gebruiker";if(!confirm("Gebruiker "+nm+" definitief uit Gepuzzellig verwijderen?\n\nOok diens puzzelresultaten en status worden verwijderd. Dit verwijdert niet het Google-account zelf."))return;
+ const nm=p.displayName||"deze gebruiker";if(!confirm("Gebruiker "+nm+" definitief uit Gepuzzellig verwijderen?\n\nLet op: hiermee verdwijnen het profiel, de uitnodigingen en de oude resultaten, niet alles. Wie echt weg wil, doet dat zelf: Profiel, Instellingen, Account verwijderen. Na deze knop kan dat niet meer. Dit verwijdert niet het Google-account zelf."))return;
  const refs=[];data.results.filter(x=>x.uid===p.playerId).forEach(x=>refs.push(f.doc(db,"results",x.id)));data.status.filter(x=>x.uid===p.playerId).forEach(x=>refs.push(f.doc(db,"status",x.id)));data.invites.filter(x=>x.createdByAuthUid===authUid||x.usedByAuthUid===authUid).forEach(x=>refs.push(f.doc(db,"accessInvites",x.id)));refs.push(f.doc(db,"profiles",authUid));
  try{await deleteDocs(refs);await loadAll();renderUsers()}catch(e){alert("Verwijderen lukt niet: "+(e.code||e.message||"onbekende fout"))}
 }

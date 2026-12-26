@@ -31,6 +31,12 @@ service cloud.firestore {
         && (isOwner() || myProfile().get('role', 'user') == 'admin');
     }
 
+    // K18b: wie zijn account verwijdert, zet zijn profiel eerst op "deleting" (js/account-weg.js). Alleen dan mag hij
+    // de rest van zijn eigen gegevens wissen. Terug kan niet meer, en de eigenaar (Peter) kan dit niet.
+    function isDeleting() {
+      return hasProfile() && myProfile().get('accountState','') == 'deleting';
+    }
+
     function groupExists(groupId) {
       return groupId is string
         && groupId.size() > 0
@@ -219,7 +225,7 @@ service cloud.firestore {
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() > 0 && request.resource.data.displayName.size() <= 30
         && request.resource.data.updatedAt is int && request.resource.data.updatedAt >= resource.data.updatedAt;
-      allow delete: if false;
+      allow delete: if isDeleting() && ownsPlayer(playerId);
     }
 
     // Fase 4: persoonlijke resultaten zijn canonical voor nieuwe writes; legacy /results blijft leesbaar.
@@ -271,6 +277,8 @@ service cloud.firestore {
       allow get, list: if hasProfile() && ownsPlayer(myPlayer())
         && approvedMember(groupId, myPlayer())
         && resource.data.completedAt >= get(membershipPath(groupId, myPlayer())).data.joinedAt;
+      // Je eigen activiteit mag je altijd terugzien, ook van een groep waar je niet meer bij hoort (K18b).
+      allow list: if hasProfile() && resource.data.playerId == myPlayer();
       allow create, update: if hasProfile()
         && ownsPlayer(request.resource.data.playerId)
         && approvedMember(groupId, request.resource.data.playerId)
@@ -291,6 +299,7 @@ service cloud.firestore {
       allow get, list: if hasProfile() && ownsPlayer(myPlayer())
         && approvedMember(groupId, myPlayer())
         && resource.data.sharedAt >= get(membershipPath(groupId, myPlayer())).data.joinedAt;
+      allow list: if hasProfile() && resource.data.playerId == myPlayer();
       allow create: if hasProfile()
         && ownsPlayer(request.resource.data.playerId)
         && approvedMember(groupId, request.resource.data.playerId)
@@ -312,7 +321,7 @@ service cloud.firestore {
         && request.resource.data.sharedAt is int
         && request.resource.data.sharedAt >= resource.data.get('sharedAt', resource.data.createdAt)
         && request.resource.data.sharedAt >= get(membershipPath(groupId, resource.data.playerId)).data.joinedAt;
-      allow delete: if false;
+      allow delete: if isDeleting() && resource.data.playerId == myPlayer();
     }
 
     match /progress/{playerId}/items/{progressId} {
@@ -383,12 +392,14 @@ service cloud.firestore {
           && myPlayer() in ['u-peter', 'u-aart']
           && resource.data.group == 'peter-aart-jk4hv92t'
           && approvedMember('peter-aart-jk4hv92t', myPlayer()));
-      allow create, update, delete: if false;
+      allow create, update: if false;
+      allow delete: if isDeleting() && resource.data.uid == myPlayer();
     }
 
     // Sociale presence bevat nooit een persoonlijk bord of legacy progress.
     match /presence/{id} {
       allow read: if isAdmin() || (hasProfile() && approvedMember(resource.data.group, myPlayer()));
+      allow list: if hasProfile() && resource.data.uid == myPlayer();
       allow create, update: if validStatus(id) && ownsPlayer(myPlayer())
         && !request.resource.data.keys().hasAny(['progress']);
       allow delete: if ownsPlayer(resource.data.uid);
@@ -399,7 +410,8 @@ service cloud.firestore {
       // Presence en persoonlijke voortgang schrijven in het nieuwe model naar presence/progress.
       allow read: if isAdmin()
         || (hasProfile() && resource.data.uid == myPlayer());
-      allow create, update, delete: if false;
+      allow create, update: if false;
+      allow delete: if isDeleting() && resource.data.uid == myPlayer();
     }
 
     // Fase 7: een daily plan is een persoonlijke, onveranderlijke snapshot van de keuzes voor die datum.
@@ -417,7 +429,8 @@ service cloud.firestore {
         && request.resource.data.difficulties is map
         && request.resource.data.createdAt is int
         && request.resource.data.createdAt > 0;
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isDeleting() && ownsPlayer(playerId);
     }
 
     match /profiles/{authUid} {
@@ -490,7 +503,7 @@ service cloud.firestore {
           && request.resource.data.get('createdAt',0) == resource.data.get('createdAt',0)
           && request.resource.data.get('inviteCode','') == resource.data.get('inviteCode','')
           && request.resource.data.get('invitedByAuthUid','') == resource.data.get('invitedByAuthUid','')
-          && request.resource.data.get('accountState','linked') in ['anonymous','linked']
+          && request.resource.data.get('accountState','linked') in ['anonymous','linked','deleting']
           && (
             request.resource.data.get('accountState','linked') == resource.data.get('accountState','linked')
             || (
@@ -498,6 +511,7 @@ service cloud.firestore {
               && request.resource.data.accountState == 'linked'
               && request.auth.token.firebase.sign_in_provider != 'anonymous'
             )
+            || (request.resource.data.accountState == 'deleting' && resource.data.playerId != 'u-peter')
           )
           && request.resource.data.displayName is string
           && request.resource.data.displayName.size() > 0
@@ -535,7 +549,8 @@ service cloud.firestore {
           && request.resource.data.updatedAt >= 0
         );
 
-      allow delete: if isOwner() && resource.data.playerId != 'u-peter';
+      allow delete: if resource.data.playerId != 'u-peter'
+        && (isOwner() || (signedIn() && request.auth.uid == authUid && resource.data.get('accountState','') == 'deleting'));
     }
 
     match /groups/{groupId}/members/{playerId} {
@@ -608,6 +623,8 @@ service cloud.firestore {
       allow delete: if hasProfile() && ownsPlayer(myPlayer())
         && groupAdmin(groupId, myPlayer()) && playerId != myPlayer()
         && !existsAfter(membershipIndexPath(groupId, playerId));
+      allow delete: if isDeleting() && ownsPlayer(playerId)
+        && !existsAfter(membershipIndexPath(groupId, playerId));
     }
 
     match /groups/{groupId} {
@@ -661,7 +678,8 @@ service cloud.firestore {
         && request.resource.data.updatedAt is int
         && request.resource.data.updatedAt >= 0;
 
-      allow delete: if isOwner();
+      allow delete: if isOwner()
+        || (isDeleting() && groupAdmin(groupId, myPlayer()) && !existsAfter(membershipPath(groupId, myPlayer())));
     }
 
     // Codes waarmee een bestaand Gepuzzellig-account naar een groep kan overstappen.
@@ -684,7 +702,9 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.inviteCode == code;
 
       allow update: if false;
-      allow delete: if isOwner();
+      allow delete: if isOwner()
+        || (isDeleting() && groupAdmin(resource.data.groupId, myPlayer())
+          && !existsAfter(/databases/$(database)/documents/groups/$(resource.data.groupId)));
     }
 
     // Uitnodigingen die toegang geven tot Gepuzzellig zelf.
@@ -692,6 +712,8 @@ service cloud.firestore {
       allow get: if signedIn();
       // Je eigen uitnodigingen mag je terugzien, zodat je ze kunt intrekken (K15).
       allow list: if isAdmin() || (hasProfile() && resource.data.createdByAuthUid == request.auth.uid);
+      // En de uitnodigingen aan jouw eigen adres, om ze bij het verwijderen van je account op te ruimen (K18b).
+      allow list: if request.auth.token.email_verified == true && resource.data.email == request.auth.token.email;
 
       allow create: if hasProfile()
         && request.resource.data.suggestedGroupId is string
@@ -758,7 +780,9 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if isOwner();
+      allow delete: if isOwner()
+        || (isDeleting() && (resource.data.createdByAuthUid == request.auth.uid
+          || (request.auth.token.email_verified == true && resource.data.email == request.auth.token.email)));
     }
   }
 }

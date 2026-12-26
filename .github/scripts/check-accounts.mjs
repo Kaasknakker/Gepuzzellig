@@ -4,7 +4,7 @@ const core=fs.readFileSync('js/core.js','utf8'),section=(a,b)=>core.slice(core.i
 const opslag=begin=>{const m=begin;return new Proxy({getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}},{ownKeys:()=>Object.keys(m),getOwnPropertyDescriptor:(_,k)=>k in m?{value:m[k],enumerable:true,configurable:true}:undefined})};
 function pagina(m){const x=vm.createContext({console,localStorage:opslag(m),bewaard:0,uid:'x',PKEY:'pdprog4',UX:{saves:new Map(),paintStorage(){}}});
  vm.runInContext('let S={},store={},lastRows=[],SG={},loadId=0,cloudProgLast={};const resync={done:true};function pauseAndPersistActive(){if(S.p)lsSet(PKEY,JSON.stringify({bord:S.p}))}'
-  +section('const lsGet=','const autoCrossPrefs')+';this.kijkt=()=>JSON.stringify({store,SG,XS,rijen:lastRows.length,S,klaar:resync.done});this.open=p=>{S={p}};this.wissel=wisselSpeler;',x);x.kijk=()=>JSON.parse(x.kijkt());return x}
+  +section('const lsGet=','const autoCrossPrefs')+';this.kijkt=()=>JSON.stringify({store,SG,XS,rijen:lastRows.length,S,klaar:resync.done});this.open=p=>{S={p}};this.wissel=wisselSpeler;this.wis=wisSpeler;',x);x.kijk=()=>JSON.parse(x.kijkt());return x}
 
 // 1. Eerste keer na de update: wat er staat hoort bij wie er is ingelogd, en er verandert niets.
 const m={pd2:'{"2026-12-24bin":90}',pdx:'{"2026-12-24bin":{"mist":1}}',pdrows:'[{"uid":"a"}]',pdprog4:'{"oud":1}',"klad|q":'[1]',pdtheme:'dark'};
@@ -27,4 +27,10 @@ const y=pagina(m);x.wissel('b');const voor=JSON.stringify(m);y.open('oud');asser
 const z=pagina({pd2:'{kapot',pdrows:'{}'});assert.deepEqual(z.kijk().store,{});assert.equal(z.kijk().rijen,0);
 // 6. Halve puzzels die nog onderweg waren voor de vorige speler, komen niet bij de volgende terecht.
 assert.match(core,/wie===uid&&mergeCloudProgress/);
+// Account verwijderd (K18b): alles van deze speler weg van dit apparaat, die van een ander en de instellingen van het apparaat niet.
+{const w={pd2:'{"2026-12-24bin":1}',pdrows:'[]',pdspeler:'a','klad|q':'1','van:a|pd2':'{}','van:b|pd2':'{"b":1}','pdsync1|a|eigen':'x','pdsync1|b|eigen':'y','pdactivegroup:a':'g',pdtheme:'dark'},z=pagina(w);z.wissel('a');z.wis('a');
+assert.deepEqual(Object.keys(w).sort(),['pdspeler','pdsync1|b|eigen','pdtheme','van:b|pd2']);assert.deepEqual(z.kijk().store,{});assert.equal(z.wissel('b'),true);assert.deepEqual(z.kijk().store,{b:1})}
+// Vertrokken groepslid: alleen weg als de volledige groepslijst niets meer van die speler heeft.
+{const y=vm.createContext({uid:'ik'});vm.runInContext(section('const zonderVertrokken=','function mergeRows')+';this.f=zonderVertrokken',y);const r=(uid,group)=>({uid,group}),oud=[r('ik','g'),r('weg','g'),r('blijft','g'),r('weg','h')];
+assert.deepEqual(JSON.parse(JSON.stringify(y.f(oud,[r('blijft','g')],'g'))),[r('ik','g'),r('blijft','g'),r('weg','h')])}
 console.log('OK: elke speler houdt op een gedeeld apparaat zijn eigen vinkjes, halve puzzels en raadsels.');
