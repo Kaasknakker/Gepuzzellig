@@ -8,7 +8,7 @@ const [dir, build] = process.argv.slice(2);
 if (!dir || !/^\d+$/.test(build || "")) throw new Error("Gebruik: node .github/scripts/stamp-test-version.mjs <map> <bouwnummer>");
 
 // Alleen de pagina's met de gewone opmaak: admin.html en de proefpagina hebben een eigen, losse versie.
-const htmlFiles = ["index.html", "privacy.html"];
+const htmlFiles = ["index.html", "privacy.html", "verhaal.html", "raadsels.html"];
 let base = "", count = 0;
 for (const f of htmlFiles) {
   const file = path.join(dir, f);

@@ -1915,17 +1915,15 @@ function momentRows(k,list,q){const sig=list.length+"|"+list.reduce((m,r)=>Math.
 const ymdLocal=ms=>{const d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function momentPeople(st){const jd=u=>{const m=memberByUid(u);return m&&m.joinedAt?ymdLocal(m.joinedAt):null},mine=jd(uid);
  return st.map(x=>{if(x.u===uid)return{uid,name:x.nm,full:true};const j=jd(x.u),since=[mine,j].filter(Boolean).sort().pop()||null;return{uid:x.u,name:x.nm,full:false,since,joined:j}})}
-/* Jaaroverzicht: dia's in de kleur van de persoon en van de puzzelsoort. Rechts tikken (of →) verder, links (of ←) terug, Esc of × sluit. */
-function openJaar(J,st){if(!J)return;const ov=document.createElement("div");ov.className="jaar";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Jaaroverzicht "+J.year);let i=0;
- const kl=b=>b&&TCOL[b]?TCOL[b]:"var(--pc)",bg=s=>`linear-gradient(160deg,${kl(s.base)},color-mix(in srgb,${kl(s.base)} 55%,#000))`;
- const av=u=>{const x=st.find(v=>v.u===u),n=x?x.nm:"";return`<span class="gbav" style="--c:${STYLE_ACCENTS[styleForPlayer(u).accent]||"var(--pc)"}">${UX.esc(n).slice(0,1).toUpperCase()}</span>`};
- const close=()=>{ov.remove();window.removeEventListener("keydown",key,true)},go=d=>{i=Math.max(0,Math.min(J.slides.length-1,i+d));draw()};
- const draw=()=>{const s=J.slides[i],mx=s.hist?Math.max(1,...s.hist):1;ov.style.background=bg(s);
-  ov.innerHTML=`<div class="jaarbar">${J.slides.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><button class="jaardicht" type="button" aria-label="Sluiten"><svg class="uiicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="jaarin" aria-live="polite"><span class="jaarkop">${s.kop}</span>${s.base?`<span class="jaarico" style="color:${kl(s.base)}">${TGLYPH[s.base]||""}</span>`:""}${s.uids?`<span class="gbavs">${s.uids.map(av).join("")}</span>`:""}<b class="jaargroot">${s.groot}</b>${s.hist?`<span class="jaarhist" aria-hidden="true">${s.hist.map(n=>`<i style="height:${Math.round(100*n/mx)}%"></i>`).join("")}</span>`:""}<span class="jaartekst">${s.tekst}</span></div>`;
-  ov.querySelector(".jaardicht").onclick=e=>{e.stopPropagation();close()}};
+/* Jaaroverzicht: dia's in de zachte kleur van jezelf of van de puzzelsoort. Knop, rechts tikken of → is verder, links tikken of ← is terug, Esc of het kruisje sluit. */
+function openJaar(J,st){if(!J)return;const ov=document.createElement("div"),eigen=V.persoon(uid);ov.className="v-pagina v-k v-jaar";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Jaaroverzicht "+J.year);let i=0;
+ const close=()=>{ov.remove();window.removeEventListener("keydown",key,true)},go=d=>{if(i+d>=J.slides.length)return close();i=Math.max(0,i+d);draw()};
+ const draw=()=>{const s=J.slides[i],mx=s.hist?Math.max(1,...s.hist):1;ov.style.cssText=V.kleur(TCOL[s.base]||eigen);
+  ov.innerHTML=`<div class="v-stappen" aria-hidden="true">${J.slides.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><button class="v-rondknop" type="button" aria-label="Sluiten">${V.lijnen('<path d="M6 6l12 12M18 6 6 18"/>',20,2.4)}</button><div class="v-jaarin" aria-live="polite"><p class="v-zin">${s.kop}</p>${s.base?V.puzzel(s.base):""}${s.uids?`<div class="v-mensen">${s.uids.map(u=>V.avatar(u,st.find(v=>v.u===u)?.nm||"")).join("")}</div>`:""}<p class="v-groot">${s.groot}</p>${s.hist?`<div class="v-uren" aria-hidden="true">${s.hist.map(n=>`<i style="height:${Math.round(100*n/mx)}%"></i>`).join("")}</div>`:""}<p class="v-zin">${s.tekst}</p></div><button class="v-knop" type="button">${i===J.slides.length-1?"Klaar":"Verder"}</button>`;
+  ov.querySelector(".v-rondknop").onclick=e=>{e.stopPropagation();close()};ov.querySelector(".v-knop").onclick=e=>{e.stopPropagation();go(1)};ov.querySelector(".v-knop").focus({preventScroll:true})};
  const key=e=>{const k={Escape:0,ArrowRight:1,ArrowLeft:-1}[e.key];if(k===undefined)return;e.preventDefault();e.stopImmediatePropagation();if(k)go(k);else close()};
- ov.onclick=e=>{if(e.clientX<window.innerWidth/3)go(-1);else if(i===J.slides.length-1)close();else go(1)};
- window.addEventListener("keydown",key,true);document.body.append(ov);draw();ov.querySelector(".jaardicht").focus()}
+ ov.onclick=e=>go(e.clientX<window.innerWidth/3?-1:1);
+ window.addEventListener("keydown",key,true);document.body.append(ov);draw()}
 /* Welk hoofdscherm er staat: Home (js/home.js), Groepen (js/groep.js), Profiel (js/profiel.js) of Puzzelen (js/puzzelen.js). */
 function renderHome(){const h=$("#home");if(!h)return;syncNav();if(HVIEW==="score")return SCOREWHO===uid&&!ADMIN_READONLY?PROFIEL.render(h):GROEP.render(h);if(HVIEW==="groupset")return PROFIEL.groepsinstellingen(h);
  Object.keys(TYPES).forEach(latestFreeProgress);if(HVIEW==="puzzles")PUZZELEN.render(h);else HOME.render(h)}

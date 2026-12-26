@@ -122,7 +122,7 @@ const PD_MOMENTS=(()=>{"use strict";
   const jaar=(y,opt)=>keep("j:"+y,()=>{const ys=String(y),start=ys+"-01-01",rs=(I.by.get(me)||[]).filter(x=>x.day.slice(0,4)===ys),dagen=new Set(rs.map(x=>x.day));
    if(dagen.size<10)return null;const f=F(me),per=new Map();for(const x of rs)per.set(x.base,(per.get(x.base)||0)+1);
    const fav=[...per.entries()].sort((a,b)=>b[1]-a[1])[0],datum=d=>`${+d.slice(8,10)} ${MAANDEN[+d.slice(5,7)-1]}`,slides=[];
-   slides.push({kind:"intro",kop:`${nm(me)}, dit was`,groot:`jouw ${ys} in Gepuzzellig`,tekst:"Tik om verder te gaan."});
+   slides.push({kind:"intro",kop:`${nm(me)}, dit was`,groot:`jouw ${ys} in Gepuzzellig`,tekst:"Een terugblik op wat je speelde, wanneer en met wie."});
    slides.push({kind:"dagen",kop:"Je puzzelde dit jaar op",groot:`${num(dagen.size)} dagen`,tekst:`Samen goed voor <b>${num(rs.length)} puzzels</b>.`});
    slides.push({kind:"favoriet",base:fav[0],kop:f.first.get(fav[0])<start?"Je oude vertrouwde":"Je favoriet",groot:soort(fav[0]),tekst:`Die speelde je het vaakst: ${num(fav[1])} keer.`});
    const evY=f.ev.filter(e=>e.day.slice(0,4)===ys),tot=evY.filter(e=>e.k==="tot"&&e.n>1).pop(),so=evY.filter(e=>e.k==="soort").sort((a,b)=>b.n-a.n)[0];

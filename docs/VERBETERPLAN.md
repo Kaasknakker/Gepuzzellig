@@ -59,8 +59,8 @@ Alles gaat eerst naar `develop` en daarna in één keer naar `main` (Peter, 23 d
 
 | ID | Wat |
 | --- | --- |
-| K19 | *In PR.* **Groepspagina:** het bijzonderste moment van vandaag wordt de kop; wie er was staat eronder. |
-| K20 | **Oude stijl weg** op `raadsels.html`, `verhaal.html` en het jaaroverzicht (Hexcells-icoon is daar zwart). Beheer leest nog oude resultaten. |
+| K19 | *Klaar (#277).* **Groepspagina:** het bijzonderste moment van vandaag wordt de kop; wie er was staat eronder. |
+| K20 | *In PR.* **Oude stijl weg** op `raadsels.html`, `verhaal.html` en het jaaroverzicht. De beheerpagina leest nog oude resultaten; die ziet alleen Peter en gaat mee bij het opruimen na de release. |
 
 ### Daarna: spelen, dan de release
 

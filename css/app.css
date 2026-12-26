@@ -661,24 +661,7 @@ body:not(.phone) .appnav .navtheme{display:grid;justify-self:end;place-items:cen
 /* S41i: persoonlijke pagina volgens het ontwerp. */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* Jaaroverzicht: banner op de persoonlijke pagina (december tot half januari) en de dia's. */
-.jaar{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 22px);color:#fff;cursor:pointer}
-.jaarbar{display:flex;gap:4px}
-.jaarbar i{flex:1;height:3px;border-radius:2px;background:#fff;opacity:.3}
-.jaarbar i.on{opacity:1}
-.jaardicht{align-self:flex-end;width:40px;height:40px;margin-top:10px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,#fff 20%,transparent);box-shadow:none;color:#fff}
-.jaarin{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;width:100%;max-width:520px;margin:0 auto}
-.jaarkop,.jaartekst{font-size:17px;line-height:1.35;opacity:.92}
-.jaargroot{font-size:42px;line-height:1.05;font-weight:900}
-.jaarico{display:grid;place-items:center;width:96px;height:96px;border-radius:24px;background:#fff;font-size:44px;font-weight:900}
-.jaarhist{display:flex;align-items:flex-end;gap:3px;height:70px}
-.jaarhist i{flex:1;min-height:2px;border-radius:2px;background:#fff;opacity:.85}
-.jaar .gbavs .gbav{width:48px;height:48px;background:var(--c);border-color:#fff;color:#fff;font-size:20px}
 /* Lijsten op de profielpagina en avatars in het jaaroverzicht. */
-.gbavs{display:flex;flex-wrap:wrap;gap:6px}
-.gbav{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0;border:2px solid var(--c);border-radius:50%;background:var(--card);box-shadow:none;color:var(--c);font-size:14px;font-weight:900;min-height:0}
-.gbav.done{background:var(--c);color:#fff}
-.gbav.done::after{content:"✓";position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;line-height:1}
 
 /* Eén rustige bewegingsstijl: pagina's komen kort en zacht binnen (220 ms), uitklappen 240 ms, indrukken 120 ms, allemaal met dezelfde curve. */
 .pagein{animation:gpPageIn .32s cubic-bezier(.22,1,.36,1) both}
