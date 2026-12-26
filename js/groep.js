@@ -108,6 +108,12 @@ const GROEP=(()=>{"use strict";
  const maandnaam=D=>hoofdletter(MND[+D.today.slice(5,7)-1]);
 
  /* ---- De groepspagina ---- */
+ /* K19: het bijzonderste moment van vandaag is de kop, wie er was staat eronder. Een moment met een dubbele punt ("Aart was er vroeg bij: ...") wordt een korte kop met de rest eronder. */
+ const BIJZONDER=["groep","nieuw","terug","eerste","samen"],rang=m=>(BIJZONDER.indexOf(m.kind)+BIJZONDER.length+1)%(BIJZONDER.length+1);
+ function kopVanVandaag(momenten,zin,aantal){const[top,...rest]=momenten.slice().sort((a,b)=>rang(a)-rang(b));if(!top)return{kop:zin,onder:""};
+  const[kort,...uitleg]=top.text.split(": ");/* Boven de kop staat al "Vandaag". En wie er was hoeft er niet nog eens bij als de kop al iedereen noemt. */
+  const allemaal=aantal<2||top.kind==="samen"&&aantal<4&&top.key.split("+").length===aantal;
+  return{kop:zonderPunt(kort).replace(/ (van )?vandaag/,""),onder:[uitleg.length?hoofdletter(uitleg.join(": ")):"",allemaal?"":zin+".",...rest.map(m=>m.text)].filter(Boolean).join(" ")}}
  function hoofd(D){
   const seen=PD_MOMENTS.loadSeen(),MT=motor(D,seen).today();if(MT.moments.some(m=>seen[m.key]!==D.today))PD_MOMENTS.saveSeen(PD_MOMENTS.remember(seen,MT.moments,D.today));
   const klaar=D.st.map(x=>x.u).filter(u=>deedVandaag(D,u)),volgorde=[...MT.who.filter(u=>u!==uid),...klaar.filter(u=>!MT.who.includes(u)&&u!==uid),...klaar.filter(u=>u===uid)];
@@ -116,7 +122,8 @@ const GROEP=(()=>{"use strict";
   const iemand=volgorde.length||rest.some(nu);
   /* Nog niemand geweest: dan staat hier wat er de laatste keer gemaakt is. */
   const vorige=volgorde.length?"":[...D.perDag.keys()].filter(d=>d<D.today).sort().pop(),vr=vorige?D.perDag.get(vorige):[],vw=[...new Set(vr.map(r=>r.uid))],toen=vorige?`${hoofdletter(wanneer(D,vorige))} ${vw.length>1?"maakten":"maakte"} ${vw.length>3?"jullie":opsomming(vw.sort((a,b)=>(a===uid)-(b===uid)).map(u=>roep(D,u)))} ${vw.length>1?"samen ":""}${keer(vr.length,"puzzel","puzzels")}.`:"";
-  return`<section class="v-hoofd"><div><span class="v-label">Vandaag</span><p class="v-groot">${zin}</p>${MT.moments.length||toen?`<p class="v-zin">${MT.moments.map(m=>m.text).join(" ")||toen}</p>`:""}<p class="v-live" data-live-line hidden><i></i><span></span></p></div>${D.st.length>1?`<div class="v-mensen">${[...volgorde,...rest].map(u=>`<button type="button" data-group-person="${u}"${iemand&&!vol(u)?' class="vaag"':""} aria-label="${naam(D,u)}${klaar.includes(u)?", heeft vandaag gepuzzeld":nu(u)?", is nu bezig":""}">${V.avatar(u,naam(D,u),{ring:vol(u)})}</button>`).join("")}</div>`:""}</section>`}
+  const{kop,onder}=kopVanVandaag(MT.moments,zin,volgorde.length),sub=onder||toen;
+  return`<section class="v-hoofd"><div><span class="v-label">Vandaag</span><p class="v-groot">${kop}</p>${sub?`<p class="v-zin">${sub}</p>`:""}<p class="v-live" data-live-line hidden><i></i><span></span></p></div>${D.st.length>1?`<div class="v-mensen">${[...volgorde,...rest].map(u=>`<button type="button" data-group-person="${u}"${iemand&&!vol(u)?' class="vaag"':""} aria-label="${naam(D,u)}${klaar.includes(u)?", heeft vandaag gepuzzeld":nu(u)?", is nu bezig":""}">${V.avatar(u,naam(D,u),{ring:vol(u)})}</button>`).join("")}</div>`:""}</section>`}
  /* Mooie momenten: deze week, het nieuwste van een puzzelaar, uit de oude doos en wat jullie samen kenmerkt. Wat vandaag gebeurde staat in het hoofdvlak. */
  function momenten(D){const M=motor(D),W=M.week(0),uit=W.moments.map(m=>[m.icon,zonderPunt(m.text),hoofdletter(wanneer(D,m.day))]);
   D.st.forEach(x=>{const m=M.person(x.u).moment;if(m&&m.kind!=="trend"&&!W.moments.some(w=>w.day===m.day&&w.kind===m.kind))uit.push([m.icon,`${UX.esc(x.nm)}: ${m.text.charAt(0).toLowerCase()+m.text.slice(1)}`,hoofdletter(wanneer(D,m.day))])});

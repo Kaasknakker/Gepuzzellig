@@ -277,4 +277,13 @@ const clean = (api, msg) => { const t = allText(api); for (const re of FORBIDDEN
 }
 
 if (fails) { console.error(`FAIL: ${fails} controle(s) van de momentenmotor mislukt`); process.exit(1); }
+/* K19: de kop van de groepspagina is het bijzonderste moment van vandaag. */
+{const g=(await import("node:fs")).readFileSync("js/groep.js","utf8"),a=g.indexOf(" const BIJZONDER="),b=g.indexOf(" function hoofd(D)");
+ const kop=new Function("zonderPunt","hoofdletter",g.slice(a,b)+";return kopVanVandaag")(x=>x.replace(/\.$/,""),x=>x[0].toUpperCase()+x.slice(1)),m=(kind,text,key="")=>({kind,text,key});
+ const gelijk=(x,y,t)=>eq(JSON.stringify(x),JSON.stringify(y),t);
+ gelijk(kop([],"Wie begint er vandaag?",0),{kop:"Wie begint er vandaag?",onder:""},"kop: zonder moment de gewone zin");
+ gelijk(kop([m("terug","Kees is er weer bij."),m("nieuw","Joost puzzelt voor het eerst mee.")],"Kees en Joost puzzelden al",2),{kop:"Joost puzzelt voor het eerst mee",onder:"Kees en Joost puzzelden al. Kees is er weer bij."},"kop: bijzonderste eerst");
+ gelijk(kop([m("vroeg","Aart was er vroeg bij: de eerste puzzel was om 06:12 klaar.")],"Aart puzzelde al",1),{kop:"Aart was er vroeg bij",onder:"De eerste puzzel was om 06:12 klaar."},"kop: uitleg na de dubbele punt eronder");
+ gelijk(kop([m("samen","Jij en Aart maakten allebei de Binair van vandaag.","samen:a+b")],"Aart en jij puzzelden al",2),{kop:"Jij en Aart maakten allebei de Binair",onder:""},"kop: niemand dubbel");
+ gelijk(kop([m("eerste","Aart speelde vandaag voor het eerst Nonogram.")],"Aart en jij puzzelden al",2),{kop:"Aart speelde voor het eerst Nonogram",onder:"Aart en jij puzzelden al."},"kop: vandaag staat er al boven")}
 console.log("OK: momentenmotor – stille situaties, spelregels, eerlijkheid, zuiverheid en rekentijd");
